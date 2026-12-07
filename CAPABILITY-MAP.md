@@ -42,3 +42,41 @@ Dependency notes:
 Each module gets its own spec (`SPEC-<module-id>.md`) written in build order, after this map is
 approved. `SPEC.md` at the project root holds the foundations shared by every module: stack,
 commands, structure, style, testing strategy, and boundaries.
+
+---
+
+# Capability Map: τ²-bench extension
+
+Runs TripWire against a public benchmark: τ²-bench, retail and airline domains only (telecom
+excluded). TripWire takes only the domain data, the tool implementations, and the reward checker
+from τ²-bench. TripWire's own agent loop runs every episode, so every model call, including the
+simulated user's, goes through `ModelGateway` and is recorded.
+
+τ²-bench's reward is ground truth for pass/fail. Assertions and the judge explain failures; they
+never overrule the reward.
+
+Zero spend: every model call uses a free tier (OpenRouter, Gemini) or a local model (Ollama, for
+the simulated user). Budget is counted in requests per day. Dollar figures are list-price
+estimates from token counts. Recording uses quota; replay, CI, and the results page do not.
+
+| Module id | Responsibility | Depends on |
+|---|---|---|
+| `tau-adapter` | Episode runner over τ²-bench domains: task loading, tool binding, simulated user, agent loop, reward capture, per-trial cassettes, three providers, daily quotas with resume | `trace-core` |
+| `passk-metrics` | pass^k (unbiased per-task estimator), per domain and per model, cost per task, p95 latency; reads traces only | `trace-core` |
+| `tau-assertions` | Golden expectations derived from each task's expected actions, scored by the existing matchers; diagnostic only | `assertions`, `tau-adapter` |
+| `policy-judge` | Policy-violation rubric, 100 stratified hand labels, calibration via the existing kappa code; gate-eligible only at holdout kappa >= 0.7; judge model is a free model no agent config uses, so it never competes for an agent's quota | `judge`, `tau-adapter` |
+| `tau-gate` | Gate on pass^4 drop and agent tokens-per-task rise (simulated-user tokens reported apart), per-task flake rule, local record command (free keys and Ollama stay on the owner's machine), keyless replay CI | `passk-metrics`, `policy-judge` |
+| `regression-demos` | Three injected regressions (prompt edit, model swap, removed tool description) and the clean-run false-failure study: one independent clean run plus a labeled resampled estimate | `tau-gate` |
+| `results-site` | Static results page with trace replay, README results table, badge | `report`, `passk-metrics` |
+| `marketplace-action` | The gate packaged as a reusable GitHub Action, in its own small repo | `tau-gate` |
+
+Build order: `tau-adapter` → `passk-metrics`, `tau-assertions` → `policy-judge` → `tau-gate` →
+`regression-demos` → `results-site`, `marketplace-action`
+
+Dependency notes:
+
+- The τ²-bench agent lives under `agents/`, like `inbox_triage`, and follows the same import
+  boundary (ADR-0004): it never imports `assertions` or `judge`.
+- `passk-metrics` reads `RunRecord.reward` and spans only. It never imports τ²-bench, so it works
+  on any agent whose run records carry a reward.
+- `tau-gate` extends the existing `ci` module's gate rather than replacing it.
