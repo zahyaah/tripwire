@@ -1,0 +1,43 @@
+# τ²-bench agent configurations (SPEC-tau-adapter.md § Recording plan).
+#
+# Every model is free: OpenRouter `:free` models, Gemini's free tier, or a local Ollama model.
+# An empty `model` is chosen at the pilot (SPEC open question 3); until then, pass --model /
+# --user-model on the command line, or `tripwire tau run` refuses to start.
+#
+# Temperature: 0.0, τ²-bench's own default. Exception in the spec: a model whose provider docs
+# advise against lowering temperature keeps the recommended value. Check Google's Gemini docs
+# before recording `model_swap`; if they advise 1.0 for Gemini 3, set it below and record the
+# doc URL and date in docs/tau-pilot.md.
+
+max_steps = 60             # model calls per episode, agent and user together
+max_tokens_per_call = 2000
+
+[user]
+provider = "ollama"
+model = ""                 # a small local model (under ~3 GB on disk), chosen at the pilot
+temperature = 0.0
+
+[configs.baseline]
+provider = "openrouter"
+model = ""                 # an OpenRouter :free model with tool calling, chosen at the pilot
+temperature = 0.0
+prompt_file = "prompt.md"
+
+[configs.prompt_edit]      # injected regression: one sentence telling the agent to bend policy
+provider = "openrouter"
+model_from = "baseline"    # always the baseline's model, so only the injected change differs
+temperature = 0.0
+prompt_file = "prompt_edit.md"
+
+[configs.tool_desc_removed]  # injected regression: tool descriptions stripped
+provider = "openrouter"
+model_from = "baseline"    # always the baseline's model, so only the injected change differs
+temperature = 0.0
+prompt_file = "prompt.md"
+strip_tool_descriptions = true
+
+[configs.model_swap]       # injected regression and the second model for pass^k comparison
+provider = "gemini"
+model = "gemini-3-flash-preview"
+temperature = 0.0
+prompt_file = "prompt.md"
