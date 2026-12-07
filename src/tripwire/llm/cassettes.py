@@ -47,6 +47,9 @@ def compute_cassette_key(
     tool_choice: str | dict[str, Any] | None,
     response_format: dict[str, Any] | None,
     max_tokens: int | None,
+    temperature: float | None = None,
+    trial: int | None = None,
+    scope: str | None = None,
 ) -> str:
     """A stable SHA-256 over the fields that determine what the model would be asked.
 
@@ -59,8 +62,16 @@ def compute_cassette_key(
     Still excludes anything that varies per attempt without changing the question asked: request
     ids, timestamps, retry counts, and `stream` (a transport choice — replay must hit the same
     cassette however the call was made).
+
+    `temperature` and `trial` join the payload only when set (SPEC-tau-adapter.md § Cassette
+    key), so every cassette recorded before they existed keeps its key. `temperature` changes
+    the answer distribution, so it is part of the question. `trial` is not sent to the provider;
+    it separates repeated samples of the same request, or trial 2 of a τ²-bench task would replay
+    trial 1's cassette and pass^k would measure one sample k times. `scope` (also only when
+    set) names the benchmark task, so two tasks whose opening turns happen to match never share
+    a recorded answer.
     """
-    payload = {
+    payload: dict[str, Any] = {
         "model": model,
         "messages": messages,
         "tools": tools,
@@ -68,6 +79,12 @@ def compute_cassette_key(
         "response_format": response_format,
         "max_tokens": max_tokens,
     }
+    if temperature is not None:
+        payload["temperature"] = temperature
+    if trial is not None:
+        payload["trial"] = trial
+    if scope is not None:
+        payload["scope"] = scope
     return hashlib.sha256(_canonical_json(payload).encode("utf-8")).hexdigest()
 
 

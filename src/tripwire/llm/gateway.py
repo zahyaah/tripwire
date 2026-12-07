@@ -29,7 +29,7 @@ doesn't trust a doc over a real call:
 from __future__ import annotations
 
 import time
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from typing import Any, Literal, cast
 
@@ -77,6 +77,9 @@ class ModelRequest(BaseModel):
     tool_choice: str | dict[str, Any] | None = None
     response_format: dict[str, Any] | None = None
     max_tokens: int | None = None
+    # Sent to the provider only when set, and hashed into the cassette key only when set, so
+    # every request built before this field existed is sent and keyed exactly as before.
+    temperature: float | None = None
 
 
 class CassetteMissError(Exception):
@@ -113,11 +116,32 @@ class ModelGateway:
         client: OpenAI | None = None,
         cassettes: CassetteStore | None = None,
         price_table: Mapping[str, PriceEntry] | None = None,
+        role: Literal["agent", "user_sim"] = "agent",
+        trial: int | None = None,
+        cassette_scope: str | None = None,
+        before_call: Callable[[], None] | None = None,
+        reuse_cassettes: bool = False,
     ) -> None:
+        """`role` is stamped on every `model_call` span, so an episode with a simulated user
+        keeps agent and user calls apart. `trial` and `cassette_scope` go into every cassette key
+        (see `compute_cassette_key`). `before_call` runs right before each real API call (never on
+        replay): the τ²-bench quota tracker uses it to stop before a free tier's daily cap.
+
+        `reuse_cassettes=True` (record mode only) serves a request from its cassette when one
+        already exists, and calls the API only on a miss. A τ²-bench episode cut off by a daily
+        quota resumes this way: the same prefix hits the same keys, so it replays for free and
+        recording continues from the first new call."""
+        if reuse_cassettes and mode != "record":
+            raise ValueError("reuse_cassettes only applies to mode='record'")
         if mode in ("live", "record") and client is None:
             raise ValueError(
                 f"mode={mode!r} calls the API and needs a client, but none was given"
             )
+        self._role = role
+        self._trial = trial
+        self._cassette_scope = cassette_scope
+        self._before_call = before_call
+        self._reuse_cassettes = reuse_cassettes
         self._run_id = run_id
         self._writer = writer
         self._mode = mode
@@ -172,10 +196,16 @@ class ModelGateway:
             tool_choice=request.tool_choice,
             response_format=request.response_format,
             max_tokens=request.max_tokens,
+            temperature=request.temperature,
+            trial=self._trial,
+            scope=self._cassette_scope,
         )
         span_id = new_span_id()
 
-        if self._mode == "replay":
+        cassette_hit = self._mode == "replay" or (
+            self._reuse_cassettes and self._cassettes.load(key) is not None
+        )
+        if cassette_hit:
             completion, latency_ms = self._replay(key)
         else:
             completion, latency_ms = self._call_live_or_record(
@@ -205,7 +235,7 @@ class ModelGateway:
                 usage=usage,
                 micro_dollars=0,
                 cassette_key=key,
-                cassette_hit=self._mode == "replay",
+                cassette_hit=cassette_hit,
                 is_error=True,
                 kind=kind,
                 rubric_version=rubric_version,
@@ -222,7 +252,7 @@ class ModelGateway:
             usage=usage,
             micro_dollars=micro_dollars,
             cassette_key=key,
-            cassette_hit=self._mode == "replay",
+            cassette_hit=cassette_hit,
             is_error=False,
             kind=kind,
             rubric_version=rubric_version,
@@ -246,6 +276,10 @@ class ModelGateway:
         rubric_version: str | None,
     ) -> tuple[ChatCompletion, int]:
         assert self._client is not None  # enforced in __init__ for these two modes
+        if self._before_call is not None:
+            # Before the timer and outside the try: a quota stop is not an API failure, so it
+            # writes no span and costs nothing.
+            self._before_call()
         start = time.monotonic()
         try:
             completion = self._call_api(request)
@@ -308,6 +342,8 @@ class ModelGateway:
             kwargs["response_format"] = request.response_format
         if request.max_tokens is not None:
             kwargs["max_tokens"] = request.max_tokens
+        if request.temperature is not None:
+            kwargs["temperature"] = request.temperature
 
         if request.max_tokens is not None and request.max_tokens > STREAMING_MAX_TOKENS_THRESHOLD:
             # stream_options={"include_usage": True} is required, not optional: verified against
@@ -366,7 +402,7 @@ class ModelGateway:
             assert rubric_version is not None  # enforced in create()
             self._writer.append(JudgeCallSpan(rubric_version=rubric_version, **common))
         else:
-            self._writer.append(ModelCallSpan(**common))
+            self._writer.append(ModelCallSpan(role=self._role, **common))
 
 
 def usage_from_completion(completion: ChatCompletion) -> TokenUsage:
