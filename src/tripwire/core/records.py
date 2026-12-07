@@ -74,6 +74,21 @@ class RunRecord(BaseModel):
     outcome: Literal["completed", "budget_exceeded", "error"] | None = None
     error: str | None = None
 
+    # Benchmark fields (SPEC-tau-adapter.md § Run record). All optional and None by default, so
+    # every trace written before they existed still loads under the same schema version.
+    benchmark: Literal["tau2"] | None = None
+    domain: str | None = None
+    task_id: str | None = None
+    trial: int | None = Field(default=None, ge=1)
+    # τ²-bench's reward. None when the episode did not end on a simulated-user stop token.
+    reward: float | None = None
+    config: str | None = None
+    agent_provider: str | None = None
+    user_model: str | None = None
+    user_provider: str | None = None
+    agent_temperature: float | None = None
+    user_temperature: float | None = None
+
 
 class _SpanBase(BaseModel):
     """Fields every span carries, independent of kind."""
@@ -102,6 +117,9 @@ class ModelCallSpan(_SpanBase):
     """One call to the agent's model, through the gateway (SPEC-trace-core.md § Model gateway)."""
 
     kind: Literal["model_call"] = "model_call"
+    # Whose call this is. "user_sim" marks a benchmark's simulated user, whose calls are part of
+    # the benchmark, not the agent under test: cost and token figures for the agent exclude them.
+    role: Literal["agent", "user_sim"] = "agent"
     model: str
     stop_reason: str | None
     usage: TokenUsage

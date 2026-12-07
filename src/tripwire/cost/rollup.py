@@ -64,6 +64,11 @@ class RunRollup(BaseModel):
     total_micro_dollars: int = Field(ge=0)
     agent_micro_dollars: int = Field(ge=0)
     judge_micro_dollars: int = Field(ge=0)
+    # A benchmark's simulated user (ModelCallSpan.role == "user_sim"). Part of the benchmark, not
+    # the agent under test, so it is kept out of agent_micro_dollars and agent_tokens.
+    user_sim_micro_dollars: int = Field(default=0, ge=0)
+    agent_tokens: int = Field(default=0, ge=0)
+    user_sim_tokens: int = Field(default=0, ge=0)
     total_latency_ms: int = Field(ge=0)
     p95_step_latency_ms: int = Field(ge=0)
     step_costs: tuple[StepCost, ...]
@@ -112,7 +117,10 @@ def rollup(run_id: str, spans: list[Span]) -> RunRollup:
     """
     agent_micro_dollars = 0
     judge_micro_dollars = 0
+    user_sim_micro_dollars = 0
     total_tokens = 0
+    agent_tokens = 0
+    user_sim_tokens = 0
     step_costs_by_index: dict[int, int] = {}
     step_latency_by_index: dict[int, int] = {}
     root_latency_ms: int | None = None
@@ -137,7 +145,12 @@ def rollup(run_id: str, spans: list[Span]) -> RunRollup:
         )
 
         if isinstance(span, ModelCallSpan):
-            agent_micro_dollars += span.micro_dollars
+            if span.role == "user_sim":
+                user_sim_micro_dollars += span.micro_dollars
+                user_sim_tokens += span.usage.total_tokens
+            else:
+                agent_micro_dollars += span.micro_dollars
+                agent_tokens += span.usage.total_tokens
             total_tokens += span.usage.total_tokens
             step_costs_by_index[span.step_index] += span.micro_dollars
         elif isinstance(span, JudgeCallSpan):
@@ -170,9 +183,12 @@ def rollup(run_id: str, spans: list[Span]) -> RunRollup:
     return RunRollup(
         run_id=run_id,
         total_tokens=total_tokens,
-        total_micro_dollars=agent_micro_dollars + judge_micro_dollars,
+        total_micro_dollars=agent_micro_dollars + judge_micro_dollars + user_sim_micro_dollars,
         agent_micro_dollars=agent_micro_dollars,
         judge_micro_dollars=judge_micro_dollars,
+        user_sim_micro_dollars=user_sim_micro_dollars,
+        agent_tokens=agent_tokens,
+        user_sim_tokens=user_sim_tokens,
         total_latency_ms=root_latency_ms,
         p95_step_latency_ms=p95_nearest_rank([s.latency_ms for s in step_costs]),
         step_costs=step_costs,
