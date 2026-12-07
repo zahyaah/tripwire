@@ -95,3 +95,23 @@ def test_the_boundary_check_itself_actually_catches_a_violation() -> None:
     for source in samples:
         imported = _imported_module_names(source)
         assert _violates_boundary(imported), f"checker missed: {source!r}"
+
+
+def test_only_the_binding_imports_tau2() -> None:
+    # SPEC-tau-adapter.md: `src/tripwire/bench/tau_binding.py` is the only file that imports
+    # τ²-bench, so a τ²-bench change touches one file and TripWire runs without the `tau` group.
+    allowed = _REPO_ROOT / "src" / "tripwire" / "bench" / "tau_binding.py"
+    violations = []
+    for base in (_AGENTS_DIR, _REPO_ROOT / "src"):
+        for path in base.rglob("*.py"):
+            if path == allowed:
+                continue
+            imported = _imported_module_names(path.read_text(encoding="utf-8"))
+            if any(name == "tau2" or name.startswith("tau2.") for name in imported):
+                violations.append(str(path.relative_to(_REPO_ROOT)))
+    assert not violations, f"files other than tau_binding.py import tau2: {violations}"
+
+
+def test_tau_agent_is_covered_by_the_scoring_boundary() -> None:
+    # The generic agents/ walk above covers agents/tau; this guards it actually has files.
+    assert list((_AGENTS_DIR / "tau").glob("*.py"))

@@ -48,6 +48,24 @@ uv run tripwire run --suite data/golden --mode record  # calls the live API, nee
 | `tripwire gate --run latest --baseline baselines/main.json` | Compare a run's summary to the committed baseline; exits non-zero on regression |
 | `tripwire gate --run latest --update` | Explicitly overwrite the baseline (never automatic) |
 
+### τ²-bench (in progress)
+
+TripWire's own agent loop on τ²-bench retail and airline tasks, using free tiers only
+(SPEC-tau-adapter.md, ADR-0005). Built and tested; recording has not started yet.
+
+```
+uv sync --group tau                                   # τ²-bench, pinned to one commit
+uv run python scripts/fetch_tau_data.py               # its data, hash-verified (~10 MB)
+uv run --group tau tripwire tau pilot --model <openrouter-free-id> --user-model <ollama-model>
+uv run --group tau tripwire tau run --config baseline --trials 1-4 --mode record
+uv run --group tau tripwire tau run --config baseline --trials 1-4 --mode replay
+uv run tripwire tau quota                             # today's free-tier requests per model
+```
+
+`record` needs `OPENROUTER_API_KEY` (and `GEMINI_API_KEY` for `model_swap`) plus a running
+Ollama. A run that reaches a free tier's daily limit stops cleanly; run the same command the next
+day to continue.
+
 Every command's `--mode` defaults to `$TRIPWIRE_LLM_MODE`, else `replay`. `live`/`record` need
 `GEMINI_API_KEY` set; `replay` never touches the network and never needs one.
 
@@ -89,6 +107,7 @@ committed file.
 - `docs/known-gaps.md` — exactly what's blocked, why, and what's predicted vs. measured
 - `docs/judge-calibration.md` — the judge-vs-human agreement report (pending real labels)
 - `docs/demo.md` — the broken-prompt-fails-the-gate demonstration
+- `SPEC-tau-adapter.md` — the τ²-bench adapter: binding, quotas, recording plan
 
 ## Testing
 

@@ -23,3 +23,6 @@ runs/
 .DS_Store
 .vscode/
 !.vscode/settings.json
+
+# τ²-bench data, fetched by scripts/fetch_tau_data.py
+data/tau/upstream/

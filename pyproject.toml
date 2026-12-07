@@ -3,7 +3,7 @@ name = "tripwire"
 version = "0.1.0"
 description = "Agent evaluation and observability harness"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.14"
 license = { text = "MIT" }
 dependencies = [
     "openai>=1.54",
@@ -24,6 +24,9 @@ dev = [
     "ruff>=0.7",
     "mypy>=1.13",
     "types-pyyaml>=6.0",
+]
+tau = [
+    "tau2",
 ]
 
 [build-system]
@@ -69,3 +72,11 @@ addopts = "-ra"
 
 [tool.coverage.run]
 source = ["src/tripwire"]
+
+[tool.uv.sources]
+tau2 = { git = "https://github.com/sierra-research/tau2-bench", rev = "65e418bb7cea9cbf546811ac9ec96e7f4468e6c4" }
+
+[[tool.mypy.overrides]]
+# tau2 ships no type information; only src/tripwire/bench/tau_binding.py imports it.
+module = ["tau2", "tau2.*", "litellm"]
+ignore_missing_imports = true

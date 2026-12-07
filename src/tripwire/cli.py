@@ -7,8 +7,9 @@ in each stub's error message. See tasks/todo.md for the full task list.
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
-from typing import NoReturn
+from typing import Any, NoReturn
 
 import typer
 from rich.console import Console
@@ -675,6 +676,203 @@ def gen_corpus(
         f"{corpus.manifest.order_count} orders to {resolved_out_dir} "
         f"(content_hash={corpus.manifest.content_hash[:12]}...)"
     )
+
+
+# --- τ²-bench (SPEC-tau-adapter.md) -------------------------------------------------------------
+
+tau_app = typer.Typer(
+    name="tau",
+    help="Run TripWire's agent on τ²-bench retail and airline tasks (free tiers only).",
+    no_args_is_help=True,
+)
+app.add_typer(tau_app)
+
+
+@tau_app.callback()
+def _tau_setup() -> None:
+    """Runs before every `tripwire tau` command: makes `agents/` importable (see _tau_paths)."""
+    _tau_paths()
+
+
+def _tau_paths() -> dict[str, Path]:
+    root = _repo_root()
+    # agents/ is a top-level directory, not part of the installed wheel; put the repo root on
+    # sys.path the same way the inbox-triage commands do.
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    return {
+        "configs": root / "data" / "tau" / "configs.toml",
+        "subsets": root / "data" / "tau" / "subsets.json",
+        "cassettes": root / "fixtures" / "tau" / "cassettes",
+        "runs": root / "runs" / "tau",
+        "quota": root / "runs" / "tau" / "quota.json",
+        "pilot": root / "docs" / "tau-pilot.md",
+    }
+
+
+def _tau_fail(message: str) -> NoReturn:
+    typer.secho(message, fg=typer.colors.RED, err=True)
+    raise typer.Exit(code=1)
+
+
+def _tau_episodes(tasks: str, configs: list[str], trials: list[int], subsets: Path) -> list[Any]:
+    from tripwire.bench.suite import load_subset, plan_episodes
+
+    subset: dict[Any, list[str]]
+    if tasks == "subset:gate":
+        subset = dict(load_subset(subsets))
+    else:
+        subset = {}
+        for item in tasks.split(","):
+            domain, _, task_id = item.strip().partition("/")
+            if domain not in ("retail", "airline") or not task_id:
+                _tau_fail(f"--tasks: expected subset:gate or retail/<id>,... ; got {item!r}")
+            subset.setdefault(domain, []).append(task_id)
+    return plan_episodes(configs=configs, subset=subset, trials=trials)
+
+
+def _tau_run_suite(
+    *,
+    episodes: list[Any],
+    mode: str,
+    agent_model: str | None,
+    user_model: str | None,
+) -> Any:
+    from tripwire.bench.quota import MissingApiKeyError, QuotaTracker
+    from tripwire.bench.suite import ConfigError, load_configs, run_suite
+    from tripwire.bench.tau_binding import TauBenchDomain, TauDataMissingError
+    from tripwire.core.ids import new_suite_run_id
+
+    paths = _tau_paths()
+    _load_dotenv(_repo_root())
+    runs_root = paths["runs"] / ("replay" if mode == "replay" else "recorded")
+    try:
+        domains = {name: TauBenchDomain(name) for name in sorted({e.domain for e in episodes})}
+        return run_suite(
+            episodes=episodes,
+            config_file=load_configs(paths["configs"]),
+            domains=domains,
+            mode=mode,  # type: ignore[arg-type]
+            runs_root=runs_root,
+            cassette_dir=paths["cassettes"],
+            quota=None if mode == "replay" else QuotaTracker(paths["quota"]),
+            agent_model=agent_model,
+            user_model=user_model,
+            suite_run_id=new_suite_run_id(),
+            on_episode=lambda key, result: typer.echo(
+                f"{key.config} {key.domain}/{key.task_id} trial {key.trial}: "
+                f"{result.outcome}, reward={result.reward}, "
+                f"agent calls={result.agent_calls}, user calls={result.user_calls}"
+            ),
+        )
+    except (ConfigError, MissingApiKeyError, TauDataMissingError) as exc:
+        _tau_fail(str(exc))
+
+
+def _tau_print_outcome(outcome: Any) -> None:
+    typer.echo(
+        f"finished {len(outcome.finished)}, skipped {outcome.skipped} already finished, "
+        f"remaining {len(outcome.remaining)}"
+    )
+    if outcome.stopped_by:
+        when = outcome.resets_at.isoformat() if outcome.resets_at else "unknown"
+        typer.secho(
+            f"stopped: {outcome.stopped_by}. Run the same command after {when} to continue.",
+            fg=typer.colors.YELLOW,
+        )
+
+
+@tau_app.command("run")
+def tau_run(
+    config: str = typer.Option("baseline", "--config"),
+    tasks: str = typer.Option("subset:gate", "--tasks", help="subset:gate, or retail/9,airline/13"),
+    trials: str = typer.Option("1-4", "--trials", help="e.g. 1-4 or 5-8"),
+    mode: str = typer.Option("replay", "--mode", help="live | record | replay"),
+    model: str | None = typer.Option(
+        None, "--model", help="Agent model, if configs leave it empty"
+    ),
+    user_model: str | None = typer.Option(None, "--user-model"),
+) -> None:
+    """Run one config over the gate subset. Stops cleanly at a free tier's daily quota; run the
+    same command again later to continue."""
+    from tripwire.bench.suite import parse_trials
+
+    if mode not in ("live", "record", "replay"):
+        _tau_fail(f"--mode must be live, record or replay, got {mode!r}")
+    episodes = _tau_episodes(tasks, [config], parse_trials(trials), _tau_paths()["subsets"])
+    outcome = _tau_run_suite(
+        episodes=episodes, mode=mode, agent_model=model, user_model=user_model
+    )
+    _tau_print_outcome(outcome)
+
+
+@tau_app.command("pilot")
+def tau_pilot(
+    episodes: int = typer.Option(5, "--episodes", min=1),
+    model: str | None = typer.Option(None, "--model"),
+    user_model: str | None = typer.Option(None, "--user-model"),
+) -> None:
+    """Record the first N baseline episodes (trial 1) and write docs/tau-pilot.md with measured
+    calls, tokens and wall time per episode, plus the projected days for the full plan."""
+    from datetime import date
+
+    from tripwire.bench.pilot import measure, project, render_report
+    from tripwire.bench.quota import DEFAULT_PROVIDERS
+    from tripwire.bench.suite import load_configs, resolve_config
+
+    paths = _tau_paths()
+    planned = _tau_episodes("subset:gate", ["baseline"], [1], paths["subsets"])[:episodes]
+    outcome = _tau_run_suite(
+        episodes=planned, mode="record", agent_model=model, user_model=user_model
+    )
+    _tau_print_outcome(outcome)
+    if outcome.remaining:
+        _tau_fail("pilot incomplete; docs/tau-pilot.md not written")
+
+    runs_root = paths["runs"] / "recorded"
+    measures = [measure(key, key.trace_path(runs_root)) for key in planned]
+    config_file = load_configs(paths["configs"])
+    baseline = resolve_config(config_file, "baseline", agent_model=model, user_model=user_model)
+    mean_calls = sum(m.agent_calls for m in measures) / len(measures)
+    report = render_report(
+        measures=measures,
+        projections=project(
+            mean_agent_calls=mean_calls, config_file=config_file, providers=DEFAULT_PROVIDERS
+        ),
+        agent_model=baseline.agent_model,
+        agent_provider=baseline.agent_provider or "",
+        user_model=baseline.user_model,
+        user_provider=baseline.user_provider or "",
+        today=date.today(),
+    )
+    paths["pilot"].write_text(report, encoding="utf-8")
+    typer.echo(f"wrote {paths['pilot']}")
+
+
+@tau_app.command("quota")
+def tau_quota() -> None:
+    """Show today's used and remaining free-tier requests per provider and model."""
+    import json
+
+    from tripwire.bench.quota import QuotaTracker
+
+    path = _tau_paths()["quota"]
+    if not path.exists():
+        typer.echo("no requests counted yet")
+        return
+    tracker = QuotaTracker(path)
+    table = Table("provider/model", "used today", "remaining", "resets at (UTC)")
+    for key in sorted(json.loads(path.read_text(encoding="utf-8"))):
+        provider, _, model = key.partition("/")
+        remaining = tracker.remaining(provider, model)
+        resets = tracker.resets_at(provider)
+        table.add_row(
+            key,
+            str(tracker.used(provider, model)),
+            "no cap" if remaining is None else str(remaining),
+            resets.isoformat() if resets else "-",
+        )
+    Console().print(table)
 
 
 if __name__ == "__main__":
