@@ -203,3 +203,34 @@ def test_table_shows_task_count_when_pass_k_covers_fewer_tasks(tmp_path: Path) -
     text = render_table(build_report(tmp_path))
     assert "1.000 (1/2)" in text  # pass^4 over 1 of the row's 2 tasks
     assert json.loads(build_report(tmp_path).model_dump_json())["groups"]
+
+
+# --- CLI ---------------------------------------------------------------------------------------
+
+
+def test_cli_prints_the_table_and_writes_json(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from tripwire.cli import app
+
+    runs = tmp_path / "runs"
+    for trial in (1, 2):
+        _episode(runs, task_id="1", trial=trial, reward=1.0)
+    out = tmp_path / "metrics.json"
+    result = CliRunner().invoke(app, ["tau", "metrics", "--runs", str(runs), "--out", str(out)])
+    assert result.exit_code == 0, result.output
+    assert "pass^1" in result.output
+    assert json.loads(out.read_text(encoding="utf-8"))["groups"][0]["pass_k"]["2"] == 1.0
+
+
+def test_cli_fails_clearly_on_an_empty_runs_directory(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from tripwire.cli import app
+
+    result = CliRunner().invoke(
+        app, ["tau", "metrics", "--runs", str(tmp_path), "--out", str(tmp_path / "m.json")]
+    )
+    assert result.exit_code == 1
+    assert "no trace.jsonl" in result.output
+    assert not (tmp_path / "m.json").exists()
