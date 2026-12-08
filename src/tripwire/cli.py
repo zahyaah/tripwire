@@ -875,5 +875,27 @@ def tau_quota() -> None:
     Console().print(table)
 
 
+@tau_app.command("metrics")
+def tau_metrics(
+    runs: Path | None = typer.Option(None, "--runs", help="Default: runs/tau/recorded"),
+    out: Path | None = typer.Option(None, "--out", help="Default: runs/tau/metrics.json"),
+) -> None:
+    """pass^1..pass^4, agent tokens per task and p95 agent-call latency, per config, agent model
+    and domain (SPEC-passk-metrics.md). Prints a table and writes the same numbers as JSON."""
+    from tripwire.metrics.passk import MetricsInputError, build_report, render_table
+
+    paths = _tau_paths()
+    runs_dir = runs if runs is not None else paths["runs"] / "recorded"
+    out_path = out if out is not None else paths["runs"] / "metrics.json"
+    try:
+        report = build_report(runs_dir)
+    except MetricsInputError as exc:
+        _tau_fail(str(exc))
+    typer.echo(render_table(report))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    typer.echo(f"wrote {out_path}")
+
+
 if __name__ == "__main__":
     app()
