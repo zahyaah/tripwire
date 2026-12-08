@@ -21,6 +21,10 @@ from tripwire.llm.gateway import ModelGateway, ModelRequest
 CallWrapper = Callable[[Callable[[], ChatCompletion]], ChatCompletion]
 
 
+class UserSimTruncatedError(Exception):
+    """The simulated user's reply was cut off at max_tokens with no visible text."""
+
+
 class UserSimulator:
     def __init__(
         self,
@@ -60,6 +64,13 @@ class UserSimulator:
             )
 
         completion = call(make_call) if call is not None else make_call()
-        text = completion.choices[0].message.content or ""
+        choice = completion.choices[0]
+        text = choice.message.content or ""
+        if choice.finish_reason == "length" and not text.strip():
+            # A reasoning model (qwen3) can spend the whole token budget thinking and return no
+            # reply. Passing "" to the agent would score the agent on a turn the user never took.
+            raise UserSimTruncatedError(
+                f"simulated user hit max_tokens={self._max_tokens} before replying"
+            )
         self._messages.append({"role": "assistant", "content": text})
         return text

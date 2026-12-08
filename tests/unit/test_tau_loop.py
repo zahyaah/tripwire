@@ -268,3 +268,12 @@ def test_trials_record_distinct_cassettes(tmp_path: Path) -> None:
         _run(tmp_path, agent, user, trial=trial, name=f"t{trial}")
     # 5 model calls per episode, 4 trials, no shared keys.
     assert len(list((tmp_path / "cassettes").glob("*.json"))) == 20
+
+
+def test_user_reply_truncated_before_any_text_is_an_error(tmp_path: Path) -> None:
+    result, domain, _, _, _ = _run(
+        tmp_path, [], [completion(content="", finish_reason="length", model="user-model")]
+    )
+    assert (result.outcome, result.reward) == ("error", None)
+    assert "UserSimTruncatedError" in (result.error or "")
+    assert domain.envs[0].reward_transcripts == []
