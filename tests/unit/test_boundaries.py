@@ -115,3 +115,19 @@ def test_only_the_binding_imports_tau2() -> None:
 def test_tau_agent_is_covered_by_the_scoring_boundary() -> None:
     # The generic agents/ walk above covers agents/tau; this guards it actually has files.
     assert list((_AGENTS_DIR / "tau").glob("*.py"))
+
+
+def test_metrics_reads_traces_only() -> None:
+    # SPEC-passk-metrics.md: `src/tripwire/metrics` imports only trace-core and cost. Never
+    # τ²-bench, the agent under test, or `tripwire.bench` (which holds the τ²-bench binding).
+    metrics_dir = _REPO_ROOT / "src" / "tripwire" / "metrics"
+    files = list(metrics_dir.rglob("*.py"))
+    assert files, f"expected .py files under {metrics_dir}"
+    forbidden = ("tau2", "agents", "tripwire.bench")
+    violations: dict[str, list[str]] = {}
+    for path in files:
+        imported = _imported_module_names(path.read_text(encoding="utf-8"))
+        hits = [n for n in imported for f in forbidden if n == f or n.startswith(f"{f}.")]
+        if hits:
+            violations[str(path.relative_to(_REPO_ROOT))] = hits
+    assert not violations, f"metrics imports outside trace-core/cost: {violations}"
