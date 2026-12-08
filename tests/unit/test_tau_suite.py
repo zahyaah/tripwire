@@ -42,16 +42,16 @@ _FILE = TauConfigFile.model_validate(
 )
 
 
-def test_committed_configs_parse_and_wait_for_pilot_models() -> None:
+def test_committed_configs_resolve_pilot_models_without_flags() -> None:
     file = load_configs(_REPO / "data" / "tau" / "configs.toml")
     assert set(file.configs) == {"baseline", "prompt_edit", "tool_desc_removed", "model_swap"}
-    with pytest.raises(ConfigError, match="chosen at the pilot"):
-        resolve_config(file, "baseline", user_model="u")
-    swap = resolve_config(file, "model_swap", agent_model="x", user_model="u")
+    agent = "nvidia/nemotron-3-ultra-550b-a55b:free"
+    for name in ("baseline", "prompt_edit", "tool_desc_removed"):
+        config = resolve_config(file, name)
+        assert (config.agent_model, config.user_model) == (agent, "qwen3:4b-instruct")
+    swap = resolve_config(file, "model_swap")
     assert (swap.agent_model, swap.agent_provider) == ("gemini-3-flash-preview", "gemini")
-    edit = resolve_config(file, "tool_desc_removed", agent_model="or-model:free", user_model="u")
-    assert edit.agent_model == "or-model:free"
-    assert edit.strip_tool_descriptions
+    assert resolve_config(file, "tool_desc_removed").strip_tool_descriptions
 
 
 def test_model_from_follows_the_named_config() -> None:
