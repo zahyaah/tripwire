@@ -1,0 +1,67 @@
+name: TripWire τ²-bench gate
+description: Fail a pull request when an agent's pass^4 drops or its tokens per task rise against a committed baseline.
+author: zahyaah
+branding:
+  icon: shield
+  color: orange
+
+inputs:
+  baseline:
+    description: Path to the baseline metrics report (a `tripwire tau metrics` JSON file).
+    required: true
+  candidate:
+    description: Path to the metrics report to check.
+    required: true
+  baseline-config:
+    description: Config in the baseline report to compare against.
+    default: baseline
+  candidate-config:
+    description: Config in the candidate report to check.
+    default: baseline
+  max-pass4-drop:
+    description: Largest allowed pass^4 drop, after forgiving flaky tasks.
+    default: "0.10"
+  max-token-rise:
+    description: Largest allowed rise in agent tokens per task, as a fraction (0.25 = 25%).
+    default: "0.25"
+  max-flaky-tasks:
+    description: How many tasks that lost a single trial are forgiven as flaky.
+    default: "1"
+
+outputs:
+  passed:
+    description: "\"true\" when the gate passed."
+    value: ${{ steps.gate.outputs.passed }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@v5
+
+    - name: Run the gate
+      id: gate
+      shell: bash
+      env:
+        BASELINE: ${{ inputs.baseline }}
+        CANDIDATE: ${{ inputs.candidate }}
+        BASELINE_CONFIG: ${{ inputs.baseline-config }}
+        CANDIDATE_CONFIG: ${{ inputs.candidate-config }}
+        MAX_PASS4_DROP: ${{ inputs.max-pass4-drop }}
+        MAX_TOKEN_RISE: ${{ inputs.max-token-rise }}
+        MAX_FLAKY_TASKS: ${{ inputs.max-flaky-tasks }}
+        TRIPWIRE_SOURCE: ${{ github.action_path }}/..
+      run: |
+        set +e
+        uv run --python 3.12 --project "$TRIPWIRE_SOURCE" tripwire tau gate \
+          --baseline "$BASELINE" \
+          --candidate "$CANDIDATE" \
+          --baseline-config "$BASELINE_CONFIG" \
+          --candidate-config "$CANDIDATE_CONFIG" \
+          --max-pass4-drop "$MAX_PASS4_DROP" \
+          --max-token-rise "$MAX_TOKEN_RISE" \
+          --max-flaky-tasks "$MAX_FLAKY_TASKS" \
+          --summary "$GITHUB_STEP_SUMMARY"
+        rc=$?
+        if [ "$rc" -eq 0 ]; then echo "passed=true" >> "$GITHUB_OUTPUT"; else echo "passed=false" >> "$GITHUB_OUTPUT"; fi
+        exit "$rc"
