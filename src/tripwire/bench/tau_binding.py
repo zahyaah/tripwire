@@ -174,6 +174,34 @@ class TauBenchDomain:
     def policy_text(self) -> str:
         return str(self._module.get_environment().get_policy())
 
+    def tool_kinds(self) -> dict[str, str]:
+        """Each agent tool's τ²-bench type: "read", "write", or "generic"."""
+        from tau2.evaluator.evaluator import get_tool_types
+
+        kinds = get_tool_types(self._module.get_environment().tools)
+        return {name: str(kind.value) for name, kind in sorted(kinds.items())}
+
+    def expected_actions(self, task_id: str) -> list[dict[str, Any]]:
+        """The task's expected agent actions, in order, as plain data (SPEC-tau-assertions.md).
+        Only `compare_args` are kept when the task sets them, because τ²-bench compares only
+        those."""
+        kinds = self.tool_kinds()
+        actions = []
+        for action in self._tasks[task_id].evaluation_criteria.actions or []:
+            if action.requestor != "assistant":
+                continue
+            arguments = dict(action.arguments)
+            if action.compare_args is not None:
+                arguments = {k: v for k, v in arguments.items() if k in action.compare_args}
+            actions.append(
+                {
+                    "name": action.name,
+                    "kind": kinds.get(action.name, "generic"),
+                    "arguments": arguments,
+                }
+            )
+        return actions
+
     def _new_tau_env(self, task: Any) -> Any:
         env = self._module.get_environment()
         if task.initial_state is not None:
