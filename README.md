@@ -50,6 +50,10 @@ uv run tripwire run --suite data/golden --mode record  # calls the live API, nee
 
 ### τ²-bench (in progress)
 
+<!-- tau-results:start -->
+Results appear here once the baseline is recorded (`tripwire tau site --readme`).
+<!-- tau-results:end -->
+
 TripWire's own agent loop on τ²-bench retail and airline tasks, using free tiers only
 (SPEC-tau-adapter.md, ADR-0005). Built and tested; recording has not started yet.
 
