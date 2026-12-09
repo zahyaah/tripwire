@@ -119,29 +119,60 @@ def _message_text(completion: dict[str, Any]) -> str:
     return str((choices[0].get("message") or {}).get("content") or "").strip()
 
 
-def render_episode(spans: list[Span], cassettes: CassetteStore) -> str:
+class Turn(BaseModel):
+    """One step of an episode's conversation, as the judge and the results site show it."""
+
+    model_config = ConfigDict(frozen=True)
+
+    kind: Literal["user", "agent", "tool", "failed"]
+    text: str = ""
+    tool_name: str = ""
+    arguments: str = ""
+    error: bool = False
+
+
+def episode_turns(spans: list[Span], cassettes: CassetteStore) -> list[Turn]:
     """The conversation in order: user and agent messages (from the recorded completions, since
     a trace stores tool calls but not message text) and every tool call with its result. The
-    agent's fixed opener is not recorded in the trace, so the rendering starts at the user's
-    first message. A failed call has no recording and is shown as such."""
-    lines: list[str] = []
+    agent's fixed opener is not recorded in the trace, so it starts at the user's first message.
+    A failed call has no recording and appears as a `failed` turn."""
+    turns: list[Turn] = []
     for span in spans:
         if isinstance(span, ModelCallSpan):
             if span.is_error:
-                lines.append(f"[{span.role} call failed]")
+                turns.append(Turn(kind="failed", text=f"{span.role} call failed"))
                 continue
             record = cassettes.load(span.cassette_key)
             if record is None:
                 raise PolicyJudgeError(f"no recording for model call {span.cassette_key}")
             text = _message_text(record.completion)
             if text:
-                speaker = "USER" if span.role == "user_sim" else "AGENT"
-                lines.append(f"{speaker}: {text}")
+                turns.append(Turn(kind="user" if span.role == "user_sim" else "agent", text=text))
         elif isinstance(span, ToolCallSpan):
-            status = " (error)" if span.is_error else ""
-            arguments = json.dumps(span.arguments, sort_keys=True)
-            lines.append(f"AGENT CALLS {span.tool_name}({arguments}){status}")
-            lines.append(f"  RESULT: {span.result_summary}")
+            turns.append(
+                Turn(
+                    kind="tool",
+                    tool_name=span.tool_name,
+                    arguments=json.dumps(span.arguments, sort_keys=True),
+                    text=span.result_summary,
+                    error=span.is_error,
+                )
+            )
+    return turns
+
+
+def render_episode(spans: list[Span], cassettes: CassetteStore) -> str:
+    """`episode_turns` as plain text, for the labeling command and the judge."""
+    lines: list[str] = []
+    for turn in episode_turns(spans, cassettes):
+        if turn.kind == "failed":
+            lines.append(f"[{turn.text}]")
+        elif turn.kind == "tool":
+            status = " (error)" if turn.error else ""
+            lines.append(f"AGENT CALLS {turn.tool_name}({turn.arguments}){status}")
+            lines.append(f"  RESULT: {turn.text}")
+        else:
+            lines.append(f"{'USER' if turn.kind == 'user' else 'AGENT'}: {turn.text}")
     return "\n".join(lines)
 
 
