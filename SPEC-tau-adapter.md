@@ -279,6 +279,19 @@ cassettes stay on disk, and the next run replays them up to the cut and continue
 is a property of the free tier, not of the agent, so it must never lower pass^k. Episodes ended
 by `max_steps` or `error` record `reward=None`, and `passk-metrics` counts them as failures.
 
+### Limits (set from the pilot, 2026-12-09)
+
+- `max_steps = 30` model calls per episode, agent and user together. The pilot's finished
+  episodes used 9 to 15; a 60-step limit let a simulated-user goodbye loop (the user kept saying
+  thank you and never sent a stop token) spend 33 agent calls. Hitting the limit is still
+  `budget_exceeded`, a failure.
+- `agent_max_tokens = 8192`, `user_max_tokens = 2000`. Nemotron reasons before it answers, and a
+  2,000-token limit cut it off mid-reasoning (`finish_reason="length"`), which counted against
+  the agent for a limit TripWire set. Above the gateway's 4,096 threshold, agent calls stream;
+  streaming was checked live on OpenRouter on 2026-12-09.
+- Both token limits are part of the cassette key, so episodes recorded under other limits are
+  not reused.
+
 ### Resumable suites
 
 A suite run is a list of `(config, domain, task_id, trial)` episodes, ordered trial by trial with

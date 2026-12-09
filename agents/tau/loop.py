@@ -65,8 +65,12 @@ class EpisodeConfig(BaseModel):
     # The "removed tool description" regression: drop every tool's function-level description,
     # keeping names and parameter schemas.
     strip_tool_descriptions: bool = False
-    max_steps: int = Field(default=60, ge=1)  # model calls, agent and user together
-    max_tokens_per_call: int = Field(default=2_000, ge=1)
+    max_steps: int = Field(default=30, ge=1)  # model calls, agent and user together
+    # Separate limits: a reasoning agent (Nemotron) spends tokens thinking before it answers, and
+    # a reply cut off by our own limit must not count against it. 8,192 is free on every provider
+    # in use; the simulated user does not reason and keeps 2,000.
+    agent_max_tokens: int = Field(default=8_192, ge=1)
+    user_max_tokens: int = Field(default=2_000, ge=1)
 
 
 class EpisodeResult(BaseModel):
@@ -153,7 +157,7 @@ def run_episode(
         model=config.user_model,
         system_prompt=task.user_system_prompt,
         temperature=config.user_temperature,
-        max_tokens=config.max_tokens_per_call,
+        max_tokens=config.user_max_tokens,
     )
     transcript: list[dict[str, Any]] = [{"role": "assistant", "content": task.agent_opener}]
     agent_messages: list[dict[str, Any]] = [
@@ -191,7 +195,7 @@ def run_episode(
                     model=config.agent_model,
                     messages=list(agent_messages),
                     tools=tools,
-                    max_tokens=config.max_tokens_per_call,
+                    max_tokens=config.agent_max_tokens,
                     temperature=config.agent_temperature,
                 )
                 completion = _call(agent_gateway, request, step, root_span_id, agent_call)
