@@ -690,8 +690,13 @@ app.add_typer(tau_app)
 
 @tau_app.callback()
 def _tau_setup() -> None:
-    """Runs before every `tripwire tau` command: makes `agents/` importable (see _tau_paths)."""
-    _tau_paths()
+    """Runs before every `tripwire tau` command: makes `agents/` importable (see _tau_paths).
+    Outside a checkout (TripWire installed as a package, as the GitHub Action does) there is no
+    repo root; commands given explicit paths, such as `tau gate`, still work."""
+    import contextlib
+
+    with contextlib.suppress(RuntimeError):
+        _tau_paths()
 
 
 def _tau_paths() -> dict[str, Path]:
@@ -937,20 +942,36 @@ def tau_gate(
     update: bool = typer.Option(
         False, "--update", help="Overwrite the baseline with --candidate (never automatic)"
     ),
+    max_pass4_drop: float | None = typer.Option(None, "--max-pass4-drop", min=0),
+    max_token_rise: float | None = typer.Option(None, "--max-token-rise", min=0),
+    max_flaky_tasks: int | None = typer.Option(None, "--max-flaky-tasks", min=0),
+    summary: Path | None = typer.Option(
+        None, "--summary", help="Also append the result as Markdown to this file"
+    ),
 ) -> None:
     """Fail when pass^4 drops or agent tokens per task rise versus the baseline, forgiving one
-    flaky task (SPEC-tau-gate.md). Exits 1 on failure."""
+    flaky task (SPEC-tau-gate.md). Exits 1 on failure. Thresholds default to the spec's."""
     from tripwire.metrics.passk import MetricsReport
     from tripwire.report.tau_gate import (
+        DEFAULT_TAU_THRESHOLDS,
         TauGateInputError,
         evaluate_tau_gate,
         format_tau_gate,
         update_tau_baseline,
     )
 
-    paths = _tau_paths()
     baseline_path = baseline if baseline is not None else _repo_root() / "baselines" / "tau.json"
-    candidate_path = candidate if candidate is not None else paths["runs"] / "metrics.json"
+    candidate_path = (
+        candidate if candidate is not None else _tau_paths()["runs"] / "metrics.json"
+    )
+    overrides = {
+        "max_pass4_drop": max_pass4_drop,
+        "max_token_rise": max_token_rise,
+        "max_flaky_tasks": max_flaky_tasks,
+    }
+    thresholds = DEFAULT_TAU_THRESHOLDS.model_copy(
+        update={k: v for k, v in overrides.items() if v is not None}
+    )
     if not candidate_path.exists():
         _tau_fail(f"no metrics report at {candidate_path}; run `tripwire tau metrics` first")
     report = MetricsReport.model_validate_json(candidate_path.read_text(encoding="utf-8"))
@@ -967,10 +988,15 @@ def tau_gate(
             report,
             baseline_config=baseline_config,
             candidate_config=candidate_config,
+            thresholds=thresholds,
         )
     except TauGateInputError as exc:
         _tau_fail(str(exc))
-    typer.echo(format_tau_gate(result))
+    text = format_tau_gate(result)
+    typer.echo(text)
+    if summary is not None:
+        with summary.open("a", encoding="utf-8") as f:
+            f.write(f"## TripWire τ²-bench gate\n\n```\n{text}\n```\n")
     if not result.passed:
         raise typer.Exit(code=1)
 

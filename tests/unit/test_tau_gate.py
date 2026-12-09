@@ -166,3 +166,39 @@ def test_cli_skips_without_baseline_fails_on_regression_and_updates(tmp_path: Pa
     assert gate("--candidate", str(good)).exit_code == 0
     failed = gate("--candidate", str(bad))
     assert failed.exit_code == 1 and "VIOLATION pass^4" in failed.output
+
+
+def test_action_inputs_map_to_real_gate_flags() -> None:
+    import re
+
+    import yaml
+    from typer.testing import CliRunner
+
+    from tripwire.cli import app
+
+    repo = Path(__file__).resolve().parents[2]
+    action = yaml.safe_load((repo / "action" / "action.yml").read_text(encoding="utf-8"))
+    script = action["runs"]["steps"][1]["run"]
+    gate_args = script.split("tripwire tau gate", 1)[1]
+    flags = set(re.findall(r"(--[a-z0-9-]+)", gate_args))
+    help_text = CliRunner().invoke(app, ["tau", "gate", "--help"], terminal_width=200).output
+    missing = sorted(f for f in flags if f not in help_text)
+    assert not missing, f"action.yml uses flags tripwire tau gate lacks: {missing}"
+    assert {f"--{name}" for name in action["inputs"]} <= flags | {"--baseline-config"}
+
+
+def test_threshold_flags_change_the_verdict(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from tripwire.cli import app
+
+    base, cand = tmp_path / "base.json", tmp_path / "cand.json"
+    base.write_text(_BASE.model_dump_json(), encoding="utf-8")
+    cand.write_text(_ten([0, 0] + [4] * 8).model_dump_json(), encoding="utf-8")
+    args = ["tau", "gate", "--baseline", str(base), "--candidate", str(cand)]
+    runner = CliRunner()
+    assert runner.invoke(app, args).exit_code == 1
+    assert runner.invoke(app, [*args, "--max-pass4-drop", "0.2"]).exit_code == 0
+    summary = tmp_path / "summary.md"
+    runner.invoke(app, [*args, "--summary", str(summary)])
+    assert "TripWire τ²-bench gate" in summary.read_text(encoding="utf-8")

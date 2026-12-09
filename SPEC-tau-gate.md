@@ -93,6 +93,11 @@ uv run tripwire tau gate [--baseline baselines/tau.json] [--candidate runs/tau/m
 uv run tripwire tau gate --update --candidate runs/tau/metrics.json   # explicit baseline update
 ```
 
+`--max-pass4-drop`, `--max-token-rise` and `--max-flaky-tasks` override a threshold for one run
+(the defaults above are unchanged), and `--summary <file>` appends the result as Markdown, which
+the GitHub Action (`action/`) points at the job summary. Given explicit `--baseline` and
+`--candidate`, the command works from any directory.
+
 ## Project structure
 
 ```
