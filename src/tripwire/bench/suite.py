@@ -71,8 +71,9 @@ class UserSetup(BaseModel):
 class TauConfigFile(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    max_steps: int = Field(default=60, ge=1)
-    max_tokens_per_call: int = Field(default=2_000, ge=1)
+    max_steps: int = Field(default=30, ge=1)
+    agent_max_tokens: int = Field(default=8_192, ge=1)
+    user_max_tokens: int = Field(default=2_000, ge=1)
     user: UserSetup
     configs: dict[str, AgentSetup]
 
@@ -129,7 +130,8 @@ def resolve_config(
         prompt_file=setup.prompt_file,
         strip_tool_descriptions=setup.strip_tool_descriptions,
         max_steps=file.max_steps,
-        max_tokens_per_call=file.max_tokens_per_call,
+        agent_max_tokens=file.agent_max_tokens,
+        user_max_tokens=file.user_max_tokens,
     )
 
 

@@ -157,6 +157,24 @@ class ScriptedClient:
                     raise item
                 return item
 
+            def stream(self, **kwargs: Any) -> Any:
+                # The gateway streams above STREAMING_MAX_TOKENS_THRESHOLD (the agent's 8,192
+                # limit does); same script, wrapped in the SDK's context-manager shape.
+                result = self.create(**kwargs)
+                outer.requests[-1]["_streamed"] = True
+
+                class _Stream:
+                    def __enter__(self) -> Any:
+                        return self
+
+                    def __exit__(self, *exc: object) -> None:
+                        return None
+
+                    def get_final_completion(self) -> ChatCompletion:
+                        return result
+
+                return _Stream()
+
         self.chat = type("Chat", (), {"completions": _Completions()})()
 
 

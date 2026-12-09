@@ -230,3 +230,11 @@ def test_pilot_measures_and_projects(tmp_path: Path) -> None:
     )
     assert "| retail/0 | completed | 1 | 3 | 2 | 75 | 50 |" in report
     assert "Estimated recording time: 39 days." in report
+
+
+def test_committed_limits_follow_the_pilot() -> None:
+    # docs/tau-pilot.md (2026-12-09): a 2,000-token agent limit cut Nemotron off mid-reasoning,
+    # and a 60-step limit let a simulated-user goodbye loop spend 33 agent calls.
+    file = load_configs(_REPO / "data" / "tau" / "configs.toml")
+    config = resolve_config(file, "baseline")
+    assert (config.max_steps, config.agent_max_tokens, config.user_max_tokens) == (30, 8192, 2000)

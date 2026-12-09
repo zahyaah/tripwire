@@ -277,3 +277,14 @@ def test_user_reply_truncated_before_any_text_is_an_error(tmp_path: Path) -> Non
     assert (result.outcome, result.reward) == ("error", None)
     assert "UserSimTruncatedError" in (result.error or "")
     assert domain.envs[0].reward_transcripts == []
+
+
+def test_agent_and_user_get_their_own_token_limits(tmp_path: Path) -> None:
+    agent, user = happy_path_scripts()
+    config = _CONFIG.model_copy(update={"agent_max_tokens": 8192, "user_max_tokens": 2000})
+    _, _, agent_client, user_client, _ = _run(tmp_path, agent, user, config=config)
+    assert {r["max_tokens"] for r in agent_client.requests} == {8192}
+    assert {r["max_tokens"] for r in user_client.requests} == {2000}
+    # Above the gateway's streaming threshold, so agent calls stream; user calls do not.
+    assert all(r.get("_streamed") for r in agent_client.requests)
+    assert not any(r.get("_streamed") for r in user_client.requests)
