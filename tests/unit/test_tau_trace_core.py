@@ -326,3 +326,46 @@ def test_reuse_cassettes_is_rejected_outside_record_mode(tmp_path: Path) -> None
             mode="replay",
             reuse_cassettes=True,
         )
+
+
+def test_streamed_completion_is_normalized_before_recording() -> None:
+    from tripwire.llm.gateway import normalize_streamed_completion
+
+    raw = ChatCompletion.model_construct(
+        **{
+            **_completion().model_dump(),
+            "choices": [
+                {
+                    "index": 0,
+                    "finish_reason": "tool_calls",
+                    "logprobs": None,
+                    "message": {
+                        "role": "assistant" * 3,
+                        "content": "",
+                        "parsed": None,
+                        "tool_calls": [
+                            {
+                                "id": "c1",
+                                "type": "function",
+                                "index": 0,
+                                "function": {
+                                    "name": "get_order",
+                                    "arguments": "{}",
+                                    "parsed_arguments": None,
+                                },
+                            }
+                        ],
+                    },
+                }
+            ],
+        }
+    )
+    fixed = normalize_streamed_completion(raw).model_dump(mode="json")
+    message = fixed["choices"][0]["message"]
+    assert message["role"] == "assistant"
+    assert "parsed" not in message
+    assert message["tool_calls"][0] == {
+        "id": "c1",
+        "type": "function",
+        "function": {"name": "get_order", "arguments": "{}"},
+    }

@@ -355,7 +355,9 @@ class ModelGateway:
             with self._client.chat.completions.stream(
                 stream_options={"include_usage": True}, **kwargs
             ) as stream:
-                return cast(ChatCompletion, stream.get_final_completion())
+                return normalize_streamed_completion(
+                    cast(ChatCompletion, stream.get_final_completion())
+                )
         return cast(ChatCompletion, self._client.chat.completions.create(**kwargs))
 
     def _write_span(
@@ -403,6 +405,27 @@ class ModelGateway:
             self._writer.append(JudgeCallSpan(rubric_version=rubric_version, **common))
         else:
             self._writer.append(ModelCallSpan(role=self._role, **common))
+
+
+def normalize_streamed_completion(completion: ChatCompletion) -> ChatCompletion:
+    """Give a streamed completion the shape a non-streamed call returns.
+
+    OpenRouter repeats `"role": "assistant"` in every streamed chunk, and the SDK's stream helper
+    concatenates string fields across chunks, so the accumulated message's role came back as
+    "assistantassistant..." (live, 2026-12-09). Echoed back to the provider, that role failed
+    the next request with HTTP 400. The helper also adds fields a plain `create` never returns
+    (`parsed`, and `index` / `parsed_arguments` on tool calls). Normalizing here, before the
+    cassette is saved, keeps recordings identical in shape however the call was made.
+    """
+    data = completion.model_dump(mode="json")
+    for choice in data.get("choices", []):
+        message = choice.get("message") or {}
+        message["role"] = "assistant"
+        message.pop("parsed", None)
+        for tool_call in message.get("tool_calls") or []:
+            tool_call.pop("index", None)
+            (tool_call.get("function") or {}).pop("parsed_arguments", None)
+    return ChatCompletion.model_validate(data)
 
 
 def usage_from_completion(completion: ChatCompletion) -> TokenUsage:
