@@ -26,12 +26,11 @@ from tripwire.assertions.tau import AssertionReport, EpisodeAssertions
 from tripwire.core import TraceReader
 from tripwire.judge.policy import EpisodeRef, Turn, episode_turns
 from tripwire.llm.cassettes import CassetteStore
-from tripwire.metrics.passk import ALL_DOMAINS, GroupMetrics, MetricsReport
+from tripwire.metrics.passk import ALL_DOMAINS, GroupMetrics, MetricsReport, task_sort_key
 from tripwire.report.tau_gate import TauGateResult, evaluate_tau_gate
 
 _TEMPLATES = Path(__file__).parent / "templates"
 _ASSETS = Path(__file__).parent / "static" / "tau_site"
-ASSET_FILES = ("tau-site.js", "tau-site.css")
 README_START = "<!-- tau-results:start -->"
 README_END = "<!-- tau-results:end -->"
 
@@ -68,7 +67,6 @@ def _env() -> Environment:
         loader=FileSystemLoader(_TEMPLATES),
         autoescape=select_autoescape(["html", "j2"], default_for_string=True),
     )
-    env.filters["fmt"] = _fmt
     return env
 
 
@@ -82,7 +80,7 @@ def _sections(episodes: list[EpisodeRef]) -> list[ConfigSection]:
     for config in sorted(by_config):
         rows = []
         for (domain, task_id), members in sorted(
-            by_config[config].items(), key=lambda item: (item[0][0], _int_key(item[0][1]))
+            by_config[config].items(), key=lambda item: (item[0][0], task_sort_key(item[0][1]))
         ):
             rows.append(
                 TaskRow(
@@ -98,14 +96,8 @@ def _sections(episodes: list[EpisodeRef]) -> list[ConfigSection]:
                     ],
                 )
             )
-        sections.append(
-            ConfigSection(config=config, tasks=rows)
-        )
+        sections.append(ConfigSection(config=config, tasks=rows))
     return sections
-
-
-def _int_key(task_id: str) -> tuple[int, str]:
-    return (int(task_id), "") if task_id.isdigit() else (1 << 30, task_id)
 
 
 def gate_results(
@@ -131,33 +123,17 @@ def _page_json(data: dict[str, Any]) -> Markup:
 def _index_data(
     groups: list[GroupMetrics], gates: dict[str, TauGateResult], sections: list[ConfigSection]
 ) -> dict[str, Any]:
-    rows = []
-    for g in groups:
-        gate = gates.get(g.config)
-        rows.append(
-            {
-                "config": g.config,
-                "agent_model": g.agent_model,
-                "tasks": g.tasks,
-                "episodes": g.episodes,
-                "pass_k": {str(k): v for k, v in g.pass_k.items()},
-                "pass_k_tasks": {str(k): v for k, v in g.pass_k_tasks.items()},
-                "mean_agent_tokens_per_task": g.mean_agent_tokens_per_task,
-                "p95_agent_call_latency_ms": g.p95_agent_call_latency_ms,
-                "gate": None
-                if gate is None
-                else {
-                    "passed": gate.passed,
-                    "violations": [
-                        {"check": v.check, "delta": v.delta, "detail": v.detail}
-                        for v in gate.violations
-                    ],
-                },
-            }
-        )
+    rows = [
+        {
+            **g.model_dump(mode="json", exclude={"domain", "agent_calls"}),
+            "gate": None
+            if (gate := gates.get(g.config)) is None
+            else gate.model_dump(mode="json", include={"passed", "violations"}),
+        }
+        for g in groups
+    ]
     return {
         "page": "index",
-        "has_gates": bool(gates),
         "groups": rows,
         "sections": [section.model_dump(mode="json") for section in sections],
     }
@@ -168,14 +144,8 @@ def _episode_data(
 ) -> dict[str, Any]:
     return {
         "page": "episode",
-        "index_href": "../index.html",
         "episode": {
-            "run_id": episode.run_id,
-            "config": episode.config,
-            "domain": episode.domain,
-            "task_id": episode.task_id,
-            "trial": episode.trial,
-            "reward": episode.reward,
+            **episode.model_dump(mode="json", exclude={"trace_path"}),
             "succeeded": episode.succeeded,
         },
         "checks": None
@@ -205,14 +175,7 @@ def build_site(
     page = env.get_template("tau_page.html.j2")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "episodes").mkdir(exist_ok=True)
-    (out_dir / "assets").mkdir(exist_ok=True)
-    for name in ASSET_FILES:
-        source = _ASSETS / name
-        if not source.is_file():
-            raise FileNotFoundError(
-                f"{source} is missing; build it with `npm ci && npm run build` in site-app/"
-            )
-        shutil.copyfile(source, out_dir / "assets" / name)
+    shutil.copytree(_ASSETS, out_dir / "assets", dirs_exist_ok=True)
 
     gates = gate_results(metrics, baseline)
     groups = [g for g in metrics.groups if g.domain == ALL_DOMAINS]

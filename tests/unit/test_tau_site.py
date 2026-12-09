@@ -83,7 +83,7 @@ def test_site_has_summary_grid_and_escaped_episode_pages(tmp_path: Path) -> None
     index = _page_data(site / "index.html")
     assert index["page"] == "index"
     assert [g["config"] for g in index["groups"]] == ["baseline"]
-    assert index["groups"][0]["gate"] is None and not index["has_gates"]  # no baseline given
+    assert index["groups"][0]["gate"] is None  # no baseline given
     hrefs = [t["href"] for t in index["sections"][0]["tasks"][0]["trials"]]
     assert hrefs == ["episodes/run_pass.html", "episodes/run_fail.html"]
 
@@ -92,7 +92,6 @@ def test_site_has_summary_grid_and_escaped_episode_pages(tmp_path: Path) -> None
     assert "<script>alert(1)</script>" not in failed_html
     assert 'src="../assets/tau-site.js"' in failed_html
     failed = _page_data(site / "episodes" / "run_fail.html")
-    assert failed["index_href"] == "../index.html"
     assert "<script>alert(1)</script> cancel W1" in [t["text"] for t in failed["turns"]]
     assert "tool_args:cancel_order" in [c["assertion_id"] for c in failed["checks"]["failed"]]
 
@@ -115,7 +114,6 @@ def test_gate_column_appears_with_a_baseline(tmp_path: Path) -> None:
     )
     index = _page_data(tmp_path / "site" / "index.html")
     # 2 trials only, so coverage (4 trials) fails: the column shows it rather than hiding it.
-    assert index["has_gates"]
     gate = index["groups"][0]["gate"]
     assert gate["passed"] is False
     assert "coverage" in [v["check"] for v in gate["violations"]]
