@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Runs scripts/tau_daily_record.sh every day at 05:35 local time, just after OpenRouter's free
+  quota resets (midnight UTC = 05:30 IST). If the Mac is asleep then, launchd runs it at the next
+  wake. Install (owner only):
+    cp scripts/launchd/com.tripwire.tau-record.plist ~/Library/LaunchAgents/
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.tripwire.tau-record.plist
+  Remove:
+    launchctl bootout gui/$(id -u)/com.tripwire.tau-record
+    rm ~/Library/LaunchAgents/com.tripwire.tau-record.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.tripwire.tau-record</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>/Users/kzaydahmed/tripwire/scripts/tau_daily_record.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>5</integer>
+    <key>Minute</key>
+    <integer>35</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/kzaydahmed/tripwire/runs/tau/logs/launchd.out</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/kzaydahmed/tripwire/runs/tau/logs/launchd.err</string>
+</dict>
+</plist>

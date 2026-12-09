@@ -62,6 +62,10 @@ uv run --group tau tripwire tau run --config baseline --trials 1-4 --mode replay
 uv run tripwire tau quota                             # today's free-tier requests per model
 ```
 
+`scripts/tau_daily_record.sh` works through the whole recording plan (baseline, then the injected
+regressions), one quota-day at a time; `scripts/launchd/com.tripwire.tau-record.plist` runs it
+daily at 05:35 local time on macOS (install steps are in the file).
+
 `record` needs `OPENROUTER_API_KEY` (and `GEMINI_API_KEY` for `model_swap`) plus a running
 Ollama. A run that reaches a free tier's daily limit stops cleanly; run the same command the next
 day to continue.
