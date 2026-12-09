@@ -1255,5 +1255,22 @@ def tau_site(
         typer.echo("README results table " + ("updated" if changed else "already current"))
 
 
+@tau_app.command("demos")
+def tau_demos(
+    runs: Path | None = typer.Option(None, "--runs", help="Default: runs/tau/recorded"),
+    out: Path | None = typer.Option(None, "--out", help="Default: docs/regressions.md"),
+) -> None:
+    """Gate each injected regression against the baseline, check a clean re-run, and estimate
+    the false-failure rate (SPEC-regression-demos.md)."""
+    from tripwire.report.tau_demos import load_trials, render_demos, run_demos
+
+    runs_dir = runs if runs is not None else _tau_paths()["runs"] / "recorded"
+    out_path = out if out is not None else _repo_root() / "docs" / "regressions.md"
+    text = render_demos(run_demos(load_trials(runs_dir)))
+    typer.echo(text)
+    out_path.write_text(text, encoding="utf-8")
+    typer.echo(f"wrote {out_path}")
+
+
 if __name__ == "__main__":
     app()
