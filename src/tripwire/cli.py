@@ -926,5 +926,54 @@ def tau_assertions(
     typer.echo(f"wrote {out_path}")
 
 
+@tau_app.command("gate")
+def tau_gate(
+    baseline: Path | None = typer.Option(None, "--baseline", help="Default: baselines/tau.json"),
+    candidate: Path | None = typer.Option(
+        None, "--candidate", help="Metrics report to check. Default: runs/tau/metrics.json"
+    ),
+    baseline_config: str = typer.Option("baseline", "--baseline-config"),
+    candidate_config: str = typer.Option("baseline", "--candidate-config"),
+    update: bool = typer.Option(
+        False, "--update", help="Overwrite the baseline with --candidate (never automatic)"
+    ),
+) -> None:
+    """Fail when pass^4 drops or agent tokens per task rise versus the baseline, forgiving one
+    flaky task (SPEC-tau-gate.md). Exits 1 on failure."""
+    from tripwire.metrics.passk import MetricsReport
+    from tripwire.report.tau_gate import (
+        TauGateInputError,
+        evaluate_tau_gate,
+        format_tau_gate,
+        update_tau_baseline,
+    )
+
+    paths = _tau_paths()
+    baseline_path = baseline if baseline is not None else _repo_root() / "baselines" / "tau.json"
+    candidate_path = candidate if candidate is not None else paths["runs"] / "metrics.json"
+    if not candidate_path.exists():
+        _tau_fail(f"no metrics report at {candidate_path}; run `tripwire tau metrics` first")
+    report = MetricsReport.model_validate_json(candidate_path.read_text(encoding="utf-8"))
+    if update:
+        update_tau_baseline(report, baseline_path)
+        typer.echo(f"wrote baseline {baseline_path} from {candidate_path}")
+        return
+    if not baseline_path.exists():
+        typer.echo(f"no τ²-bench baseline at {baseline_path} yet; nothing to compare, gate skipped")
+        return
+    try:
+        result = evaluate_tau_gate(
+            MetricsReport.model_validate_json(baseline_path.read_text(encoding="utf-8")),
+            report,
+            baseline_config=baseline_config,
+            candidate_config=candidate_config,
+        )
+    except TauGateInputError as exc:
+        _tau_fail(str(exc))
+    typer.echo(format_tau_gate(result))
+    if not result.passed:
+        raise typer.Exit(code=1)
+
+
 if __name__ == "__main__":
     app()
