@@ -118,3 +118,62 @@ jobs:
                 body,
               });
             }
+
+  tau-gate:
+    # SPEC-tau-gate.md § CI. Replays the committed τ²-bench recordings of the baseline config,
+    # recomputes pass^k, and gates against baselines/tau.json. No API key and no Ollama: recording
+    # happens on the owner's machine with free tiers; CI only ever replays.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assert no API key is present (replay only)
+        run: |
+          if [ -n "$GEMINI_API_KEY" ] || [ -n "$OPENROUTER_API_KEY" ]; then
+            echo "An API key is set, but the τ²-bench gate only replays recordings."
+            exit 1
+          fi
+
+      - name: Check for a τ²-bench baseline
+        id: baseline
+        run: |
+          if [ -f baselines/tau.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "No baselines/tau.json yet: nothing to compare against, gate skipped."
+          fi
+
+      - name: Install uv
+        if: steps.baseline.outputs.present == 'true'
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies, including the pinned τ²-bench
+        if: steps.baseline.outputs.present == 'true'
+        run: uv sync --locked --group tau
+
+      - name: Fetch and verify τ²-bench data
+        if: steps.baseline.outputs.present == 'true'
+        run: uv run python scripts/fetch_tau_data.py
+
+      - name: Replay the baseline config
+        if: steps.baseline.outputs.present == 'true'
+        run: uv run --group tau tripwire tau run --config baseline --trials 1-4 --mode replay
+
+      - name: Compute pass^k
+        if: steps.baseline.outputs.present == 'true'
+        run: uv run tripwire tau metrics --runs runs/tau/replay
+
+      - name: Gate
+        if: steps.baseline.outputs.present == 'true'
+        run: uv run tripwire tau gate
+
+      - name: Upload τ²-bench replay traces and reports
+        if: always() && steps.baseline.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tau-replay
+          path: runs/tau/
+          if-no-files-found: warn
