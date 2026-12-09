@@ -103,7 +103,7 @@ def build_report(runs_dir: Path) -> MetricsReport:
         )
     tasks = sorted(
         (_task_metrics(trials) for trials in by_task.values()),
-        key=lambda t: (t.config, t.agent_model, t.domain, _task_sort_key(t.task_id)),
+        key=lambda t: (t.config, t.agent_model, t.domain, task_sort_key(t.task_id)),
     )
 
     by_group: dict[tuple[str, str, str], list[TaskMetrics]] = defaultdict(list)
@@ -225,5 +225,5 @@ def _group_metrics(
     )
 
 
-def _task_sort_key(task_id: str) -> tuple[int, int, str]:
+def task_sort_key(task_id: str) -> tuple[int, int, str]:
     return (0, int(task_id), "") if task_id.isdigit() else (1, 0, task_id)

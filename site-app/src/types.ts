@@ -21,7 +21,6 @@ export type ConfigSection = {config: string; tasks: TaskRow[]};
 
 export type IndexData = {
   page: 'index';
-  has_gates: boolean;
   groups: SummaryRow[];
   sections: ConfigSection[];
 };
@@ -38,7 +37,6 @@ export type FailedCheck = {assertion_id: string; expected: string; actual: strin
 
 export type EpisodeData = {
   page: 'episode';
-  index_href: string;
   episode: {
     run_id: string;
     config: string;

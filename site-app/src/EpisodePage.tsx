@@ -143,7 +143,7 @@ export function EpisodePage({data}: {data: EpisodeData}) {
         <LayoutContent role="main" padding={0}>
           <VStack padding={6} gap={8}>
             <VStack gap={4}>
-              <Link href={data.index_href}>← All results</Link>
+              <Link href="../index.html">← All results</Link>
               <Heading level={1}>
                 {episode.domain}/{episode.task_id}, trial {episode.trial}
               </Heading>

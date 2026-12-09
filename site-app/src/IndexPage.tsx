@@ -229,7 +229,7 @@ export function IndexPage({data}: {data: IndexData}) {
               <Heading level={2}>Summary</Heading>
               <Table
                 data={data.groups}
-                columns={summaryColumns(data.has_gates)}
+                columns={summaryColumns(data.groups.some(g => g.gate !== null))}
                 idKey={row => `${row.config}/${row.agent_model}`}
                 verticalAlign="top"
               />
