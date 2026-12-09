@@ -1216,5 +1216,44 @@ def tau_calibrate(model: str = typer.Option("gemini-3.1-flash-lite", "--model"))
     typer.echo(f"wrote {paths['report']}")
 
 
+@tau_app.command("site")
+def tau_site(
+    out: Path | None = typer.Option(None, "--out", help="Default: site/"),
+    readme: bool = typer.Option(False, "--readme", help="Also refresh the README results table"),
+) -> None:
+    """Build the static results site from recorded files (SPEC-results-site.md)."""
+    from tripwire.assertions.tau import AssertionReport
+    from tripwire.judge.policy import list_episodes
+    from tripwire.llm.cassettes import CassetteStore
+    from tripwire.metrics.passk import MetricsReport
+    from tripwire.report.tau_site import build_site, readme_block, update_readme
+
+    root = _repo_root()
+    paths = _tau_paths()
+    metrics_path = paths["runs"] / "metrics.json"
+    if not metrics_path.exists():
+        _tau_fail(f"no metrics report at {metrics_path}; run `tripwire tau metrics` first")
+    metrics = MetricsReport.model_validate_json(metrics_path.read_text(encoding="utf-8"))
+    assertions_path = paths["runs"] / "assertions.json"
+    baseline_path = root / "baselines" / "tau.json"
+    out_dir = out if out is not None else root / "site"
+    written = build_site(
+        out_dir=out_dir,
+        metrics=metrics,
+        episodes=list_episodes(paths["runs"] / "recorded"),
+        cassettes=CassetteStore(paths["cassettes"]),
+        assertions=AssertionReport.model_validate_json(assertions_path.read_text(encoding="utf-8"))
+        if assertions_path.exists()
+        else None,
+        baseline=MetricsReport.model_validate_json(baseline_path.read_text(encoding="utf-8"))
+        if baseline_path.exists()
+        else None,
+    )
+    typer.echo(f"wrote {len(written)} pages to {out_dir}")
+    if readme:
+        changed = update_readme(root / "README.md", readme_block(metrics))
+        typer.echo("README results table " + ("updated" if changed else "already current"))
+
+
 if __name__ == "__main__":
     app()
