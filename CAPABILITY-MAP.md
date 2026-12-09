@@ -68,7 +68,7 @@ estimates from token counts. Recording uses quota; replay, CI, and the results p
 | `tau-gate` | Gate on pass^4 drop and agent tokens-per-task rise (simulated-user tokens reported apart), per-task flake rule, local record command (free keys and Ollama stay on the owner's machine), keyless replay CI | `passk-metrics`, `policy-judge` |
 | `regression-demos` | Three injected regressions (prompt edit, model swap, removed tool description) and the clean-run false-failure study: one independent clean run plus a labeled resampled estimate | `tau-gate` |
 | `results-site` | Static results page with trace replay, README results table, badge | `report`, `passk-metrics` |
-| `marketplace-action` | The gate packaged as a reusable GitHub Action, in its own small repo | `tau-gate` |
+| `marketplace-action` | The gate packaged as a reusable GitHub Action, under `action/` until it moves to its own repo for the Marketplace | `tau-gate` |
 
 Build order: `tau-adapter` → `passk-metrics`, `tau-assertions` → `policy-judge` → `tau-gate` →
 `regression-demos` → `results-site`, `marketplace-action`
