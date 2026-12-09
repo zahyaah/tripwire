@@ -8,9 +8,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from tau_fakes import PRICE_TABLE, FakeDomain, ScriptedClient, completion, happy_path_scripts
+from tau_fakes import PRICE_TABLE, ScriptedClient, completion, record_fake_episode
 
-from agents.tau.loop import EpisodeConfig, run_episode
 from tripwire.core import TraceReader, TraceWriter
 from tripwire.cost.prices import PriceEntry
 from tripwire.judge.labels import SplitStore
@@ -34,40 +33,8 @@ from tripwire.llm.cassettes import CassetteStore
 from tripwire.llm.gateway import ModelGateway
 
 
-def _record_episode(tmp_path: Path) -> tuple[Path, CassetteStore]:
-    domain = FakeDomain()
-    cassettes = CassetteStore(base_dir=tmp_path / "cassettes")
-    trace = tmp_path / "runs" / "baseline" / "retail" / "0" / "trial-1" / "trace.jsonl"
-    writer = TraceWriter(trace)
-    agent, user = happy_path_scripts()
-    gateways = [
-        ModelGateway(
-            run_id="run_1",
-            writer=writer,
-            mode="record",
-            client=ScriptedClient(script),  # type: ignore[arg-type]
-            cassettes=cassettes,
-            price_table=PRICE_TABLE,
-            role=role,  # type: ignore[arg-type]
-        )
-        for script, role in ((agent, "agent"), (user, "user_sim"))
-    ]
-    run_episode(
-        domain=domain,
-        task=domain.load_task("0"),
-        trial=1,
-        config=EpisodeConfig(agent_model="agent-model", user_model="user-model"),
-        agent_gateway=gateways[0],
-        user_gateway=gateways[1],
-        writer=writer,
-        run_id="run_1",
-    )
-    writer.close()
-    return trace, cassettes
-
-
 def test_rendering_rebuilds_the_conversation_in_order(tmp_path: Path) -> None:
-    trace, cassettes = _record_episode(tmp_path)
+    trace, cassettes = record_fake_episode(tmp_path)
     _, spans = TraceReader.load(trace)
     lines = render_episode(spans, cassettes).splitlines()
     assert lines == [
@@ -82,14 +49,14 @@ def test_rendering_rebuilds_the_conversation_in_order(tmp_path: Path) -> None:
 
 
 def test_rendering_without_a_recording_raises(tmp_path: Path) -> None:
-    trace, _ = _record_episode(tmp_path)
+    trace, _ = record_fake_episode(tmp_path)
     _, spans = TraceReader.load(trace)
     with pytest.raises(PolicyJudgeError, match="no recording"):
         render_episode(spans, CassetteStore(base_dir=tmp_path / "empty"))
 
 
 def test_list_episodes_reads_finished_tau_traces(tmp_path: Path) -> None:
-    _record_episode(tmp_path)
+    record_fake_episode(tmp_path)
     (episode,) = list_episodes(tmp_path / "runs")
     assert (episode.run_id, episode.label, episode.succeeded) == (
         "run_1",

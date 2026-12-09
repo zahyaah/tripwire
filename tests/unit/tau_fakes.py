@@ -5,12 +5,14 @@ from __future__ import annotations
 
 import json
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 from openai.types.chat import ChatCompletion
 
 from tripwire.bench.protocol import Domain, TauTask, ToolResult
 from tripwire.cost.prices import PriceEntry
+from tripwire.llm.cassettes import CassetteStore
 
 PRICE_TABLE = {
     model: PriceEntry(
@@ -193,3 +195,50 @@ def happy_path_scripts() -> tuple[Script, Script]:
         completion(content="Thanks! ###STOP###", model="user-model"),
     ]
     return agent, user
+
+
+def record_fake_episode(
+    tmp_path: Path,
+    *,
+    run_id: str = "run_1",
+    task_id: str = "0",
+    trial: int = 1,
+    agent_script: Script | None = None,
+    user_script: Script | None = None,
+) -> tuple[Path, CassetteStore]:
+    """Record one fake-domain episode under `tmp_path/runs`; return its trace and cassettes."""
+    from agents.tau.loop import EpisodeConfig, run_episode
+    from tripwire.core import TraceWriter
+    from tripwire.llm.gateway import ModelGateway
+
+    domain = FakeDomain()
+    cassettes = CassetteStore(base_dir=tmp_path / "cassettes")
+    trace = tmp_path / "runs" / "baseline" / "retail" / task_id / f"trial-{trial}" / "trace.jsonl"
+    writer = TraceWriter(trace)
+    agent, user = happy_path_scripts()
+    gateways = [
+        ModelGateway(
+            run_id=run_id,
+            writer=writer,
+            mode="record",
+            client=ScriptedClient(script),  # type: ignore[arg-type]
+            cassettes=cassettes,
+            price_table=PRICE_TABLE,
+            role=role,  # type: ignore[arg-type]
+            trial=trial,
+            cassette_scope=task_id,
+        )
+        for script, role in ((agent_script or agent, "agent"), (user_script or user, "user_sim"))
+    ]
+    run_episode(
+        domain=domain,
+        task=domain.load_task(task_id),
+        trial=trial,
+        config=EpisodeConfig(agent_model="agent-model", user_model="user-model"),
+        agent_gateway=gateways[0],
+        user_gateway=gateways[1],
+        writer=writer,
+        run_id=run_id,
+    )
+    writer.close()
+    return trace, cassettes
