@@ -151,3 +151,48 @@ def test_tool_schemas_are_openai_function_tools(domains: dict[str, TauBenchDomai
     assert schemas and all(s["type"] == "function" for s in schemas)
     assert "transfer_to_human_agents" in {s["function"]["name"] for s in schemas}
     assert "Retail" in domain.policy_text() or "retail" in domain.policy_text()
+
+
+def test_committed_expectations_match_the_pinned_data() -> None:
+    import subprocess
+    import sys
+
+    script = Path(__file__).resolve().parents[2] / "scripts" / "derive_tau_expectations.py"
+    result = subprocess.run(
+        [sys.executable, str(script), "--check"], capture_output=True, text=True, check=False
+    )
+    assert result.returncode == 0, result.stderr
+
+
+@pytest.mark.parametrize("domain_name", ["retail", "airline"])
+def test_expected_actions_as_spans_pass_every_assertion(
+    domains: dict[str, TauBenchDomain], domain_name: str
+) -> None:
+    from datetime import UTC, datetime
+
+    from tripwire.assertions.tau import ExpectedAction, check_episode
+    from tripwire.core import ToolCallSpan
+
+    domain = domains[domain_name]
+    write_tools = sorted(t for t, k in domain.tool_kinds().items() if k == "write")
+    for task_id in domain.task_ids("test"):
+        actions = [ExpectedAction(**a) for a in domain.expected_actions(task_id)]
+        spans = [
+            ToolCallSpan(
+                span_id=f"sp{i}",
+                parent_span_id="root",
+                run_id="r",
+                step_index=i,
+                started_at=datetime(2026, 1, 1, tzinfo=UTC),
+                latency_ms=1,
+                tool_name=a.name,
+                arguments=a.arguments,
+                result_summary="",
+                result_bytes=0,
+            )
+            for i, a in enumerate(actions)
+        ]
+        failed = [
+            r.detail for r in check_episode(spans, task_id, actions, write_tools) if not r.passed
+        ]
+        assert failed == [], f"{domain_name}/{task_id}: {failed}"

@@ -131,3 +131,10 @@ def test_metrics_reads_traces_only() -> None:
         if hits:
             violations[str(path.relative_to(_REPO_ROOT))] = hits
     assert not violations, f"metrics imports outside trace-core/cost: {violations}"
+
+
+def test_tau_assertions_never_import_agents_or_tau2() -> None:
+    path = _REPO_ROOT / "src" / "tripwire" / "assertions" / "tau.py"
+    imported = _imported_module_names(path.read_text(encoding="utf-8"))
+    bad = [n for n in imported if n.split(".")[0] in ("agents", "tau2")]
+    assert not bad, f"assertions/tau.py imports {bad}"
