@@ -897,5 +897,34 @@ def tau_metrics(
     typer.echo(f"wrote {out_path}")
 
 
+@tau_app.command("assertions")
+def tau_assertions(
+    runs: Path | None = typer.Option(None, "--runs", help="Default: runs/tau/recorded"),
+    out: Path | None = typer.Option(None, "--out", help="Default: runs/tau/assertions.json"),
+) -> None:
+    """Diagnostic tool-call checks against each task's expected actions: which call was
+    missing, wrong, extra or out of order (SPEC-tau-assertions.md). Never changes a reward."""
+    from tripwire.assertions.tau import (
+        AssertionsInputError,
+        build_assertion_report,
+        load_expectations,
+        render_report,
+    )
+
+    paths = _tau_paths()
+    runs_dir = runs if runs is not None else paths["runs"] / "recorded"
+    out_path = out if out is not None else paths["runs"] / "assertions.json"
+    try:
+        report = build_assertion_report(
+            runs_dir, load_expectations(_repo_root() / "data" / "tau" / "expectations.json")
+        )
+    except AssertionsInputError as exc:
+        _tau_fail(str(exc))
+    typer.echo(render_report(report))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    typer.echo(f"wrote {out_path}")
+
+
 if __name__ == "__main__":
     app()
