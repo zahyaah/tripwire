@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import json
+import re
 from pathlib import Path
+from typing import Any
 
 import pytest
 from tau_fakes import completion, happy_path_scripts, record_fake_episode
@@ -17,6 +20,17 @@ from tripwire.report.tau_site import (
     readme_block,
     update_readme,
 )
+
+
+def _page_data(page: Path) -> dict[str, Any]:
+    """The JSON a page embeds for the Astryx bundle to render."""
+    html = page.read_text(encoding="utf-8")
+    match = re.search(
+        r'<script id="tripwire-data" type="application/json">(.*?)</script>', html, re.DOTALL
+    )
+    assert match, f"{page} embeds no page data"
+    data: dict[str, Any] = json.loads(match.group(1))
+    return data
 
 
 def _record_two(tmp_path: Path):  # type: ignore[no-untyped-def]
@@ -60,20 +74,33 @@ def test_site_has_summary_grid_and_escaped_episode_pages(tmp_path: Path) -> None
         assertions=build_assertion_report(runs, expectations),
     )
     assert sorted(p.name for p in written) == ["index.html", "run_fail.html", "run_pass.html"]
+    site = tmp_path / "site"
+    assert (site / "assets" / "tau-site.js").is_file()
+    assert (site / "assets" / "tau-site.css").is_file()
 
-    index = (tmp_path / "site" / "index.html").read_text()
-    assert "<td>baseline</td>" in index
-    assert 'href="episodes/run_pass.html"' in index and 'href="episodes/run_fail.html"' in index
-    assert "Gate vs baseline" not in index  # no baseline given
+    index_html = (site / "index.html").read_text()
+    assert 'src="assets/tau-site.js"' in index_html and 'href="assets/tau-site.css"' in index_html
+    index = _page_data(site / "index.html")
+    assert index["page"] == "index"
+    assert [g["config"] for g in index["groups"]] == ["baseline"]
+    assert index["groups"][0]["gate"] is None and not index["has_gates"]  # no baseline given
+    hrefs = [t["href"] for t in index["sections"][0]["tasks"][0]["trials"]]
+    assert hrefs == ["episodes/run_pass.html", "episodes/run_fail.html"]
 
-    failed = (tmp_path / "site" / "episodes" / "run_fail.html").read_text()
-    assert "<script>alert(1)</script>" not in failed
-    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in failed
-    assert "tool_args:cancel_order" in failed
+    failed_html = (site / "episodes" / "run_fail.html").read_text()
+    # Recorded model output is data, never markup: the raw tag must not reach the page.
+    assert "<script>alert(1)</script>" not in failed_html
+    assert 'src="../assets/tau-site.js"' in failed_html
+    failed = _page_data(site / "episodes" / "run_fail.html")
+    assert failed["index_href"] == "../index.html"
+    assert "<script>alert(1)</script> cancel W1" in [t["text"] for t in failed["turns"]]
+    assert "tool_args:cancel_order" in [c["assertion_id"] for c in failed["checks"]["failed"]]
 
-    passed = (tmp_path / "site" / "episodes" / "run_pass.html").read_text()
-    assert passed.index("Please cancel order W1.") < passed.index("cancel_order")
-    assert "All 2 checks passed." in passed
+    passed = _page_data(site / "episodes" / "run_pass.html")
+    texts = [t["tool_name"] if t["kind"] == "tool" else t["text"] for t in passed["turns"]]
+    assert texts.index("Please cancel order W1.") < texts.index("cancel_order")
+    assert passed["checks"] == {"total": 2, "failed": []}
+    assert passed["episode"]["succeeded"] is True
 
 
 def test_gate_column_appears_with_a_baseline(tmp_path: Path) -> None:
@@ -86,9 +113,12 @@ def test_gate_column_appears_with_a_baseline(tmp_path: Path) -> None:
         cassettes=cassettes,
         baseline=metrics,
     )
-    index = (tmp_path / "site" / "index.html").read_text()
+    index = _page_data(tmp_path / "site" / "index.html")
     # 2 trials only, so coverage (4 trials) fails: the column shows it rather than hiding it.
-    assert "Gate vs baseline" in index and "coverage" in index
+    assert index["has_gates"]
+    gate = index["groups"][0]["gate"]
+    assert gate["passed"] is False
+    assert "coverage" in [v["check"] for v in gate["violations"]]
 
 
 def test_readme_block_replaces_only_the_marked_region_and_is_idempotent(tmp_path: Path) -> None:

@@ -1,27 +1,37 @@
 """The τ²-bench results site and README table (SPEC-results-site.md).
 
-Builds plain HTML from recorded files only: the metrics report, traces and their recordings, and,
-when present, assertion results and the gate against the committed baseline. Templates
-autoescape every value, because everything shown came from recorded model output.
+Builds the site from recorded files only: the metrics report, traces and their recordings, and,
+when present, assertion results and the gate against the committed baseline.
+
+Each page is a small HTML shell that embeds its own data as JSON and loads one prebuilt Astryx
+bundle (`static/tau_site/`, built from `site-app/`). The bundle renders the data as text, never
+as markup, because everything shown came from recorded model output; the JSON is escaped so no
+value can close the script element that holds it.
 """
 
 from __future__ import annotations
 
+import json
 import re
+import shutil
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
 from pydantic import BaseModel, ConfigDict
 
 from tripwire.assertions.tau import AssertionReport, EpisodeAssertions
 from tripwire.core import TraceReader
 from tripwire.judge.policy import EpisodeRef, Turn, episode_turns
 from tripwire.llm.cassettes import CassetteStore
-from tripwire.metrics.passk import ALL_DOMAINS, MetricsReport
+from tripwire.metrics.passk import ALL_DOMAINS, GroupMetrics, MetricsReport
 from tripwire.report.tau_gate import TauGateResult, evaluate_tau_gate
 
 _TEMPLATES = Path(__file__).parent / "templates"
+_ASSETS = Path(__file__).parent / "static" / "tau_site"
+ASSET_FILES = ("tau-site.js", "tau-site.css")
 README_START = "<!-- tau-results:start -->"
 README_END = "<!-- tau-results:end -->"
 
@@ -110,6 +120,77 @@ def gate_results(
     }
 
 
+def _page_json(data: dict[str, Any]) -> Markup:
+    """JSON safe inside <script type="application/json">: `<`, `>` and `&` become \\u escapes,
+    so recorded text such as `</script>` can never end the element early."""
+    text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    text = text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return Markup(text)
+
+
+def _index_data(
+    groups: list[GroupMetrics], gates: dict[str, TauGateResult], sections: list[ConfigSection]
+) -> dict[str, Any]:
+    rows = []
+    for g in groups:
+        gate = gates.get(g.config)
+        rows.append(
+            {
+                "config": g.config,
+                "agent_model": g.agent_model,
+                "tasks": g.tasks,
+                "episodes": g.episodes,
+                "pass_k": {str(k): v for k, v in g.pass_k.items()},
+                "pass_k_tasks": {str(k): v for k, v in g.pass_k_tasks.items()},
+                "mean_agent_tokens_per_task": g.mean_agent_tokens_per_task,
+                "p95_agent_call_latency_ms": g.p95_agent_call_latency_ms,
+                "gate": None
+                if gate is None
+                else {
+                    "passed": gate.passed,
+                    "violations": [
+                        {"check": v.check, "delta": v.delta, "detail": v.detail}
+                        for v in gate.violations
+                    ],
+                },
+            }
+        )
+    return {
+        "page": "index",
+        "has_gates": bool(gates),
+        "groups": rows,
+        "sections": [section.model_dump(mode="json") for section in sections],
+    }
+
+
+def _episode_data(
+    episode: EpisodeRef, turns: list[Turn], checks: EpisodeAssertions | None
+) -> dict[str, Any]:
+    return {
+        "page": "episode",
+        "index_href": "../index.html",
+        "episode": {
+            "run_id": episode.run_id,
+            "config": episode.config,
+            "domain": episode.domain,
+            "task_id": episode.task_id,
+            "trial": episode.trial,
+            "reward": episode.reward,
+            "succeeded": episode.succeeded,
+        },
+        "checks": None
+        if checks is None
+        else {
+            "total": len(checks.results),
+            "failed": [
+                {"assertion_id": r.assertion_id, "expected": r.expected, "actual": r.actual}
+                for r in checks.failed
+            ],
+        },
+        "turns": [turn.model_dump(mode="json") for turn in turns],
+    }
+
+
 def build_site(
     *,
     out_dir: Path,
@@ -119,32 +200,45 @@ def build_site(
     assertions: AssertionReport | None = None,
     baseline: MetricsReport | None = None,
 ) -> list[Path]:
-    """Write `index.html` and one page per episode; return every written path."""
+    """Write `index.html`, one page per episode, and the shared `assets/`; return the pages."""
     env = _env()
+    page = env.get_template("tau_page.html.j2")
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "episodes").mkdir(exist_ok=True)
+    (out_dir / "assets").mkdir(exist_ok=True)
+    for name in ASSET_FILES:
+        source = _ASSETS / name
+        if not source.is_file():
+            raise FileNotFoundError(
+                f"{source} is missing; build it with `npm ci && npm run build` in site-app/"
+            )
+        shutil.copyfile(source, out_dir / "assets" / name)
+
     gates = gate_results(metrics, baseline)
     groups = [g for g in metrics.groups if g.domain == ALL_DOMAINS]
-    written = [out_dir / "index.html"]
-    written[0].write_text(
-        env.get_template("tau_index.html.j2").render(
-            groups=groups, gates=gates, sections=_sections(episodes)
+    index = out_dir / "index.html"
+    index.write_text(
+        page.render(
+            title="TripWire τ²-bench results",
+            assets="assets",
+            data=_page_json(_index_data(groups, gates, _sections(episodes))),
         ),
         encoding="utf-8",
     )
+    written = [index]
     by_key: dict[tuple[str, str, str, int], EpisodeAssertions] = {}
     if assertions is not None:
         by_key = {(e.config, e.domain, e.task_id, e.trial): e for e in assertions.episodes}
-    episode_template = env.get_template("tau_episode.html.j2")
     for episode in episodes:
         _, spans = TraceReader.load(Path(episode.trace_path))
         turns: list[Turn] = episode_turns(spans, cassettes)
+        checks = by_key.get((episode.config, episode.domain, episode.task_id, episode.trial))
         path = out_dir / "episodes" / f"{episode.run_id}.html"
         path.write_text(
-            episode_template.render(
-                episode=episode,
-                turns=turns,
-                checks=by_key.get((episode.config, episode.domain, episode.task_id, episode.trial)),
+            page.render(
+                title=f"{episode.domain}/{episode.task_id}, trial {episode.trial}",
+                assets="../assets",
+                data=_page_json(_episode_data(episode, turns, checks)),
             ),
             encoding="utf-8",
         )

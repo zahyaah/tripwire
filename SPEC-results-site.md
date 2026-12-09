@@ -60,9 +60,20 @@ rewrites only that block.
 
 ### Output
 
-Self-contained HTML: inline CSS, no scripts from the network, autoescaped templates (every value
-on a page comes from recorded model output, so nothing is trusted as HTML). Light and dark theme
-from the reader's system setting.
+Static files that open offline, straight from disk: every page is a small HTML shell that embeds
+its own data as JSON in `<script id="tripwire-data" type="application/json">` and loads one shared
+bundle from `assets/` (`tau-site.js`, a classic script so it runs from `file://`, and
+`tau-site.css`, with the theme fonts inlined). Nothing is loaded from the network.
+
+The pages are built with the Astryx design system (`@astryxdesign/core`, theme `neutral`, React
+19) in `site-app/`. Python owns the data; the bundle only renders it.
+
+- Every value on a page comes from recorded model output, so the bundle renders it as text, never
+  as markup, and the embedded JSON escapes `<`, `>` and `&` so no value can end the script element.
+- The built bundle is committed under `src/tripwire/report/static/tau_site/`, so
+  `tripwire tau site` and CI need no Node. After any change under `site-app/`, rebuild with
+  `npm ci && npm run build` in `site-app/` and commit the result.
+- Light and dark theme from the reader's system setting.
 
 ## Commands
 
@@ -73,9 +84,11 @@ uv run tripwire tau site [--out site/] [--readme]
 ## Project structure
 
 ```
-src/tripwire/report/tau_site.py                 page building and README table
-src/tripwire/report/templates/tau_index.html.j2
-src/tripwire/report/templates/tau_episode.html.j2
+src/tripwire/report/tau_site.py                 page data, page shells, README table
+src/tripwire/report/templates/tau_page.html.j2  the shell every page shares
+src/tripwire/report/static/tau_site/            the built bundle (committed)
+site-app/                                       the Astryx pages: IndexPage.tsx, EpisodePage.tsx
+  src/types.ts                                  the embedded data's shape; keep in step with tau_site.py
 tests/unit/test_tau_site.py
 ```
 
