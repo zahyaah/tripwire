@@ -80,7 +80,8 @@ answer is an error for that episode, never a default score.
 
 `tripwire tau calibrate` pairs human labels with judge scores and reports, per dimension and per
 split: n, raw agreement, Cohen's kappa, and a bootstrap 95% interval for kappa. A dimension is
-**gate-eligible** only when its holdout kappa is at least 0.7. Writes
+**gate-eligible** only when its holdout kappa is at least 0.7 on at least 20 holdout episodes (a
+kappa from a handful of labels is too noisy to fail a build). Writes
 `docs/tau-judge-calibration.md`.
 
 ## Project structure
