@@ -177,9 +177,8 @@ def _pass4_drop(
         delta=f"-{base - cand:.3f}",
         detail=(
             f"pass^4 dropped by {base - cand:.3f} (limit {limit:.3f}, after forgiving {forgiven} "
-            "flaky task(s)). If the agent changed on purpose, re-record with `tripwire tau run "
-            "--mode record`, commit the cassettes, and update the baseline with "
-            "`tripwire tau gate --update`."
+            "flaky task(s)). If the agent changed on purpose, re-record with `tripwire run --mode "
+            "record`, commit the cassettes, and update the baseline with `tripwire gate --update`."
         ),
     )
 

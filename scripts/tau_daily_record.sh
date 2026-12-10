@@ -52,7 +52,7 @@ for step in "${QUEUE[@]}"; do
   config="${step%% *}"
   trials="${step##* }"
   log "step: $config trials $trials"
-  output=$(uv run --group tau tripwire tau run --config "$config" --trials "$trials" --mode record 2>&1)
+  output=$(uv run --group tau tripwire run --config "$config" --trials "$trials" --mode record 2>&1)
   rc=$?
   print -r -- "$output" >> "$LOG"
   if (( rc != 0 )); then

@@ -370,8 +370,8 @@ def render_calibration(report: PolicyCalibration) -> str:
         "",
         (
             f"Judge: `{report.judge_model}`. Rubric: `{report.rubric_version}`. Written by "
-            "`tripwire tau calibrate` (SPEC-policy-judge.md). Agreement is against the owner's "
-            "hand labels; only the holdout split decides gate eligibility."
+            "`tripwire calibrate` (SPEC-policy-judge.md). Agreement is against the owner's hand "
+            "labels; only the holdout split decides gate eligibility."
         ),
         "",
         "| Dimension | Split | n | Raw agreement | Cohen's kappa | 95% CI |",

@@ -219,7 +219,7 @@ def test_cli_prints_the_table_and_writes_json(tmp_path: Path) -> None:
     for trial in (1, 2):
         _episode(runs, task_id="1", trial=trial, reward=1.0)
     out = tmp_path / "metrics.json"
-    result = CliRunner().invoke(app, ["tau", "metrics", "--runs", str(runs), "--out", str(out)])
+    result = CliRunner().invoke(app, ["metrics", "--runs", str(runs), "--out", str(out)])
     assert result.exit_code == 0, result.output
     assert "pass^1" in result.output
     assert json.loads(out.read_text(encoding="utf-8"))["groups"][0]["pass_k"]["2"] == 1.0
@@ -231,7 +231,7 @@ def test_cli_fails_clearly_on_an_empty_runs_directory(tmp_path: Path) -> None:
     from tripwire.cli import app
 
     result = CliRunner().invoke(
-        app, ["tau", "metrics", "--runs", str(tmp_path), "--out", str(tmp_path / "m.json")]
+        app, ["metrics", "--runs", str(tmp_path), "--out", str(tmp_path / "m.json")]
     )
     assert result.exit_code == 1
     assert "no trace.jsonl" in result.output
