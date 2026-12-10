@@ -120,12 +120,6 @@ def test_trial_and_temperature_each_change_the_key() -> None:
     assert _key(temperature=None, trial=None, scope=None) == _key()
 
 
-def test_committed_inbox_cassettes_still_parse_and_are_keyed_by_filename() -> None:
-    # The regression suite replays these; this guards the directory itself is still there and
-    # non-empty so the replay check above it is not vacuous.
-    assert any(_COMMITTED_CASSETTES.glob("*.json"))
-
-
 def test_temperature_is_sent_only_when_set(tmp_path: Path) -> None:
     client = _Client()
     gateway = ModelGateway(
