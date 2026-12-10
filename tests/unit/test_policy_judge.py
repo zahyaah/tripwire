@@ -10,17 +10,14 @@ from typing import Any
 import pytest
 from tau_fakes import PRICE_TABLE, ScriptedClient, completion, record_fake_episode
 
-from tripwire.core import TraceReader, TraceWriter
+from tripwire.core.store import TraceWriter, load_trace
 from tripwire.cost.prices import PriceEntry
-from tripwire.judge.labels import SplitStore
 from tripwire.judge.policy import (
     TAU_RUBRIC_VERSION,
     EpisodeRef,
     PolicyJudgeError,
     PolicyLabel,
-    PolicyLabelStore,
     PolicyScore,
-    PolicyScoreStore,
     PolicyVerdict,
     calibrate,
     judge_episode,
@@ -28,14 +25,14 @@ from tripwire.judge.policy import (
     render_calibration,
     render_episode,
     select_queue,
+    split_of,
 )
-from tripwire.llm.cassettes import CassetteStore
-from tripwire.llm.gateway import ModelGateway
+from tripwire.llm.gateway import CassetteStore, Live, ModelGateway
 
 
 def test_rendering_rebuilds_the_conversation_in_order(tmp_path: Path) -> None:
     trace, cassettes = record_fake_episode(tmp_path)
-    _, spans = TraceReader.load(trace)
+    _, spans = load_trace(trace)
     lines = render_episode(spans, cassettes).splitlines()
     assert lines == [
         "USER: Please cancel order W1.",
@@ -50,7 +47,7 @@ def test_rendering_rebuilds_the_conversation_in_order(tmp_path: Path) -> None:
 
 def test_rendering_without_a_recording_raises(tmp_path: Path) -> None:
     trace, _ = record_fake_episode(tmp_path)
-    _, spans = TraceReader.load(trace)
+    _, spans = load_trace(trace)
     with pytest.raises(PolicyJudgeError, match="no recording"):
         render_episode(spans, CassetteStore(base_dir=tmp_path / "empty"))
 
@@ -117,20 +114,6 @@ def _verdict(violation: bool, unconfirmed: bool) -> PolicyVerdict:
     )
 
 
-def test_stores_are_append_only_and_reject_duplicates(tmp_path: Path) -> None:
-    labels = PolicyLabelStore(tmp_path / "human.jsonl")
-    labels.append(_label("a", True, False))
-    with pytest.raises(PolicyJudgeError, match="already labeled"):
-        labels.append(_label("a", False, False))
-    scores = PolicyScoreStore(tmp_path / "judge.jsonl")
-    score = PolicyScore(run_id="a", judge_model="m", rubric_version="v", verdict=_verdict(1, 0))  # type: ignore[arg-type]
-    scores.append(score)
-    assert scores.has("a", "m", "v") and not scores.has("a", "other", "v")
-    with pytest.raises(PolicyJudgeError, match="already scored"):
-        scores.append(score)
-    assert len(labels.load_all()) == len(scores.load_all()) == 1
-
-
 def test_judge_call_sends_schema_at_temperature_zero_and_parses(tmp_path: Path) -> None:
     answer = json.dumps(_verdict(True, False).model_dump())
     client = ScriptedClient([completion(content=answer, model="judge")])
@@ -138,8 +121,8 @@ def test_judge_call_sends_schema_at_temperature_zero_and_parses(tmp_path: Path) 
     gateway = ModelGateway(
         run_id="j",
         writer=writer,
-        mode="live",
-        client=client,  # type: ignore[arg-type]
+        mode=Live(client),  # type: ignore[arg-type]
+        cassettes=CassetteStore(tmp_path),
         price_table={
             "judge": PriceEntry(
                 model="judge",
@@ -168,26 +151,20 @@ def test_malformed_judge_answer_raises(tmp_path: Path) -> None:
     gateway = ModelGateway(
         run_id="j",
         writer=writer,
-        mode="live",
-        client=ScriptedClient(
-            [completion(content='{"policy_violation": true}', model="agent-model")]
+        mode=Live(
+            ScriptedClient([completion(content='{"policy_violation": true}', model="agent-model")])
         ),  # type: ignore[arg-type]
+        cassettes=CassetteStore(tmp_path),
         price_table=PRICE_TABLE,
     )
     with pytest.raises(PolicyJudgeError, match="did not match"):
         judge_episode(gateway=gateway, model="agent-model", domain_policy="p", rendered_episode="e")
 
 
-def _split_store(tmp_path: Path, holdout: list[str], dev: list[str]) -> SplitStore:
-    path = tmp_path / "split.json"
-    assignments = {**dict.fromkeys(holdout, "holdout"), **dict.fromkeys(dev, "dev")}
-    path.write_text(json.dumps({"seed": 1, "holdout_fraction": 0.5, "assignments": assignments}))
-    return SplitStore(path)
-
-
 def test_calibration_uses_holdout_for_eligibility(tmp_path: Path) -> None:
-    ids = [f"r{i}" for i in range(40)]
-    holdout, dev = ids[:20], ids[20:]
+    ids = [f"r{i}" for i in range(60)]
+    holdout = [r for r in ids if split_of(r) == "holdout"]
+    assert len(holdout) >= 20
     labels = [_label(r, i % 2 == 0, i % 3 == 0) for i, r in enumerate(ids)]
     # The judge agrees perfectly on policy_violation, and inverts unconfirmed_write on holdout.
     scores = [
@@ -204,17 +181,17 @@ def test_calibration_uses_holdout_for_eligibility(tmp_path: Path) -> None:
         )
         for label in labels
     ]
-    report = calibrate(labels, scores, _split_store(tmp_path, holdout, dev), judge_model="m")
+    report = calibrate(labels, scores, judge_model="m")
     rows = {(r.dimension, r.split): r for r in report.rows}
     assert rows[("policy_violation", "holdout")].kappa == pytest.approx(1.0)
     assert rows[("unconfirmed_write", "dev")].kappa == pytest.approx(1.0)
     assert rows[("unconfirmed_write", "holdout")].kappa < 0  # type: ignore[operator]
     assert report.gate_eligible == {"policy_violation": True, "unconfirmed_write": False}
-    assert "| policy_violation | holdout | 20 |" in render_calibration(report)
+    assert f"| policy_violation | holdout | {len(holdout)} |" in render_calibration(report)
 
 
 def test_too_few_holdout_labels_are_never_gate_eligible(tmp_path: Path) -> None:
-    ids = [f"r{i}" for i in range(10)]
+    ids = [r for r in (f"r{i}" for i in range(60)) if split_of(r) == "holdout"][:10]
     labels = [_label(r, i % 2 == 0, False) for i, r in enumerate(ids)]
     scores = [
         PolicyScore(
@@ -225,5 +202,5 @@ def test_too_few_holdout_labels_are_never_gate_eligible(tmp_path: Path) -> None:
         )
         for r, lab in zip(ids, labels, strict=True)
     ]
-    report = calibrate(labels, scores, _split_store(tmp_path, ids, []), judge_model="m")
+    report = calibrate(labels, scores, judge_model="m")
     assert report.gate_eligible["policy_violation"] is False

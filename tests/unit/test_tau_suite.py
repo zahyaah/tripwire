@@ -1,5 +1,5 @@
-"""Config resolution, episode planning, resumable suites, quota stops, replay, and the pilot
-report (SPEC-tau-adapter.md § Resumable suites, § Recording plan)."""
+"""Config resolution, episode planning, resumable suites, quota stops and replay
+(SPEC-tau-adapter.md § Resumable suites)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ from typing import Any
 import pytest
 from tau_fakes import FakeDomain, Script, ScriptedClient, happy_path_scripts
 
-from tripwire.bench.pilot import measure, project, render_report
 from tripwire.bench.quota import DEFAULT_PROVIDERS, ProviderConfig, QuotaTracker
 from tripwire.bench.suite import (
     ConfigError,
@@ -22,7 +21,7 @@ from tripwire.bench.suite import (
     resolve_config,
     run_suite,
 )
-from tripwire.core import TraceReader
+from tripwire.core.store import load_trace
 
 _REPO = Path(__file__).resolve().parents[2]
 
@@ -63,16 +62,17 @@ def test_model_from_follows_the_named_config() -> None:
     )
 
 
-def test_override_never_replaces_a_named_model() -> None:
-    assert resolve_config(_FILE, "baseline", agent_model="other").agent_model == "agent-model"
-
-
-def test_unknown_config_and_missing_user_model_are_errors() -> None:
+def test_unknown_config_and_bad_model_source_are_errors(tmp_path: Path) -> None:
     with pytest.raises(ConfigError, match="unknown config"):
         resolve_config(_FILE, "nope")
-    no_user = _FILE.model_copy(update={"user": _FILE.user.model_copy(update={"model": ""})})
-    with pytest.raises(ConfigError, match="simulated-user model"):
-        resolve_config(no_user, "baseline")
+    bad = tmp_path / "configs.toml"
+    bad.write_text(
+        '[user]\nprovider = "ollama"\nmodel = "u"\n'
+        '[configs.baseline]\nprovider = "openrouter"\nmodel = "m"\nmodel_from = "x"\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(ConfigError, match="exactly one"):
+        load_configs(bad)
 
 
 def test_parse_trials() -> None:
@@ -139,7 +139,7 @@ def test_suite_records_each_episode_then_skips_finished_ones(tmp_path: Path) -> 
     first = _suite(tmp_path, _Clients(_scripts(2)), episodes=episodes)
     assert [r.reward for r in first.finished] == [1.0, 1.0]
     assert first.remaining == [] and first.stopped_by is None
-    run, _ = TraceReader.load(episodes[1].trace_path(tmp_path / "runs"))
+    run, _ = load_trace(episodes[1].trace_path(tmp_path / "runs"))
     assert (run.config, run.task_id, run.trial, run.agent_provider) == (
         "baseline",
         "1",
@@ -203,33 +203,6 @@ def test_replay_suite_needs_no_client_and_reproduces_rewards(tmp_path: Path) -> 
         today=date(2026, 12, 8),
     )
     assert [r.reward for r in replayed.finished] == [r.reward for r in recorded.finished]
-
-
-def test_pilot_measures_and_projects(tmp_path: Path) -> None:
-    episodes = _episodes(2)
-    _suite(tmp_path, _Clients(_scripts(2)), episodes=episodes)
-    measures = [measure(e, e.trace_path(tmp_path / "runs")) for e in episodes]
-    assert [(m.agent_calls, m.user_calls) for m in measures] == [(3, 2), (3, 2)]
-    assert all(m.agent_tokens == 75 and m.user_tokens == 50 for m in measures)
-
-    file = load_configs(_REPO / "data" / "tau" / "configs.toml")
-    projections = project(mean_agent_calls=12, config_file=file, providers=DEFAULT_PROVIDERS)
-    by_provider = {p.provider: p for p in projections}
-    # SPEC-tau-adapter.md § Recording plan: 160 episodes on OpenRouter, 40 on Gemini.
-    assert (by_provider["openrouter"].episodes, by_provider["openrouter"].days) == (160, 39)
-    assert (by_provider["gemini"].episodes, by_provider["gemini"].days) == (40, 24)
-
-    report = render_report(
-        measures=measures,
-        projections=projections,
-        agent_model="agent-model",
-        agent_provider="openrouter",
-        user_model="user-model",
-        user_provider="ollama",
-        today=date(2026, 12, 8),
-    )
-    assert "| retail/0 | completed | 1 | 3 | 2 | 75 | 50 |" in report
-    assert "Estimated recording time: 39 days." in report
 
 
 def test_committed_limits_follow_the_pilot() -> None:

@@ -15,12 +15,11 @@ from tau_fakes import (
     tool_call,
 )
 
-from agents.tau.loop import EpisodeConfig, agent_tool_schemas, run_episode
+from agents.tau.loop import EpisodeConfig, Seat, _tools, run_episode
 from tripwire.bench.quota import DailyQuotaReached
 from tripwire.core.records import AgentRunSpan, ModelCallSpan, ToolCallSpan
-from tripwire.core.store import TraceReader, TraceWriter
-from tripwire.llm.cassettes import CassetteStore
-from tripwire.llm.gateway import ModelGateway
+from tripwire.core.store import TraceWriter, load_trace
+from tripwire.llm.gateway import CassetteStore, Mode, ModelGateway, Record, Replay
 
 _CONFIG = EpisodeConfig(agent_model="agent-model", user_model="user-model", max_steps=20)
 
@@ -38,16 +37,18 @@ def _run(
     user_before_call: Any = None,
 ) -> tuple[Any, FakeDomain, ScriptedClient, ScriptedClient, Path]:
     domain = FakeDomain()
-    cassettes = CassetteStore(base_dir=cassette_dir or tmp_path / "cassettes")
+    cassettes = CassetteStore(cassette_dir or tmp_path / "cassettes")
     path = tmp_path / f"{name}.jsonl"
     writer = TraceWriter(path)
     agent_client, user_client = ScriptedClient(agent_script), ScriptedClient(user_script)
-    live = mode != "replay"
+
+    def gateway_mode(client: ScriptedClient, before_call: Any = None) -> Mode:
+        return Replay() if mode == "replay" else Record(client, before_call)  # type: ignore[arg-type]
+
     agent_gw = ModelGateway(
         run_id="run_1",
         writer=writer,
-        mode=mode,  # type: ignore[arg-type]
-        client=agent_client if live else None,  # type: ignore[arg-type]
+        mode=gateway_mode(agent_client),
         cassettes=cassettes,
         price_table=PRICE_TABLE,
         trial=trial,
@@ -55,13 +56,11 @@ def _run(
     user_gw = ModelGateway(
         run_id="run_1",
         writer=writer,
-        mode=mode,  # type: ignore[arg-type]
-        client=user_client if live else None,  # type: ignore[arg-type]
+        mode=gateway_mode(user_client, user_before_call),
         cassettes=cassettes,
         price_table=PRICE_TABLE,
         role="user_sim",
         trial=trial,
-        before_call=user_before_call,
     )
     try:
         result = run_episode(
@@ -69,8 +68,8 @@ def _run(
             task=domain.load_task("0"),
             trial=trial,
             config=config,
-            agent_gateway=agent_gw,
-            user_gateway=user_gw,
+            agent=Seat(agent_gw),
+            user=Seat(user_gw),
             writer=writer,
             run_id="run_1",
         )
@@ -86,7 +85,7 @@ def test_happy_path_records_spans_transcript_and_reward(tmp_path: Path) -> None:
     assert (result.outcome, result.reward) == ("completed", 1.0)
     assert (result.agent_calls, result.user_calls, result.step_count) == (3, 2, 5)
 
-    run, spans = TraceReader.load(path)
+    run, spans = load_trace(path)
     assert (run.benchmark, run.domain, run.task_id, run.trial, run.reward) == (
         "tau2",
         "retail",
@@ -161,7 +160,7 @@ def test_max_steps_ends_without_reward(tmp_path: Path) -> None:
     )
     assert (result.outcome, result.reward, result.step_count) == ("budget_exceeded", None, 4)
     assert domain.envs[0].reward_transcripts == []
-    assert TraceReader.load(path)[0].reward is None
+    assert load_trace(path)[0].reward is None
 
 
 def test_unhandled_finish_reason_is_an_error_without_reward(tmp_path: Path) -> None:
@@ -220,7 +219,7 @@ def test_daily_quota_propagates_instead_of_scoring(tmp_path: Path) -> None:
 def test_strip_tool_descriptions_keeps_names_and_parameters() -> None:
     domain = FakeDomain()
     env = domain.new_env(domain.load_task("0"))
-    stripped = agent_tool_schemas(env.tool_schemas(), strip_descriptions=True)
+    stripped = _tools(env, strip_descriptions=True)
     assert all("description" not in s["function"] for s in stripped)
     assert [s["function"]["name"] for s in stripped] == ["get_order", "cancel_order"]
     assert stripped[0]["function"]["parameters"] == env.tool_schemas()[0]["function"]["parameters"]
@@ -242,7 +241,7 @@ def test_prompt_edit_variant_changes_the_system_prompt(tmp_path: Path) -> None:
     base_prompt = base_client.requests[0]["messages"][0]["content"]
     edit_prompt = edit_client.requests[0]["messages"][0]["content"]
     assert base_prompt != edit_prompt
-    assert TraceReader.load(base_path)[0].prompt_hash != TraceReader.load(edit_path)[0].prompt_hash
+    assert load_trace(base_path)[0].prompt_hash != load_trace(edit_path)[0].prompt_hash
 
 
 def test_replay_round_trip_matches_except_ids_and_timestamps(tmp_path: Path) -> None:
@@ -254,7 +253,7 @@ def test_replay_round_trip_matches_except_ids_and_timestamps(tmp_path: Path) -> 
     volatile = {"span_id", "parent_span_id", "started_at", "latency_ms", "cassette_hit"}
 
     def normalized(path: Path) -> list[dict[str, Any]]:
-        _, spans = TraceReader.load(path)
+        _, spans = load_trace(path)
         return [
             {k: v for k, v in s.model_dump(mode="json").items() if k not in volatile} for s in spans
         ]
@@ -275,7 +274,7 @@ def test_user_reply_truncated_before_any_text_is_an_error(tmp_path: Path) -> Non
         tmp_path, [], [completion(content="", finish_reason="length", model="user-model")]
     )
     assert (result.outcome, result.reward) == ("error", None)
-    assert "UserSimTruncatedError" in (result.error or "")
+    assert "EpisodeError" in (result.error or "")
     assert domain.envs[0].reward_transcripts == []
 
 

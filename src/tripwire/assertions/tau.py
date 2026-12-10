@@ -1,29 +1,21 @@
 """Diagnostic tool-call assertions for τ²-bench episodes (SPEC-tau-assertions.md).
 
-The reward says whether an episode passed; these say which call went wrong. Every assertion is
-built by the existing matchers with `required=False`: diagnostic only, never blocking, never
-changing a reward. Expectations come from `data/tau/expectations.json`, derived from τ²-bench's
-own task data, so this module needs neither `tau2` nor the agent under test.
+The reward says whether an episode passed; these say which call went wrong. They never block a
+build or change a reward. Expectations come from `data/tau/expectations.json`, derived from
+τ²-bench's own task data, so this module needs neither `tau2` nor the agent under test.
 """
 
 from __future__ import annotations
 
-import json
 from collections import Counter
 from pathlib import Path
-from typing import Any, Literal
+from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, JsonValue
 
-from tripwire.assertions.matchers import (
-    match_not_called,
-    match_order,
-    match_tool_args,
-    match_tool_called,
-)
-from tripwire.assertions.results import StepAssertionResult
-from tripwire.core import RunRecord, Span, ToolCallSpan, TraceReader
-from tripwire.core.golden import ArgMatcher
+from tripwire.core.records import RunRecord, Span, ToolCallSpan
+from tripwire.core.store import load_trace
+from tripwire.metrics.passk import task_sort_key
 
 TRANSFER_TOOL = "transfer_to_human_agents"
 
@@ -32,128 +24,141 @@ class AssertionsInputError(Exception):
     """A trace or the expectations file cannot be checked."""
 
 
-class ExpectedAction(BaseModel):
+class _Frozen(BaseModel):
     model_config = ConfigDict(frozen=True)
 
+
+class ExpectedAction(_Frozen):
     name: str
     kind: Literal["read", "write", "generic"]
-    arguments: dict[str, Any]
+    arguments: dict[str, JsonValue]
 
 
-class DomainExpectations(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
+class DomainExpectations(_Frozen):
     write_tools: list[str]
     tasks: dict[str, list[ExpectedAction]]
 
 
-class TauExpectations(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
+class TauExpectations(_Frozen):
     tau2_commit: str
     domains: dict[str, DomainExpectations]
 
 
+class Check(_Frozen):
+    assertion_id: str  # "<kind>:<tool>", e.g. "tool_args:cancel_order"
+    passed: bool
+    expected: str
+    actual: str
+
+    @property
+    def detail(self) -> str:
+        return f"{self.assertion_id}: expected {self.expected}, got {self.actual}"
+
+
 def load_expectations(path: Path) -> TauExpectations:
-    raw = json.loads(path.read_text(encoding="utf-8"))
-    return TauExpectations.model_validate(
-        {"tau2_commit": raw["tau2_commit"], "domains": raw["domains"]}
-    )
+    return TauExpectations.model_validate_json(path.read_text(encoding="utf-8"))
 
 
-def _arg_matcher(value: Any) -> ArgMatcher:
-    # Lists and objects: every expected item present. Item order in a list such as item_ids does
-    # not change the resulting database, so `exact` would flag harmless differences.
-    if isinstance(value, list | dict):
-        return ArgMatcher(matcher="subset", value=value)
-    return ArgMatcher(matcher="exact", value=value)
+def _matches(actual: JsonValue | object, expected: JsonValue) -> bool:
+    """Scalars must be equal. Lists and objects need every expected item: item order in a list
+    such as item_ids does not change the resulting database."""
+    match expected:
+        case dict():
+            return isinstance(actual, dict) and all(
+                key in actual and _matches(actual[key], value) for key, value in expected.items()
+            )
+        case list():
+            return isinstance(actual, list) and all(item in actual for item in expected)
+        case _:
+            return actual == expected
 
 
 def check_episode(
-    spans: list[Span], case_id: str, actions: list[ExpectedAction], write_tools: list[str]
-) -> list[StepAssertionResult]:
-    """Every assertion for one episode, in a stable order: writes, reads, transfer, unexpected
+    spans: list[Span], actions: list[ExpectedAction], write_tools: list[str]
+) -> list[Check]:
+    """Every check for one episode, in a stable order: writes, reads, transfer, unexpected
     writes, order."""
-    results: list[StepAssertionResult] = []
-    for action in actions:
-        if action.kind == "write":
-            results.append(
-                match_tool_args(
-                    spans,
-                    case_id,
-                    action.name,
-                    {k: _arg_matcher(v) for k, v in action.arguments.items()},
-                    required=False,
-                )
-            )
-    expected_reads = sorted({a.name for a in actions if a.kind == "read"})
-    results += [match_tool_called(spans, case_id, n, required=False) for n in expected_reads]
-
+    calls = [s for s in spans if isinstance(s, ToolCallSpan)]
+    called = [c.tool_name for c in calls]
     names = {a.name for a in actions}
-    if TRANSFER_TOOL in names:
-        results.append(match_tool_called(spans, case_id, TRANSFER_TOOL, required=False))
-    else:
-        results.append(match_not_called(spans, case_id, TRANSFER_TOOL, required=False))
-    results += [
-        match_not_called(spans, case_id, tool, required=False)
-        for tool in write_tools
-        if tool not in names
+
+    def was_called(tool: str, *, expected: bool) -> Check:
+        count = called.count(tool)
+        return Check(
+            assertion_id=f"{'tool_called' if expected else 'not_called'}:{tool}",
+            passed=(count > 0) == expected,
+            expected=f"{'a' if expected else 'no'} call to {tool}",
+            actual=f"{count} call(s)",
+        )
+
+    checks = [
+        Check(
+            assertion_id=f"tool_args:{a.name}",
+            passed=any(c.tool_name == a.name and _matches(c.arguments, a.arguments) for c in calls),
+            expected=f"a call to {a.name} with {a.arguments}",
+            actual=str([c.arguments for c in calls if c.tool_name == a.name] or "no call"),
+        )
+        for a in actions
+        if a.kind == "write"
     ]
+    checks += [
+        was_called(n, expected=True) for n in sorted({a.name for a in actions if a.kind == "read"})
+    ]
+    checks.append(was_called(TRANSFER_TOOL, expected=TRANSFER_TOOL in names))
+    checks += [was_called(t, expected=False) for t in write_tools if t not in names]
 
     ordered = [a.name for a in actions if a.kind == "write" or a.name == TRANSFER_TOOL]
-    called = {s.tool_name for s in spans if isinstance(s, ToolCallSpan)}
-    # Only when every one was called: a missing call is already reported once above, and an
-    # order failure on top of it would count the same mistake twice.
-    if len(ordered) > 1 and set(ordered) <= called:
-        results.append(match_order(spans, case_id, ordered, "subsequence", required=False))
-    return results
+    # Only when every one was called: a missing call is already reported above, and an order
+    # failure on top of it would count the same mistake twice.
+    if len(ordered) > 1 and set(ordered) <= set(called):
+        remaining = iter(called)
+        checks.append(
+            Check(
+                assertion_id="order:subsequence",
+                passed=all(name in remaining for name in ordered),
+                expected=str(ordered),
+                actual=str(called),
+            )
+        )
+    return checks
 
 
-class EpisodeAssertions(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
+class EpisodeAssertions(_Frozen):
     config: str
     domain: str
     task_id: str
     trial: int
     reward: float | None
-    results: list[StepAssertionResult]
+    results: list[Check]
 
     @property
-    def failed(self) -> list[StepAssertionResult]:
+    def failed(self) -> list[Check]:
         return [r for r in self.results if not r.passed]
 
     @property
     def flag(self) -> Literal["unexplained_failure", "different_path"] | None:
         succeeded = self.reward is not None and self.reward >= 1.0
-        if not succeeded and not self.failed:
-            return "unexplained_failure"
-        if succeeded and self.failed:
-            return "different_path"
-        return None
+        match (succeeded, bool(self.failed)):
+            case (False, False):
+                return "unexplained_failure"
+            case (True, True):
+                return "different_path"
+            case _:
+                return None
 
 
-class ConfigSummary(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
+class ConfigSummary(_Frozen):
     config: str
     episodes: int
     episodes_with_failed_assertions: int
     failures_by_kind: dict[str, int]
 
 
-class AssertionReport(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
+class AssertionReport(_Frozen):
     runs_dir: str
     tau2_commit: str
     configs: list[ConfigSummary]
     episodes: list[EpisodeAssertions]
-
-
-def _kind(assertion_id: str) -> str:
-    """`tool_args:cancel_order` -> `tool_args`; `not_called:x` -> `not_called`."""
-    return assertion_id.split(":", 1)[0]
 
 
 def _check_run(
@@ -168,14 +173,13 @@ def _check_run(
         raise AssertionsInputError(
             f"{path}: no expectations for {run.domain}/{run.task_id} in the expectations file"
         )
-    case_id = f"{run.config}/{run.domain}/{run.task_id}/trial-{run.trial}"
     return EpisodeAssertions(
         config=run.config,
         domain=run.domain,
         task_id=run.task_id,
         trial=run.trial,
         reward=run.reward,
-        results=check_episode(spans, case_id, domain.tasks[run.task_id], domain.write_tools),
+        results=check_episode(spans, domain.tasks[run.task_id], domain.write_tools),
     )
 
 
@@ -183,16 +187,14 @@ def build_assertion_report(runs_dir: Path, expectations: TauExpectations) -> Ass
     paths = sorted(runs_dir.rglob("trace.jsonl"))
     if not paths:
         raise AssertionsInputError(f"no trace.jsonl under {runs_dir}")
-    episodes = []
-    for path in paths:
-        run, spans = TraceReader.load(path)
-        episodes.append(_check_run(run, spans, path, expectations))
-    episodes.sort(key=lambda e: (e.config, e.domain, _int_or_text(e.task_id), e.trial))
-
+    episodes = sorted(
+        (_check_run(*load_trace(path), path, expectations) for path in paths),
+        key=lambda e: (e.config, e.domain, task_sort_key(e.task_id), e.trial),
+    )
     configs = []
     for config in sorted({e.config for e in episodes}):
         members = [e for e in episodes if e.config == config]
-        kinds = Counter(_kind(r.assertion_id) for e in members for r in e.failed)
+        kinds = Counter(r.assertion_id.split(":", 1)[0] for e in members for r in e.failed)
         configs.append(
             ConfigSummary(
                 config=config,
@@ -209,16 +211,12 @@ def build_assertion_report(runs_dir: Path, expectations: TauExpectations) -> Ass
     )
 
 
-def _int_or_text(task_id: str) -> tuple[int, str]:
-    return (int(task_id), "") if task_id.isdigit() else (1 << 30, task_id)
-
-
 def render_report(report: AssertionReport) -> str:
     lines = []
     for e in report.episodes:
         reward = "—" if e.reward is None else f"{e.reward:g}"
         flag = f"  [{e.flag.replace('_', ' ')}]" if e.flag else ""
-        status = "all passed" if not e.failed else f"{len(e.failed)} failed"
+        status = f"{len(e.failed)} failed" if e.failed else "all passed"
         lines.append(
             f"{e.config} {e.domain}/{e.task_id} trial {e.trial}: reward {reward}, "
             f"{len(e.results)} assertions, {status}{flag}"

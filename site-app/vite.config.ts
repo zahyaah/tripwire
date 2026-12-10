@@ -1,7 +1,7 @@
 import {defineConfig} from 'vite';
 
 // One classic (non-module) script and one stylesheet, written into the Python package so
-// `tripwire tau site` can copy them next to the pages. A classic script runs from file://, which
+// `tripwire site` can copy them next to the pages. A classic script runs from file://, which
 // an ES module script does not, so the site opens offline straight from disk. Library mode
 // inlines the theme's font files into the stylesheet.
 export default defineConfig({

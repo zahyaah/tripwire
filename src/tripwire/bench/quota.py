@@ -71,7 +71,7 @@ DEFAULT_PROVIDERS: Mapping[str, ProviderConfig] = MappingProxyType(
 )
 
 
-class DailyQuotaReached(Exception):
+class DailyQuotaReached(Exception):  # noqa: N818 - a stop signal, not an error
     """The next request would pass a provider-model's daily cap, or the provider kept answering
     429 after retries. Not an agent failure: an episode cut by this is discarded, never scored."""
 
@@ -206,7 +206,10 @@ class QuotaTracker:
             json.dumps({k: v.model_dump() for k, v in sorted(self._counters.items())}, indent=2),
             encoding="utf-8",
         )
-        os.replace(tmp, self._path)
+        tmp.replace(self._path)
+
+
+RETRY_DELAYS_S = (10.0, 20.0, 40.0)
 
 
 def call_with_rate_limit_retry[T](
@@ -215,21 +218,17 @@ def call_with_rate_limit_retry[T](
     provider: str,
     model: str,
     resets_at: datetime | None = None,
-    retries: int = 3,
-    base_delay_s: float = 10.0,
     sleep: Callable[[float], None] = time.sleep,
 ) -> T:
-    """Call `fn`, retrying on HTTP 429 with exponential backoff (10 s, 20 s, 40 s by default).
-
-    After `retries` retries it raises `DailyQuotaReached`: a free tier that keeps refusing is
-    treated as out of quota for the day, so the episode is discarded rather than scored. Each
-    attempt goes through the gateway's `before_call` hook, so each one is counted.
-    """
-    for attempt in range(retries + 1):
+    """Call `fn`, retrying HTTP 429 after each delay in `RETRY_DELAYS_S`. A free tier that still
+    refuses is treated as out of quota for the day: `DailyQuotaReached`, so the episode is
+    discarded rather than scored. Each attempt passes the gateway's quota hook, so each counts."""
+    for delay in RETRY_DELAYS_S:
         try:
             return fn()
         except openai.RateLimitError:
-            if attempt == retries:
-                raise DailyQuotaReached(provider, model, resets_at) from None
-            sleep(base_delay_s * 2**attempt)
-    raise AssertionError("unreachable")
+            sleep(delay)
+    try:
+        return fn()
+    except openai.RateLimitError:
+        raise DailyQuotaReached(provider, model, resets_at) from None

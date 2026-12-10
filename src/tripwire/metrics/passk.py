@@ -8,13 +8,13 @@ never a missing one.
 from __future__ import annotations
 
 from collections import defaultdict
-from math import comb
+from math import ceil, comb
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
-from tripwire.core import ModelCallSpan, RunRecord, Span, TraceReader
-from tripwire.cost.rollup import p95_nearest_rank
+from tripwire.core.records import ModelCallSpan, RunRecord, Span
+from tripwire.core.store import load_trace
 
 KS = (1, 2, 3, 4)
 ALL_DOMAINS = "all"
@@ -73,6 +73,12 @@ class _Episode(BaseModel):
     agent_latencies_ms: list[int]
 
 
+def p95_nearest_rank(values: list[int]) -> int:
+    """Nearest-rank p95: the ceil(0.95 n)-th smallest value. For n <= 20 that is the maximum,
+    so one abnormally slow call stays visible instead of being averaged away."""
+    return sorted(values)[ceil(0.95 * len(values)) - 1] if values else 0
+
+
 def pass_hat_k(n: int, c: int, k: int) -> float:
     """Unbiased estimate of P(k independently drawn trials all succeed): C(c, k) / C(n, k)."""
     if not 1 <= k <= n:
@@ -89,7 +95,7 @@ def build_report(runs_dir: Path) -> MetricsReport:
 
     episodes: dict[tuple[str, str, str, str, int], _Episode] = {}
     for path in paths:
-        run, spans = TraceReader.load(path)
+        run, spans = load_trace(path)
         episode = _episode(run, spans, path)
         key = (episode.config, episode.agent_model, episode.domain, episode.task_id, episode.trial)
         if key in episodes:
@@ -159,13 +165,8 @@ def render_table(report: MetricsReport) -> str:
 def _episode(run: RunRecord, spans: list[Span], path: Path) -> _Episode:
     if run.benchmark != "tau2":
         raise MetricsInputError(f"{path}: not a τ²-bench trace (benchmark={run.benchmark!r})")
-    missing = [
-        name for name in ("config", "domain", "task_id", "trial") if getattr(run, name) is None
-    ]
-    if missing:
-        raise MetricsInputError(f"{path}: run record lacks {', '.join(missing)}")
-    assert run.config is not None and run.domain is not None
-    assert run.task_id is not None and run.trial is not None
+    if run.config is None or run.domain is None or run.task_id is None or run.trial is None:
+        raise MetricsInputError(f"{path}: run record lacks config, domain, task_id or trial")
     agent_calls = [s for s in spans if isinstance(s, ModelCallSpan) and s.role == "agent"]
     return _Episode(
         config=run.config,
@@ -207,9 +208,7 @@ def _group_metrics(
         values = [t.pass_k[k] for t in tasks if k in t.pass_k]
         pass_k[k] = sum(values) / len(values) if values else None
         pass_k_tasks[k] = len(values)
-    episodes = [
-        e for t in tasks for e in by_task[(t.config, t.agent_model, t.domain, t.task_id)]
-    ]
+    episodes = [e for t in tasks for e in by_task[(t.config, t.agent_model, t.domain, t.task_id)]]
     latencies = [ms for e in episodes for ms in e.agent_latencies_ms]
     return GroupMetrics(
         config=config,

@@ -18,7 +18,8 @@ from tripwire.assertions.tau import (
     load_expectations,
     render_report,
 )
-from tripwire.core import AgentRunSpan, RunRecord, ToolCallSpan, TraceWriter
+from tripwire.core.records import AgentRunSpan, RunRecord, ToolCallSpan
+from tripwire.core.store import TraceWriter
 
 _REPO = Path(__file__).resolve().parents[2]
 _WRITES = ["cancel_order", "exchange_items"]
@@ -56,8 +57,7 @@ _GOOD = [
 
 
 def _failed_ids(spans: list[Any], actions: list[ExpectedAction] = _ACTIONS) -> list[str]:
-    results = check_episode(spans, "case", actions, _WRITES)
-    assert all(not r.required for r in results)  # diagnostic only
+    results = check_episode(spans, actions, _WRITES)
     return [r.assertion_id for r in results if not r.passed]
 
 

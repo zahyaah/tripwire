@@ -13,12 +13,6 @@ from tripwire.core.records import ModelCallSpan, Span, TokenUsage, ToolCallSpan
 _span_adapter: TypeAdapter[Span] = TypeAdapter(Span)
 
 
-def test_run_id_is_sortable_by_creation_time() -> None:
-    earlier = new_run_id(datetime(2026, 1, 1, tzinfo=UTC))
-    later = new_run_id(datetime(2026, 1, 2, tzinfo=UTC))
-    assert earlier < later
-
-
 def test_run_id_and_span_id_are_distinct_and_prefixed() -> None:
     run_id = new_run_id()
     span_id = new_span_id()

@@ -12,7 +12,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
-from tripwire.core import ModelCallSpan, TraceReader
+from tripwire.core.records import ModelCallSpan
+from tripwire.core.store import load_trace
 from tripwire.metrics.passk import KS, MetricsReport, TaskMetrics, pass_hat_k
 from tripwire.report.tau_gate import TauGateResult, evaluate_tau_gate
 
@@ -24,6 +25,7 @@ INJECTED: dict[str, str] = {
 BASELINE = "baseline"
 FIRST_RUN = frozenset({1, 2, 3, 4})
 CLEAN_RUN = frozenset({5, 6, 7, 8})
+GATE_TRIALS = len(FIRST_RUN)
 
 
 class Trial(BaseModel):
@@ -41,7 +43,7 @@ class Trial(BaseModel):
 def load_trials(runs_dir: Path) -> list[Trial]:
     trials = []
     for path in sorted(runs_dir.rglob("trace.jsonl")):
-        run, spans = TraceReader.load(path)
+        run, spans = load_trace(path)
         if run.benchmark != "tau2" or run.finished_at is None:
             continue
         if run.config is None or run.domain is None or run.task_id is None or run.trial is None:
@@ -130,7 +132,7 @@ def estimate_false_failures(
     by_task: dict[tuple[str, str], list[Trial]] = defaultdict(list)
     for t in baseline_trials:
         by_task[(t.domain, t.task_id)].append(t)
-    if not by_task or any(len(members) < 8 for members in by_task.values()):
+    if not by_task or any(len(members) < 2 * GATE_TRIALS for members in by_task.values()):
         return None
     rng = random.Random(seed)
     failures = 0
@@ -183,15 +185,19 @@ def render_demos(report: DemoReport) -> str:
     lines = [
         "# Injected regressions and the clean-run check",
         "",
-        "Written by `tripwire tau demos` from recorded episodes (SPEC-regression-demos.md). Each "
-        "injected config is gated against baseline trials 1-4 with the default thresholds "
-        "(pass^4 drop above 0.10 after forgiving one flaky task, or agent tokens per task up "
-        "more than 25%).",
+        (
+            "Written by `tripwire tau demos` from recorded episodes (SPEC-regression-demos.md). "
+            "Each injected config is gated against baseline trials 1-4 with the default thresholds "
+            "(pass^4 drop above 0.10 after forgiving one flaky task, or agent tokens per task up "
+            "more than 25%)."
+        ),
         "",
         "## Injected regressions",
         "",
-        "| Config | Change | Baseline pass^4 | Candidate pass^4 | Agent tokens/task "
-        "| Gate | Caught |",
+        (
+            "| Config | Change | Baseline pass^4 | Candidate pass^4 | Agent tokens/task | Gate "
+            "| Caught |"
+        ),
         "|---|---|---|---|---|---|---|",
     ]
     for r in report.injected:

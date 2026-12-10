@@ -12,7 +12,7 @@ from openai.types.chat import ChatCompletion
 
 from tripwire.bench.protocol import Domain, TauTask, ToolResult
 from tripwire.cost.prices import PriceEntry
-from tripwire.llm.cassettes import CassetteStore
+from tripwire.llm.gateway import CassetteStore
 
 PRICE_TABLE = {
     model: PriceEntry(
@@ -207,12 +207,12 @@ def record_fake_episode(
     user_script: Script | None = None,
 ) -> tuple[Path, CassetteStore]:
     """Record one fake-domain episode under `tmp_path/runs`; return its trace and cassettes."""
-    from agents.tau.loop import EpisodeConfig, run_episode
-    from tripwire.core import TraceWriter
-    from tripwire.llm.gateway import ModelGateway
+    from agents.tau.loop import EpisodeConfig, Seat, run_episode
+    from tripwire.core.store import TraceWriter
+    from tripwire.llm.gateway import ModelGateway, Record
 
     domain = FakeDomain()
-    cassettes = CassetteStore(base_dir=tmp_path / "cassettes")
+    cassettes = CassetteStore(tmp_path / "cassettes")
     trace = tmp_path / "runs" / "baseline" / "retail" / task_id / f"trial-{trial}" / "trace.jsonl"
     writer = TraceWriter(trace)
     agent, user = happy_path_scripts()
@@ -220,8 +220,7 @@ def record_fake_episode(
         ModelGateway(
             run_id=run_id,
             writer=writer,
-            mode="record",
-            client=ScriptedClient(script),  # type: ignore[arg-type]
+            mode=Record(ScriptedClient(script)),  # type: ignore[arg-type]
             cassettes=cassettes,
             price_table=PRICE_TABLE,
             role=role,  # type: ignore[arg-type]
@@ -235,8 +234,8 @@ def record_fake_episode(
         task=domain.load_task(task_id),
         trial=trial,
         config=EpisodeConfig(agent_model="agent-model", user_model="user-model"),
-        agent_gateway=gateways[0],
-        user_gateway=gateways[1],
+        agent=Seat(gateways[0]),
+        user=Seat(gateways[1]),
         writer=writer,
         run_id=run_id,
     )
