@@ -53,7 +53,7 @@ The policy text is read from the fetched τ²-bench data
 
 ### Choosing episodes to label
 
-`tripwire tau label-queue --n 100` picks episodes from `runs/tau/recorded` with a fixed seed,
+`tripwire label-queue --n 100` picks episodes from `runs/tau/recorded` with a fixed seed,
 stratified by config and by reward (success or failure) so both outcomes and every recorded
 config appear, and writes `data/tau/labels/queue.json`. The queue is written once; re-running it
 adds only episodes not already queued.
@@ -62,14 +62,14 @@ adds only episodes not already queued.
 
 `data/tau/labels/human.jsonl`, append-only, one `PolicyLabel` per episode: episode key (config,
 domain, task, trial, run id), labeler, time, rubric version, both dimensions and an optional note.
-`tripwire tau label` shows the next unlabeled queued episode and asks two yes/no questions.
+`tripwire label` shows the next unlabeled queued episode and asks two yes/no questions.
 
 Split: `data/tau/labels/split.json` via the existing `SplitStore` (fixed seed, half holdout),
 assigned when an episode is labeled and never recomputed.
 
 ### Judge
 
-`tripwire tau judge [--model gemini-3.1-flash-lite] [--mode record|replay]` scores every labeled
+`tripwire judge [--model gemini-3.1-flash-lite] [--mode record|replay]` scores every labeled
 episode not yet scored with that model and rubric version, through `ModelGateway` with
 `kind="judge_call"`, structured JSON output, temperature 0, and the free-tier quota tracker
 (Gemini, 20 requests per day, a model no agent config uses). Scores append to
@@ -78,7 +78,7 @@ answer is an error for that episode, never a default score.
 
 ### Calibration
 
-`tripwire tau calibrate` pairs human labels with judge scores and reports, per dimension and per
+`tripwire calibrate` pairs human labels with judge scores and reports, per dimension and per
 split: n, raw agreement, Cohen's kappa, and a bootstrap 95% interval for kappa. A dimension is
 **gate-eligible** only when its holdout kappa is at least 0.7 on at least 20 holdout episodes (a
 kappa from a handful of labels is too noisy to fail a build). Writes
@@ -114,5 +114,5 @@ tests/unit/test_policy_judge.py
 ## Success criteria
 
 1. All unit tests pass without network or labels.
-2. With 100 labels and judge scores, `tripwire tau calibrate` writes the report with holdout
+2. With 100 labels and judge scores, `tripwire calibrate` writes the report with holdout
    kappa and intervals for both dimensions.

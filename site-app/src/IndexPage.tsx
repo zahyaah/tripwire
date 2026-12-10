@@ -213,7 +213,7 @@ export function IndexPage({data}: {data: IndexData}) {
                 <Heading level={1}>TripWire on τ²-bench</Heading>
                 <Text color="secondary">
                   Retail and airline tasks, each run several times, built from recorded
-                  episodes by <Text type="code">tripwire tau site</Text>.
+                  episodes by <Text type="code">tripwire site</Text>.
                 </Text>
               </VStack>
               {baseline !== undefined ? <Headline row={baseline} /> : null}

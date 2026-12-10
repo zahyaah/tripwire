@@ -10,7 +10,7 @@ import {EpisodePage} from './EpisodePage';
 import {IndexPage} from './IndexPage';
 import {isPageData} from './types';
 
-// Each page carries its own data as JSON, written by `tripwire tau site`. Reading it from the
+// Each page carries its own data as JSON, written by `tripwire site`. Reading it from the
 // page (not fetching a file) is what lets the site open straight from disk, offline.
 const dataElement = document.getElementById('tripwire-data');
 const root = document.getElementById('root');

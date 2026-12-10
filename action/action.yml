@@ -7,7 +7,7 @@ branding:
 
 inputs:
   baseline:
-    description: Path to the baseline metrics report (a `tripwire tau metrics` JSON file).
+    description: Path to the baseline metrics report (a `tripwire metrics` JSON file).
     required: true
   candidate:
     description: Path to the metrics report to check.
@@ -53,7 +53,7 @@ runs:
         TRIPWIRE_SOURCE: ${{ github.action_path }}/..
       run: |
         set +e
-        uv run --python 3.12 --project "$TRIPWIRE_SOURCE" tripwire tau gate \
+        uv run --python 3.12 --project "$TRIPWIRE_SOURCE" tripwire gate \
           --baseline "$BASELINE" \
           --candidate "$CANDIDATE" \
           --baseline-config "$BASELINE_CONFIG" \

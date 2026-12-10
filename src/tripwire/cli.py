@@ -1,4 +1,4 @@
-"""`tripwire tau`: run TripWire's agent on τ²-bench retail and airline tasks, score it, gate it.
+"""`tripwire`: run TripWire's agent on τ²-bench retail and airline tasks, score it, gate it.
 
 Every command reads and writes fixed paths under the repo (`Paths`); `gate` also takes explicit
 paths so the GitHub Action can run it outside a checkout.
@@ -25,12 +25,6 @@ app = typer.Typer(
     help="Run an agent on τ²-bench retail and airline tasks (free tiers only), score and gate it.",
     no_args_is_help=True,
 )
-tau_app = typer.Typer(
-    name="tau",
-    help="Run TripWire's agent on τ²-bench retail and airline tasks (free tiers only).",
-    no_args_is_help=True,
-)
-app.add_typer(tau_app)
 
 JUDGE_MODEL = "gemini-3.1-flash-lite"
 
@@ -102,7 +96,7 @@ def _write(path: Path, text: str) -> None:
     typer.echo(f"wrote {path}")
 
 
-@tau_app.command()
+@app.command()
 def run(
     config: str = typer.Option("baseline", "--config"),
     tasks: str = typer.Option("subset:gate", "--tasks", help="subset:gate, or retail/9,airline/13"),
@@ -162,7 +156,7 @@ def run(
         typer.secho(f"stopped: {outcome.stopped_by}. Run again after {when}.", fg="yellow")
 
 
-@tau_app.command()
+@app.command()
 def quota() -> None:
     """Today's used and remaining free-tier requests per provider and model."""
     from tripwire.bench.quota import QuotaTracker
@@ -183,7 +177,7 @@ def quota() -> None:
         )
 
 
-@tau_app.command()
+@app.command()
 def metrics(
     runs: Path | None = typer.Option(None, "--runs", help="Default: runs/tau/recorded"),
     out: Path | None = typer.Option(None, "--out", help="Default: runs/tau/metrics.json"),
@@ -200,7 +194,7 @@ def metrics(
     _write(out or paths.runs / "metrics.json", report.model_dump_json(indent=2) + "\n")
 
 
-@tau_app.command()
+@app.command()
 def assertions(
     runs: Path | None = typer.Option(None, "--runs", help="Default: runs/tau/recorded"),
     out: Path | None = typer.Option(None, "--out", help="Default: runs/tau/assertions.json"),
@@ -223,7 +217,7 @@ def assertions(
     _write(out or paths.runs / "assertions.json", report.model_dump_json(indent=2) + "\n")
 
 
-@tau_app.command()
+@app.command()
 def gate(  # noqa: PLR0913 - one option per gate setting
     baseline: Path | None = typer.Option(None, "--baseline", help="Default: baselines/tau.json"),
     candidate: Path | None = typer.Option(None, "--candidate", help="Default: metrics.json"),
@@ -249,7 +243,7 @@ def gate(  # noqa: PLR0913 - one option per gate setting
     baseline_path = baseline or _paths().root / "baselines" / "tau.json"
     candidate_path = candidate or _paths().runs / "metrics.json"
     if not candidate_path.exists():
-        _fail(f"no metrics report at {candidate_path}; run `tripwire tau metrics` first")
+        _fail(f"no metrics report at {candidate_path}; run `tripwire metrics` first")
     if update:
         _write(baseline_path, candidate_path.read_text(encoding="utf-8"))
         return
@@ -283,7 +277,7 @@ def gate(  # noqa: PLR0913 - one option per gate setting
         raise typer.Exit(code=1)
 
 
-@tau_app.command("label-queue")
+@app.command("label-queue")
 def label_queue(
     n: int = typer.Option(100, "--n", min=1), seed: int = typer.Option(20261209, "--seed")
 ) -> None:
@@ -301,7 +295,7 @@ def label_queue(
     typer.echo(f"queue: {len(queue)} ({len(queue) - len(existing)} new) of {len(episodes)}")
 
 
-@tau_app.command()
+@app.command()
 def label(
     labeler: str | None = typer.Option(None, "--labeler", help="Default: git user.name"),
 ) -> None:
@@ -319,7 +313,7 @@ def label(
     paths = _paths()
     queue_path = paths.labels / "queue.json"
     if not queue_path.exists():
-        _fail("no label queue yet; run `tripwire tau label-queue` first")
+        _fail("no label queue yet; run `tripwire label-queue` first")
     queue: list[str] = json.loads(queue_path.read_text(encoding="utf-8"))["run_ids"]
     done = {lab.run_id for lab in read_jsonl(paths.labels / "human.jsonl", PolicyLabel)}
     episodes = {e.run_id: e for e in list_episodes(paths.recorded)}
@@ -380,7 +374,7 @@ def _judge_mode(mode: str, model: str, paths: Paths) -> Mode:
             _fail("--mode must be record or replay")
 
 
-@tau_app.command()
+@app.command()
 def judge(
     model: str = typer.Option(JUDGE_MODEL, "--model"),
     mode: str = typer.Option("record", "--mode", help="record | replay"),
@@ -471,7 +465,7 @@ def judge(
     typer.echo(f"scored {scored} of {len(todo)} episodes with {model}")
 
 
-@tau_app.command()
+@app.command()
 def calibrate(model: str = typer.Option(JUDGE_MODEL, "--model")) -> None:
     """Judge-vs-human agreement per question; writes docs/tau-judge-calibration.md."""
     from tripwire.core.store import read_jsonl
@@ -492,7 +486,7 @@ def _optional[T: BaseModel](path: Path, model: type[T]) -> T | None:
     return model.model_validate_json(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-@tau_app.command()
+@app.command()
 def site(
     out: Path | None = typer.Option(None, "--out", help="Default: site/"),
     readme: bool = typer.Option(False, "--readme", help="Also refresh the README table"),
@@ -507,7 +501,7 @@ def site(
     paths = _paths()
     report = _optional(paths.runs / "metrics.json", MetricsReport)
     if report is None:
-        _fail("no metrics report; run `tripwire tau metrics` first")
+        _fail("no metrics report; run `tripwire metrics` first")
     out_dir = out or paths.root / "site"
     written = build_site(
         out_dir=out_dir,
@@ -523,7 +517,7 @@ def site(
         typer.echo("README results table " + ("updated" if changed else "already current"))
 
 
-@tau_app.command()
+@app.command()
 def demos(
     runs: Path | None = typer.Option(None, "--runs", help="Default: runs/tau/recorded"),
     out: Path | None = typer.Option(None, "--out", help="Default: docs/regressions.md"),

@@ -13,8 +13,8 @@ are recorded.
 Let anyone see TripWire's τ²-bench results without running anything: a static site with the
 score table, every episode replayable as a conversation, and a README results table with a badge.
 
-What success looks like: `tripwire tau site` writes a folder of plain HTML files that open
-offline, from the committed recordings alone, and `tripwire tau site --readme` refreshes the
+What success looks like: `tripwire site` writes a folder of plain HTML files that open
+offline, from the committed recordings alone, and `tripwire site --readme` refreshes the
 results table in `README.md`.
 
 ## Scope
@@ -71,14 +71,14 @@ The pages are built with the Astryx design system (`@astryxdesign/core`, theme `
 - Every value on a page comes from recorded model output, so the bundle renders it as text, never
   as markup, and the embedded JSON escapes `<`, `>` and `&` so no value can end the script element.
 - The built bundle is committed under `src/tripwire/report/static/tau_site/`, so
-  `tripwire tau site` and CI need no Node. After any change under `site-app/`, rebuild with
+  `tripwire site` and CI need no Node. After any change under `site-app/`, rebuild with
   `npm ci && npm run build` in `site-app/` and commit the result.
 - Light and dark theme from the reader's system setting.
 
 ## Commands
 
 ```
-uv run tripwire tau site [--out site/] [--readme]
+uv run tripwire site [--out site/] [--readme]
 ```
 
 ## Project structure

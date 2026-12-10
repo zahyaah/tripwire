@@ -18,7 +18,7 @@ reward stays the ground truth (CAPABILITY-MAP.md).
 Consumers: the write-up of the injected regressions (`regression-demos`), the results page
 (`results-site`), and the owner reading a failed episode.
 
-What success looks like: for a failed episode, `tripwire tau assertions` names the step and the
+What success looks like: for a failed episode, `tripwire assertions` names the step and the
 call that went wrong, for example "expected `exchange_delivered_order_items` with
 `item_ids=['8384507844']`, got no call to that tool".
 
@@ -100,7 +100,7 @@ non-τ²-bench trace.
 ## Commands
 
 ```
-uv run tripwire tau assertions [--runs runs/tau/recorded] [--out runs/tau/assertions.json]
+uv run tripwire assertions [--runs runs/tau/recorded] [--out runs/tau/assertions.json]
 uv run --group tau python scripts/derive_tau_expectations.py   # maintainer: regenerate the file
 ```
 
@@ -139,6 +139,6 @@ tests/integration/test_tau_binding.py   expectations file matches the pinned τ�
 ## Success criteria
 
 1. `data/tau/expectations.json` covers all 48 eligible test tasks and matches the pinned data.
-2. `tripwire tau assertions` runs over `runs/tau/recorded` with no key, no network, and no `tau`
+2. `tripwire assertions` runs over `runs/tau/recorded` with no key, no network, and no `tau`
    group, and names the failing step for each failed episode it can explain.
 3. All unit tests pass; the inbox-triage assertions are unchanged.

@@ -26,13 +26,13 @@ COMMANDS = [
 
 
 def test_help_lists_every_command() -> None:
-    output = CliRunner().invoke(app, ["tau", "--help"], terminal_width=200).output
+    output = CliRunner().invoke(app, ["--help"], terminal_width=200).output
     assert all(command in output for command in COMMANDS)
 
 
 def test_installed_console_script_runs() -> None:
     result = subprocess.run(
-        ["uv", "run", "--project", str(_REPO), "tripwire", "tau", "gate", "--help"],
+        ["uv", "run", "--project", str(_REPO), "tripwire", "gate", "--help"],
         capture_output=True,
         text=True,
         check=False,
@@ -42,7 +42,7 @@ def test_installed_console_script_runs() -> None:
 
 
 def test_run_rejects_an_invalid_mode() -> None:
-    result = CliRunner().invoke(app, ["tau", "run", "--mode", "nope"])
+    result = CliRunner().invoke(app, ["run", "--mode", "nope"])
     assert result.exit_code == 1
     assert "--mode must be" in result.output
 
@@ -51,7 +51,7 @@ def test_installed_run_command_can_import_the_agent(tmp_path: Path) -> None:
     # `agents/` is not in the wheel: the CLI must put the repo root on sys.path before a command
     # imports it. pytest's own pythonpath hides this, so run the real console script elsewhere.
     result = subprocess.run(
-        ["uv", "run", "--project", str(_REPO), "tripwire", "tau", "run", "--mode", "nope"],
+        ["uv", "run", "--project", str(_REPO), "tripwire", "run", "--mode", "nope"],
         capture_output=True,
         text=True,
         check=False,

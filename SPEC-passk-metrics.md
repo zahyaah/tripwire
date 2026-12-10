@@ -15,7 +15,7 @@ model.
 Consumers: `tau-gate` (compares two metrics reports), `results-site` and the README results
 table (render them), `regression-demos` (one report per injected config).
 
-What success looks like: `tripwire tau metrics` over a directory of traces prints one table and
+What success looks like: `tripwire metrics` over a directory of traces prints one table and
 writes one JSON file, and every number in both can be recomputed by hand from the traces.
 
 ## Scope
@@ -118,8 +118,8 @@ id is numeric, so two runs over the same traces give byte-identical JSON.
 ## Commands
 
 ```
-uv run tripwire tau metrics                                   # runs/tau/recorded -> runs/tau/metrics.json
-uv run tripwire tau metrics --runs <dir> --out <file.json>
+uv run tripwire metrics                                   # runs/tau/recorded -> runs/tau/metrics.json
+uv run tripwire metrics --runs <dir> --out <file.json>
 ```
 
 Prints one table row per group: config, model, domain, tasks, episodes, pass^1..pass^4 (each with
@@ -132,7 +132,7 @@ latency.
 src/tripwire/metrics/
   __init__.py
   passk.py               estimator, grouping, report models, load_reports(runs_dir)
-src/tripwire/cli.py      `tripwire tau metrics`
+src/tripwire/cli.py      `tripwire metrics`
 tests/unit/test_passk.py hand-built traces written with TraceWriter into tmp_path
 ```
 
@@ -169,7 +169,7 @@ gitignored, so no committed test can depend on it.
 
 1. pass^k matches the hand-computed values in the tests for k = 1..4.
 2. Errored episodes lower pass^k exactly as a reward of 0 would.
-3. `tripwire tau metrics` prints the table and writes the JSON for `runs/tau/recorded`.
+3. `tripwire metrics` prints the table and writes the JSON for `runs/tau/recorded`.
 4. Agent tokens and p95 latency never include simulated-user calls.
 5. `src/tripwire/metrics` passes the import-boundary test.
 6. `uv run pytest -q`, `uv run ruff check .`, `uv run mypy src` pass, except the 47 inbox golden

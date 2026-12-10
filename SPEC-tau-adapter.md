@@ -338,10 +338,10 @@ owner's approval. It must follow the stop-signal protocol on all 5 pilot episode
 ## Commands
 
 ```
-uv run tripwire tau run --config <baseline|prompt_edit|tool_desc_removed|model_swap> \
+uv run tripwire run --config <baseline|prompt_edit|tool_desc_removed|model_swap> \
     --tasks subset:gate --trials 1-4 --mode <live|record|replay>
-uv run tripwire tau pilot --episodes 5     # writes docs/tau-pilot.md
-uv run tripwire tau quota                  # today's used and remaining requests per provider-model
+uv run tripwire pilot --episodes 5     # writes docs/tau-pilot.md
+uv run tripwire quota                  # today's used and remaining requests per provider-model
 ```
 
 Configs live in `data/tau/configs.toml`: agent provider and model, user provider and model,
@@ -452,14 +452,6 @@ The free quotas allow one independent clean run (baseline trials 5–8), not ten
 
 The claim is "0 false failures on 1 independent clean run; estimated false-failure rate [X]%",
 not "0 false failures over 10 clean runs".
-
-### Inbox `add_label` enum fix
-
-Wait. Changing the `add_label` schema changes the hashed `tools` list, so every inbox cassette
-key changes and every inbox recording must be redone, which uses Gemini quota the τ²-bench plan
-needs. Do it after the τ²-bench recordings finish. Before the fix, update the documented
-free-text decision (today only in the `AddLabelArgs` docstring, `agents/inbox_triage/schemas.py`)
-to state the new choice and why.
 
 ## Open questions
 

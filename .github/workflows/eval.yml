@@ -1,9 +1,9 @@
 name: eval
 
-# tasks/todo.md Task 18. Runs on every PR and on main: lint, types, unit tests, the replay
-# regression suite, the agent against the golden set, and the regression gate. Replay mode only
-# — no API key is available to this workflow, and a step below asserts that explicitly rather
-# than letting a missing key fail silently deep inside a later step.
+# Lint, types and tests, then the τ²-bench gate (SPEC-tau-gate.md § CI): replay the committed
+# recordings of the baseline config, recompute pass^k, and gate against baselines/tau.json.
+# Replay only: recording happens on the owner's machine with free tiers. No API key is available
+# here, and a step asserts that rather than letting a key change what runs.
 
 on:
   pull_request:
@@ -12,10 +12,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
-
-env:
-  TRIPWIRE_LLM_MODE: replay
 
 jobs:
   eval:
@@ -23,116 +19,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Assert no API key is present (replay mode must never need one)
-        run: |
-          if [ -n "$GEMINI_API_KEY" ]; then
-            echo "GEMINI_API_KEY is set, but this workflow runs in replay mode and must never need it."
-            exit 1
-          fi
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-
-      - name: Install dependencies
-        run: uv sync --locked
-
-      - name: Lint
-        run: uv run ruff check .
-
-      - name: Type check
-        run: uv run mypy src
-
-      - name: Tests (unit + the replay regression suite)
-        # Plain `pytest -q`, no `-m` filter -- this exercises the 60-case golden-set regression
-        # suite (tests/regression/test_golden_set.py) alongside the unit tests, exactly as
-        # tasks/todo.md's "Definition of done for every task" states it. It currently fails here
-        # honestly: no cassettes are committed for the golden set yet (docs/known-gaps.md), so
-        # every regression case misses its cassette in replay mode. That's accurate, not a bug in
-        # this workflow -- it stays red until real cassettes land.
-        run: uv run pytest -q
-
-      - name: Run the golden set against the agent
-        # Every case's assertion/loop failure is captured in summary.json for the gate step
-        # below to evaluate — this step's own exit code isn't the build's pass/fail authority,
-        # `tripwire gate` is, so a failing case here must not stop the workflow early.
-        run: uv run tripwire run --mode replay
-        continue-on-error: true
-
-      - name: Regenerate the HTML trace for the run the gate will report on
-        run: uv run tripwire report --run latest
-        continue-on-error: true
-
-      - name: Locate this run's summary
-        id: summary
-        run: |
-          summary_dir=$(ls -td runs/suite_*/ 2>/dev/null | head -1)
-          if [ -z "$summary_dir" ]; then
-            echo "no suite summary directory found under runs/" >&2
-            exit 1
-          fi
-          echo "path=${summary_dir}summary.md" >> "$GITHUB_OUTPUT"
-
-      - name: Gate
-        run: uv run tripwire gate --run latest --baseline baselines/main.json
-
-      - name: Upload run artifacts (trace JSONL, HTML, summary)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: tripwire-runs
-          path: runs/
-          if-no-files-found: warn
-
-      - name: Post or update the summary PR comment
-        if: always() && github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            const path = '${{ steps.summary.outputs.path }}';
-            const marker = '<!-- tripwire-summary -->';
-            let body = `${marker}\n_summary.md not found — the run may have failed before writing one._`;
-            if (path && fs.existsSync(path)) {
-              body = `${marker}\n${fs.readFileSync(path, 'utf8')}`;
-            }
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-            const existing = comments.find((c) => c.body && c.body.includes(marker));
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-            }
-
-  tau-gate:
-    # SPEC-tau-gate.md § CI. Replays the committed τ²-bench recordings of the baseline config,
-    # recomputes pass^k, and gates against baselines/tau.json. No API key and no Ollama: recording
-    # happens on the owner's machine with free tiers; CI only ever replays.
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
       - name: Assert no API key is present (replay only)
         run: |
           if [ -n "$GEMINI_API_KEY" ] || [ -n "$OPENROUTER_API_KEY" ]; then
-            echo "An API key is set, but the τ²-bench gate only replays recordings."
+            echo "An API key is set, but this workflow only replays recordings."
             exit 1
           fi
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies, including the pinned τ²-bench
+        run: uv sync --locked --group tau
+
+      - name: Fetch and verify τ²-bench data (the binding tests use it)
+        run: uv run python scripts/fetch_tau_data.py
+
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest -q
 
       - name: Check for a τ²-bench baseline
         id: baseline
@@ -140,35 +47,15 @@ jobs:
           if [ -f baselines/tau.json ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
           else
-            echo "present=false" >> "$GITHUB_OUTPUT"
             echo "No baselines/tau.json yet: nothing to compare against, gate skipped."
           fi
 
-      - name: Install uv
+      - name: Replay the baseline config and gate it
         if: steps.baseline.outputs.present == 'true'
-        uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-
-      - name: Install dependencies, including the pinned τ²-bench
-        if: steps.baseline.outputs.present == 'true'
-        run: uv sync --locked --group tau
-
-      - name: Fetch and verify τ²-bench data
-        if: steps.baseline.outputs.present == 'true'
-        run: uv run python scripts/fetch_tau_data.py
-
-      - name: Replay the baseline config
-        if: steps.baseline.outputs.present == 'true'
-        run: uv run --group tau tripwire tau run --config baseline --trials 1-4 --mode replay
-
-      - name: Compute pass^k
-        if: steps.baseline.outputs.present == 'true'
-        run: uv run tripwire tau metrics --runs runs/tau/replay
-
-      - name: Gate
-        if: steps.baseline.outputs.present == 'true'
-        run: uv run tripwire tau gate
+        run: |
+          uv run tripwire run --config baseline --trials 1-4 --mode replay
+          uv run tripwire metrics --runs runs/tau/replay
+          uv run tripwire gate --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Upload τ²-bench replay traces and reports
         if: always() && steps.baseline.outputs.present == 'true'

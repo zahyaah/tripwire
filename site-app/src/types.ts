@@ -1,4 +1,4 @@
-// The data `tripwire tau site` embeds in each page (src/tripwire/report/tau_site.py).
+// The data `tripwire site` embeds in each page (src/tripwire/report/tau_site.py).
 // Python owns these shapes; keep this file in step with `_index_data` and `_episode_data`.
 
 export type GateViolation = {check: string; delta: string; detail: string};

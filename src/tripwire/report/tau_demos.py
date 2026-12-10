@@ -186,8 +186,8 @@ def render_demos(report: DemoReport) -> str:
         "# Injected regressions and the clean-run check",
         "",
         (
-            "Written by `tripwire tau demos` from recorded episodes (SPEC-regression-demos.md). "
-            "Each injected config is gated against baseline trials 1-4 with the default thresholds "
+            "Written by `tripwire demos` from recorded episodes (SPEC-regression-demos.md). Each "
+            "injected config is gated against baseline trials 1-4 with the default thresholds "
             "(pass^4 drop above 0.10 after forgiving one flaky task, or agent tokens per task up "
             "more than 25%)."
         ),

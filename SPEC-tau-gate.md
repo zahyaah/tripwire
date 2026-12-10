@@ -21,7 +21,7 @@ What success looks like: the three injected regressions (`prompt_edit`, `tool_de
 In scope: comparing two metrics groups, the flake rule, the committed baseline file and its
 explicit update, the CLI command, a keyless CI job that replays recordings and runs the gate.
 
-Out of scope: recording (a person runs `tripwire tau run --mode record` locally; free keys and
+Out of scope: recording (a person runs `tripwire run --mode record` locally; free keys and
 Ollama never reach CI), judge scores (until `policy-judge`), the inbox-triage gate (unchanged).
 
 ## Contracts
@@ -66,11 +66,11 @@ systematic change, not luck, and only `max_flaky_tasks` of them are forgiven.
 tasks, and the informational numbers. Exit code 1 when the gate fails or coverage is incomplete.
 
 A failing pass^4 message ends with the hint: if the agent changed on purpose, re-record with
-`tripwire tau run --mode record`, commit the cassettes, and update the baseline explicitly.
+`tripwire run --mode record`, commit the cassettes, and update the baseline explicitly.
 
 ### Baseline
 
-`baselines/tau.json` is a `MetricsReport`, written only by `tripwire tau gate --update` from a
+`baselines/tau.json` is a `MetricsReport`, written only by `tripwire gate --update` from a
 named report. Evaluating the gate never writes it.
 
 ### CI
@@ -78,9 +78,9 @@ named report. Evaluating the gate never writes it.
 A `tau-gate` job in `.github/workflows/eval.yml`, no API key, no Ollama:
 
 1. `uv sync --locked --group tau` and `scripts/fetch_tau_data.py`.
-2. `tripwire tau run --config baseline --trials 1-4 --mode replay` (replays committed cassettes).
-3. `tripwire tau metrics --runs runs/tau/replay`.
-4. `tripwire tau gate`.
+2. `tripwire run --config baseline --trials 1-4 --mode replay` (replays committed cassettes).
+3. `tripwire metrics --runs runs/tau/replay`.
+4. `tripwire gate`.
 
 Until `baselines/tau.json` is committed, the job reports that there is no baseline yet and
 passes: there is nothing to compare against.
@@ -88,9 +88,9 @@ passes: there is nothing to compare against.
 ## Commands
 
 ```
-uv run tripwire tau gate [--baseline baselines/tau.json] [--candidate runs/tau/metrics.json] \
+uv run tripwire gate [--baseline baselines/tau.json] [--candidate runs/tau/metrics.json] \
     [--baseline-config baseline] [--candidate-config baseline]
-uv run tripwire tau gate --update --candidate runs/tau/metrics.json   # explicit baseline update
+uv run tripwire gate --update --candidate runs/tau/metrics.json   # explicit baseline update
 ```
 
 `--max-pass4-drop`, `--max-token-rise` and `--max-flaky-tasks` override a threshold for one run

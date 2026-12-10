@@ -62,7 +62,7 @@ and number of splits.
 ## Commands
 
 ```
-uv run tripwire tau demos [--runs runs/tau/recorded] [--out docs/regressions.md]
+uv run tripwire demos [--runs runs/tau/recorded] [--out docs/regressions.md]
 ```
 
 ## Project structure
