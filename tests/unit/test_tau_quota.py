@@ -171,3 +171,19 @@ def test_make_client_needs_the_key_but_not_for_ollama(monkeypatch: pytest.Monkey
     with pytest.raises(MissingApiKeyError, match="OPENROUTER_API_KEY"):
         make_client(DEFAULT_PROVIDERS["openrouter"])
     assert make_client(DEFAULT_PROVIDERS["ollama"]).base_url.host == "localhost"
+
+
+def test_committed_free_tier_limits(tmp_path: Path) -> None:
+    openrouter, gemini = DEFAULT_PROVIDERS["openrouter"], DEFAULT_PROVIDERS["gemini"]
+    assert (openrouter.requests_per_day, openrouter.requests_per_minute) == (50, 20)
+    assert (openrouter.quota_timezone, gemini.quota_timezone) == ("UTC", "America/Los_Angeles")
+    assert gemini.requests_per_day == 20
+    clock = _FakeClock(datetime(2026, 12, 8, 7, tzinfo=UTC))  # 23:00 Pacific on 12-07
+    tracker = QuotaTracker(tmp_path / "q.json", DEFAULT_PROVIDERS, clock=clock, sleep=clock.sleep)
+    for _ in range(20):
+        tracker.before_call("gemini", "a")
+    with pytest.raises(DailyQuotaReached) as info:
+        tracker.before_call("gemini", "a")
+    assert info.value.resets_at == datetime(2026, 12, 8, 8, tzinfo=UTC)  # Pacific midnight
+    tracker.before_call("gemini", "b")  # per model: another model has its own 20
+    assert tracker.resets_at("openrouter") == datetime(2026, 12, 9, tzinfo=UTC)

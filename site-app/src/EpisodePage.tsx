@@ -13,25 +13,21 @@ import {StatusDot} from '@astryxdesign/core/StatusDot';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/VStack';
 
-import type {EpisodeData, Turn} from './types';
+import type {EpisodeData, MessageTurn, ToolTurn, Turn} from './types';
 
 // Consecutive tool calls are one agent step: they render as one collapsible group.
-type Block =
-  | {kind: 'user' | 'agent' | 'failed'; turn: Turn; index: number}
-  | {kind: 'tools'; turns: Turn[]; index: number};
+type Block = {kind: 'message'; turn: MessageTurn; index: number} | {kind: 'tools'; turns: ToolTurn[]; index: number};
 
 function toBlocks(turns: Turn[]): Block[] {
   const blocks: Block[] = [];
   turns.forEach((turn, index) => {
-    const last = blocks[blocks.length - 1];
-    if (turn.kind === 'tool') {
-      if (last !== undefined && last.kind === 'tools') {
-        last.turns.push(turn);
-      } else {
-        blocks.push({kind: 'tools', turns: [turn], index});
-      }
+    const last = blocks.at(-1);
+    if (turn.kind !== 'tool') {
+      blocks.push({kind: 'message', turn, index});
+    } else if (last?.kind === 'tools') {
+      last.turns.push(turn);
     } else {
-      blocks.push({kind: turn.kind, turn, index});
+      blocks.push({kind: 'tools', turns: [turn], index});
     }
   });
   return blocks;
@@ -50,13 +46,13 @@ function Paragraphs({text}: {text: string}) {
   );
 }
 
-function toolCall(turn: Turn, index: number): ChatToolCallItem {
+function toolCall(turn: ToolTurn, index: number): ChatToolCallItem {
   return {
     key: String(index),
     name: turn.tool_name,
     target: turn.arguments,
     status: turn.error ? 'error' : 'complete',
-    errorMessage: turn.error ? 'The tool returned an error' : undefined,
+    ...(turn.error ? {errorMessage: 'The tool returned an error'} : {}),
     resultDetail: (
       <VStack gap={2}>
         <CodeBlock code={turn.arguments} language="json" title="Arguments" width="100%" isWrapped />
@@ -66,38 +62,49 @@ function toolCall(turn: Turn, index: number): ChatToolCallItem {
   };
 }
 
+function Message({turn}: {turn: MessageTurn}) {
+  switch (turn.kind) {
+    case 'failed':
+      return (
+        <ChatMessage sender="system">
+          <Banner status="error" collapsible={false} title={turn.text} />
+        </ChatMessage>
+      );
+    case 'user':
+    case 'agent': {
+      const isUser = turn.kind === 'user';
+      return (
+        <ChatMessage sender={isUser ? 'user' : 'assistant'} name={isUser ? 'Customer (simulated)' : 'Agent'}>
+          <ChatMessageBubble variant={isUser ? 'filled' : 'ghost'}>
+            <Paragraphs text={turn.text} />
+          </ChatMessageBubble>
+        </ChatMessage>
+      );
+    }
+    default:
+      return turn.kind satisfies never;
+  }
+}
+
 function Conversation({turns}: {turns: Turn[]}) {
   return (
     <VStack gap={4}>
       {toBlocks(turns).map(block => {
-        if (block.kind === 'tools') {
-          return (
-            <ChatMessage key={block.index} sender="assistant" name="Agent tools">
-              <ChatToolCalls
-                calls={block.turns.map((t, i) => toolCall(t, block.index + i))}
-                defaultIsExpanded={block.turns.length > 1}
-              />
-            </ChatMessage>
-          );
+        switch (block.kind) {
+          case 'message':
+            return <Message key={block.index} turn={block.turn} />;
+          case 'tools':
+            return (
+              <ChatMessage key={block.index} sender="assistant" name="Agent tools">
+                <ChatToolCalls
+                  calls={block.turns.map((t, i) => toolCall(t, block.index + i))}
+                  defaultIsExpanded={block.turns.length > 1}
+                />
+              </ChatMessage>
+            );
+          default:
+            return block satisfies never;
         }
-        if (block.kind === 'failed') {
-          return (
-            <ChatMessage key={block.index} sender="system">
-              <Banner status="error" collapsible={false} title={block.turn.text} />
-            </ChatMessage>
-          );
-        }
-        const isUser = block.kind === 'user';
-        return (
-          <ChatMessage
-            key={block.index}
-            sender={isUser ? 'user' : 'assistant'}
-            name={isUser ? 'Customer (simulated)' : 'Agent'}>
-            <ChatMessageBubble variant={isUser ? 'filled' : 'ghost'}>
-              <Paragraphs text={block.turn.text} />
-            </ChatMessageBubble>
-          </ChatMessage>
-        );
       })}
     </VStack>
   );
@@ -109,7 +116,7 @@ function Checks({checks}: {checks: NonNullable<EpisodeData['checks']>}) {
       <Banner
         status="success"
         collapsible={false}
-        title={`All ${checks.total} tool-call checks passed`}
+        title={`All ${String(checks.total)} tool-call checks passed`}
         description="Diagnostic only: checks explain a result, they never change it."
       />
     );
@@ -118,7 +125,7 @@ function Checks({checks}: {checks: NonNullable<EpisodeData['checks']>}) {
     <Banner
       status="warning"
       collapsible={false}
-      title={`${checks.failed.length} of ${checks.total} tool-call checks failed`}
+      title={`${String(checks.failed.length)} of ${String(checks.total)} tool-call checks failed`}
       description="Diagnostic only: checks explain a result, they never change it.">
       <List hasDividers density="compact">
         {checks.failed.map(check => (
@@ -159,7 +166,7 @@ export function EpisodePage({data}: {data: EpisodeData}) {
                 </MetadataListItem>
                 <MetadataListItem label="Reward">
                   <Text hasTabularNumbers>
-                    {episode.reward === null ? 'none (did not finish)' : episode.reward}
+                    {episode.reward ?? 'none (did not finish)'}
                   </Text>
                 </MetadataListItem>
                 <MetadataListItem label="Config">

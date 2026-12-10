@@ -25,13 +25,9 @@ export type IndexData = {
   sections: ConfigSection[];
 };
 
-export type Turn = {
-  kind: 'user' | 'agent' | 'tool' | 'failed';
-  text: string;
-  tool_name: string;
-  arguments: string;
-  error: boolean;
-};
+export type MessageTurn = {kind: 'user' | 'agent' | 'failed'; text: string};
+export type ToolTurn = {kind: 'tool'; tool_name: string; arguments: string; text: string; error: boolean};
+export type Turn = MessageTurn | ToolTurn;
 
 export type FailedCheck = {assertion_id: string; expected: string; actual: string};
 
@@ -51,3 +47,13 @@ export type EpisodeData = {
 };
 
 export type PageData = IndexData | EpisodeData;
+
+/** The page data comes from our own Python build, so checking its tag is enough. */
+export function isPageData(value: unknown): value is PageData {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'page' in value &&
+    (value.page === 'index' || value.page === 'episode')
+  );
+}

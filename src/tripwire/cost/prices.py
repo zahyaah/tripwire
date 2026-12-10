@@ -15,7 +15,7 @@ from collections.abc import Mapping
 from datetime import date
 from types import MappingProxyType
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from tripwire.core.records import TokenUsage
 
@@ -52,7 +52,8 @@ class PriceEntry(BaseModel):
     completion_micro_dollars_per_million: int = Field(ge=0)
     billable: bool = True
 
-    def model_post_init(self, __context: object) -> None:
+    @model_validator(mode="after")
+    def _free_rows_price_at_zero(self) -> PriceEntry:
         if not self.billable and (
             self.prompt_micro_dollars_per_million != 0
             or self.completion_micro_dollars_per_million != 0
@@ -61,6 +62,7 @@ class PriceEntry(BaseModel):
                 f"{self.model}: billable=False but a nonzero rate is set — "
                 "a free-tier row must price at exactly zero, not silently discount"
             )
+        return self
 
 
 # A MappingProxyType, not a plain dict: PriceEntry is frozen, but a bare module-level dict would

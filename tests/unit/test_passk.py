@@ -8,7 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from tripwire.core import ModelCallSpan, RunRecord, TokenUsage, TraceWriter, new_span_id
+from tripwire.core.ids import new_span_id
+from tripwire.core.records import ModelCallSpan, RunRecord, TokenUsage
+from tripwire.core.store import TraceWriter
 from tripwire.metrics.passk import (
     MetricsInputError,
     build_report,

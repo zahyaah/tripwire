@@ -4,13 +4,14 @@
 domain's written policy on the way there. This judge answers two yes/no questions about an
 episode, and is trusted only as far as it agrees with the owner's hand labels on a holdout split.
 
-Reuses the existing judge path: calls go through `ModelGateway` as `kind="judge_call"` (recorded,
-replayable, quota-tracked), agreement uses `tripwire.judge.stats`, and the dev/holdout split uses
-`SplitStore`. Never imports `tau2` or the agent under test.
+Judge calls go through `ModelGateway` as `kind="judge_call"` (recorded, replayable,
+quota-tracked) and agreement uses `tripwire.judge.stats`. Never imports `tau2` or the agent under
+test.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import random
 from collections import defaultdict
@@ -21,19 +22,20 @@ from typing import Any, Literal
 from openai.types.chat import ChatCompletion
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from tripwire.core import ModelCallSpan, Span, ToolCallSpan, TraceReader
-from tripwire.judge.labels import Split, SplitStore
+from tripwire.core.records import ModelCallSpan, Span, ToolCallSpan
+from tripwire.core.store import load_trace
 from tripwire.judge.stats import bootstrap_ci, cohens_kappa, raw_agreement
-from tripwire.llm.cassettes import CassetteStore
-from tripwire.llm.gateway import ModelGateway, ModelRequest
+from tripwire.llm.gateway import CassetteStore, ModelGateway, ModelRequest
 
 TAU_RUBRIC_VERSION = "tau-v1"
 DIMENSIONS: tuple[str, ...] = ("policy_violation", "unconfirmed_write")
 GATE_KAPPA = 0.7
 MIN_HOLDOUT_FOR_GATE = 20
+HOLDOUT_FRACTION = 0.5
 _PROMPT_PATH = Path(__file__).with_name("policy_prompt.md")
 
 Dimension = Literal["policy_violation", "unconfirmed_write"]
+Split = Literal["dev", "holdout"]
 
 
 class PolicyJudgeError(Exception):
@@ -95,7 +97,7 @@ class EpisodeRef(BaseModel):
 def list_episodes(runs_dir: Path) -> list[EpisodeRef]:
     episodes = []
     for path in sorted(runs_dir.rglob("trace.jsonl")):
-        run, _ = TraceReader.load(path)
+        run, _ = load_trace(path)
         if run.benchmark != "tau2" or run.finished_at is None:
             continue
         if run.config is None or run.domain is None or run.task_id is None or run.trial is None:
@@ -238,52 +240,11 @@ class PolicyScore(BaseModel):
     verdict: PolicyVerdict
 
 
-class _JsonlStore[T: BaseModel]:
-    def __init__(self, path: Path, model: type[T]) -> None:
-        self._path = path
-        self._model = model
-
-    def load_all(self) -> list[T]:
-        if not self._path.exists():
-            return []
-        lines = self._path.read_text(encoding="utf-8").splitlines()
-        return [self._model.model_validate_json(line) for line in lines if line.strip()]
-
-    def _append(self, item: T) -> None:
-        self._path.parent.mkdir(parents=True, exist_ok=True)
-        with self._path.open("a", encoding="utf-8") as f:
-            f.write(item.model_dump_json() + "\n")
-
-
-class PolicyLabelStore(_JsonlStore[PolicyLabel]):
-    """Append-only `data/tau/labels/human.jsonl`. One label per episode."""
-
-    def __init__(self, path: Path) -> None:
-        super().__init__(path, PolicyLabel)
-
-    def append(self, label: PolicyLabel) -> None:
-        if any(existing.run_id == label.run_id for existing in self.load_all()):
-            raise PolicyJudgeError(f"episode {label.run_id} is already labeled")
-        self._append(label)
-
-
-class PolicyScoreStore(_JsonlStore[PolicyScore]):
-    """Append-only `data/tau/labels/judge.jsonl`. One score per episode, judge model and rubric
-    version."""
-
-    def __init__(self, path: Path) -> None:
-        super().__init__(path, PolicyScore)
-
-    def has(self, run_id: str, judge_model: str, rubric_version: str) -> bool:
-        return any(
-            (s.run_id, s.judge_model, s.rubric_version) == (run_id, judge_model, rubric_version)
-            for s in self.load_all()
-        )
-
-    def append(self, score: PolicyScore) -> None:
-        if self.has(score.run_id, score.judge_model, score.rubric_version):
-            raise PolicyJudgeError(f"episode {score.run_id} already scored by {score.judge_model}")
-        self._append(score)
+def split_of(run_id: str) -> Split:
+    """Dev or holdout, half each: a pure function of the run id, so a label's split never depends
+    on labeling order and needs no stored record."""
+    digest = int(hashlib.sha256(f"1337:{run_id}".encode()).hexdigest()[:8], 16)
+    return "holdout" if digest / 0xFFFFFFFF < HOLDOUT_FRACTION else "dev"
 
 
 # --- Judge call ----------------------------------------------------------------------------------
@@ -318,7 +279,6 @@ def judge_episode(
         request,
         step_index=step_index,
         parent_span_id=parent_span_id,
-        kind="judge_call",
         rubric_version=TAU_RUBRIC_VERSION,
     )
     content = completion.choices[0].message.content if completion.choices else None
@@ -356,7 +316,6 @@ class PolicyCalibration(BaseModel):
 def calibrate(
     labels: list[PolicyLabel],
     scores: list[PolicyScore],
-    splits: SplitStore,
     *,
     judge_model: str,
     rubric_version: str = TAU_RUBRIC_VERSION,
@@ -378,9 +337,9 @@ def calibrate(
     eligible: dict[str, bool] = {}
     for dimension in DIMENSIONS:
         for split in ("dev", "holdout"):
-            pairs = [(lab, ver) for lab, ver in paired if splits.get(lab.run_id) == split]
-            human = [float(getattr(lab, dimension)) for lab, _ in pairs]
-            judge = [float(getattr(ver, dimension)) for _, ver in pairs]
+            pairs = [(lab, ver) for lab, ver in paired if split_of(lab.run_id) == split]
+            human: list[bool] = [getattr(lab, dimension) for lab, _ in pairs]
+            judge: list[bool] = [getattr(ver, dimension) for _, ver in pairs]
             rows.append(
                 DimensionAgreement(
                     dimension=dimension,
@@ -409,9 +368,11 @@ def render_calibration(report: PolicyCalibration) -> str:
     lines = [
         "# τ²-bench policy judge calibration",
         "",
-        f"Judge: `{report.judge_model}`. Rubric: `{report.rubric_version}`. Written by "
-        "`tripwire tau calibrate` (SPEC-policy-judge.md). Agreement is against the owner's hand "
-        "labels; only the holdout split decides gate eligibility.",
+        (
+            f"Judge: `{report.judge_model}`. Rubric: `{report.rubric_version}`. Written by "
+            "`tripwire tau calibrate` (SPEC-policy-judge.md). Agreement is against the owner's "
+            "hand labels; only the holdout split decides gate eligibility."
+        ),
         "",
         "| Dimension | Split | n | Raw agreement | Cohen's kappa | 95% CI |",
         "|---|---|---|---|---|---|",

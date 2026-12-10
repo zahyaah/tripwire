@@ -23,9 +23,9 @@ from markupsafe import Markup
 from pydantic import BaseModel, ConfigDict
 
 from tripwire.assertions.tau import AssertionReport, EpisodeAssertions
-from tripwire.core import TraceReader
+from tripwire.core.store import load_trace
 from tripwire.judge.policy import EpisodeRef, Turn, episode_turns
-from tripwire.llm.cassettes import CassetteStore
+from tripwire.llm.gateway import CassetteStore
 from tripwire.metrics.passk import ALL_DOMAINS, GroupMetrics, MetricsReport, task_sort_key
 from tripwire.report.tau_gate import TauGateResult, evaluate_tau_gate
 
@@ -63,11 +63,10 @@ def _fmt(value: float | None) -> str:
 
 
 def _env() -> Environment:
-    env = Environment(
+    return Environment(
         loader=FileSystemLoader(_TEMPLATES),
         autoescape=select_autoescape(["html", "j2"], default_for_string=True),
     )
-    return env
 
 
 def _sections(episodes: list[EpisodeRef]) -> list[ConfigSection]:
@@ -117,7 +116,7 @@ def _page_json(data: dict[str, Any]) -> Markup:
     so recorded text such as `</script>` can never end the element early."""
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     text = text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    return Markup(text)
+    return Markup(text)  # noqa: S704 - JSON with <, > and & escaped above
 
 
 def _index_data(
@@ -193,7 +192,7 @@ def build_site(
     if assertions is not None:
         by_key = {(e.config, e.domain, e.task_id, e.trial): e for e in assertions.episodes}
     for episode in episodes:
-        _, spans = TraceReader.load(Path(episode.trace_path))
+        _, spans = load_trace(Path(episode.trace_path))
         turns: list[Turn] = episode_turns(spans, cassettes)
         checks = by_key.get((episode.config, episode.domain, episode.task_id, episode.trial))
         path = out_dir / "episodes" / f"{episode.run_id}.html"
@@ -215,16 +214,18 @@ def readme_block(metrics: MetricsReport, baseline_config: str = "baseline") -> s
     lines = [
         README_START,
         "",
-        "| Config | Agent model | Tasks | Episodes | pass^1 | pass^2 | pass^4 "
-        "| Agent tokens/task |",
+        (
+            "| Config | Agent model | Tasks | Episodes | pass^1 | pass^2 | pass^4 "
+            "| Agent tokens/task |"
+        ),
         "|---|---|---|---|---|---|---|---|",
     ]
-    for g in groups:
-        lines.append(
-            f"| {g.config} | `{g.agent_model}` | {g.tasks} | {g.episodes} | "
-            f"{_fmt(g.pass_k.get(1))} | {_fmt(g.pass_k.get(2))} | {_fmt(g.pass_k.get(4))} | "
-            f"{g.mean_agent_tokens_per_task:,.0f} |"
-        )
+    lines += [
+        f"| {g.config} | `{g.agent_model}` | {g.tasks} | {g.episodes} | "
+        f"{_fmt(g.pass_k.get(1))} | {_fmt(g.pass_k.get(2))} | {_fmt(g.pass_k.get(4))} | "
+        f"{g.mean_agent_tokens_per_task:,.0f} |"
+        for g in groups
+    ]
     base = next((g for g in groups if g.config == baseline_config), None)
     if base is not None and base.pass_k.get(4) is not None:
         value = f"{base.pass_k[4]:.2f}"
@@ -232,8 +233,10 @@ def readme_block(metrics: MetricsReport, baseline_config: str = "baseline") -> s
         lines += ["", f"![τ²-bench pass^4: {value}]({badge})"]
     lines += [
         "",
-        "τ²-bench retail and airline, 10 gate tasks, simulated user on a local model "
-        "(not comparable to the τ²-bench leaderboard). Spend: $0.",
+        (
+            "τ²-bench retail and airline, 10 gate tasks, simulated user on a local model "
+            "(not comparable to the τ²-bench leaderboard). Spend: $0."
+        ),
         "",
         README_END,
     ]

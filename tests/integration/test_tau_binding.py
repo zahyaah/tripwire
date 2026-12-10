@@ -49,7 +49,7 @@ def no_llm_calls(monkeypatch: pytest.MonkeyPatch) -> None:
     import litellm
     import tau2.evaluator.evaluator_communicate as communicate
     import tau2.evaluator.evaluator_nl_assertions as nl_assertions
-    import tau2.utils.llm_utils as llm_utils
+    from tau2.utils import llm_utils
 
     for module in (llm_utils, communicate, nl_assertions):
         monkeypatch.setattr(module, "generate", refuse)
@@ -171,7 +171,7 @@ def test_expected_actions_as_spans_pass_every_assertion(
     from datetime import UTC, datetime
 
     from tripwire.assertions.tau import ExpectedAction, check_episode
-    from tripwire.core import ToolCallSpan
+    from tripwire.core.records import ToolCallSpan
 
     domain = domains[domain_name]
     write_tools = sorted(t for t, k in domain.tool_kinds().items() if k == "write")
@@ -192,7 +192,5 @@ def test_expected_actions_as_spans_pass_every_assertion(
             )
             for i, a in enumerate(actions)
         ]
-        failed = [
-            r.detail for r in check_episode(spans, task_id, actions, write_tools) if not r.passed
-        ]
+        failed = [r.detail for r in check_episode(spans, actions, write_tools) if not r.passed]
         assert failed == [], f"{domain_name}/{task_id}: {failed}"

@@ -1,52 +1,47 @@
 """One τ²-bench episode through TripWire's own loop (SPEC-tau-adapter.md § Episode loop).
 
-```
-agent opener -> user_sim
-loop:
-    user_sim call -> message, or a stop token -> end episode (completed)
-    agent calls until it sends a message:
-        tool_calls -> env.call_tool for each, one role="tool" message each, continue agent
-        message    -> hand to user_sim
-stop on: user stop token | max_steps | error; DailyQuotaReached propagates to the caller
-reward = env.reward(transcript) only when the episode ended on a user stop token
-```
+Turns alternate: the simulated user speaks, then the agent calls tools until it sends a message.
+Every step is one model call through the gateway, so each is recorded and replayable. The user
+sees only agent messages (as `user` turns, its own replies as `assistant`), never tool calls.
 
-A step is one model call, agent or user. `DailyQuotaReached` is deliberately not caught: an
-episode cut by a free tier's quota is not an agent failure, so the suite runner discards it
-instead of scoring it.
+The episode ends on a user stop token (completed, then scored by τ²-bench's reward), max steps,
+or an error. `DailyQuotaReached` propagates: an episode cut by a free tier's quota is not an
+agent failure, so the suite runner discards it instead of scoring it.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from collections.abc import Callable
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-from openai.types.chat import ChatCompletion
+from openai.types.chat import ChatCompletion, ChatCompletionMessageToolCallUnion
 from pydantic import BaseModel, ConfigDict, Field
 
-from agents.tau.user_sim import CallWrapper, UserSimulator
-from tripwire.bench.protocol import TauDomain, TauTask, is_user_stop
+from tripwire.bench.protocol import TauDomain, TauEnv, TauTask, is_user_stop
 from tripwire.bench.quota import DailyQuotaReached
-from tripwire.core import (
-    AgentRunSpan,
-    ToolCallSpan,
-    TraceWriter,
-    finish_run,
-    new_span_id,
-    start_run,
-)
+from tripwire.core.ids import new_span_id
+from tripwire.core.records import AgentRunSpan, RunRecord, ToolCallSpan
+from tripwire.core.store import TraceWriter
 from tripwire.cost.prices import price_call
 from tripwire.llm.gateway import ModelGateway, ModelRequest, usage_from_completion
 
 HARNESS_VERSION = "0.1.0"
-_PROMPT_DIR = Path(__file__).parent
 _RESULT_TRUNCATE_BYTES = 16_384
 
-Outcome = Literal["completed", "budget_exceeded", "error"]
+type Outcome = Literal["completed", "budget_exceeded", "error"]
+type Speaker = Literal["user", "agent"]
+type CallWrapper = Callable[[Callable[[], ChatCompletion]], ChatCompletion]
+type Message = dict[str, Any]
+
+
+class EpisodeError(Exception):
+    """The episode cannot continue: a cut-off user reply or an unknown finish reason."""
 
 
 class EpisodeConfig(BaseModel):
@@ -62,13 +57,11 @@ class EpisodeConfig(BaseModel):
     user_provider: str | None = None
     user_temperature: float | None = 0.0
     prompt_file: str = "prompt.md"
-    # The "removed tool description" regression: drop every tool's function-level description,
-    # keeping names and parameter schemas.
+    # The "removed tool description" regression: drop every tool's function-level description.
     strip_tool_descriptions: bool = False
     max_steps: int = Field(default=30, ge=1)  # model calls, agent and user together
-    # Separate limits: a reasoning agent (Nemotron) spends tokens thinking before it answers, and
-    # a reply cut off by our own limit must not count against it. 8,192 is free on every provider
-    # in use; the simulated user does not reason and keeps 2,000.
+    # A reasoning agent spends tokens thinking before it answers; a reply cut off by our own limit
+    # must not count against it. The simulated user does not reason.
     agent_max_tokens: int = Field(default=8_192, ge=1)
     user_max_tokens: int = Field(default=2_000, ge=1)
 
@@ -85,284 +78,239 @@ class EpisodeResult(BaseModel):
     error: str | None = None
 
 
-def load_system_prompt(prompt_file: str, policy: str) -> str:
-    template = (_PROMPT_DIR / prompt_file).read_text(encoding="utf-8")
-    # str.replace, not str.format: domain policies are free text and may contain braces.
-    return template.replace("{policy}", policy)
+@dataclass(frozen=True)
+class Seat:
+    """One side of the conversation: its gateway, and an optional wrapper around each call (the
+    suite runner passes 429 retry there)."""
+
+    gateway: ModelGateway
+    wrap: CallWrapper | None = None
 
 
-def agent_tool_schemas(
-    schemas: list[dict[str, Any]], *, strip_descriptions: bool
-) -> list[dict[str, Any]]:
-    if not strip_descriptions:
-        return schemas
-    stripped = []
-    for schema in schemas:
-        function = {k: v for k, v in schema["function"].items() if k != "description"}
-        stripped.append({**schema, "function": function})
-    return stripped
+def _tools(env: TauEnv, *, strip_descriptions: bool) -> list[dict[str, Any]]:
+    return [
+        {**s, "function": {k: v for k, v in s["function"].items() if k != "description"}}
+        if strip_descriptions
+        else s
+        for s in env.tool_schemas()
+    ]
 
 
-def run_episode(
+@dataclass
+class _Conversation:
+    config: EpisodeConfig
+    env: TauEnv
+    tools: list[dict[str, Any]]
+    writer: TraceWriter
+    run_id: str
+    root: str
+    transcript: list[Message]
+    agent_messages: list[Message]
+    user_messages: list[Message]
+    calls: dict[Speaker, int] = field(default_factory=lambda: {"user": 0, "agent": 0})
+    agent_micro_dollars: int = 0
+
+    def _call(
+        self, speaker: Speaker, seat: Seat, request: ModelRequest, step: int
+    ) -> ChatCompletion:
+        def make() -> ChatCompletion:
+            return seat.gateway.create(request, step_index=step, parent_span_id=self.root)
+
+        self.calls[speaker] += 1
+        return seat.wrap(make) if seat.wrap is not None else make()
+
+    def user_turn(self, seat: Seat, step: int) -> bool:
+        """The user's reply; True when it ends the episode."""
+        request = ModelRequest(
+            model=self.config.user_model,
+            messages=list(self.user_messages),
+            max_tokens=self.config.user_max_tokens,
+            temperature=self.config.user_temperature,
+        )
+        choice = self._call("user", seat, request, step).choices[0]
+        text = choice.message.content or ""
+        if choice.finish_reason == "length" and not text.strip():
+            # A reasoning model can spend its whole budget thinking; scoring the agent on a turn
+            # the user never took would be wrong.
+            raise EpisodeError(f"simulated user hit max_tokens={self.config.user_max_tokens}")
+        self.user_messages.append({"role": "assistant", "content": text})
+        self.transcript.append({"role": "user", "content": text})
+        self.agent_messages.append({"role": "user", "content": text})
+        return is_user_stop(text)
+
+    def agent_turn(self, seat: Seat, step: int) -> bool:
+        """One agent call; True when the agent sent a message (the user's turn next)."""
+        request = ModelRequest(
+            model=self.config.agent_model,
+            messages=list(self.agent_messages),
+            tools=self.tools,
+            max_tokens=self.config.agent_max_tokens,
+            temperature=self.config.agent_temperature,
+        )
+        completion = self._call("agent", seat, request, step)
+        self.agent_micro_dollars += price_call(
+            self.config.agent_model,
+            usage_from_completion(completion),
+            table=seat.gateway.price_table,
+        )
+        choice = completion.choices[0]
+        message = choice.message
+        # Echo back as raw a dict as the API accepts, minus nulls: Gemini needs its thought
+        # signatures kept and rejects explicit nulls.
+        echoed = message.model_dump(mode="json")
+        self.agent_messages.append({k: v for k, v in echoed.items() if v is not None})
+        if message.tool_calls:  # decides even when a provider says finish_reason="stop"
+            self._run_tools(message.content, message.tool_calls, step)
+            return False
+        if choice.finish_reason not in ("stop", None):
+            raise EpisodeError(f"unhandled finish_reason={choice.finish_reason!r}")
+        text = message.content or ""
+        self.transcript.append({"role": "assistant", "content": text})
+        self.user_messages.append({"role": "user", "content": text})
+        return True
+
+    def _run_tools(
+        self, content: str | None, tool_calls: list[ChatCompletionMessageToolCallUnion], step: int
+    ) -> None:
+        parsed = [(tc.id, *_parse_tool_call(tc)) for tc in tool_calls]
+        calls = [{"id": i, "name": n, "arguments": a} for i, n, a in parsed]
+        self.transcript.append({"role": "assistant", "content": content, "tool_calls": calls})
+        for call_id, name, arguments in parsed:
+            started_at, start = datetime.now(UTC), time.monotonic()
+            result = self.env.call_tool(call_id, name, arguments)
+            encoded = result.content.encode()
+            self.writer.append(
+                ToolCallSpan(
+                    span_id=new_span_id(),
+                    parent_span_id=self.root,
+                    run_id=self.run_id,
+                    step_index=step,
+                    started_at=started_at,
+                    latency_ms=int((time.monotonic() - start) * 1000),
+                    is_error=result.error,
+                    tool_name=name,
+                    arguments=arguments,
+                    result_summary=encoded[:_RESULT_TRUNCATE_BYTES].decode(errors="ignore"),
+                    result_bytes=len(encoded),
+                )
+            )
+            tool_message = {"role": "tool", "tool_call_id": call_id, "content": result.content}
+            self.agent_messages.append(tool_message)
+            self.transcript.append({**tool_message, "error": result.error})
+
+
+def _play(conversation: _Conversation, user: Seat, agent: Seat) -> tuple[Outcome, str | None]:
+    speaker: Speaker = "user"
+    try:
+        for step in range(conversation.config.max_steps):
+            if speaker == "user":
+                if conversation.user_turn(user, step):
+                    return "completed", None
+                speaker = "agent"
+            elif conversation.agent_turn(agent, step):
+                speaker = "user"
+    except DailyQuotaReached:
+        raise
+    except Exception as exc:  # noqa: BLE001 - any failure ends the episode; a failed call already wrote its span
+        return "error", f"{type(exc).__name__}: {exc}"
+    return "budget_exceeded", None
+
+
+def run_episode(  # noqa: PLR0913 - every argument is a distinct dependency of one episode
     *,
     domain: TauDomain,
     task: TauTask,
     trial: int,
     config: EpisodeConfig,
-    agent_gateway: ModelGateway,
-    user_gateway: ModelGateway,
+    agent: Seat,
+    user: Seat,
     writer: TraceWriter,
     run_id: str,
     suite_run_id: str | None = None,
-    agent_call: CallWrapper | None = None,
-    user_call: CallWrapper | None = None,
 ) -> EpisodeResult:
-    """Run one episode and write its trace. `agent_call` / `user_call` wrap each model call
-    (the suite runner passes 429 retry there). Raises `DailyQuotaReached` unchanged."""
+    """Run one episode and write its trace. Raises `DailyQuotaReached` unchanged."""
     env = domain.new_env(task)
-    system_prompt = load_system_prompt(config.prompt_file, domain.policy_text())
-    tools = agent_tool_schemas(
-        env.tool_schemas(), strip_descriptions=config.strip_tool_descriptions
-    )
-
-    run = start_run(
+    template = (Path(__file__).parent / config.prompt_file).read_text(encoding="utf-8")
+    # str.replace, not str.format: domain policies are free text and may contain braces.
+    system_prompt = template.replace("{policy}", domain.policy_text())
+    run = RunRecord(
         run_id=run_id,
+        suite_run_id=suite_run_id,
         agent_name="tau",
         model=config.agent_model,
-        system_prompt=system_prompt,
+        prompt_hash=hashlib.sha256(system_prompt.encode()).hexdigest(),
         harness_version=HARNESS_VERSION,
-        llm_mode=agent_gateway.mode,
-        suite_run_id=suite_run_id,
-        case_id=f"{task.domain}/{task.task_id}",
-    ).model_copy(
-        update={
-            "benchmark": "tau2",
-            "domain": task.domain,
-            "task_id": task.task_id,
-            "trial": trial,
-            "config": config.name,
-            "agent_provider": config.agent_provider,
-            "user_model": config.user_model,
-            "user_provider": config.user_provider,
-            "agent_temperature": config.agent_temperature,
-            "user_temperature": config.user_temperature,
-        }
+        llm_mode=agent.gateway.mode.kind,
+        started_at=datetime.now(UTC),
+        benchmark="tau2",
+        domain=task.domain,
+        task_id=task.task_id,
+        trial=trial,
+        config=config.name,
+        agent_provider=config.agent_provider,
+        user_model=config.user_model,
+        user_provider=config.user_provider,
+        agent_temperature=config.agent_temperature,
+        user_temperature=config.user_temperature,
     )
     writer.write_run(run)
-
-    root_span_id = new_span_id()
     started = time.monotonic()
-    user = UserSimulator(
-        gateway=user_gateway,
-        model=config.user_model,
-        system_prompt=task.user_system_prompt,
-        temperature=config.user_temperature,
-        max_tokens=config.user_max_tokens,
+    opener: Message = {"role": "assistant", "content": task.agent_opener}
+    conversation = _Conversation(
+        config=config,
+        env=env,
+        tools=_tools(env, strip_descriptions=config.strip_tool_descriptions),
+        writer=writer,
+        run_id=run_id,
+        root=new_span_id(),
+        transcript=[opener],
+        agent_messages=[{"role": "system", "content": system_prompt}, opener],
+        user_messages=[
+            {"role": "system", "content": task.user_system_prompt},
+            {"role": "user", "content": task.agent_opener},
+        ],
     )
-    transcript: list[dict[str, Any]] = [{"role": "assistant", "content": task.agent_opener}]
-    agent_messages: list[dict[str, Any]] = [
-        {"role": "system", "content": system_prompt},
-        {"role": "assistant", "content": task.agent_opener},
-    ]
-    user.hear(task.agent_opener)
-
-    outcome: Outcome = "completed"
-    error: str | None = None
-    step = 0
-    agent_calls = 0
-    user_calls = 0
-    agent_micro_dollars = 0
-
-    try:
-        while True:
-            if step >= config.max_steps:
-                outcome = "budget_exceeded"
-                break
-            user_text = user.respond(step_index=step, parent_span_id=root_span_id, call=user_call)
-            step += 1
-            user_calls += 1
-            transcript.append({"role": "user", "content": user_text})
-            if is_user_stop(user_text):
-                break
-            agent_messages.append({"role": "user", "content": user_text})
-
-            agent_text: str | None = None
-            while agent_text is None:
-                if step >= config.max_steps:
-                    outcome = "budget_exceeded"
-                    break
-                request = ModelRequest(
-                    model=config.agent_model,
-                    messages=list(agent_messages),
-                    tools=tools,
-                    max_tokens=config.agent_max_tokens,
-                    temperature=config.agent_temperature,
-                )
-                completion = _call(agent_gateway, request, step, root_span_id, agent_call)
-                agent_calls += 1
-                agent_micro_dollars += price_call(
-                    config.agent_model,
-                    usage_from_completion(completion),
-                    table=agent_gateway.price_table,
-                )
-                choice = completion.choices[0]
-                message = choice.message
-                # Echo back as raw a dict as the API accepts, minus nulls (see
-                # agents/inbox_triage/loop.py: Gemini needs thought signatures kept and rejects
-                # explicit nulls).
-                agent_messages.append(
-                    {k: v for k, v in message.model_dump(mode="json").items() if v is not None}
-                )
-                if message.tool_calls:
-                    # Some providers report finish_reason="stop" alongside tool calls, so the
-                    # presence of tool calls decides, not finish_reason.
-                    calls_for_transcript = []
-                    results = []
-                    for tc in message.tool_calls:
-                        name, arguments = _parse_tool_call(tc)
-                        result = _run_tool(
-                            env=env,
-                            writer=writer,
-                            run_id=run_id,
-                            parent_span_id=root_span_id,
-                            step_index=step,
-                            call_id=tc.id,
-                            name=name,
-                            arguments=arguments,
-                        )
-                        calls_for_transcript.append(
-                            {"id": tc.id, "name": name, "arguments": arguments}
-                        )
-                        results.append((tc.id, result))
-                    transcript.append(
-                        {
-                            "role": "assistant",
-                            "content": message.content,
-                            "tool_calls": calls_for_transcript,
-                        }
-                    )
-                    for call_id, result in results:
-                        agent_messages.append(
-                            {"role": "tool", "tool_call_id": call_id, "content": result.content}
-                        )
-                        transcript.append(
-                            {
-                                "role": "tool",
-                                "tool_call_id": call_id,
-                                "content": result.content,
-                                "error": result.error,
-                            }
-                        )
-                    step += 1
-                elif choice.finish_reason in ("stop", None):
-                    agent_text = message.content or ""
-                    transcript.append({"role": "assistant", "content": agent_text})
-                    step += 1
-                else:
-                    outcome = "error"
-                    error = f"unhandled finish_reason={choice.finish_reason!r}"
-                    step += 1
-                    break
-            if outcome != "completed":
-                break
-            assert agent_text is not None
-            user.hear(agent_text)
-    except DailyQuotaReached:
-        raise
-    except Exception as exc:
-        # Broad on purpose, as in inbox_triage: record and stop. The gateway already wrote an
-        # is_error span for a failed model call before raising.
-        outcome = "error"
-        error = f"{type(exc).__name__}: {exc}"
-
+    outcome, error = _play(conversation, user, agent)
     reward: float | None = None
     if outcome == "completed":
         try:
-            reward = env.reward(transcript)
-        except Exception as exc:
-            outcome = "error"
-            error = f"reward failed: {type(exc).__name__}: {exc}"
+            reward = env.reward(conversation.transcript)
+        except Exception as exc:  # noqa: BLE001 - τ²-bench's checker may raise anything
+            outcome, error = "error", f"reward failed: {type(exc).__name__}: {exc}"
 
+    steps = sum(conversation.calls.values())
     writer.append(
         AgentRunSpan(
-            span_id=root_span_id,
+            span_id=conversation.root,
             parent_span_id=None,
             run_id=run_id,
             step_index=0,
             started_at=datetime.now(UTC),
             latency_ms=int((time.monotonic() - started) * 1000),
-            step_count=step,
-            total_micro_dollars=agent_micro_dollars,
+            step_count=steps,
+            total_micro_dollars=conversation.agent_micro_dollars,
         )
     )
-    writer.write_run(
-        finish_run(run, outcome=outcome, error=error).model_copy(update={"reward": reward})
-    )
+    finished = {"finished_at": datetime.now(UTC), "outcome": outcome, "error": error}
+    writer.write_run(run.model_copy(update={**finished, "reward": reward}))
     return EpisodeResult(
         run_id=run_id,
         outcome=outcome,
         reward=reward,
-        step_count=step,
-        agent_calls=agent_calls,
-        user_calls=user_calls,
+        step_count=steps,
+        agent_calls=conversation.calls["agent"],
+        user_calls=conversation.calls["user"],
         error=error,
     )
 
 
-def _call(
-    gateway: ModelGateway,
-    request: ModelRequest,
-    step: int,
-    parent_span_id: str,
-    wrapper: Callable[[Callable[[], ChatCompletion]], ChatCompletion] | None,
-) -> ChatCompletion:
-    def make_call() -> ChatCompletion:
-        return gateway.create(request, step_index=step, parent_span_id=parent_span_id)
-
-    return wrapper(make_call) if wrapper is not None else make_call()
-
-
-def _parse_tool_call(tc: Any) -> tuple[str, dict[str, Any]]:
+def _parse_tool_call(tc: ChatCompletionMessageToolCallUnion) -> tuple[str, dict[str, Any]]:
     """Name and parsed arguments. Malformed or non-object arguments become `{}`: the environment
-    then returns its own error for the missing arguments, and the transcript records exactly the
-    `{}` it received, so τ²-bench's replay of the episode sees the same call and the same error."""
-    if getattr(tc, "type", "function") != "function":
+    returns its own error for them, and τ²-bench's replay sees the same `{}` and the same error."""
+    if tc.type != "function":
         return "unsupported_tool_call", {}
     try:
         parsed = json.loads(tc.function.arguments or "{}")
     except json.JSONDecodeError:
-        return tc.function.name, {}
+        parsed = {}
     return tc.function.name, parsed if isinstance(parsed, dict) else {}
-
-
-def _run_tool(
-    *,
-    env: Any,
-    writer: TraceWriter,
-    run_id: str,
-    parent_span_id: str,
-    step_index: int,
-    call_id: str,
-    name: str,
-    arguments: dict[str, Any],
-) -> Any:
-    started_at = datetime.now(UTC)
-    start = time.monotonic()
-    result = env.call_tool(call_id, name, arguments)
-    encoded = result.content.encode("utf-8")
-    writer.append(
-        ToolCallSpan(
-            span_id=new_span_id(),
-            parent_span_id=parent_span_id,
-            run_id=run_id,
-            step_index=step_index,
-            started_at=started_at,
-            latency_ms=int((time.monotonic() - start) * 1000),
-            is_error=result.error,
-            tool_name=name,
-            arguments=arguments,
-            result_summary=encoded[:_RESULT_TRUNCATE_BYTES].decode("utf-8", errors="ignore"),
-            result_bytes=len(encoded),
-        )
-    )
-    return result

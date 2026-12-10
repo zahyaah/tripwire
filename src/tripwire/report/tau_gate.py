@@ -9,8 +9,6 @@ is a separate, explicit action.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from pydantic import BaseModel, ConfigDict, Field
 
 from tripwire.metrics.passk import MetricsReport, TaskMetrics, pass_hat_k
@@ -115,6 +113,90 @@ def _summary(config: str, tasks: dict[tuple[str, str], TaskMetrics]) -> SideSumm
     )
 
 
+type TaskKey = tuple[str, str]
+
+
+def _coverage(
+    base: dict[TaskKey, TaskMetrics], cand: dict[TaskKey, TaskMetrics]
+) -> GateViolation | None:
+    missing = [f"{d}/{t}" for d, t in sorted(base.keys() - cand.keys())]
+    short = [
+        f"{d}/{t}"
+        for (d, t), task in sorted(cand.items())
+        if (d, t) in base and task.trials < GATE_K
+    ]
+    parts = [f"missing {', '.join(missing)}"] * bool(missing) + [
+        f"fewer than {GATE_K} trials on {', '.join(short)}"
+    ] * bool(short)
+    if not parts:
+        return None
+    return GateViolation(
+        check="coverage",
+        baseline=f"{len(base)} tasks",
+        current=f"{len(cand)} tasks",
+        delta="incomplete",
+        detail="candidate cannot be gated: " + "; ".join(parts),
+    )
+
+
+def _forgive_flaky(
+    base: dict[TaskKey, TaskMetrics], cand: dict[TaskKey, TaskMetrics], max_flaky: int
+) -> list[ForgivenTask]:
+    """Up to `max_flaky` tasks that lost exactly one trial count as noise, biggest pass^4 impact
+    first."""
+
+    def impact(key: TaskKey) -> float:
+        t = cand[key]
+        return pass_hat_k(t.trials, t.successes + 1, GATE_K) - pass_hat_k(
+            t.trials, t.successes, GATE_K
+        )
+
+    one_lost = [k for k in cand if base[k].successes - cand[k].successes == 1]
+    chosen = sorted(one_lost, key=lambda k: (-impact(k), k))[:max_flaky]
+    return [
+        ForgivenTask(
+            domain=k[0],
+            task_id=k[1],
+            baseline_successes=base[k].successes,
+            candidate_successes=cand[k].successes,
+            trials=cand[k].trials,
+        )
+        for k in sorted(chosen)
+    ]
+
+
+def _pass4_drop(
+    base: float | None, cand: float | None, limit: float, forgiven: int
+) -> GateViolation | None:
+    if base is None or cand is None or base - cand <= limit + 1e-9:
+        return None
+    return GateViolation(
+        check="pass^4",
+        baseline=f"{base:.3f}",
+        current=f"{cand:.3f}",
+        delta=f"-{base - cand:.3f}",
+        detail=(
+            f"pass^4 dropped by {base - cand:.3f} (limit {limit:.3f}, after forgiving {forgiven} "
+            "flaky task(s)). If the agent changed on purpose, re-record with `tripwire tau run "
+            "--mode record`, commit the cassettes, and update the baseline with "
+            "`tripwire tau gate --update`."
+        ),
+    )
+
+
+def _token_rise(base: float, cand: float, limit: float) -> GateViolation | None:
+    rise = cand / base - 1 if base > 0 else 0.0
+    if rise <= limit + 1e-9:
+        return None
+    return GateViolation(
+        check="agent tokens per task",
+        baseline=f"{base:.0f}",
+        current=f"{cand:.0f}",
+        delta=f"+{rise:.0%}",
+        detail=f"agent tokens per task rose {rise:.0%} (limit {limit:.0%})",
+    )
+
+
 def evaluate_tau_gate(
     baseline: MetricsReport,
     candidate: MetricsReport,
@@ -125,97 +207,32 @@ def evaluate_tau_gate(
 ) -> TauGateResult:
     base = _tasks_for(baseline, baseline_config, "baseline")
     cand = _tasks_for(candidate, candidate_config, "candidate")
-    violations: list[GateViolation] = []
-
-    missing = sorted(key for key in base if key not in cand)
-    short = sorted(key for key, t in cand.items() if key in base and t.trials < GATE_K)
-    if missing or short:
-        parts = []
-        if missing:
-            parts.append("missing " + ", ".join(f"{d}/{t}" for d, t in missing))
-        if short:
-            parts.append(
-                f"fewer than {GATE_K} trials on " + ", ".join(f"{d}/{t}" for d, t in short)
-            )
-        violations.append(
-            GateViolation(
-                check="coverage",
-                baseline=f"{len(base)} tasks",
-                current=f"{len(cand)} tasks",
-                delta="incomplete",
-                detail="candidate cannot be gated: " + "; ".join(parts),
-            )
-        )
-
-    # Flake rule: compare only tasks both sides cover with enough trials.
-    shared = {k: cand[k] for k in base if k in cand and cand[k].trials >= GATE_K}
-    base_shared = {k: base[k] for k in shared if base[k].trials >= GATE_K}
-    shared = {k: shared[k] for k in base_shared}
-    adjusted = {k: t.successes for k, t in shared.items()}
-    candidates = [k for k, t in shared.items() if base_shared[k].successes - t.successes == 1]
-
-    def impact(key: tuple[str, str]) -> float:
-        t = shared[key]
-        return pass_hat_k(t.trials, t.successes + 1, GATE_K) - pass_hat_k(
-            t.trials, t.successes, GATE_K
-        )
-
-    forgiven_keys = sorted(candidates, key=lambda k: (-impact(k), k))[: thresholds.max_flaky_tasks]
-    for key in forgiven_keys:
-        adjusted[key] += 1
-    forgiven = [
-        ForgivenTask(
-            domain=key[0],
-            task_id=key[1],
-            baseline_successes=base_shared[key].successes,
-            candidate_successes=shared[key].successes,
-            trials=shared[key].trials,
-        )
-        for key in sorted(forgiven_keys)
+    # The flake rule and pass^4 compare only tasks both sides ran with enough trials.
+    gated = [k for k in base if k in cand and min(base[k].trials, cand[k].trials) >= GATE_K]
+    base_gated = {k: base[k] for k in gated}
+    cand_gated = {k: cand[k] for k in gated}
+    forgiven = _forgive_flaky(base_gated, cand_gated, thresholds.max_flaky_tasks)
+    adjusted = {k: t.successes for k, t in cand_gated.items()} | {
+        (f.domain, f.task_id): f.candidate_successes + 1 for f in forgiven
+    }
+    base_pass4 = _mean_pass(base_gated, GATE_K)
+    cand_pass4 = _mean_pass(cand_gated, GATE_K, adjusted)
+    base_summary = _summary(baseline_config, base)
+    cand_summary = _summary(candidate_config, cand)
+    checks = [
+        _coverage(base, cand),
+        _pass4_drop(base_pass4, cand_pass4, thresholds.max_pass4_drop, len(forgiven)),
+        _token_rise(
+            base_summary.mean_agent_tokens_per_task,
+            cand_summary.mean_agent_tokens_per_task,
+            thresholds.max_token_rise,
+        ),
     ]
-
-    base_pass4 = _mean_pass(base_shared, GATE_K)
-    cand_pass4 = _mean_pass(shared, GATE_K, adjusted)
-    if base_pass4 is not None and cand_pass4 is not None:
-        drop = base_pass4 - cand_pass4
-        if drop > thresholds.max_pass4_drop + 1e-9:
-            violations.append(
-                GateViolation(
-                    check="pass^4",
-                    baseline=f"{base_pass4:.3f}",
-                    current=f"{cand_pass4:.3f}",
-                    delta=f"-{drop:.3f}",
-                    detail=(
-                        f"pass^4 dropped by {drop:.3f} (limit {thresholds.max_pass4_drop:.3f}, "
-                        f"after forgiving {len(forgiven)} flaky task(s)). If the agent changed on "
-                        "purpose, re-record with `tripwire tau run --mode record`, commit the "
-                        "cassettes, and update the baseline with `tripwire tau gate --update`."
-                    ),
-                )
-            )
-
-    base_tokens = _summary(baseline_config, base).mean_agent_tokens_per_task
-    cand_tokens = _summary(candidate_config, cand).mean_agent_tokens_per_task
-    if base_tokens > 0:
-        rise = cand_tokens / base_tokens - 1
-        if rise > thresholds.max_token_rise + 1e-9:
-            violations.append(
-                GateViolation(
-                    check="agent tokens per task",
-                    baseline=f"{base_tokens:.0f}",
-                    current=f"{cand_tokens:.0f}",
-                    delta=f"+{rise:.0%}",
-                    detail=(
-                        f"agent tokens per task rose {rise:.0%} "
-                        f"(limit {thresholds.max_token_rise:.0%})"
-                    ),
-                )
-            )
-
+    violations = [v for v in checks if v is not None]
     return TauGateResult(
         passed=not violations,
-        baseline=_summary(baseline_config, base),
-        candidate=_summary(candidate_config, cand),
+        baseline=base_summary,
+        candidate=cand_summary,
         candidate_pass_4_after_flake_rule=cand_pass4,
         forgiven=forgiven,
         violations=violations,
@@ -230,11 +247,15 @@ def format_tau_gate(result: TauGateResult) -> str:
     b, c = result.baseline, result.candidate
     lines = [
         f"τ²-bench gate: {'PASS' if result.passed else 'FAIL'}",
-        f"  baseline  {b.config} ({b.agent_model}): {b.tasks} tasks, pass^1 {_fmt(b.pass_1)}, "
-        f"pass^4 {_fmt(b.pass_4)}, agent tokens/task {b.mean_agent_tokens_per_task:.0f}",
-        f"  candidate {c.config} ({c.agent_model}): {c.tasks} tasks, pass^1 {_fmt(c.pass_1)}, "
-        f"pass^4 {_fmt(c.pass_4)} ({_fmt(result.candidate_pass_4_after_flake_rule)} after "
-        f"flake rule), agent tokens/task {c.mean_agent_tokens_per_task:.0f}",
+        (
+            f"  baseline  {b.config} ({b.agent_model}): {b.tasks} tasks, pass^1 {_fmt(b.pass_1)}, "
+            f"pass^4 {_fmt(b.pass_4)}, agent tokens/task {b.mean_agent_tokens_per_task:.0f}"
+        ),
+        (
+            f"  candidate {c.config} ({c.agent_model}): {c.tasks} tasks, pass^1 {_fmt(c.pass_1)}, "
+            f"pass^4 {_fmt(c.pass_4)} ({_fmt(result.candidate_pass_4_after_flake_rule)} after "
+            f"flake rule), agent tokens/task {c.mean_agent_tokens_per_task:.0f}"
+        ),
     ]
     lines += [
         f"  forgiven as flaky: {f.domain}/{f.task_id} "
@@ -247,9 +268,3 @@ def format_tau_gate(result: TauGateResult) -> str:
         for v in result.violations
     ]
     return "\n".join(lines)
-
-
-def update_tau_baseline(report: MetricsReport, baseline_path: Path) -> None:
-    """The only writer of the baseline file; called only by `tripwire tau gate --update`."""
-    baseline_path.parent.mkdir(parents=True, exist_ok=True)
-    baseline_path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")

@@ -12,7 +12,6 @@ from tripwire.report.tau_gate import (
     TauGateThresholds,
     evaluate_tau_gate,
     format_tau_gate,
-    update_tau_baseline,
 )
 
 
@@ -136,14 +135,6 @@ def test_unknown_config_and_ambiguous_model_are_input_errors() -> None:
 def test_thresholds_are_configurable() -> None:
     strict = TauGateThresholds(max_pass4_drop=0.0, max_flaky_tasks=0)
     assert not evaluate_tau_gate(_BASE, _ten([3] + [4] * 9), thresholds=strict).passed
-
-
-def test_evaluating_never_writes_the_baseline_and_update_does(tmp_path: Path) -> None:
-    path = tmp_path / "baselines" / "tau.json"
-    evaluate_tau_gate(_BASE, _BASE)
-    assert not path.exists()
-    update_tau_baseline(_BASE, path)
-    assert MetricsReport.model_validate_json(path.read_text(encoding="utf-8")) == _BASE
 
 
 def test_cli_skips_without_baseline_fails_on_regression_and_updates(tmp_path: Path) -> None:

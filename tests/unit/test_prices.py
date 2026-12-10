@@ -45,7 +45,7 @@ def test_fraction_at_half_rounds_up() -> None:
 def test_prompt_and_completion_rates_are_independent() -> None:
     table = _table(prompt_rate=5_000_000, completion_rate=25_000_000)
     usage = TokenUsage(prompt_tokens=12_345, completion_tokens=678)
-    # prompt: 12_345 * 5 = 61_725 ; completion: 678 * 25 = 16_950
+    # 12,345 prompt tokens at 5 plus 678 completion tokens at 25
     assert price_call("test/priced-model", usage, table=table) == 61_725 + 16_950
 
 

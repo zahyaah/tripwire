@@ -142,7 +142,7 @@ const taskColumns: TableColumn<TaskRow>[] = [
           <Link
             key={t.trial}
             href={t.href}
-            label={`Trial ${t.trial}: ${t.succeeded ? 'passed' : 'failed'}`}>
+            label={`Trial ${String(t.trial)}: ${t.succeeded ? 'passed' : 'failed'}`}>
             <HStack gap={1} vAlign="center">
               <StatusDot
                 variant={t.succeeded ? 'success' : 'error'}

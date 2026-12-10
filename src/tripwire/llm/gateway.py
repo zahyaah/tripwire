@@ -1,73 +1,72 @@
-"""The instrumented model gateway: every call emits a span, and calls can be recorded to /
-replayed from a cassette (SPEC-trace-core.md § Model gateway, § Cassettes).
+"""The model gateway: every call writes one span, and calls are recorded to or replayed from
+cassettes (SPEC-trace-core.md § Model gateway, § Cassettes; ADR-0002).
 
-Provider swap #2 (2026-09-23): NVIDIA -> Gemini, per user direction. Facts below are
-live-verified against the real Gemini OpenAI-compat endpoint
-(https://generativelanguage.googleapis.com/v1beta/openai/, model `gemini-3-flash-preview`) with
-actual API calls, not just a docs page — the same day's `gemini-3.8-flash` id (from
-client.models.list()) 503'd on every call and the docs-listed `gemini-3-flash` 404'd; the
-preview id is the one that actually returns completions, which is exactly why this project
-doesn't trust a doc over a real call:
+The mode is a tagged union, so each mode carries exactly what it needs:
 
-- Client construction (`OpenAI(api_key=..., base_url=...)`) and the exception hierarchy
-  (`APITimeoutError < APIConnectionError`; `RateLimitError`/`NotFoundError`/`AuthenticationError`/
-  `BadRequestError` < `APIStatusError`; both < `APIError`) — openai-python README.md and the
-  installed package's own MRO; provider-agnostic, unaffected by the swap.
-- `max_tokens` works (tested live); `max_completion_tokens` untested on this endpoint.
-- Native `tool_calls` confirmed live: a real call with a `strict: true` function tool returned
-  `finish_reason="tool_calls"` and a correctly-shaped `tool_calls[0].function`.
-- `usage.{prompt_tokens,completion_tokens}` are present, but `usage.total_tokens` on Gemini 3
-  exceeds their sum by 40-90% with no `*_tokens_details` populated to explain it — hidden
-  thinking tokens billed but not itemized. See `TokenUsage.reasoning_tokens` (Task 2) and
-  `usage_from_completion` below, which exists specifically to recover this gap.
-- Sync streaming via `client.chat.completions.stream(...)` + `.get_final_completion()` — the
-  installed SDK's `helpers.md` (documents the async form; the sync method exists with the same
-  contract, confirmed via `inspect.signature`); not yet re-verified live against Gemini
-  specifically (SPEC.md tracks this as an open item).
+- `Replay`: cassettes only; no client, never the network. A miss is an error.
+- `Record`: replays a request that already has a cassette and calls the API only on a miss,
+  saving the answer. An episode cut off by a daily quota resumes this way for free.
+- `Live`: calls the API, saves nothing.
+
+`before_call` runs right before each real API call (never on a cassette hit): the quota tracker
+uses it to stop before a free tier's daily cap.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
+import os
 import time
 from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Any, Literal, cast
+from pathlib import Path
+from typing import Any, Literal, assert_never, cast
 
 import openai
 from openai import OpenAI
 from openai.types.chat import ChatCompletion
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, ValidationError
 
 from tripwire.core.ids import new_span_id
 from tripwire.core.records import JudgeCallSpan, ModelCallSpan, TokenUsage
 from tripwire.core.store import TraceWriter
 from tripwire.cost.prices import PRICE_TABLE, PriceEntry, UnknownModelError, price_call
-from tripwire.llm.cassettes import CassetteRecord, CassetteStore, compute_cassette_key
 
-# Above this many requested output tokens, stream rather than block: a large max_tokens on a slow
-# generation risks the client's HTTP timeout before a non-streaming call returns. The threshold
-# itself is this project's own choice (not sourced) — openai-python's docs recommend streaming
-# for "long-running" completions without giving a token figure.
+# Above this, a call streams: a long generation can outlast a plain request's HTTP timeout.
 STREAMING_MAX_TOKENS_THRESHOLD = 4096
 
 
+class GatewayError(Exception):
+    """A replay request has no cassette, or a cassette file is corrupt."""
+
+
+@dataclass(frozen=True)
+class Replay:
+    kind: Literal["replay"] = "replay"
+
+
+@dataclass(frozen=True)
+class Record:
+    client: OpenAI
+    before_call: Callable[[], None] | None = None
+    kind: Literal["record"] = "record"
+
+
+@dataclass(frozen=True)
+class Live:
+    client: OpenAI
+    before_call: Callable[[], None] | None = None
+    kind: Literal["live"] = "live"
+
+
+type Mode = Replay | Record | Live
+
+
 class ModelRequest(BaseModel):
-    """What the gateway is asked to do.
-
-    Mirrors the openai SDK's own `chat.completions.create` parameters directly (same field names)
-    rather than inventing a parallel shape, so building a request from an agent's tool/message
-    state is a straight passthrough with no translation layer to keep in sync.
-
-    `frozen=True` is shallow: it blocks reassigning `request.messages = ...` but not mutating the
-    list/dicts already inside it (`request.messages.append(...)`). Callers must treat the message
-    history as owned by the request once constructed, not shared and mutated in place — a shared,
-    mutated list would silently change both the API call and the cassette key underneath it.
-
-    `max_tokens` should always be set explicitly by callers: the streaming threshold
-    (`STREAMING_MAX_TOKENS_THRESHOLD`) only triggers when `max_tokens` is given, so an unset
-    `max_tokens` gets no streaming protection against a long-running generation's HTTP timeout —
-    exactly the case with the least caller-side control over how long the response might run.
-    """
+    """The SDK's own `chat.completions.create` parameters, so building one is a passthrough.
+    The request owns its message list: a shared, mutated list would change the cassette key."""
 
     model_config = ConfigDict(frozen=True)
 
@@ -77,98 +76,85 @@ class ModelRequest(BaseModel):
     tool_choice: str | dict[str, Any] | None = None
     response_format: dict[str, Any] | None = None
     max_tokens: int | None = None
-    # Sent to the provider only when set, and hashed into the cassette key only when set, so
-    # every request built before this field existed is sent and keyed exactly as before.
     temperature: float | None = None
 
 
-class CassetteMissError(Exception):
-    """`replay` mode was asked for a request with no recorded cassette.
+class CassetteRecord(BaseModel):
+    """The raw response and its latency. No cost: cost is always re-derived from usage, so a
+    price-table change never leaves stale figures."""
 
-    Carries `cassette_key` on the instance so a caller with more context (a golden case id, an
-    agent step) can catch this, add that context, and re-raise — the gateway itself has no idea
-    what case or step it's serving.
-    """
+    model_config = ConfigDict(frozen=True)
 
-    def __init__(self, cassette_key: str) -> None:
-        self.cassette_key = cassette_key
-        super().__init__(
-            f"no cassette for key {cassette_key!r} in replay mode — "
-            "re-record with --mode record (or use --mode live for a one-off call); "
-            "see SPEC-trace-core.md § Cassettes"
-        )
+    completion: dict[str, JsonValue]
+    latency_ms: int = Field(ge=0)
+
+
+def compute_cassette_key(
+    request: ModelRequest, *, trial: int | None = None, scope: str | None = None
+) -> str:
+    """SHA-256 over what determines the answer: every request field, including `max_tokens`
+    (a smaller cap can flip finish_reason to "length"). `temperature`, `trial` and `scope` join
+    only when set, so older cassettes keep their keys. `trial` separates repeated samples of one
+    request (or pass^k would measure one sample k times); `scope` names the benchmark task, so
+    two tasks with matching opening turns never share an answer."""
+    payload = request.model_dump(exclude={"temperature"}) | {
+        k: v
+        for k, v in {"temperature": request.temperature, "trial": trial, "scope": scope}.items()
+        if v is not None
+    }
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+class CassetteStore:
+    """One JSON file per key. Pass an absolute directory unless running from the repo root."""
+
+    def __init__(self, base_dir: Path) -> None:
+        self._base_dir = base_dir
+
+    def load(self, key: str) -> CassetteRecord | None:
+        path = self._base_dir / f"{key}.json"
+        if not path.exists():
+            return None
+        try:
+            return CassetteRecord.model_validate_json(path.read_text(encoding="utf-8"))
+        except ValidationError as exc:
+            raise GatewayError(f"{path}: corrupt cassette; delete it and re-record") from exc
+
+    def save(self, key: str, record: CassetteRecord) -> None:
+        path = self._base_dir / f"{key}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Write a temp file and rename: a crash mid-write never leaves a half-written cassette.
+        tmp = path.with_suffix(f".json.tmp-{os.getpid()}")
+        tmp.write_text(record.model_dump_json(indent=2), encoding="utf-8")
+        tmp.replace(path)
 
 
 class ModelGateway:
-    """Wraps an `openai` client (pointed at an OpenAI-compatible endpoint) so every call emits
-    a span and can be recorded to / replayed from a cassette.
+    """One gateway per run: `run_id` is stamped on every span. `role` keeps agent and simulated
+    user calls apart; `trial` and `cassette_scope` go into every cassette key."""
 
-    One gateway per run: `run_id` is fixed at construction and stamped on every span it emits,
-    matching the correlation-id convention from Task 2.
-    """
-
-    def __init__(
+    def __init__(  # noqa: PLR0913 - all keyword-only configuration
         self,
         *,
         run_id: str,
         writer: TraceWriter,
-        mode: Literal["live", "record", "replay"],
-        client: OpenAI | None = None,
-        cassettes: CassetteStore | None = None,
-        price_table: Mapping[str, PriceEntry] | None = None,
+        mode: Mode,
+        cassettes: CassetteStore,
+        price_table: Mapping[str, PriceEntry] = PRICE_TABLE,
         role: Literal["agent", "user_sim"] = "agent",
         trial: int | None = None,
         cassette_scope: str | None = None,
-        before_call: Callable[[], None] | None = None,
-        reuse_cassettes: bool = False,
     ) -> None:
-        """`role` is stamped on every `model_call` span, so an episode with a simulated user
-        keeps agent and user calls apart. `trial` and `cassette_scope` go into every cassette key
-        (see `compute_cassette_key`). `before_call` runs right before each real API call (never on
-        replay): the τ²-bench quota tracker uses it to stop before a free tier's daily cap.
-
-        `reuse_cassettes=True` (record mode only) serves a request from its cassette when one
-        already exists, and calls the API only on a miss. A τ²-bench episode cut off by a daily
-        quota resumes this way: the same prefix hits the same keys, so it replays for free and
-        recording continues from the first new call."""
-        if reuse_cassettes and mode != "record":
-            raise ValueError("reuse_cassettes only applies to mode='record'")
-        if mode in ("live", "record") and client is None:
-            raise ValueError(
-                f"mode={mode!r} calls the API and needs a client, but none was given"
-            )
-        self._role = role
-        self._trial = trial
-        self._cassette_scope = cassette_scope
-        self._before_call = before_call
-        self._reuse_cassettes = reuse_cassettes
+        self.mode = mode
+        self.price_table = price_table
         self._run_id = run_id
         self._writer = writer
-        self._mode = mode
-        self._client = client
-        self._cassettes = cassettes or CassetteStore()
-        self._price_table = price_table if price_table is not None else PRICE_TABLE
-
-    @property
-    def mode(self) -> Literal["live", "record", "replay"]:
-        """The mode this gateway was constructed with.
-
-        Exposed so a caller building a `RunRecord` (`agents/inbox_triage/loop.py`) records the
-        mode that actually ran, rather than hardcoding a guess that can silently disagree with
-        what the gateway did.
-        """
-        return self._mode
-
-    @property
-    def price_table(self) -> Mapping[str, PriceEntry]:
-        """The price table this gateway prices calls against.
-
-        Exposed so a caller that needs to price something itself (the agent loop's running cost
-        budget, say — see agents/inbox_triage/loop.py) uses the *same* table the gateway used for
-        the spans it already wrote, rather than risking a second, differently-configured table
-        that would silently disagree with the trace.
-        """
-        return self._price_table
+        self._cassettes = cassettes
+        self._role = role
+        self._trial = trial
+        self._scope = cassette_scope
 
     def create(
         self,
@@ -176,247 +162,108 @@ class ModelGateway:
         *,
         step_index: int,
         parent_span_id: str | None,
-        kind: Literal["model_call", "judge_call"] = "model_call",
         rubric_version: str | None = None,
     ) -> ChatCompletion:
-        """Make one model call, emitting exactly one span (`model_call` or `judge_call`).
-
-        Raises `CassetteMissError` in replay mode with no matching cassette — never falls back to
-        the network. Raises the openai SDK's own exception types on a live/record failure; the
-        failure is still recorded as an `is_error=True` span (zeroed usage/cost, since none was
-        returned — see `_write_span`'s docstring) before the exception propagates.
-        """
-        if kind == "judge_call" and rubric_version is None:
-            raise ValueError("kind='judge_call' requires rubric_version")
-
-        key = compute_cassette_key(
-            model=request.model,
-            messages=request.messages,
-            tools=request.tools,
-            tool_choice=request.tool_choice,
-            response_format=request.response_format,
-            max_tokens=request.max_tokens,
-            temperature=request.temperature,
-            trial=self._trial,
-            scope=self._cassette_scope,
-        )
-        span_id = new_span_id()
-
-        cassette_hit = self._mode == "replay" or (
-            self._reuse_cassettes and self._cassettes.load(key) is not None
-        )
-        if cassette_hit:
-            completion, latency_ms = self._replay(key)
-        else:
-            completion, latency_ms = self._call_live_or_record(
-                request, key, span_id, step_index, parent_span_id, kind, rubric_version
-            )
-
-        usage = usage_from_completion(completion)
-        finish_reason = completion.choices[0].finish_reason if completion.choices else None
-
-        # price_call can raise UnknownModelError — a real, expected failure (a model missing from
-        # PRICE_TABLE), not exotic. The API call already happened and usage is already known at
-        # this point, so a pricing failure must not cost us the span: write it with the real
-        # usage and is_error=True (cost genuinely couldn't be determined, which is different from
-        # "cost was zero"), then re-raise so the caller still learns pricing failed. Without this,
-        # a record-mode call would leave an orphaned cassette on disk with no matching span, and a
-        # replay-mode call would silently vanish from the trace despite having "succeeded".
-        try:
-            micro_dollars = price_call(request.model, usage, table=self._price_table)
-        except UnknownModelError:
-            self._write_span(
-                span_id=span_id,
-                parent_span_id=parent_span_id,
-                step_index=step_index,
-                latency_ms=latency_ms,
-                model=request.model,
-                stop_reason=finish_reason,
-                usage=usage,
-                micro_dollars=0,
-                cassette_key=key,
-                cassette_hit=cassette_hit,
-                is_error=True,
-                kind=kind,
-                rubric_version=rubric_version,
-            )
-            raise
-
-        self._write_span(
-            span_id=span_id,
-            parent_span_id=parent_span_id,
-            step_index=step_index,
-            latency_ms=latency_ms,
-            model=request.model,
-            stop_reason=finish_reason,
-            usage=usage,
-            micro_dollars=micro_dollars,
-            cassette_key=key,
-            cassette_hit=cassette_hit,
-            is_error=False,
-            kind=kind,
-            rubric_version=rubric_version,
-        )
-        return completion
-
-    def _replay(self, key: str) -> tuple[ChatCompletion, int]:
-        cassette = self._cassettes.load(key)
-        if cassette is None:
-            raise CassetteMissError(key)
-        return ChatCompletion.model_validate(cassette.completion), cassette.latency_ms
-
-    def _call_live_or_record(
-        self,
-        request: ModelRequest,
-        key: str,
-        span_id: str,
-        step_index: int,
-        parent_span_id: str | None,
-        kind: Literal["model_call", "judge_call"],
-        rubric_version: str | None,
-    ) -> tuple[ChatCompletion, int]:
-        assert self._client is not None  # enforced in __init__ for these two modes
-        if self._before_call is not None:
-            # Before the timer and outside the try: a quota stop is not an API failure, so it
-            # writes no span and costs nothing.
-            self._before_call()
-        start = time.monotonic()
-        try:
-            completion = self._call_api(request)
-        # Caught at the SDK's shared base, not a most-specific-first chain of its subclasses
-        # (NotFoundError/RateLimitError/APITimeoutError/APIConnectionError/APIStatusError):
-        # every subclass gets identical treatment here — record an is_error=True span, then
-        # re-raise the original exception unchanged. "Most specific first" earns its keep when
-        # different exception types need different handling; there is no such branch to protect
-        # here, and unrolling one into six identical blocks would be complexity with no payoff.
-        # The caller (agent loop, Task 7) is where a retry-vs-fail distinction would live, and it
-        # still gets the original typed exception to make that call on.
-        #
-        # openai.LengthFinishReasonError / openai.ContentFilterFinishReasonError are NOT included
-        # here by inheritance — verified against the installed SDK, they are siblings of
-        # APIError (both extend OpenAIError directly), not subclasses of it. The streaming helper
-        # raises LengthFinishReasonError when a strict-schema tool call gets truncated at
-        # max_tokens, which this gateway's tool support makes a real, reachable case, not a
-        # theoretical one — so both are named explicitly, or the API call happens (and is
-        # billable) with no span ever written for it.
-        except (
-            openai.APIError,
-            openai.LengthFinishReasonError,
-            openai.ContentFilterFinishReasonError,
-        ):
-            latency_ms = _elapsed_ms(start)
-            self._write_span(
-                span_id=span_id,
-                parent_span_id=parent_span_id,
-                step_index=step_index,
-                latency_ms=latency_ms,
-                model=request.model,
-                stop_reason=None,
-                usage=TokenUsage(prompt_tokens=0, completion_tokens=0),
-                micro_dollars=0,
-                cassette_key=key,
-                cassette_hit=False,
-                is_error=True,
-                kind=kind,
-                rubric_version=rubric_version,
-            )
-            raise
-        latency_ms = _elapsed_ms(start)
-        if self._mode == "record":
-            self._cassettes.save(
-                key,
-                CassetteRecord(
-                    completion=completion.model_dump(mode="json"), latency_ms=latency_ms
-                ),
-            )
-        return completion, latency_ms
-
-    def _call_api(self, request: ModelRequest) -> ChatCompletion:
-        assert self._client is not None
-        kwargs: dict[str, Any] = {"model": request.model, "messages": request.messages}
-        if request.tools is not None:
-            kwargs["tools"] = request.tools
-        if request.tool_choice is not None:
-            kwargs["tool_choice"] = request.tool_choice
-        if request.response_format is not None:
-            kwargs["response_format"] = request.response_format
-        if request.max_tokens is not None:
-            kwargs["max_tokens"] = request.max_tokens
-        if request.temperature is not None:
-            kwargs["temperature"] = request.temperature
-
-        if request.max_tokens is not None and request.max_tokens > STREAMING_MAX_TOKENS_THRESHOLD:
-            # stream_options={"include_usage": True} is required, not optional: verified against
-            # the installed SDK's own source (openai/lib/streaming/chat/_completions.py) that
-            # `.usage` stays None on a streamed completion unless this is set — the server only
-            # sends the usage-bearing final chunk when asked. Omitting it would leave every
-            # streamed call (the largest, priciest calls, by construction of this branch) priced
-            # at zero with no error and no signal anything was wrong.
-            with self._client.chat.completions.stream(
-                stream_options={"include_usage": True}, **kwargs
-            ) as stream:
-                return normalize_streamed_completion(
-                    cast(ChatCompletion, stream.get_final_completion())
-                )
-        return cast(ChatCompletion, self._client.chat.completions.create(**kwargs))
-
-    def _write_span(
-        self,
-        *,
-        span_id: str,
-        parent_span_id: str | None,
-        step_index: int,
-        latency_ms: int,
-        model: str,
-        stop_reason: str | None,
-        usage: TokenUsage,
-        micro_dollars: int,
-        cassette_key: str,
-        cassette_hit: bool,
-        is_error: bool,
-        kind: Literal["model_call", "judge_call"],
-        rubric_version: str | None,
-    ) -> None:
-        """Build and append the span for one call.
-
-        On an API error, `usage`/`micro_dollars` are zeroed rather than omitted — `ModelCallSpan`
-        requires both (schema frozen in Task 2; changing it is an "ask first" action per
-        SPEC-trace-core.md § Boundaries). A failed call before any response genuinely has no usage
-        to report, and `is_error=True` is the discriminator that keeps a zeroed error span from
-        ever being misread as a real free call.
-        """
-        common: dict[str, Any] = {
-            "span_id": span_id,
+        """One call, one span. A `rubric_version` makes it a judge call. An API failure and an
+        unpriced model still write an `is_error` span before raising."""
+        key = compute_cassette_key(request, trial=self._trial, scope=self._scope)
+        span: dict[str, Any] = {
+            "span_id": new_span_id(),
             "parent_span_id": parent_span_id,
             "run_id": self._run_id,
             "step_index": step_index,
-            "started_at": _now(),
-            "latency_ms": latency_ms,
-            "is_error": is_error,
-            "model": model,
-            "stop_reason": stop_reason,
-            "usage": usage,
-            "micro_dollars": micro_dollars,
-            "cassette_key": cassette_key,
-            "cassette_hit": cassette_hit,
+            "model": request.model,
+            "cassette_key": key,
         }
-        if kind == "judge_call":
-            assert rubric_version is not None  # enforced in create()
-            self._writer.append(JudgeCallSpan(rubric_version=rubric_version, **common))
+        cached = None if isinstance(self.mode, Live) else self._cassettes.load(key)
+        match self.mode:
+            case Replay() | Record() if cached is not None:
+                completion = ChatCompletion.model_validate(cached.completion)
+                latency_ms = cached.latency_ms
+            case Replay():
+                raise GatewayError(
+                    f"no cassette for {key} in replay mode; re-record with --mode record"
+                )
+            case Record(client, before_call) | Live(client, before_call):
+                if before_call is not None:
+                    before_call()
+                start = time.monotonic()
+                try:
+                    completion = _call_api(client, request)
+                except (
+                    openai.APIError,
+                    openai.LengthFinishReasonError,
+                    openai.ContentFilterFinishReasonError,
+                ):
+                    self._write(
+                        span, rubric_version, latency_ms=_since(start), usage=None, hit=False
+                    )
+                    raise
+                latency_ms = _since(start)
+                if isinstance(self.mode, Record):
+                    record = CassetteRecord(
+                        completion=completion.model_dump(mode="json"), latency_ms=latency_ms
+                    )
+                    self._cassettes.save(key, record)
+            case _:
+                assert_never(self.mode)
+        span["stop_reason"] = completion.choices[0].finish_reason if completion.choices else None
+        self._write(
+            span,
+            rubric_version,
+            latency_ms=latency_ms,
+            usage=usage_from_completion(completion),
+            hit=cached is not None,
+        )
+        return completion
+
+    def _write(
+        self,
+        span: dict[str, Any],
+        rubric_version: str | None,
+        *,
+        latency_ms: int,
+        usage: TokenUsage | None,
+        hit: bool,
+    ) -> None:
+        """A failed call has no usage: it is written as zero with `is_error=True`, which keeps it
+        from being misread as a free call. An unpriced model is written, then raises."""
+        error: UnknownModelError | None = None
+        micro_dollars = 0
+        if usage is not None:
+            try:
+                micro_dollars = price_call(span["model"], usage, table=self.price_table)
+            except UnknownModelError as exc:
+                error = exc
+        fields = span | {
+            "started_at": datetime.now(UTC),
+            "latency_ms": latency_ms,
+            "usage": usage or TokenUsage(prompt_tokens=0, completion_tokens=0),
+            "micro_dollars": micro_dollars,
+            "cassette_hit": hit,
+            "is_error": usage is None or error is not None,
+            "stop_reason": span.get("stop_reason"),
+        }
+        if rubric_version is None:
+            self._writer.append(ModelCallSpan(role=self._role, **fields))
         else:
-            self._writer.append(ModelCallSpan(role=self._role, **common))
+            self._writer.append(JudgeCallSpan(rubric_version=rubric_version, **fields))
+        if error is not None:
+            raise error
+
+
+def _call_api(client: OpenAI, request: ModelRequest) -> ChatCompletion:
+    kwargs = request.model_dump(exclude_none=True)
+    if (request.max_tokens or 0) <= STREAMING_MAX_TOKENS_THRESHOLD:
+        return cast("ChatCompletion", client.chat.completions.create(**kwargs))
+    with client.chat.completions.stream(stream_options={"include_usage": True}, **kwargs) as stream:
+        return normalize_streamed_completion(cast("ChatCompletion", stream.get_final_completion()))
 
 
 def normalize_streamed_completion(completion: ChatCompletion) -> ChatCompletion:
-    """Give a streamed completion the shape a non-streamed call returns.
-
-    OpenRouter repeats `"role": "assistant"` in every streamed chunk, and the SDK's stream helper
-    concatenates string fields across chunks, so the accumulated message's role came back as
-    "assistantassistant..." (live, 2026-12-09). Echoed back to the provider, that role failed
-    the next request with HTTP 400. The helper also adds fields a plain `create` never returns
-    (`parsed`, and `index` / `parsed_arguments` on tool calls). Normalizing here, before the
-    cassette is saved, keeps recordings identical in shape however the call was made.
-    """
+    """Give a streamed completion the shape a plain call returns. The SDK's stream helper
+    concatenates OpenRouter's repeated `"role": "assistant"` into "assistantassistant..." (which
+    fails the next request with HTTP 400) and adds `parsed`, `index` and `parsed_arguments`."""
     data = completion.model_dump(mode="json")
     for choice in data.get("choices", []):
         message = choice.get("message") or {}
@@ -429,31 +276,17 @@ def normalize_streamed_completion(completion: ChatCompletion) -> ChatCompletion:
 
 
 def usage_from_completion(completion: ChatCompletion) -> TokenUsage:
-    """Build a `TokenUsage` from the API's reported usage.
-
-    `reasoning_tokens` is derived, not read from a dedicated field: live testing against Gemini
-    3 (`gemini-3.8-flash`, 2026-09-23) found `usage.total_tokens` exceeding
-    `prompt_tokens + completion_tokens` by 40-90%, with no `completion_tokens_details` populated
-    to explain the gap — hidden thinking tokens billed but not itemized through the OpenAI-compat
-    endpoint. Taking `max(0, api_total - prompt - completion)` recovers that gap without
-    depending on a details field this provider doesn't fill in; it is exactly 0 for a provider
-    whose reported total already equals prompt + completion.
-    """
-    if completion.usage is None:
+    """Reasoning tokens are the gap between the reported total and prompt + completion: Gemini 3
+    bills hidden thinking tokens without itemizing them (live, 2026-09-23)."""
+    usage = completion.usage
+    if usage is None:
         return TokenUsage(prompt_tokens=0, completion_tokens=0)
-    prompt_tokens = completion.usage.prompt_tokens
-    completion_tokens = completion.usage.completion_tokens
-    reasoning_tokens = max(0, completion.usage.total_tokens - prompt_tokens - completion_tokens)
     return TokenUsage(
-        prompt_tokens=prompt_tokens,
-        completion_tokens=completion_tokens,
-        reasoning_tokens=reasoning_tokens,
+        prompt_tokens=usage.prompt_tokens,
+        completion_tokens=usage.completion_tokens,
+        reasoning_tokens=max(0, usage.total_tokens - usage.prompt_tokens - usage.completion_tokens),
     )
 
 
-def _now() -> datetime:
-    return datetime.now(UTC)
-
-
-def _elapsed_ms(start: float) -> int:
+def _since(start: float) -> int:
     return int((time.monotonic() - start) * 1000)
