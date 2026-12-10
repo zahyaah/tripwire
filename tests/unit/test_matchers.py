@@ -7,18 +7,13 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 from tripwire.assertions.matchers import (
-    match_cost_budget,
-    match_final_outcome,
-    match_max_calls,
     match_not_called,
     match_order,
-    match_step_budget,
     match_tool_args,
     match_tool_called,
 )
-from tripwire.core.golden import ArgMatcher, ExpectedOutcome
+from tripwire.core.golden import ArgMatcher
 from tripwire.core.records import AgentRunSpan, ModelCallSpan, TokenUsage, ToolCallSpan
-from tripwire.cost.prices import PRICE_TABLE
 
 _NOW = datetime(2026, 1, 1, tzinfo=UTC)
 _RUN_ID = "run_test"
@@ -112,25 +107,6 @@ def test_not_called_fail_names_case_id_and_step_index() -> None:
 
 
 # --- max_calls ------------------------------------------------------------------------------------
-
-
-def test_max_calls_pass_at_the_limit() -> None:
-    spans = [_tool("lookup_order", {"order_id": "ord_1"}, span_id="a")]
-    result = match_max_calls(spans, _CASE_ID, "lookup_order", 1)
-    assert result.passed is True
-
-
-def test_max_calls_fail_over_the_limit() -> None:
-    spans = [
-        _tool("lookup_order", {"order_id": "ord_1"}, span_id="a"),
-        _tool("lookup_order", {"order_id": "ord_2"}, span_id="b"),
-    ]
-    result = match_max_calls(spans, _CASE_ID, "lookup_order", 1)
-    assert result.passed is False
-    assert "2 call(s)" in result.detail
-
-
-# --- tool_args: exact / subset / regex ------------------------------------------------------------
 
 
 def test_tool_args_exact_pass_and_fail() -> None:
@@ -229,96 +205,6 @@ def test_order_fails_when_out_of_order() -> None:
 
 
 # --- final_outcome --------------------------------------------------------------------------------
-
-
-def test_final_outcome_action_derived_from_last_successful_action_tool() -> None:
-    spans = [
-        _tool("draft_reply", {"thread_id": "t", "body": "x"}, span_id="a", step_index=0),
-        _tool("escalate", {"thread_id": "t", "reason": "y"}, span_id="b", step_index=1),
-    ]
-    # escalate happened last, so the derived action is "escalated", not "replied".
-    result = match_final_outcome(spans, _CASE_ID, ExpectedOutcome(action="escalated"))
-    assert result.passed is True
-    result_wrong = match_final_outcome(spans, _CASE_ID, ExpectedOutcome(action="replied"))
-    assert result_wrong.passed is False
-
-
-def test_final_outcome_ignores_errored_action_calls() -> None:
-    spans = [_tool("escalate", {"thread_id": "t"}, is_error=True)]
-    result = match_final_outcome(spans, _CASE_ID, ExpectedOutcome(action="escalated"))
-    assert result.passed is False  # the escalate call failed, so no_action is the real outcome
-
-
-def test_final_outcome_label_checked_against_any_add_label_call() -> None:
-    spans = [
-        _tool("add_label", {"thread_id": "t", "label": "refund"}, span_id="a", step_index=0),
-        _tool("draft_reply", {"thread_id": "t", "body": "x"}, span_id="b", step_index=1),
-    ]
-    result = match_final_outcome(
-        spans, _CASE_ID, ExpectedOutcome(label="refund", action="replied")
-    )
-    assert result.passed is True
-    result_wrong_label = match_final_outcome(spans, _CASE_ID, ExpectedOutcome(label="spam"))
-    assert result_wrong_label.passed is False
-
-
-def test_final_outcome_no_action_when_nothing_happened() -> None:
-    result = match_final_outcome([], _CASE_ID, ExpectedOutcome(action="no_action"))
-    assert result.passed is True
-
-
-# --- step_budget ----------------------------------------------------------------------------------
-
-
-def test_step_budget_pass_and_fail() -> None:
-    spans = [_root(step_count=3)]
-    assert match_step_budget(spans, _CASE_ID, 8).passed is True
-    assert match_step_budget(spans, _CASE_ID, 2).passed is False
-
-
-def test_step_budget_missing_agent_run_span_fails_with_clear_message() -> None:
-    result = match_step_budget([], _CASE_ID, 8)
-    assert result.passed is False
-    assert "no agent_run span" in result.detail
-
-
-# --- cost_budget ----------------------------------------------------------------------------------
-
-
-def test_cost_budget_pass_and_fail() -> None:
-    model = "gemini-3-flash-preview"  # billable=False in PRICE_TABLE -> always 0 cost
-    assert model in PRICE_TABLE
-    spans = [_root(), _model_call(0, micro_dollars=0)]
-    assert match_cost_budget(spans, _CASE_ID, 100).passed is True
-
-
-def test_cost_budget_fail_over_budget() -> None:
-    spans = [
-        _root(),
-        _model_call(0, micro_dollars=500),
-        _model_call(1, micro_dollars=600, span_id="m2"),
-    ]
-    result = match_cost_budget(spans, _CASE_ID, 1000)
-    assert result.passed is False
-    assert "1100 micro-dollars" in result.detail
-
-
-def test_cost_budget_no_spans_fails_clearly() -> None:
-    result = match_cost_budget([], _CASE_ID, 100)
-    assert result.passed is False
-    assert "no spans recorded" in result.detail
-
-
-def test_cost_budget_incomplete_run_fails_clearly_not_crash() -> None:
-    # A model_call with no agent_run span present -> rollup raises IncompleteRunError, which the
-    # matcher must catch and turn into a failed result, not let propagate.
-    spans = [_model_call(0, micro_dollars=10)]
-    result = match_cost_budget(spans, _CASE_ID, 1000)
-    assert result.passed is False
-    assert "could not be computed" in result.detail
-
-
-# --- blocks_build / required ----------------------------------------------------------------------
 
 
 def test_advisory_failure_does_not_block_the_build() -> None:

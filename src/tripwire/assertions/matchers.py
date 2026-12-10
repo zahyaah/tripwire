@@ -12,25 +12,8 @@ import re
 from typing import Any, Literal
 
 from tripwire.assertions.results import StepAssertionResult, make_result
-from tripwire.core.golden import ArgMatcher, ExpectedOutcome
-from tripwire.core.records import AgentRunSpan, Span, ToolCallSpan
-from tripwire.cost.rollup import (
-    DuplicateSpanError,
-    IncompleteRunError,
-    SpanRunMismatchError,
-    rollup,
-)
-
-# A tool call in this set is what changes a thread's final disposition. `final_outcome`'s
-# `action` is derived from the *last successful* call to one of these, not read off any single
-# field — there is no "replied" status on ThreadRuntimeState (Task 6); a reply is `draft_reply`
-# having been called while the thread stayed open.
-_ACTION_TOOLS: dict[str, str] = {
-    "escalate": "escalated",
-    "snooze": "snoozed",
-    "archive": "archived",
-    "draft_reply": "replied",
-}
+from tripwire.core.golden import ArgMatcher
+from tripwire.core.records import Span, ToolCallSpan
 
 
 def _tool_calls(spans: list[Span], tool_name: str) -> list[ToolCallSpan]:
@@ -107,20 +90,6 @@ def match_not_called(
     )
 
 
-def match_max_calls(
-    spans: list[Span], case_id: str, tool_name: str, max_count: int, *, required: bool = True
-) -> StepAssertionResult:
-    calls = _tool_calls(spans, tool_name)
-    return make_result(
-        assertion_id=f"max_calls:{tool_name}",
-        case_id=case_id,
-        passed=len(calls) <= max_count,
-        required=required,
-        expected=f"at most {max_count} call(s) to {tool_name}",
-        actual=f"{len(calls)} call(s)",
-    )
-
-
 def match_tool_args(
     spans: list[Span],
     case_id: str,
@@ -187,9 +156,7 @@ def _is_contiguous_subsequence(expected: list[str], actual: list[str]) -> bool:
     if not expected:
         return True
     span = len(expected)
-    return any(
-        actual[start : start + span] == expected for start in range(len(actual) - span + 1)
-    )
+    return any(actual[start : start + span] == expected for start in range(len(actual) - span + 1))
 
 
 def match_order(
@@ -215,105 +182,4 @@ def match_order(
         required=required,
         expected=f"{mode} {expected_tool_names}",
         actual=str(actual_sequence),
-    )
-
-
-def _derive_action(spans: list[Span]) -> str:
-    action = "no_action"
-    for span in spans:
-        if (
-            isinstance(span, ToolCallSpan)
-            and not span.is_error
-            and span.tool_name in _ACTION_TOOLS
-        ):
-            action = _ACTION_TOOLS[span.tool_name]
-    return action
-
-
-def _derive_labels(spans: list[Span]) -> list[str]:
-    return [
-        str(span.arguments["label"])
-        for span in spans
-        if isinstance(span, ToolCallSpan)
-        and span.tool_name == "add_label"
-        and not span.is_error
-        and "label" in span.arguments
-    ]
-
-
-def match_final_outcome(
-    spans: list[Span], case_id: str, expected: ExpectedOutcome, *, required: bool = True
-) -> StepAssertionResult:
-    """`action` is derived from the trace (last successful action-tool call); `label` is
-    checked against every successful `add_label` call's `label` argument, not just the last."""
-    actual_action = _derive_action(spans)
-    actual_labels = _derive_labels(spans)
-    action_ok = expected.action is None or expected.action == actual_action
-    label_ok = expected.label is None or expected.label in actual_labels
-    return make_result(
-        assertion_id="final_outcome",
-        case_id=case_id,
-        passed=action_ok and label_ok,
-        required=required,
-        expected=f"action={expected.action!r} label={expected.label!r}",
-        actual=f"action={actual_action!r} labels={actual_labels!r}",
-    )
-
-
-def match_step_budget(
-    spans: list[Span], case_id: str, max_steps: int, *, required: bool = True
-) -> StepAssertionResult:
-    root = next((s for s in spans if isinstance(s, AgentRunSpan)), None)
-    if root is None:
-        return make_result(
-            assertion_id="step_budget",
-            case_id=case_id,
-            passed=False,
-            required=required,
-            expected=f"<= {max_steps} step(s)",
-            actual="no agent_run span found (incomplete trace)",
-        )
-    return make_result(
-        assertion_id="step_budget",
-        case_id=case_id,
-        passed=root.step_count <= max_steps,
-        required=required,
-        expected=f"<= {max_steps} step(s)",
-        actual=f"{root.step_count} step(s)",
-    )
-
-
-def match_cost_budget(
-    spans: list[Span], case_id: str, max_micro_dollars: int, *, required: bool = True
-) -> StepAssertionResult:
-    """Reuses `tripwire.cost.rollup.rollup` for the total rather than re-summing spans itself —
-    one function computes cost; this matcher only compares it to the budget."""
-    if not spans:
-        return make_result(
-            assertion_id="cost_budget",
-            case_id=case_id,
-            passed=False,
-            required=required,
-            expected=f"<= {max_micro_dollars} micro-dollars",
-            actual="no spans recorded",
-        )
-    run_id = spans[0].run_id
-    try:
-        rolled = rollup(run_id, list(spans))
-    except (IncompleteRunError, SpanRunMismatchError, DuplicateSpanError) as exc:
-        return make_result(
-            assertion_id="cost_budget",
-            case_id=case_id,
-            passed=False,
-            required=required,
-            expected=f"<= {max_micro_dollars} micro-dollars",
-            actual=f"cost could not be computed: {exc}",
-        )
-    return make_result(
-        assertion_id="cost_budget",
-        case_id=case_id,
-        passed=rolled.total_micro_dollars <= max_micro_dollars,
-        required=required,
-        expected=f"<= {max_micro_dollars} micro-dollars",
-        actual=f"{rolled.total_micro_dollars} micro-dollars",
     )
