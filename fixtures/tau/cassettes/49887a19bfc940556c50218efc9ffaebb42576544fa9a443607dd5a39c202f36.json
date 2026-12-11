@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796968751-UIHYeoORaMbZVKIropku",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-538f69c9-73fc-4bdb-a03b-974264eb8de6",
+              "function": {
+                "arguments": "{\"reservation_id\": \"1N99U6\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT266\", \"date\": \"2024-05-19\"}, {\"flight_number\": \"HAT112\", \"date\": \"2024-05-27\"}], \"payment_id\": \"gift_card_5634230\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user has confirmed they want to proceed with the flight change. I need to call the update_reservation_flights tool with the reservation ID, cabin, flights array (including both outbound and return flights), and payment_id. The reservation is 1N99U6, cabin is economy. The flights should include the new outbound HAT266 on 2024-05-19 and the return HAT112 on 2024-05-27. The payment_id is gift_card_5634230. Let me structure the flights array: each flight needs flight_number and date. So flights: [{\"flight_number\": \"HAT266\", \"date\": \"2024-05-19\"}, {\"flight_number\": \"HAT112\", \"date\": \"2024-05-27\"}]. I'll call the tool.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user has confirmed they want to proceed with the flight change. I need to call the update_reservation_flights tool with the reservation ID, cabin, flights array (including both outbound and return flights), and payment_id. The reservation is 1N99U6, cabin is economy. The flights should include the new outbound HAT266 on 2024-05-19 and the return HAT112 on 2024-05-27. The payment_id is gift_card_5634230. Let me structure the flights array: each flight needs flight_number and date. So flights: [{\"flight_number\": \"HAT266\", \"date\": \"2024-05-19\"}, {\"flight_number\": \"HAT112\", \"date\": \"2024-05-27\"}]. I'll call the tool.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968751,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 333,
+      "prompt_tokens": 7827,
+      "total_tokens": 8160,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 201,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 4539
+}

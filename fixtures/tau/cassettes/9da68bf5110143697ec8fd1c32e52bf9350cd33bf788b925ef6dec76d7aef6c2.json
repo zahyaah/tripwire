@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796879704-yx5lEbMyS2EbGnw9N8ZM",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-3742b9a4-c139-4cb2-b4bc-8f332aebcc52",
+              "function": {
+                "arguments": "{\"order_id\": \"#W8065207\"}",
+                "name": "get_order_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "Let me check the third order.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Let me check the third order.",
+              "format": "unknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796879704,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 42,
+      "prompt_tokens": 8668,
+      "total_tokens": 8710,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 7,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 1549
+}

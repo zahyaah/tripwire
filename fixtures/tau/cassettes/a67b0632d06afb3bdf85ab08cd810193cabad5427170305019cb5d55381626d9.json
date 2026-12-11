@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796880234-uRd4MQuSmPT0rbmwlqpN",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-074b9e44-9f79-4bbf-8322-839077834f54",
+              "function": {
+                "arguments": "{\"origin\": \"DTW\", \"destination\": \"JFK\", \"date\": \"2024-05-17\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "Now I need to understand the current reservation. It's a round trip from DTW to LGA with a stop in PHX. The dates are 2024-05-17 for outbound and 2024-05-19 for return (though the return flight shows date 2024-05-19 for LGA to PHX and 2024-05-20 for PHX to DTW). The user wants to change to nonstop flights from DTW to JFK and back on the same dates. They want early flights arriving before 7 a.m. at destination, cheapest Economy options (not Basic Economy), and add one checked bag. They also mention health insurance and medical condition, but change fees waiver is not something I can guarantee - I need to follow policy.\n\nFirst, I need to search for direct flights from DTW to JFK on 2024-05-17 (outbound) and from JFK to DTW on 2024-05-19 (return). The user said \"return flight that leaves on the 19th\" - that matches the current return date of 2024-05-19 (though the current return has two segments on 19th and 20th). They want nonstop flights.\n\nLet me search for direct flights.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I need to understand the current reservation. It's a round trip from DTW to LGA with a stop in PHX. The dates are 2024-05-17 for outbound and 2024-05-19 for return (though the return flight shows date 2024-05-19 for LGA to PHX and 2024-05-20 for PHX to DTW). The user wants to change to nonstop flights from DTW to JFK and back on the same dates. They want early flights arriving before 7 a.m. at destination, cheapest Economy options (not Basic Economy), and add one checked bag. They also mention health insurance and medical condition, but change fees waiver is not something I can guarantee - I need to follow policy.\n\nFirst, I need to search for direct flights from DTW to JFK on 2024-05-17 (outbound) and from JFK to DTW on 2024-05-19 (return). The user said \"return flight that leaves on the 19th\" - that matches the current return date of 2024-05-19 (though the current return has two segments on 19th and 20th). They want nonstop flights.\n\nLet me search for direct flights.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796880234,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 358,
+      "prompt_tokens": 6499,
+      "total_tokens": 6857,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 298,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 11910
+}

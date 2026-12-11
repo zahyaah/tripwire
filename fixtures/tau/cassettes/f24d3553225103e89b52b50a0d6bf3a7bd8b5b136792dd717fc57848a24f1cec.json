@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796879784-ldm9ykSHyRTM1QjY0G29",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-c48043e4-d071-44ea-b578-d33a3e79c22f",
+              "function": {
+                "arguments": "{\"reservation_id\": \"XEWRD9\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "I need to help James Lee modify his existing reservation. First, I should get the reservation details to understand his current flights, cabin class, and other details. Then I need to check if the reservation is basic economy (which cannot be modified according to policy). He mentioned he's willing to upgrade from basic economy to standard economy if needed. But policy says basic economy flights cannot be modified. However, he's willing to upgrade cabin class. The policy says: \"Basic economy flights cannot be modified.\" But also: \"Change cabin: Cabin cannot be changed if any flight in the reservation has already been flown. In other cases, all reservations, including basic economy, can change cabin without changing the flights.\" So he could change cabin first, then modify flights? But the policy says \"Basic economy flights cannot be modified.\" That might mean you cannot change flights if the cabin is basic economy. But if he changes cabin to economy, then he can modify flights. However, the agent must ensure rules apply before calling API. The user wants to change from a one-stop return flight ATL to LAX to a nonstop flight ATL to LAS. That's changing destination and possibly flight type (round trip? He said \"one-stop return flight\" meaning round trip with a stop? Actually \"one-stop return flight from Atlanta to Los Angeles\" suggests round trip with a stop. He wants to change to \"nonstop flight from Atlanta to Las Vegas\". That changes destination and possibly trip type? He didn't specify if it's still round trip or one way. He said \"return flight\" so likely round trip. He wants to change destination from LAX to LAS. Policy for modify flight: \"Other reservations can be modified without changing the origin, destination, and trip type.\" Wait: \"Other reservations can be modified without changing the origin, destination, and trip type.\" That suggests you cannot change origin, destination, or trip type when modifying flights. But he wants to change destination from LAX to LAS. That might not be allowed. However, the policy says \"The API does not check these for the agent, so the agent must make sure the rules apply before calling the API!\" So I must enforce that origin, destination, and trip type cannot be changed. But he wants to change destination. That would be against policy. However, maybe he wants to change the entire reservation? But he said \"modify my existing one\". The policy says you cannot change origin, destination, and trip type. So I should inform him that's not allowed. But maybe he can cancel and rebook? He'd need to check cancellation rules. Let me first get reservation details.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to help James Lee modify his existing reservation. First, I should get the reservation details to understand his current flights, cabin class, and other details. Then I need to check if the reservation is basic economy (which cannot be modified according to policy). He mentioned he's willing to upgrade from basic economy to standard economy if needed. But policy says basic economy flights cannot be modified. However, he's willing to upgrade cabin class. The policy says: \"Basic economy flights cannot be modified.\" But also: \"Change cabin: Cabin cannot be changed if any flight in the reservation has already been flown. In other cases, all reservations, including basic economy, can change cabin without changing the flights.\" So he could change cabin first, then modify flights? But the policy says \"Basic economy flights cannot be modified.\" That might mean you cannot change flights if the cabin is basic economy. But if he changes cabin to economy, then he can modify flights. However, the agent must ensure rules apply before calling API. The user wants to change from a one-stop return flight ATL to LAX to a nonstop flight ATL to LAS. That's changing destination and possibly flight type (round trip? He said \"one-stop return flight\" meaning round trip with a stop? Actually \"one-stop return flight from Atlanta to Los Angeles\" suggests round trip with a stop. He wants to change to \"nonstop flight from Atlanta to Las Vegas\". That changes destination and possibly trip type? He didn't specify if it's still round trip or one way. He said \"return flight\" so likely round trip. He wants to change destination from LAX to LAS. Policy for modify flight: \"Other reservations can be modified without changing the origin, destination, and trip type.\" Wait: \"Other reservations can be modified without changing the origin, destination, and trip type.\" That suggests you cannot change origin, destination, or trip type when modifying flights. But he wants to change destination from LAX to LAS. That might not be allowed. However, the policy says \"The API does not check these for the agent, so the agent must make sure the rules apply before calling the API!\" So I must enforce that origin, destination, and trip type cannot be changed. But he wants to change destination. That would be against policy. However, maybe he wants to change the entire reservation? But he said \"modify my existing one\". The policy says you cannot change origin, destination, and trip type. So I should inform him that's not allowed. But maybe he can cancel and rebook? He'd need to check cancellation rules. Let me first get reservation details.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796879784,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 572,
+      "prompt_tokens": 5572,
+      "total_tokens": 6144,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 539,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 14743
+}

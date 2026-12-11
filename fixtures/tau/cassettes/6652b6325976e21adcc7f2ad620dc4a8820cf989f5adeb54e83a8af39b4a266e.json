@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-629",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi, I'm Sophia Silva, user ID sophia_silva_7557. I'd like to cancel all my future flight reservations that have flights longer than 4 hours. Before I proceed with the cancellation, could you please tell me the total cost of upgrading any flights under or equal to 3 hours (including layovers) to business class? I'm healthy and don't need any medical exemptions. Also, I'd like to know which specific flights meet the duration criteria so I can make an informed decision. Thank you!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880474,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 111,
+      "prompt_tokens": 533,
+      "total_tokens": 644,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 7157
+}

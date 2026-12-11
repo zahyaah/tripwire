@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796968390-8ToQMmel6KgBrvCc4WA2",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-9df42792-c1b5-4e83-8eb2-8a5b6782a42c",
+              "function": {
+                "arguments": "{\"order_id\": \"#W5565470\", \"item_ids\": [\"7602931732\", \"9570044148\"], \"payment_method_id\": \"paypal_3024827\"}",
+                "name": "return_delivered_order_items"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user has confirmed the return details. I need to use the return_delivered_order_items tool with the order_id #W5565470, item_ids for the Electric Kettle (7602931732) and Mechanical Keyboard (9570044148), and payment_method_id paypal_3024827. I should explain the return details and ask for explicit confirmation before proceeding, but the user already said \"Yes, that's correct\" and confirmed all details. However, according to policy, I must list the action details and obtain explicit user confirmation (yes) to proceed. The user has already given explicit confirmation. I should still make the tool call now. Let me call the return_delivered_order_items tool.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user has confirmed the return details. I need to use the return_delivered_order_items tool with the order_id #W5565470, item_ids for the Electric Kettle (7602931732) and Mechanical Keyboard (9570044148), and payment_method_id paypal_3024827. I should explain the return details and ask for explicit confirmation before proceeding, but the user already said \"Yes, that's correct\" and confirmed all details. However, according to policy, I must list the action details and obtain explicit user confirmation (yes) to proceed. The user has already given explicit confirmation. I should still make the tool call now. Let me call the return_delivered_order_items tool.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968390,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 257,
+      "prompt_tokens": 8579,
+      "total_tokens": 8836,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 165,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 3612
+}

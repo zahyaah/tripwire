@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-389",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, I'd like to proceed with the flight change.  \n\nI confirm that I want to replace my one-stop outbound flight with the nonstop HAT266 on 2024-05-19, keep my return flight HAT112 on 2024-05-27, and that the $414 refund will be applied to my gift card (gift_card_5634230).  \n\nI understand that I cannot remove my checked bag or get a refund for it, and that's acceptable.  \n\nThank you for your help!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796968750,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 126,
+      "prompt_tokens": 1616,
+      "total_tokens": 1742,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1375,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 13022
+}

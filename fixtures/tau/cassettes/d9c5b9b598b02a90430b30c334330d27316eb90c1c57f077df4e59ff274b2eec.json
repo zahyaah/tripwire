@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-612",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'd like to exchange only the desk lamp, and I'd prefer the black one with high brightness and AC adapter—so Item 7624783998.  \n\nYes, I want to exchange only the desk lamp (item 8384507844) from order #W6390527.  \n\nAnd yes, the price difference should be handled via my PayPal account (paypal_7644869).  \n\nCould you confirm that’s correct and proceed with the exchange?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796879760,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 114,
+      "prompt_tokens": 962,
+      "total_tokens": 1076,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 19352
+}

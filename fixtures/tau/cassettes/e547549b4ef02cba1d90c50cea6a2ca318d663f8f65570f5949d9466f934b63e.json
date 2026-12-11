@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796969463-26YX1SiWumZ24ofNIXpp",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hello Aarav! I've retrieved your profile and found your reservation **M20IZO** for a one-way flight from JFK to MCO on May 22, 2024 (connecting via ATL). \n\nRegarding your cancellation request, I need to inform you of the cancellation policy. According to the rules, a flight can be cancelled only if **one** of the following conditions is met:\n1. The booking was made within the last 24 hours (your booking was on May 12, so this does not apply).\n2. The flight is cancelled by the airline (not the case here).\n3. It is a business class flight (your reservation is economy).\n4. You have travel insurance and the cancellation reason is covered by insurance (your reservation has no insurance).\n\nBeing a silver member does not grant additional cancellation privileges beyond these rules. Since none of the conditions are satisfied, I cannot proceed with cancelling this reservation.\n\nCould you please confirm the reason for cancellation (change of plan, airline cancelled flight, or other)? Even with a reason, the policy conditions must be met for cancellation to be allowed.\n\n---\n\nFor your new booking request (JFK to SFO on May 24, economy class, second cheapest flight, no baggage or insurance, paid with credit card ending in 7334), I can search for available flights. Let me first check direct flights on that date.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "This reservation M20IZO is a one-way flight from JFK to MCO on May 22, but it's a connecting flight (JFK-ATL-MCO). The user wants to cancel \"upcoming flight from JFK to MCO on May 22\". This matches. However, the policy states that for cancellation, the agent must obtain the reason for cancellation (change of plan, airline cancelled flight, or other reasons). The user hasn't provided a reason yet. Also, the policy says: \"If any portion of the flight has already been flown, the agent cannot help and transfer is needed.\" The flight is on May 22, 2024, and current time is May 15, 2024, so it hasn't flown yet.\n\nCancellation rules: flight can be cancelled if any of the following is true:\n- The booking was made within the last 24 hrs (booking was May 12, today is May 15, so more than 24 hours)\n- The flight is cancelled by airline (not mentioned)\n- It is a business flight (this is economy)\n- The user has travel insurance and the reason for cancellation is covered by insurance (insurance is \"no\")\n\nThus, none of the conditions are met. The user is a silver member, but the policy doesn't mention silver membership as a condition for cancellation. The user says \"As a silver member, I'm entitled to a full refund\" but the policy doesn't support that. The agent must make sure the rules apply before calling the API. Since none of the conditions are met, I cannot cancel this reservation. I should inform the user.\n\nBut wait, the user also wants to book a new flight from JFK to SFO on May 24. Let me first address the cancellation request. I need to ask for the reason for cancellation. However, even with a reason, the conditions aren't met. The policy says \"The API does not check that cancellation rules are met, so the agent must make sure the rules apply before calling the API!\" So I must not call cancel_reservation if rules aren't met.\n\nI should explain the cancellation policy and that as a silver member, there's no special cancellation privilege. The user may be mistaken. I'll need to clarify.\n\nNow, for the new booking: JFK to SFO on May 24, economy class, second cheapest flight, no baggage or insurance, pay with credit card ending in 7334 (which is credit_card_9074831). I need to search for flights on May 24. Let me search for direct flights first, then one-stop if needed. The user wants the second cheapest flight in economy class. I'll need to search and present options.\n\nBut before that, I should respond to the user about the cancellation. Let me craft a response.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "This reservation M20IZO is a one-way flight from JFK to MCO on May 22, but it's a connecting flight (JFK-ATL-MCO). The user wants to cancel \"upcoming flight from JFK to MCO on May 22\". This matches. However, the policy states that for cancellation, the agent must obtain the reason for cancellation (change of plan, airline cancelled flight, or other reasons). The user hasn't provided a reason yet. Also, the policy says: \"If any portion of the flight has already been flown, the agent cannot help and transfer is needed.\" The flight is on May 22, 2024, and current time is May 15, 2024, so it hasn't flown yet.\n\nCancellation rules: flight can be cancelled if any of the following is true:\n- The booking was made within the last 24 hrs (booking was May 12, today is May 15, so more than 24 hours)\n- The flight is cancelled by airline (not mentioned)\n- It is a business flight (this is economy)\n- The user has travel insurance and the reason for cancellation is covered by insurance (insurance is \"no\")\n\nThus, none of the conditions are met. The user is a silver member, but the policy doesn't mention silver membership as a condition for cancellation. The user says \"As a silver member, I'm entitled to a full refund\" but the policy doesn't support that. The agent must make sure the rules apply before calling the API. Since none of the conditions are met, I cannot cancel this reservation. I should inform the user.\n\nBut wait, the user also wants to book a new flight from JFK to SFO on May 24. Let me first address the cancellation request. I need to ask for the reason for cancellation. However, even with a reason, the conditions aren't met. The policy says \"The API does not check that cancellation rules are met, so the agent must make sure the rules apply before calling the API!\" So I must not call cancel_reservation if rules aren't met.\n\nI should explain the cancellation policy and that as a silver member, there's no special cancellation privilege. The user may be mistaken. I'll need to clarify.\n\nNow, for the new booking: JFK to SFO on May 24, economy class, second cheapest flight, no baggage or insurance, pay with credit card ending in 7334 (which is credit_card_9074831). I need to search for flights on May 24. Let me search for direct flights first, then one-stop if needed. The user wants the second cheapest flight in economy class. I'll need to search and present options.\n\nBut before that, I should respond to the user about the cancellation. Let me craft a response.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796969463,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 898,
+      "prompt_tokens": 6642,
+      "total_tokens": 7540,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 602,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 16760
+}

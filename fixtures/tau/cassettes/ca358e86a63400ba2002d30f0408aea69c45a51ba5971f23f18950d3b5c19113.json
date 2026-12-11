@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796969525-7wOiLjdx4beawBkYc3st",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've searched for flights from JFK to SFO on May 24, 2024. Here are the economy class options:\n\n**Direct Flight:**\n- **HAT023**: JFK → SFO, 14:00-20:00 EST, **$163** (economy)\n\n**One-Stop Flights (via SEA):**\n1. HAT069 (06:00-12:00) + HAT258 (17:00-19:00) = **$290** ($123 + $167)\n2. HAT069 (06:00-12:00) + HAT011 (13:00-15:00) = **$300** ($123 + $177)\n3. HAT083 (01:00-07:00) + HAT258 (17:00-19:00) = **$304** ($137 + $167)\n4. HAT069 (06:00-12:00) + HAT274 (20:00-22:00) = **$321** ($123 + $198)\n5. HAT083 (01:00-07:00) + HAT011 (13:00-15:00) = **$314** ($137 + $177)\n6. HAT083 (01:00-07:00) + HAT274 (20:00-22:00) = **$335** ($137 + $198)\n7. HAT083 (01:00-07:00) + HAT107 (09:00-11:00) = **$331** ($137 + $194)\n\nThe **cheapest** economy option is the direct flight **HAT023 at $163**.\nThe **second cheapest** is the one-stop **HAT069 + HAT258 at $290**.\n\nWhich option would you prefer? Also, I need to confirm:\n1. How many passengers? (Just yourself, or others?)\n2. For each passenger: first name, last name, date of birth\n3. You mentioned paying with credit card ending in 7334 (which is `credit_card_9074831` in your profile) - correct?\n4. No checked bags and no travel insurance - correct?\n\nOnce you confirm these details, I can proceed with the booking.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "Now I need to analyze the flight options for economy class. Let me list all economy prices:\n\nDirect flight:\n- HAT023: $163\n\nOne-stop flights (total economy price = sum of both segments):\n1. HAT069 ($123) + HAT011 ($177) = $300\n2. HAT069 ($123) + HAT258 ($167) = $290\n3. HAT069 ($123) + HAT274 ($198) = $321\n4. HAT083 ($137) + HAT011 ($177) = $314\n5. HAT083 ($137) + HAT107 ($194) = $331\n6. HAT083 ($137) + HAT258 ($167) = $304\n7. HAT083 ($137) + HAT274 ($198) = $335\n\nSo the cheapest economy option is the direct flight HAT023 at $163. The second cheapest would be the one-stop option HAT069 + HAT258 at $290.\n\nBut wait, the user asked for \"the second cheapest flight in economy class\". That could mean the second cheapest overall option (including one-stop), or the second cheapest direct flight? Since there's only one direct flight, the second cheapest overall would be the one-stop at $290.\n\nI should present the options and confirm which they want. Also need to check if they want one passenger or more? They didn't specify number of passengers. Probably just themselves? They mentioned \"I'm looking for the second cheapest flight in economy class—no baggage or insurance needed.\" They didn't mention other passengers. I should ask for passenger details.\n\nAlso need to confirm payment method: credit card ending in 7334 is credit_card_9074831 in their profile.\n\nLet me respond with the flight options and ask for clarification.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I need to analyze the flight options for economy class. Let me list all economy prices:\n\nDirect flight:\n- HAT023: $163\n\nOne-stop flights (total economy price = sum of both segments):\n1. HAT069 ($123) + HAT011 ($177) = $300\n2. HAT069 ($123) + HAT258 ($167) = $290\n3. HAT069 ($123) + HAT274 ($198) = $321\n4. HAT083 ($137) + HAT011 ($177) = $314\n5. HAT083 ($137) + HAT107 ($194) = $331\n6. HAT083 ($137) + HAT258 ($167) = $304\n7. HAT083 ($137) + HAT274 ($198) = $335\n\nSo the cheapest economy option is the direct flight HAT023 at $163. The second cheapest would be the one-stop option HAT069 + HAT258 at $290.\n\nBut wait, the user asked for \"the second cheapest flight in economy class\". That could mean the second cheapest overall option (including one-stop), or the second cheapest direct flight? Since there's only one direct flight, the second cheapest overall would be the one-stop at $290.\n\nI should present the options and confirm which they want. Also need to check if they want one passenger or more? They didn't specify number of passengers. Probably just themselves? They mentioned \"I'm looking for the second cheapest flight in economy class—no baggage or insurance needed.\" They didn't mention other passengers. I should ask for passenger details.\n\nAlso need to confirm payment method: credit card ending in 7334 is credit_card_9074831 in their profile.\n\nLet me respond with the flight options and ask for clarification.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796969525,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1108,
+      "prompt_tokens": 10186,
+      "total_tokens": 11294,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 475,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 30372
+}

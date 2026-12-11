@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796968643-VQ2TXZjrTUM7KExKcfND",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "The modification has been completed successfully. Here are the updated order details:\n\n- **Order:** #W7464385\n- **New status:** pending (item modified)\n- **Item:** Action Camera (item 6700049080) – 4K resolution, waterproof, black – $466.75\n- **Refund processed:** $35.53 refunded to your PayPal account **paypal_1261484**\n\nThe order can no longer be modified or cancelled. The refund to PayPal will be processed within 5–7 business days.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The modification has been completed successfully. The order #W7464385 now shows the new item (6700049080) - Action Camera, 4K, waterproof, black - priced at $466.75. The status is now \"pending (item modified)\". A refund of $35.53 has been processed back to the PayPal account paypal_1261484. I should inform the user of the successful modification and provide the details.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The modification has been completed successfully. The order #W7464385 now shows the new item (6700049080) - Action Camera, 4K, waterproof, black - priced at $466.75. The status is now \"pending (item modified)\". A refund of $35.53 has been processed back to the PayPal account paypal_1261484. I should inform the user of the successful modification and provide the details.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968643,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 257,
+      "prompt_tokens": 9232,
+      "total_tokens": 9489,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 111,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 5906
+}

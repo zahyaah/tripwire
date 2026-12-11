@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-832",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'd prefer the 4K, waterproof black model—Item 67000049080.  \n\nAs for the refund, I don’t remember my email address, but I do have a PayPal account. I think it's paypal_1261484. Could you confirm that’s correct? If so, I’d like the refund sent back to that PayPal account.  \n\nWould that work?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796968622,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 813,
+      "total_tokens": 903,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 7191
+}

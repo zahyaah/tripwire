@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796968812-TeMyhQ2PCXzaMtm6xiIy",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-7a868a88-8278-49e5-af51-4738a10631c9",
+              "function": {
+                "arguments": "{\"product_id\": \"8600330539\"}",
+                "name": "get_product_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user wants to explore alternative bookshelf options (same product type) since they can't exchange for a camera. The order is currently \"processed\" status, not \"pending\". According to policy, modify_pending_order_items can only be called on pending orders. The order status is \"processed\", so we cannot modify items. However, we can check product details for the bookshelf product to see available variants. The product_id is 8600330539. Let's get product details to see available items. Then we can inform the user of options. If they want to modify, they'd need to wait until order is delivered and then return, or if order becomes pending? Actually order is processed, not pending. So modification not possible. They could cancel if pending, but it's processed. So only option is wait for delivery then return. Let's get product details first.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to explore alternative bookshelf options (same product type) since they can't exchange for a camera. The order is currently \"processed\" status, not \"pending\". According to policy, modify_pending_order_items can only be called on pending orders. The order status is \"processed\", so we cannot modify items. However, we can check product details for the bookshelf product to see available variants. The product_id is 8600330539. Let's get product details to see available items. Then we can inform the user of options. If they want to modify, they'd need to wait until order is delivered and then return, or if order becomes pending? Actually order is processed, not pending. So modification not possible. They could cancel if pending, but it's processed. So only option is wait for delivery then return. Let's get product details first.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968812,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 220,
+      "prompt_tokens": 6788,
+      "total_tokens": 7008,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 184,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 11415
+}

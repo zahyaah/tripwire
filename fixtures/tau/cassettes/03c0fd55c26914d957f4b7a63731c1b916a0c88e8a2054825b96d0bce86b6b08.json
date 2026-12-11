@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-351",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand the details, but I'd like to clarify something. I specifically wanted to remove my checked bag and get a refund for it. You mentioned that checked bags cannot be removed once added—so I'm wondering if there's any way to get a refund for that, even if it's not possible to remove the bag.  \n\nCould you confirm whether the policy truly prevents any refund for checked bags, or is there an alternative? I'd like to make sure I'm not missing anything before I proceed.  \n\nAlso, I'd like to confirm that the $414 refund will go to my gift card, which I have access to. I'm okay with that.  \n\nJust want to make sure I'm not being charged extra or missing a step.  \n\nThanks!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796968726,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 157,
+      "prompt_tokens": 1219,
+      "total_tokens": 1376,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 18573
+}

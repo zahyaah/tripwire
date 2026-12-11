@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796968552-9Xt1M4e7Gge7cXX4rEFU",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Perfect. To confirm the details:\n\n**New reservation summary:**\n- **User:** Raj Brown (raj_brown_5782)\n- **Trip:** Round‑trip DTW → JFK → DTW\n- **Cabin:** Economy\n- **Flights:**\n  1. HAT169 – 2024‑05‑17 (DTW 04:00 → JFK 06:00)\n  2. HAT033 – 2024‑05‑19 (JFK 00:00 → DTW 02:00)\n- **Passenger:** Raj Brown (DOB 1967‑03‑12)\n- **Checked bags:** 1 free bag (total_baggages = 1, nonfree_baggages = 0)\n- **Travel insurance:** Yes ($30 per passenger)\n- **Payment:** credit_card_8003957 (Visa ending 6521)\n\n**Total cost:**  \nAirfare: $171 + $111 = **$282**  \nInsurance: $30 × 1 passenger = **$30**  \n**Grand total: $312**\n\nPlease confirm that you’d like me to proceed with booking this reservation for **$312** charged to **credit_card_8003957**.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The user wants to book a new reservation with the specified flights, add travel insurance, and pay with credit_card_8003957. I need to call book_reservation with the appropriate parameters.\n\nFirst, let's gather all required information:\n- user_id: raj_brown_5782\n- origin: DTW\n- destination: JFK\n- flight_type: round_trip\n- cabin: economy\n- flights: array of two flight objects: HAT169 on 2024-05-17, HAT033 on 2024-05-19\n- passengers: array with one passenger: Raj Brown, dob 1967-03-12\n- payment_methods: array with one payment object: payment_id \"credit_card_8003957\", amount 282 (but wait, insurance adds $30 per passenger, so total should be $282 + $30 = $312). The user said \"new booking of $282\" but also wants insurance. The insurance is $30 per passenger. So total amount should be $312. However, the payment amount in the payment_methods array should be the total amount charged to that payment method. The user wants to use credit_card_8003957 for the new booking. The total cost is airfare $282 + insurance $30 = $312. I should confirm this with the user? The user said \"I'll use credit_card_8003957 for the new booking of $282, and I'll include travel insurance.\" They might not realize the insurance adds $30. I should clarify the total amount. But they said \"proceed with the booking\". I could ask for confirmation of total $312. However, the policy says I must obtain explicit user confirmation before taking any actions that update the booking database. I have already obtained confirmation for the booking with insurance and payment method. But the amount might be different. I should confirm the total amount.\n\nLet me calculate: airfare $282 + insurance $30 = $312. I'll inform the user and ask for confirmation.\n\nBut wait, the book_reservation tool requires payment_methods array with amount. The amount is the payment amount in dollars. I need to specify the amount for that payment method. Since they're using only one payment method, the amount should be $312.\n\nAlso, total_baggages: 1 (free checked bag), nonfree_baggages: 0. Insurance: \"yes\".\n\nPassengers: [{\"first_name\": \"Raj\", \"last_name\": \"Brown\", \"dob\": \"1967-03-12\"}]\n\nFlights: [{\"flight_number\": \"HAT169\", \"date\": \"2024-05-17\"}, {\"flight_number\": \"HAT033\", \"date\": \"2024-05-19\"}]\n\nI should confirm with the user the total amount of $312 before proceeding. Let me send a message.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to book a new reservation with the specified flights, add travel insurance, and pay with credit_card_8003957. I need to call book_reservation with the appropriate parameters.\n\nFirst, let's gather all required information:\n- user_id: raj_brown_5782\n- origin: DTW\n- destination: JFK\n- flight_type: round_trip\n- cabin: economy\n- flights: array of two flight objects: HAT169 on 2024-05-17, HAT033 on 2024-05-19\n- passengers: array with one passenger: Raj Brown, dob 1967-03-12\n- payment_methods: array with one payment object: payment_id \"credit_card_8003957\", amount 282 (but wait, insurance adds $30 per passenger, so total should be $282 + $30 = $312). The user said \"new booking of $282\" but also wants insurance. The insurance is $30 per passenger. So total amount should be $312. However, the payment amount in the payment_methods array should be the total amount charged to that payment method. The user wants to use credit_card_8003957 for the new booking. The total cost is airfare $282 + insurance $30 = $312. I should confirm this with the user? The user said \"I'll use credit_card_8003957 for the new booking of $282, and I'll include travel insurance.\" They might not realize the insurance adds $30. I should clarify the total amount. But they said \"proceed with the booking\". I could ask for confirmation of total $312. However, the policy says I must obtain explicit user confirmation before taking any actions that update the booking database. I have already obtained confirmation for the booking with insurance and payment method. But the amount might be different. I should confirm the total amount.\n\nLet me calculate: airfare $282 + insurance $30 = $312. I'll inform the user and ask for confirmation.\n\nBut wait, the book_reservation tool requires payment_methods array with amount. The amount is the payment amount in dollars. I need to specify the amount for that payment method. Since they're using only one payment method, the amount should be $312.\n\nAlso, total_baggages: 1 (free checked bag), nonfree_baggages: 0. Insurance: \"yes\".\n\nPassengers: [{\"first_name\": \"Raj\", \"last_name\": \"Brown\", \"dob\": \"1967-03-12\"}]\n\nFlights: [{\"flight_number\": \"HAT169\", \"date\": \"2024-05-17\"}, {\"flight_number\": \"HAT033\", \"date\": \"2024-05-19\"}]\n\nI should confirm with the user the total amount of $312 before proceeding. Let me send a message.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968552,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 989,
+      "prompt_tokens": 9508,
+      "total_tokens": 10497,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 677,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 16804
+}

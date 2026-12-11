@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796879765-TUcw7Ps5XRMhuTMwjDSR",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "The exchange has been successfully requested. Here are the details:\n\n**Order:** #W6390527  \n**Status:** Exchange requested  \n**Item exchanged:** Desk Lamp (item 8384507844) → New Desk Lamp (item 7624783998)  \n**New item options:** Black, high brightness, AC adapter  \n**Price difference:** $16.23 (charged to your PayPal account: paypal_7644869)\n\nYou will receive an email with instructions on how to return the original desk lamp. The water bottle and hiking boots in the same order are not affected.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The exchange has been successfully requested. The order status is now \"exchange requested\". The exchange details show:\n- Original item: 8384507844 (white, medium brightness, USB) at $137.94\n- New item: 7624783998 (black, high brightness, AC adapter) at $154.17\n- Price difference: $16.23 (to be charged to PayPal paypal_7644869)\n\nThe user will receive an email regarding how to return the original desk lamp. I should inform them of the successful exchange request and the next steps.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The exchange has been successfully requested. The order status is now \"exchange requested\". The exchange details show:\n- Original item: 8384507844 (white, medium brightness, USB) at $137.94\n- New item: 7624783998 (black, high brightness, AC adapter) at $154.17\n- Price difference: $16.23 (to be charged to PayPal paypal_7644869)\n\nThe user will receive an email regarding how to return the original desk lamp. I should inform them of the successful exchange request and the next steps.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796879765,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 294,
+      "prompt_tokens": 9637,
+      "total_tokens": 9931,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 143,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 4687
+}

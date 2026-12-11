@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796880082-5jpW0obsF2VvIJh3bqeE",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your new one‑way reservation has been booked successfully!\n\n**Reservation ID:** HATHAT  \n**Flight:** HAT178 – ATL → LAS on May 21, 2024 (depart 08:00 EST, arrive 12:00 EST)  \n**Cabin:** Economy  \n**Passengers:** James Lee (DOB 1995‑06‑11) and Mason Lopez (DOB 1966‑03‑13)  \n**Total price:** $300  \n**Payment:**  \n- gift_card_3166319 – $223  \n- gift_card_4643416 – $77  \n**Checked bags:** 0  \n**Travel insurance:** No  \n\nYour original reservation XEWRD9 (ATL→DFW→LAX on May 21) remains unchanged and can still be used if needed, though the basic‑economy fare is non‑refundable if unused.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The booking was successful. The reservation ID is HATHAT. I should inform the user of the confirmation and provide the reservation details. Let me respond.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The booking was successful. The reservation ID is HATHAT. I should inform the user of the confirmation and provide the reservation details. Let me respond.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796880082,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 272,
+      "prompt_tokens": 11206,
+      "total_tokens": 11478,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 31,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 4866
+}

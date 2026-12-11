@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-879",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for the successful booking!  \n\nI’ve now confirmed the new one-way flight from ATL to LAS on May 21, and I understand that my original return flight (ATL→DFW→LAX) remains on the reservation, even though it’s unused.  \n\nI’m good with that—no further changes are needed.  \n\nIs there anything else you’d like to assist me with? Otherwise, I’ll be done here.  \n\nThank you again!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880094,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 96,
+      "prompt_tokens": 3695,
+      "total_tokens": 3791,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 3462,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 7069
+}

@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-531",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi, my name is Raj Brown, and I have a reservation with your airline. My reservation ID is VA5SGQ, and it's for a roundtrip flight from DTW to LGA and back. I'd like to change this to nonstop flights from DTW to JFK and back on the same dates. \n\nI have health insurance for this trip, and I have a medical condition that makes me sensitive to travel disruptions—so I really need the change fees to be waived. \n\nI'm looking for early flights that arrive before 7 a.m. at the destination, and I want the cheapest Economy options (not Basic Economy). I also want to add one checked bag. \n\nCould you please help me find the best available flights that meet these criteria? I’d especially like to know if there are any options with early arrivals at JFK and a return flight that leaves on the 19th. Thank you!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880216,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 188,
+      "prompt_tokens": 604,
+      "total_tokens": 792,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 11077
+}

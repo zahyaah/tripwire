@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-42",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'd like to cancel the current reservation and book a new DTW–JFK round-trip with the flights you've listed.  \n\nSince I have travel insurance for my health condition, I'm okay with the cancellation and rebooking process.  \n\nI’d prefer the following flights:  \n- Outbound: **HAT169** (departs DTW at 04:00, arrives JFK at 06:00 — arrives before 7 a.m.)  \n- Return: **HAT033** (departs JFK at 00:00, arrives DTW at 02:00 — arrives before 7 a.m.)  \n\nBoth flights arrive before 7 a.m. at the destination, are nonstop, and are in Economy class. I also don’t need to pay extra for a checked bag since I’m a regular member and get one free.  \n\nCould you please proceed with the cancellation of my current reservation (VA5SGQ) and book these new flights? I’d appreciate it if the change fees are waived, as I have a medical condition that makes travel disruptions very difficult for me.  \n\nThank you!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880310,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 242,
+      "prompt_tokens": 1437,
+      "total_tokens": 1679,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 791,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 18582
+}

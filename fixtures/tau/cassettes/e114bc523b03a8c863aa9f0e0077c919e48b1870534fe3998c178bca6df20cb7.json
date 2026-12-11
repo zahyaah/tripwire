@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796880589-WQ2ipoAAl278o3axiqiy",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-40352316-d09d-405d-8eb4-f24c268214f6",
+              "function": {
+                "arguments": "{\"summary\": \"User James Lee (james_lee_61) wants to modify reservation XEWRD9 (basic economy round trip). Outbound LAX→ORD→ATL already flown. Return is ATL→DFW→LAX on 2024-05-21. User wants to change return to nonstop ATL→LAS (different destination), willing to upgrade to economy and pay up to $100. Policy restrictions: basic economy cannot be modified, cabin cannot be changed after flights flown, destination cannot be changed. User understands restrictions but wants to explore with human agent.\"}",
+                "name": "transfer_to_human_agents"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user wants to be transferred to a human agent. According to the policy, I should transfer if the user explicitly asks for a human agent or if I cannot solve the issue. The user is explicitly asking for a transfer. I need to make a tool call to transfer_to_human_agents with a summary, then send the message \"YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.\" Let me create a summary of the issue. The user wants to change a basic economy round-trip reservation (XEWRD9) from ATL→DFW→LAX to a nonstop ATL→LAS flight, willing to upgrade to economy and pay up to $100. Policy restrictions: basic economy cannot be modified, cabin cannot be changed after flights flown, destination cannot be changed. The user understands but wants to explore with human agent. I'll transfer.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to be transferred to a human agent. According to the policy, I should transfer if the user explicitly asks for a human agent or if I cannot solve the issue. The user is explicitly asking for a transfer. I need to make a tool call to transfer_to_human_agents with a summary, then send the message \"YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.\" Let me create a summary of the issue. The user wants to change a basic economy round-trip reservation (XEWRD9) from ATL→DFW→LAX to a nonstop ATL→LAS flight, willing to upgrade to economy and pay up to $100. Policy restrictions: basic economy cannot be modified, cabin cannot be changed after flights flown, destination cannot be changed. The user understands but wants to explore with human agent. I'll transfer.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796880589,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 341,
+      "prompt_tokens": 6612,
+      "total_tokens": 6953,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 189,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 29574
+}

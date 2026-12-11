@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796968471-fEdnX5gCeimKaSYEwufu",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "The return has been successfully processed! Here's a summary:\n\n**Order:** #W5565470\n**Status:** Return requested\n**Items to return:**\n- Electric Kettle (item_id: 7602931732) - $153.25\n- Mechanical Keyboard (item_id: 9570044148) - $231.37\n**Total refund:** $384.62\n**Refund method:** PayPal account (paypal_3024827)\n**Item you're keeping:** Pet Bed (item_id: 6857426243)\n\nYou will receive an email with instructions on how and where to return the Electric Kettle and Mechanical Keyboard. The refund will be processed to your PayPal account once the returned items are received.\n\nIs there anything else I can help you with today?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "Perfect! The return has been processed successfully. The order status is now \"return requested\". The items to be returned are the Electric Kettle (item_id: 7602931732) and Mechanical Keyboard (item_id: 9570044148), and the refund will go back to your PayPal account (paypal_3024827). The Pet Bed (item_id: 6857426243) remains with you.\n\nI should inform the user that they'll receive an email with instructions on how and where to return the items. Let me provide this information.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Perfect! The return has been processed successfully. The order status is now \"return requested\". The items to be returned are the Electric Kettle (item_id: 7602931732) and Mechanical Keyboard (item_id: 9570044148), and the refund will go back to your PayPal account (paypal_3024827). The Pet Bed (item_id: 6857426243) remains with you.\n\nI should inform the user that they'll receive an email with instructions on how and where to return the items. Let me provide this information.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968471,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 340,
+      "prompt_tokens": 9366,
+      "total_tokens": 9706,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 138,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 7647
+}

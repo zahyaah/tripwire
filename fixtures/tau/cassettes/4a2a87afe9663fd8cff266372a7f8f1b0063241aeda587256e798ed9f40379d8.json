@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796969452-OrGumYkJGrj6fSPYRDvH",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-b22bddd1-0b03-4bf1-a73e-bd6bca78cb96",
+              "function": {
+                "arguments": "{\"user_id\": \"aarav_ahmed_6699\"}",
+                "name": "get_user_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "I need to help Aarav with two requests: cancel a flight from JFK to MCO on May 22, and book a new flight from JFK to SFO on May 24. First, I need to get his user details to see his reservations and find the reservation for the JFK-MCO flight on May 22. Then I need to check if cancellation is possible under the policy. He's a silver member, but the policy says cancellation is allowed if: booking within last 24 hrs, flight cancelled by airline, business flight, or user has travel insurance and reason covered. He's not business (economy), and he didn't mention travel insurance. He says \"as a silver member, I'm entitled to a full refund\" but policy doesn't say silver members get free cancellation. He might be mistaken. I need to check the reservation details first.\n\nLet me start by getting user details.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to help Aarav with two requests: cancel a flight from JFK to MCO on May 22, and book a new flight from JFK to SFO on May 24. First, I need to get his user details to see his reservations and find the reservation for the JFK-MCO flight on May 22. Then I need to check if cancellation is possible under the policy. He's a silver member, but the policy says cancellation is allowed if: booking within last 24 hrs, flight cancelled by airline, business flight, or user has travel insurance and reason covered. He's not business (economy), and he didn't mention travel insurance. He says \"as a silver member, I'm entitled to a full refund\" but policy doesn't say silver members get free cancellation. He might be mistaken. I need to check the reservation details first.\n\nLet me start by getting user details.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796969452,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 226,
+      "prompt_tokens": 5638,
+      "total_tokens": 5864,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 191,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 6040
+}

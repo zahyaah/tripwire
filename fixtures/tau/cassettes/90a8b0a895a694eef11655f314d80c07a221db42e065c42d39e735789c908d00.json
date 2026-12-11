@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-802",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi, I'm James Taylor. I have a reservation with your airline, and I'd like to make some changes to my upcoming flight. My reservation ID is 1N99U6. \n\nI'm currently booked on a one-stop flight from LAS to IAH—HAT266. I'd like to change that to a nonstop flight. Also, I'd like to remove my checked bag and get a refund for that. And I'd like to use my gift card for the payment. \n\nCould you help me with that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880436,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 113,
+      "prompt_tokens": 512,
+      "total_tokens": 625,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 6665
+}

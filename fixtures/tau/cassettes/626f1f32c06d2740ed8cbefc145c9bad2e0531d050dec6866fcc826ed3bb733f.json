@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796880216-pKc4xWkW4bKej1gSRBMW",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-0e181e52-1dba-4864-bcb2-aa0426baf00d",
+              "function": {
+                "arguments": "{\"reservation_id\": \"VA5SGQ\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "I need to help Raj Brown modify his reservation. First, I need to get his user ID and reservation details. He provided reservation ID VA5SGQ. I should use get_reservation_details to see the current reservation, then search for new flights. He wants to change from DTW-LGA roundtrip to DTW-JFK roundtrip on same dates, with early arrivals before 7am, cheapest Economy (not Basic Economy), and add one checked bag. He mentions health insurance and medical condition, but policy says change fees waived only for certain conditions? Actually, policy says for modifications: basic economy flights cannot be modified. Other reservations can be modified without changing origin, destination, and trip type. But he wants to change destination from LGA to JFK. That's a change of destination, which is not allowed per policy: \"Other reservations can be modified without changing the origin, destination, and trip type.\" So changing destination is not allowed. However, he might be asking for a new booking? He says \"change this to nonstop flights from DTW to JFK and back on the same dates.\" That's a change of destination. According to policy, that's not allowed for modifications. But maybe he can cancel and rebook? He mentions health insurance and medical condition, but policy for cancellations: flight can be cancelled if booking made within last 24 hrs, flight cancelled by airline, business flight, or user has travel insurance and reason covered by insurance. He has health insurance (travel insurance?) He says \"I have health insurance for this trip\" - likely travel insurance. Reason: medical condition making him sensitive to travel disruptions. That might be covered by travel insurance? Policy says travel insurance enables full refund if user needs to cancel given health or weather reasons. But he wants to change, not cancel. However, changing destination is not allowed. He might need to cancel and rebook. But cancellation requires reason covered by insurance. He wants to change due to medical condition? That might be covered. But he also wants to change destination. That's a new booking. Let me first get reservation details to see current flights, dates, cabin, etc. Then I can advise. Let's call get_reservation_details.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to help Raj Brown modify his reservation. First, I need to get his user ID and reservation details. He provided reservation ID VA5SGQ. I should use get_reservation_details to see the current reservation, then search for new flights. He wants to change from DTW-LGA roundtrip to DTW-JFK roundtrip on same dates, with early arrivals before 7am, cheapest Economy (not Basic Economy), and add one checked bag. He mentions health insurance and medical condition, but policy says change fees waived only for certain conditions? Actually, policy says for modifications: basic economy flights cannot be modified. Other reservations can be modified without changing origin, destination, and trip type. But he wants to change destination from LGA to JFK. That's a change of destination, which is not allowed per policy: \"Other reservations can be modified without changing the origin, destination, and trip type.\" So changing destination is not allowed. However, he might be asking for a new booking? He says \"change this to nonstop flights from DTW to JFK and back on the same dates.\" That's a change of destination. According to policy, that's not allowed for modifications. But maybe he can cancel and rebook? He mentions health insurance and medical condition, but policy for cancellations: flight can be cancelled if booking made within last 24 hrs, flight cancelled by airline, business flight, or user has travel insurance and reason covered by insurance. He has health insurance (travel insurance?) He says \"I have health insurance for this trip\" - likely travel insurance. Reason: medical condition making him sensitive to travel disruptions. That might be covered by travel insurance? Policy says travel insurance enables full refund if user needs to cancel given health or weather reasons. But he wants to change, not cancel. However, changing destination is not allowed. He might need to cancel and rebook. But cancellation requires reason covered by insurance. He wants to change due to medical condition? That might be covered. But he also wants to change destination. That's a new booking. Let me first get reservation details to see current flights, dates, cabin, etc. Then I can advise. Let's call get_reservation_details.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796880216,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 492,
+      "prompt_tokens": 5614,
+      "total_tokens": 6106,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 460,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 17887
+}

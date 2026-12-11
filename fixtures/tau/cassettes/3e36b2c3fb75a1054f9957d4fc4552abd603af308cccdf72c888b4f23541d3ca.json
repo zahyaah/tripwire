@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-698",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for the detailed explanation. I understand that the change to a nonstop flight from ATL to LAS isn't possible under the current policy due to the basic economy status, flown outbound segments, and the change in destination.  \n\nI’m not looking to cancel the entire reservation—just modify the return leg to a nonstop flight to Las Vegas. Since that change isn’t allowed, I’d like to proceed with booking a new one-way flight from ATL to LAS on May 21 instead.  \n\nCould you please help me search for available nonstop flights from Atlanta to Las Vegas on May 21? I’m fine with flights that depart within 3 to 4 hours of my original departure time from ATL.  \n\nOnce I have a flight option, I’d like to book it and keep the existing reservation for the ATL to DFW to LAX segment, even if it’s unused.  \n\nI appreciate your help with this.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796879930,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 190,
+      "prompt_tokens": 1799,
+      "total_tokens": 1989,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1359,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 12674
+}

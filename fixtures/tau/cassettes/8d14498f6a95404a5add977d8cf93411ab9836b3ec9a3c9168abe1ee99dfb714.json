@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-892",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hello, my name is James Kovacs. I'm calling from San Jose, CA, 95190. I recently ordered a bookshelf, and I'd like to exchange it for a camera. The camera should be the closest in price but not more expensive than the bookshelf. I don't remember my email address, so I'm not sure how to proceed with the exchange. Could you help me with that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880352,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 88,
+      "prompt_tokens": 424,
+      "total_tokens": 512,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 5387
+}

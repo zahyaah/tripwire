@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-954",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi, I'm Emma Kovacs. I just bought a 500ml water bottle, but I regret it. I'd like to change it to the 1000ml bottle I also ordered. The color should be the same as the 1L bottle I already have. I don't know the order numbers or my email, but I do know my zip code is 32190. I'm really sorry I made that choice—I just want to make sure I get the right size. Could you help me with that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880375,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 114,
+      "prompt_tokens": 494,
+      "total_tokens": 608,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 6784
+}

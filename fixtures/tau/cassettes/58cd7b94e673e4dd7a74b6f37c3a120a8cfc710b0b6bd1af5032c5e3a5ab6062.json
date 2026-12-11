@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-148",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "My user ID is actually james_lee_6136, not james_lee_61. I apologize for the mistake—thank you for catching that.  \n\nRegarding the reason for the change: I originally booked the flight from LAX to ATL with a stop, but I now need to travel to Las Vegas instead of Los Angeles. I want to change the return flight from ATL to LAX to a nonstop flight from ATL to LAS (Las Vegas).  \n\nI understand that the original reservation is in basic economy and that the outbound flights have already been flown. However, I’m not asking to modify the entire round-trip—it’s only the return leg that I’d like to change. I’m okay with paying a fee up to $100, and I’m willing to upgrade from basic economy to standard economy if needed to make this change.  \n\nI’m not looking to cancel the reservation—only to change the return flight from ATL to LAX to a nonstop flight from ATL to LAS.  \n\nCould you please check if this change is possible under any exception or policy? If not, I’d be happy to proceed with cancellation and booking a new one, but I’d prefer to avoid that if there’s a way to modify the existing one.  \n\nThank you for your help!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796879873,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 265,
+      "prompt_tokens": 1095,
+      "total_tokens": 1360,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 679,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 15584
+}
