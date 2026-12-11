@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796880031-ov08DQvMdFinFPQyBQFD",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I see that **gift_card_3166319** has a balance of **$223**, which is not enough to cover the **$300** total. \n\nAccording to policy, you can use **up to three gift cards** for a single reservation. You have two other gift cards in your profile:\n- `gift_card_1712795` – $88\n- `gift_card_4643416` – $113\n\nTo reach $300, we could combine:\n- `gift_card_3166319` ($223) + `gift_card_4643416` ($77) = $300  \n  (leaving $36 on the second card)\n\nOr use all three gift cards if you prefer.\n\n**Please confirm:**\n1. Which gift card(s) you’d like to use and how much to charge to each (must total $300).\n2. That you want to proceed with the booking once the payment allocation is set.\n\nOnce you confirm the payment split and give an explicit “yes,” I’ll book the reservation.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The user wants to use gift_card_3166319 which has $223 balance, but the total is $300. That's insufficient. The policy says each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. The user wants to charge full $300 to that gift card, but it only has $223. We need to inform them that the gift card doesn't have enough balance. They could use multiple gift cards (up to three) or add a credit card. But they said they want to charge full $300 to that gift card. We must clarify that the gift card balance is only $223, so we cannot charge $300 to it. We need to ask for additional payment method(s). Let's check the other gift cards: gift_card_1712795 ($88) and gift_card_4643416 ($113). Combined with $223, total is $424, enough. But they said they want to use only the one ending in 3166319. We need to explain the balance issue and ask if they want to use multiple gift cards or add a credit card. Also note that the payment method must be in profile. We have three gift cards. We can use up to three gift cards. So we could use gift_card_3166319 ($223) and gift_card_4643416 ($77) to make $300. Or use all three. We need to ask for clarification. Also need to confirm the booking details before proceeding. Let's respond.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to use gift_card_3166319 which has $223 balance, but the total is $300. That's insufficient. The policy says each reservation can use at most one travel certificate, at most one credit card, and at most three gift cards. The user wants to charge full $300 to that gift card, but it only has $223. We need to inform them that the gift card doesn't have enough balance. They could use multiple gift cards (up to three) or add a credit card. But they said they want to charge full $300 to that gift card. We must clarify that the gift card balance is only $223, so we cannot charge $300 to it. We need to ask for additional payment method(s). Let's check the other gift cards: gift_card_1712795 ($88) and gift_card_4643416 ($113). Combined with $223, total is $424, enough. But they said they want to use only the one ending in 3166319. We need to explain the balance issue and ask if they want to use multiple gift cards or add a credit card. Also note that the payment method must be in profile. We have three gift cards. We can use up to three gift cards. So we could use gift_card_3166319 ($223) and gift_card_4643416 ($77) to make $300. Or use all three. We need to ask for clarification. Also need to confirm the booking details before proceeding. Let's respond.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796880031,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 614,
+      "prompt_tokens": 9867,
+      "total_tokens": 10481,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 362,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 30702
+}

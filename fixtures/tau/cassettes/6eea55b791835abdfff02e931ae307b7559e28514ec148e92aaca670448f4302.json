@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-561",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I see—thank you for the clarification. I understand that the order hasn't been delivered yet and that exchanges are only allowed for items of the same product type.  \n\nSince I originally wanted to exchange the bookshelf for a camera, which is a different product type, I realize that’s not possible under current policy.  \n\nThat said, I’d still like to explore if there’s a different bookshelf option available—like one with a different material, color, or height—so I can keep the same product type but adjust it to better suit my needs.  \n\nCould you please help me find the closest available option to the one I originally ordered (glass, brown, 5 ft), within the same product type? I’d be happy to go with that instead.  \n\nIf that’s not possible, I can also wait until the order is delivered and then return the bookshelf and use the refund to purchase a camera separately.  \n\nWhat would you recommend?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796968811,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 194,
+      "prompt_tokens": 862,
+      "total_tokens": 1056,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 16157
+}

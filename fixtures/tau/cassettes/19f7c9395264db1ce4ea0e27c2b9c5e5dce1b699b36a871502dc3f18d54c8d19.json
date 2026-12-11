@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-100",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please proceed with booking this reservation for $312 charged to credit_card_8003957.  \n\nI’ve confirmed all the details:  \n- Flights: HAT169 outbound and HAT033 return  \n- Early arrivals before 7 a.m. at destination  \n- Economy class with 1 free checked bag  \n- Travel insurance included  \n- Payment via my Visa card ending in 6521  \n\nThank you for your help! I’m all set.  \n\n###STOP###",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796968576,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 110,
+      "prompt_tokens": 2525,
+      "total_tokens": 2635,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 2210,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 7785
+}

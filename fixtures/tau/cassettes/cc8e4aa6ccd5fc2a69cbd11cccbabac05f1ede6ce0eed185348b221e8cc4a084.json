@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796879960-GJJonbCEI7jz8i9q4xkh",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the available nonstop flights from **ATL to LAS on May 21, 2024**:\n\n| Flight | Departure (EST) | Arrival (EST) | Basic Economy | Economy | Business |\n|--------|----------------|---------------|---------------|---------|----------|\n| HAT174 | 01:00 | 05:00 | $69 (18 seats) | $132 (6 seats) | $232 (9 seats) |\n| HAT052 | 03:00 | 07:00 | $54 (1 seat) | $125 (18 seats) | $328 (9 seats) |\n| HAT178 | 08:00 | 12:00 | $84 (19 seats) | $150 (15 seats) | $373 (19 seats) |\n| HAT102 | 21:00 | 01:00+1 | $81 (9 seats) | $117 (8 seats) | $296 (7 seats) |\n| HAT281 | 22:00 | 02:00+1 | $81 (20 seats) | $164 (15 seats) | $405 (11 seats) |\n\n**Note:** I don't have the exact scheduled departure time of your original ATL→DFW flight (HAT252) to compare the 3–4 hour window. You can choose the flight that best fits your preferred time.\n\nTo book this new one‑way flight, I’ll need the following details:\n\n1. **Flight selection** – Which flight number (HAT174, HAT052, HAT178, HAT102, or HAT281)?\n2. **Cabin class** – Basic economy, economy, or business? (Must be the same for all passengers.)\n3. **Passengers** – First name, last name, and date of birth for each passenger (max 5). Will it be the same two passengers (James Lee and Mason Lopez)?\n4. **Payment method(s)** – You can use up to one travel certificate, one credit card, and up to three gift cards (must already be in your profile). Which payment method(s) and how much to charge to each?\n5. **Checked bags** – How many total checked bags? (Free allowance depends on your membership level and cabin class; extra bags are $50 each.)\n6. **Travel insurance** – $30 per passenger; enables full refund for health/weather cancellations.\n\nOnce you provide these details, I’ll confirm the total price and ask for your explicit confirmation before booking.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The flight status tool only returns \"available\" but not the scheduled departure time. I need to check the original reservation details again. The reservation shows flight HAT252 from ATL to DFW on 2024-05-21, but doesn't show the scheduled departure time. However, the user mentioned they want flights within 3-4 hours of their original departure time from ATL. Since I don't have the exact original departure time, I should present the available options and let the user choose based on their preference.\n\nLooking at the available nonstop flights from ATL to LAS on May 21:\n1. HAT174: Departs 01:00 EST, arrives 05:00 EST (basic economy $69, economy $132, business $232)\n2. HAT052: Departs 03:00 EST, arrives 07:00 EST (basic economy $54, economy $125, business $328)\n3. HAT178: Departs 08:00 EST, arrives 12:00 EST (basic economy $84, economy $150, business $373)\n4. HAT102: Departs 21:00 EST, arrives 01:00+1 EST (basic economy $81, economy $117, business $296)\n5. HAT281: Departs 22:00 EST, arrives 02:00+1 EST (basic economy $81, economy $164, business $405)\n\nI should present these options to the user and ask which flight they prefer, along with cabin class, passenger details, payment method, baggage, and insurance preferences. Since this is a new booking, I'll need to collect all the required information for the book_reservation tool.\n\nLet me respond with the available options.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The flight status tool only returns \"available\" but not the scheduled departure time. I need to check the original reservation details again. The reservation shows flight HAT252 from ATL to DFW on 2024-05-21, but doesn't show the scheduled departure time. However, the user mentioned they want flights within 3-4 hours of their original departure time from ATL. Since I don't have the exact original departure time, I should present the available options and let the user choose based on their preference.\n\nLooking at the available nonstop flights from ATL to LAS on May 21:\n1. HAT174: Departs 01:00 EST, arrives 05:00 EST (basic economy $69, economy $132, business $232)\n2. HAT052: Departs 03:00 EST, arrives 07:00 EST (basic economy $54, economy $125, business $328)\n3. HAT178: Departs 08:00 EST, arrives 12:00 EST (basic economy $84, economy $150, business $373)\n4. HAT102: Departs 21:00 EST, arrives 01:00+1 EST (basic economy $81, economy $117, business $296)\n5. HAT281: Departs 22:00 EST, arrives 02:00+1 EST (basic economy $81, economy $164, business $405)\n\nI should present these options to the user and ask which flight they prefer, along with cabin class, passenger details, payment method, baggage, and insurance preferences. Since this is a new booking, I'll need to collect all the required information for the book_reservation tool.\n\nLet me respond with the available options.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796879960,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1033,
+      "prompt_tokens": 8429,
+      "total_tokens": 9462,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 421,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 31824
+}

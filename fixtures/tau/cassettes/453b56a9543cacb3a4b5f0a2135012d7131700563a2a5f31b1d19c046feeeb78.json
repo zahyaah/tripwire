@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796968654-TwU95Y2E5ZkPG4nz8BZB",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-103a2369-3bd9-4d6d-a716-9ce52a550489",
+              "function": {
+                "arguments": "{\"reservation_id\": \"1N99U6\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "I need to help James Taylor modify his reservation. First, I should get the reservation details to understand the current booking. He provided reservation ID 1N99U6. I'll use get_reservation_details to see the current flights, cabin class, baggage, etc. Then I need to check if the flight is basic economy (cannot be modified). He wants to change from a one-stop flight to a nonstop flight, remove checked bag, and use gift card for payment. According to policy, for modifying flights: basic economy flights cannot be modified. Other reservations can be modified without changing origin, destination, and trip type. Some flight segments can be kept, but prices won't be updated based on current price. Also, user can add but not remove checked bags. So removing checked bag is not allowed. He wants to remove checked bag and get refund - but policy says \"The user can add but not remove checked bags.\" So I cannot remove checked bags. Also, for payment: if flights are changed, user needs to provide a single gift card or credit card for payment or refund method. Payment method must already be in user profile. He wants to use gift card. I need to check his user profile for gift card. But first, get reservation details. Let's call get_reservation_details.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to help James Taylor modify his reservation. First, I should get the reservation details to understand the current booking. He provided reservation ID 1N99U6. I'll use get_reservation_details to see the current flights, cabin class, baggage, etc. Then I need to check if the flight is basic economy (cannot be modified). He wants to change from a one-stop flight to a nonstop flight, remove checked bag, and use gift card for payment. According to policy, for modifying flights: basic economy flights cannot be modified. Other reservations can be modified without changing origin, destination, and trip type. Some flight segments can be kept, but prices won't be updated based on current price. Also, user can add but not remove checked bags. So removing checked bag is not allowed. He wants to remove checked bag and get refund - but policy says \"The user can add but not remove checked bags.\" So I cannot remove checked bags. Also, for payment: if flights are changed, user needs to provide a single gift card or credit card for payment or refund method. Payment method must already be in user profile. He wants to use gift card. I need to check his user profile for gift card. But first, get reservation details. Let's call get_reservation_details.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968654,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 299,
+      "prompt_tokens": 5532,
+      "total_tokens": 5831,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 265,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 4452
+}

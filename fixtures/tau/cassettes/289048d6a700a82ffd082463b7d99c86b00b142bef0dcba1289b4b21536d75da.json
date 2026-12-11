@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-103",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hello, my name is James Lee. I have a one-stop return flight from Atlanta to Los Angeles that I'd like to change to a nonstop flight from Atlanta to Las Vegas. I'm not looking to book a new flight—just modify my existing one. \n\nMy reservation number is XEWRD9, and my user ID is james_lee_61. I'm okay with flights that depart from Atlanta within 3 to 4 hours of my original departure time. I'm also fine with paying a fee up to $100 for the change. \n\nIf I need to upgrade from basic economy to standard economy to make this change, I'm willing to do so. \n\nCould you please assist me with changing my flight?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796879784,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 152,
+      "prompt_tokens": 528,
+      "total_tokens": 680,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 9139
+}

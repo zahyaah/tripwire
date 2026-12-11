@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-924",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I see that the change I'm requesting isn't possible under the current policy. I understand that basic economy tickets don't allow modifications, and the destination change from LAX to LAS isn't permitted.  \n\nHowever, I'm still hoping to make a change to my return flight—specifically, to switch from a one-stop flight to a nonstop flight from Atlanta to Las Vegas. Since I'm willing to upgrade from basic economy to standard economy and pay up to $100 for the change, I'm wondering if there's any way to work around these restrictions.  \n\nCould you please transfer me to a human agent who might be able to assist with this? I'd like to explore if there's any possibility of modifying the flight or upgrading my ticket to allow this change.  \n\nThank you for your time.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880573,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 165,
+      "prompt_tokens": 1092,
+      "total_tokens": 1257,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 679,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 12659
+}

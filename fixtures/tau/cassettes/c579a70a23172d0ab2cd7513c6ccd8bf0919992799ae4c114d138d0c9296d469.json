@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796880002-YNeYd9PtiIXsoFlHHzvh",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-39d951be-0f5f-4210-9b0c-7411c70e54b0",
+              "function": {
+                "arguments": "{\"user_id\": \"james_lee_6136\"}",
+                "name": "get_user_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user wants to book HAT178 ATL to LAS on May 21 in economy class. They have two passengers: James Lee and Mason Lopez. They'll use a credit card ending in 4567. No checked bags, no insurance.\n\nFirst, I need to get the user details to see their payment methods and membership level. The user ID is james_lee_6136. Let me call get_user_details.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to book HAT178 ATL to LAS on May 21 in economy class. They have two passengers: James Lee and Mason Lopez. They'll use a credit card ending in 4567. No checked bags, no insurance.\n\nFirst, I need to get the user details to see their payment methods and membership level. The user ID is james_lee_6136. Let me call get_user_details.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796880002,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 9030,
+      "total_tokens": 9158,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 94,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 3824
+}

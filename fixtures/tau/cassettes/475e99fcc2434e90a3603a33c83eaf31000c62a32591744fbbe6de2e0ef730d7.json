@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-409",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi, I'm Mei Kovacs from zipcode 28236. I'd like to exchange my water bottle and desk lamp. Originally, I wanted to upgrade the water bottle to a bigger one and the desk lamp to a brighter one—preferably with an AC adapter, then battery, then USB. But now, I'd like to only exchange the desk lamp. Could you help me with that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880391,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 84,
+      "prompt_tokens": 459,
+      "total_tokens": 543,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 5377
+}

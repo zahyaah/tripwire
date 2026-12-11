@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-370",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I’d like to book the HAT178 flight from ATL to LAS on May 21, departing at 08:00 and arriving at 12:00.  \n\nI’ll be traveling in economy class.  \n\nThe passengers are James Lee and Mason Lopez. I’ll provide their date of birth when prompted.  \n\nI’ll use one credit card for the payment—my existing card ending in 4567.  \n\nThere are no checked bags needed.  \n\nI don’t need travel insurance at this time.  \n\nCould you please confirm the total price for this flight and proceed with booking?  \n\nThank you!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880002,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 131,
+      "prompt_tokens": 2600,
+      "total_tokens": 2731,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1988,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 10904
+}

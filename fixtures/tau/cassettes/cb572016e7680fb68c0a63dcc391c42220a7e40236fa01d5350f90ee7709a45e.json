@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796968487-iVwBuoLZ0dMW5HDaViQG",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-3c93aaa6-3fe4-4aa8-93e2-a4a8b6cfed12",
+              "function": {
+                "arguments": "{\"reservation_id\": \"VA5SGQ\"}",
+                "name": "cancel_reservation"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user wants to cancel the current reservation VA5SGQ and book a new DTW-JFK round-trip with HAT169 on 2024-05-17 and HAT033 on 2024-05-19. They have travel insurance and cite health condition. According to policy, cancellation is allowed if: booking within last 24 hrs, flight cancelled by airline, business flight, or user has travel insurance and reason covered by insurance. The user has travel insurance and health reason, which should be covered. The policy says \"The API does not check that cancellation rules are met, so the agent must make sure the rules apply before calling the API!\" So I need to ensure the rules apply. The user has travel insurance and health reason, which is covered. Also, no portion of flight has been flown (dates are 2024-05-17 and 2024-05-19, today is 2024-05-15). So cancellation is allowed.\n\nNow, I need to cancel the reservation using cancel_reservation tool with reservation_id VA5SGQ. Then book a new reservation. For booking, I need user_id, origin, destination, flight_type, cabin, flights, passengers, payment_methods, total_baggages, nonfree_baggages, insurance.\n\nUser ID is raj_brown_5782. Origin DTW, destination JFK, flight_type round_trip, cabin economy. Flights: HAT169 on 2024-05-17, HAT033 on 2024-05-19. Passengers: Raj Brown, dob 1967-03-12. Payment methods: need to use a payment method from user profile. The user has credit_card_8003957 (used for original booking), credit_card_7686643, credit_card_8782472, gift_card_6468981. The policy says for booking, payment methods must already be in user profile. The user can use at most one travel certificate, at most one credit card, at most three gift cards. The user has no travel certificate. They have gift card with $279. The new flights: HAT169 economy $171, HAT033 economy $111. Total $282. The gift card has $279, not enough. Could use gift card $279 and credit card for remaining $3. Or use credit card for full amount. The user didn't specify payment method. I should ask. But they said \"I'd appreciate it if the change fees are waived\". There are no change fees if we cancel and rebook; but there may be price difference. The original reservation cost $686. New reservation $282. The refund from cancellation would go to original payment method. The new booking would need payment. The user might want to use the refunded amount? But refund takes 5-7 business days. So they'd need to pay now. I should ask which payment method to use for new booking. Also, they want to add one checked bag. As regular member, economy gets 1 free checked bag per passenger. So total_baggages = 1, nonfree_baggages = 0. Insurance: they have travel insurance on current reservation. They might want to add insurance to new booking? The policy says travel insurance is $30 per passenger and enables full refund if cancel for health or weather reasons. They might want to keep insurance. I should ask.\n\nBut first, I need to cancel the reservation. Let me do that.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to cancel the current reservation VA5SGQ and book a new DTW-JFK round-trip with HAT169 on 2024-05-17 and HAT033 on 2024-05-19. They have travel insurance and cite health condition. According to policy, cancellation is allowed if: booking within last 24 hrs, flight cancelled by airline, business flight, or user has travel insurance and reason covered by insurance. The user has travel insurance and health reason, which should be covered. The policy says \"The API does not check that cancellation rules are met, so the agent must make sure the rules apply before calling the API!\" So I need to ensure the rules apply. The user has travel insurance and health reason, which is covered. Also, no portion of flight has been flown (dates are 2024-05-17 and 2024-05-19, today is 2024-05-15). So cancellation is allowed.\n\nNow, I need to cancel the reservation using cancel_reservation tool with reservation_id VA5SGQ. Then book a new reservation. For booking, I need user_id, origin, destination, flight_type, cabin, flights, passengers, payment_methods, total_baggages, nonfree_baggages, insurance.\n\nUser ID is raj_brown_5782. Origin DTW, destination JFK, flight_type round_trip, cabin economy. Flights: HAT169 on 2024-05-17, HAT033 on 2024-05-19. Passengers: Raj Brown, dob 1967-03-12. Payment methods: need to use a payment method from user profile. The user has credit_card_8003957 (used for original booking), credit_card_7686643, credit_card_8782472, gift_card_6468981. The policy says for booking, payment methods must already be in user profile. The user can use at most one travel certificate, at most one credit card, at most three gift cards. The user has no travel certificate. They have gift card with $279. The new flights: HAT169 economy $171, HAT033 economy $111. Total $282. The gift card has $279, not enough. Could use gift card $279 and credit card for remaining $3. Or use credit card for full amount. The user didn't specify payment method. I should ask. But they said \"I'd appreciate it if the change fees are waived\". There are no change fees if we cancel and rebook; but there may be price difference. The original reservation cost $686. New reservation $282. The refund from cancellation would go to original payment method. The new booking would need payment. The user might want to use the refunded amount? But refund takes 5-7 business days. So they'd need to pay now. I should ask which payment method to use for new booking. Also, they want to add one checked bag. As regular member, economy gets 1 free checked bag per passenger. So total_baggages = 1, nonfree_baggages = 0. Insurance: they have travel insurance on current reservation. They might want to add insurance to new booking? The policy says travel insurance is $30 per passenger and enables full refund if cancel for health or weather reasons. They might want to keep insurance. I should ask.\n\nBut first, I need to cancel the reservation. Let me do that.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968487,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 829,
+      "prompt_tokens": 8518,
+      "total_tokens": 9347,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 797,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 35175
+}

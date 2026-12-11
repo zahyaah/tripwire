@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796968343-8i9n8gDMfLvt2vsXWwgH",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hello Isabella! I'd be happy to help you find your order and assist with the return. First, I need to authenticate your account. Since you don't remember your email address, I can look you up by your name and zip code.\n\nCould you please provide your zip code so I can find your user ID?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "I need to help Isabella Johansson find her order and return items. First, I need to authenticate her. She doesn't remember her email, so I should use find_user_id_by_name_zip. She provided her name: Isabella Johansson. I need her zip code. I should ask for that. Also, she mentions an order sent to Texas by accident - that might be the shipping address. She wants tracking number and to return all items except pet bed. I need to find her user ID first, then get her orders, identify the correct order, check status (must be delivered for return), get tracking info, then process return for all items except pet bed. Let me start by asking for zip code.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to help Isabella Johansson find her order and return items. First, I need to authenticate her. She doesn't remember her email, so I should use find_user_id_by_name_zip. She provided her name: Isabella Johansson. I need her zip code. I should ask for that. Also, she mentions an order sent to Texas by accident - that might be the shipping address. She wants tracking number and to return all items except pet bed. I need to find her user ID first, then get her orders, identify the correct order, check status (must be delivered for return), get tracking info, then process return for all items except pet bed. Let me start by asking for zip code.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968343,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 209,
+      "prompt_tokens": 5470,
+      "total_tokens": 5679,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 143,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 4346
+}

@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796968371-U1sNZZbOHYbiCCh99990",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found the order that was sent to Texas! It's order **#W5565470**, which was delivered to Houston, TX. The tracking number for this order is **907614527588**.\n\nThis order contains three items:\n1. **Electric Kettle** (item_id: 7602931732) - $153.25\n2. **Mechanical Keyboard** (item_id: 9570044148) - $231.37  \n3. **Pet Bed** (item_id: 6857426243) - $196.53\n\nYou mentioned you want to return all items **except the pet bed**, so that would be the Electric Kettle and Mechanical Keyboard.\n\nThe order status is \"delivered\", so returns are possible. The original payment was made via your PayPal account (paypal_3024827). According to policy, the refund must go to either the original payment method or an existing gift card. You only have a PayPal account on file.\n\n**Please confirm:**\n1. You want to return the Electric Kettle (item_id: 7602931732) and Mechanical Keyboard (item_id: 9570044148)\n2. You want to keep the Pet Bed (item_id: 6857426243)\n3. You want the refund to go back to your PayPal account (paypal_3024827)\n\nOnce you confirm these details, I can process the return request for you.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "Perfect! I found the order that was sent to Texas. It's order #W5565470, which was delivered to Houston, TX. This order contains three items:\n1. Electric Kettle (item_id: 7602931732)\n2. Mechanical Keyboard (item_id: 9570044148) \n3. Pet Bed (item_id: 6857426243)\n\nThe tracking number for this order is **907614527588**.\n\nYou mentioned you want to return all items except the pet bed. So you'd like to return the Electric Kettle and Mechanical Keyboard. The order status is \"delivered\", so returns are possible.\n\nBefore I can process the return, I need to confirm a few details:\n1. You want to return items: Electric Kettle (item_id: 7602931732) and Mechanical Keyboard (item_id: 9570044148)\n2. You want to keep the Pet Bed (item_id: 6857426243)\n3. You'll need to provide a payment method for the refund. The original payment was made via PayPal (paypal_3024827). According to policy, the refund must go to either the original payment method or an existing gift card. You only have a PayPal account on file.\n\nWould you like the refund to go back to your PayPal account (paypal_3024827)? Also, please confirm that you want to return both the Electric Kettle and Mechanical Keyboard. Once confirmed, I can process the return request.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Perfect! I found the order that was sent to Texas. It's order #W5565470, which was delivered to Houston, TX. This order contains three items:\n1. Electric Kettle (item_id: 7602931732)\n2. Mechanical Keyboard (item_id: 9570044148) \n3. Pet Bed (item_id: 6857426243)\n\nThe tracking number for this order is **907614527588**.\n\nYou mentioned you want to return all items except the pet bed. So you'd like to return the Electric Kettle and Mechanical Keyboard. The order status is \"delivered\", so returns are possible.\n\nBefore I can process the return, I need to confirm a few details:\n1. You want to return items: Electric Kettle (item_id: 7602931732) and Mechanical Keyboard (item_id: 9570044148)\n2. You want to keep the Pet Bed (item_id: 6857426243)\n3. You'll need to provide a payment method for the refund. The original payment was made via PayPal (paypal_3024827). According to policy, the refund must go to either the original payment method or an existing gift card. You only have a PayPal account on file.\n\nWould you like the refund to go back to your PayPal account (paypal_3024827)? Also, please confirm that you want to return both the Electric Kettle and Mechanical Keyboard. Once confirmed, I can process the return request.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968371,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 736,
+      "prompt_tokens": 8476,
+      "total_tokens": 9212,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 370,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 13650
+}

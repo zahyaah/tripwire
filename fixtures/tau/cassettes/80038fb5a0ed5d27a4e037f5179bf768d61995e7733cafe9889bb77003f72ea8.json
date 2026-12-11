@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-794",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi, I'm Isabella Johansson. I have an order that was sent to Texas by accident, and I'd like to know the tracking number for that order. I also want to return all the items in it except for the pet bed. I don't remember the order number, and I'm not sure what my email address is. It's urgent, so I'd really appreciate your help. Could you assist me with finding the tracking number and guiding me through the return process?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880409,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 441,
+      "total_tokens": 540,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 5753
+}

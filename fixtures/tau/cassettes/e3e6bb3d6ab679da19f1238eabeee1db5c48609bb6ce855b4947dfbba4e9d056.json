@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796968625-whnMN5ZzVmVneANmO2gk",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, that's correct—your PayPal account on file is **paypal_1261484**, and it was used for the original payment on order #W7464385.\n\nJust to clarify the item ID: the 4K, waterproof black model is **item 6700049080** (you wrote 67000049080, but the correct ID has one less zero).\n\nHere are the modification details:\n\n- **Order:** #W7464385 (pending)\n- **Current item:** 1810466394 – Action Camera, 1080p, not waterproof, silver – $502.28\n- **New item:** 6700049080 – Action Camera, 4K, waterproof, black – $466.75\n- **Price difference:** $502.28 – $466.75 = **$35.53 refund**\n- **Refund method:** PayPal account **paypal_1261484** (original payment method)\n\nAfter this change, the order status will become **“pending (items modified)”** and **cannot be modified or cancelled again**.\n\nPlease confirm that you want to proceed with this modification (yes/no).",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The user wants to modify the pending order #W7464385, changing the Action Camera from item 1810466394 (1080p, not waterproof, silver) to item 6700049080 (4K, waterproof, black). They want the refund to go to PayPal account paypal_1261484. I need to confirm that paypal_1261484 is indeed their payment method. From the user details, they have paypal_1261484. The order payment history shows payment_method_id: paypal_1261484. So that's correct.\n\nI need to explain the modification details: order #W7464385, item 1810466394 to be replaced with 6700049080. The price difference: original $502.28, new $466.75, difference $35.53 refund. The refund will go to PayPal account paypal_1261484. The order status will change to \"pending (items modified)\" and cannot be modified or cancelled anymore. I must get explicit user confirmation (yes) before proceeding.\n\nI should also note that the user mentioned \"Item 67000049080\" but the correct item ID is 6700049080 (they missed a digit). I'll clarify that.\n\nLet me respond with the details and ask for confirmation.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to modify the pending order #W7464385, changing the Action Camera from item 1810466394 (1080p, not waterproof, silver) to item 6700049080 (4K, waterproof, black). They want the refund to go to PayPal account paypal_1261484. I need to confirm that paypal_1261484 is indeed their payment method. From the user details, they have paypal_1261484. The order payment history shows payment_method_id: paypal_1261484. So that's correct.\n\nI need to explain the modification details: order #W7464385, item 1810466394 to be replaced with 6700049080. The price difference: original $502.28, new $466.75, difference $35.53 refund. The refund will go to PayPal account paypal_1261484. The order status will change to \"pending (items modified)\" and cannot be modified or cancelled anymore. I must get explicit user confirmation (yes) before proceeding.\n\nI should also note that the user mentioned \"Item 67000049080\" but the correct item ID is 6700049080 (they missed a digit). I'll clarify that.\n\nLet me respond with the details and ask for confirmation.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968625,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 645,
+      "prompt_tokens": 8349,
+      "total_tokens": 8994,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 346,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 11842
+}

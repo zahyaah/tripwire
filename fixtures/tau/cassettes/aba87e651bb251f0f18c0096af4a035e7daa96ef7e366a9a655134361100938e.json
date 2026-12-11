@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1796968756-JwRneMm6a5RF1wWf9XAD",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your flight change has been successfully processed! Here's the updated reservation:\n\n**Reservation 1N99U6 - Updated Flights:**\n- **Outbound (2024-05-19):** HAT266 - Nonstop LAS → IAH, Economy, $146 per passenger\n- **Return (2024-05-27):** HAT112 - IAH → LAS, Economy, $184 per passenger\n\n**Refund Processed:**\n- **$414 refund** has been applied to your gift card `gift_card_5634230` (shown as -$414 in payment history)\n\n**Checked Baggage:**\n- Remains at **1 total checked bag** (0 non-free) - as per policy, checked bags cannot be removed once added\n\n**Passengers:** James Taylor and Ivan Taylor (unchanged)\n**Cabin:** Economy (unchanged)\n**Insurance:** Yes (unchanged)\n\nThe change is complete. Your gift card balance has been increased by $414. Is there anything else you'd like assistance with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The flight change has been successfully processed. The reservation now shows:\n- Outbound: HAT266 (LAS→IAH) on 2024-05-19, price $146 per passenger\n- Return: HAT112 (IAH→LAS) on 2024-05-27, price $184 per passenger\n- The payment history shows a refund of $414 to gift_card_5634230 (negative amount indicates refund)\n\nI should inform the user that the change is complete and the refund has been processed to their gift card. Also remind them that the checked bag remains (1 total, 0 non-free) as per policy. Let me provide a clear summary.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The flight change has been successfully processed. The reservation now shows:\n- Outbound: HAT266 (LAS→IAH) on 2024-05-19, price $146 per passenger\n- Return: HAT112 (IAH→LAS) on 2024-05-27, price $184 per passenger\n- The payment history shows a refund of $414 to gift_card_5634230 (negative amount indicates refund)\n\nI should inform the user that the change is complete and the refund has been processed to their gift card. Also remind them that the checked bag remains (1 total, 0 non-free) as per policy. Let me provide a clear summary.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968756,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 406,
+      "prompt_tokens": 8513,
+      "total_tokens": 8919,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 164,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 9180
+}

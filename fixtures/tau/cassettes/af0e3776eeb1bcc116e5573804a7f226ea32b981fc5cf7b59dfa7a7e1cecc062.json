@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-84",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "No, that's all. Thank you so much for your help! I appreciate you walking me through everything, especially the policy about checked bags.  \n\nI’m all set with my updated flight and the refund to my gift card.  \n\nHave a great day! 😊",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796968771,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 55,
+      "prompt_tokens": 1992,
+      "total_tokens": 2047,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1741,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 5779
+}

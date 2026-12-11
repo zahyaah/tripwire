@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796968779-123AKR7pAeAz0CXyJosL",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-753a4067-7e9f-4fa5-adc4-b3ed1613aba2",
+              "function": {
+                "arguments": "{\"first_name\": \"James\", \"last_name\": \"Kovacs\", \"zip\": \"95190\"}",
+                "name": "find_user_id_by_name_zip"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "I need to help James Kovacs with an exchange request. First, I need to authenticate him using his name and zip code since he doesn't remember his email. He provided: first name James, last name Kovacs, zip 95190 (San Jose, CA). I'll use find_user_id_by_name_zip. Then I need to understand his order - he mentions a bookshelf he wants to exchange for a camera. However, according to policy, exchanges can only be done for delivered orders, and only for items of the same product type (cannot change product types, e.g., modify shirt to shoe). He wants to exchange a bookshelf for a camera - that's a different product type, which is not allowed. I need to inform him that exchanges are only allowed for the same product type. But first, I need to authenticate him and find his order. Let me start with authentication.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to help James Kovacs with an exchange request. First, I need to authenticate him using his name and zip code since he doesn't remember his email. He provided: first name James, last name Kovacs, zip 95190 (San Jose, CA). I'll use find_user_id_by_name_zip. Then I need to understand his order - he mentions a bookshelf he wants to exchange for a camera. However, according to policy, exchanges can only be done for delivered orders, and only for items of the same product type (cannot change product types, e.g., modify shirt to shoe). He wants to exchange a bookshelf for a camera - that's a different product type, which is not allowed. I need to inform him that exchanges are only allowed for the same product type. But first, I need to authenticate him and find his order. Let me start with authentication.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968779,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 245,
+      "prompt_tokens": 5461,
+      "total_tokens": 5706,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 186,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 3171
+}

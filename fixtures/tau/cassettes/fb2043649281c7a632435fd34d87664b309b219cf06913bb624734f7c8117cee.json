@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-55",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "The second cheapest flight is the one-stop option **HAT069 + HAT258** at $290, which I’d prefer—no need for a direct flight or longer connections.  \n\nI’m traveling alone, so just one passenger.  \n\nMy details:  \n- First name: Aarav  \n- Last name: Ahmed  \n- Date of birth: May 15, 1990  \n\nYes, I’m paying with the credit card ending in 7334 (which matches the one in my profile).  \n\nNo checked bags and no travel insurance—correct.  \n\nSo, to confirm:  \n- Cancellation of flight M20IZO (JFK to MCO on May 22) — I still insist on a full refund as a silver member.  \n- New booking: JFK to SFO on May 24 via HAT069 + HAT258, $290, economy, one passenger, no bags or insurance.  \n\nCould you please process both requests? I don’t want to be transferred to a human agent—this should be handled by the system.  \n\nI’m ready to proceed once the cancellation and booking are confirmed. Thank you.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796969574,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 255,
+      "prompt_tokens": 2012,
+      "total_tokens": 2267,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1372,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 18401
+}

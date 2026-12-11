@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796969522-2UawDfy1Ra59smMbiNDh",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-cfb98af7-eae3-4ccd-8492-b9ee7290a35c",
+              "function": {
+                "arguments": "{\"origin\": \"JFK\", \"destination\": \"SFO\", \"date\": \"2024-05-24\"}",
+                "name": "search_onestop_flight"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "There's one direct flight available: HAT023, JFK to SFO on May 24, economy price $163. The user wants the second cheapest flight in economy class. Since there's only one direct flight, I should also check one-stop flights to see if there are more options. Let me search for one-stop flights.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "There's one direct flight available: HAT023, JFK to SFO on May 24, economy price $163. The user wants the second cheapest flight in economy class. Since there's only one direct flight, I should also check one-stop flights to see if there are more options. Let me search for one-stop flights.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796969522,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 135,
+      "prompt_tokens": 7972,
+      "total_tokens": 8107,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 74,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 3226
+}

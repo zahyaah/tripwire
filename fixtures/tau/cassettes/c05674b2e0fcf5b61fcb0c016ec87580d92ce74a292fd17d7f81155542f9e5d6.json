@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796968658-CjzzOr3QD6bp270K687D",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-372850cf-66c3-46af-872d-b2e06301802e",
+              "function": {
+                "arguments": "{\"origin\": \"LAS\", \"destination\": \"IAH\", \"date\": \"2024-05-19\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "I can see the reservation details. James Taylor (user_id: james_taylor_7043) has a round-trip reservation from LAS to IAH with economy cabin. The outbound is a one-stop flight: HAT284 LAS→PHX on 2024-05-19, then HAT152 PHX→IAH on 2024-05-19. The return is HAT112 IAH→LAS on 2024-05-27. There are 2 passengers: James Taylor and Ivan Taylor. Total baggages: 1, nonfree baggages: 0 (so 1 free checked bag). Insurance: yes.\n\nThe user wants to change the outbound one-stop flight to a nonstop flight. They also want to remove the checked bag and get a refund for that, and use a gift card for payment.\n\nFirst, I need to check if there are nonstop flights available from LAS to IAH on 2024-05-19. Let me search for direct flights. Also, I need to check the user's profile to see what gift cards they have available.\n\nBut before that, I should note the policy: \"The user can add but not remove checked bags.\" So removing a checked bag is not allowed. The user wants to remove the checked bag and get a refund. According to policy, we cannot remove checked bags. We can only add. So I need to inform the user that checked bags cannot be removed.\n\nAlso, for flight changes: \"Basic economy flights cannot be modified. Other reservations can be modified without changing the origin, destination, and trip type.\" This reservation is economy, so it can be modified. The user wants to change the outbound flights from one-stop to nonstop, keeping the same origin (LAS), destination (IAH), and date (2024-05-19). The return flight (HAT112) would remain the same.\n\nI need to search for direct flights from LAS to IAH on 2024-05-19. Let me do that.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I can see the reservation details. James Taylor (user_id: james_taylor_7043) has a round-trip reservation from LAS to IAH with economy cabin. The outbound is a one-stop flight: HAT284 LAS→PHX on 2024-05-19, then HAT152 PHX→IAH on 2024-05-19. The return is HAT112 IAH→LAS on 2024-05-27. There are 2 passengers: James Taylor and Ivan Taylor. Total baggages: 1, nonfree baggages: 0 (so 1 free checked bag). Insurance: yes.\n\nThe user wants to change the outbound one-stop flight to a nonstop flight. They also want to remove the checked bag and get a refund for that, and use a gift card for payment.\n\nFirst, I need to check if there are nonstop flights available from LAS to IAH on 2024-05-19. Let me search for direct flights. Also, I need to check the user's profile to see what gift cards they have available.\n\nBut before that, I should note the policy: \"The user can add but not remove checked bags.\" So removing a checked bag is not allowed. The user wants to remove the checked bag and get a refund. According to policy, we cannot remove checked bags. We can only add. So I need to inform the user that checked bags cannot be removed.\n\nAlso, for flight changes: \"Basic economy flights cannot be modified. Other reservations can be modified without changing the origin, destination, and trip type.\" This reservation is economy, so it can be modified. The user wants to change the outbound flights from one-stop to nonstop, keeping the same origin (LAS), destination (IAH), and date (2024-05-19). The return flight (HAT112) would remain the same.\n\nI need to search for direct flights from LAS to IAH on 2024-05-19. Let me do that.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796968658,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 521,
+      "prompt_tokens": 6208,
+      "total_tokens": 6729,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 461,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 5767
+}

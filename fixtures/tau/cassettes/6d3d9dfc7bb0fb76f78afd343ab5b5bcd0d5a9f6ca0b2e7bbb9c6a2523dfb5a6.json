@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1796879761-FEqP4NVXkrcKUQ3PWUMv",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-923f6357-732d-4787-a1f5-eccdcfb95bfd",
+              "function": {
+                "arguments": "{\"order_id\": \"#W6390527\", \"item_ids\": [\"8384507844\"], \"new_item_ids\": [\"7624783998\"], \"payment_method_id\": \"paypal_7644869\"}",
+                "name": "exchange_delivered_order_items"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user has confirmed all details: exchange only the desk lamp (item 8384507844) from order #W6390527 to item 7624783998 (black, high brightness, AC adapter), with price difference handled via PayPal (paypal_7644869). The order status is delivered, so exchange is allowed. Need to call exchange_delivered_order_items with order_id, item_ids, new_item_ids, payment_method_id. The item_ids should be an array with the original item ID, new_item_ids array with the new item ID. Payment method ID is paypal_7644869. Let's proceed.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user has confirmed all details: exchange only the desk lamp (item 8384507844) from order #W6390527 to item 7624783998 (black, high brightness, AC adapter), with price difference handled via PayPal (paypal_7644869). The order status is delivered, so exchange is allowed. Need to call exchange_delivered_order_items with order_id, item_ids, new_item_ids, payment_method_id. The item_ids should be an array with the original item ID, new_item_ids array with the new item ID. Payment method ID is paypal_7644869. Let's proceed.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1796879761,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 255,
+      "prompt_tokens": 8852,
+      "total_tokens": 9107,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 154,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 4124
+}

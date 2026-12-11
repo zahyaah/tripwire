@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-227",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi, I'm Aarav Ahmed, user ID aarav_ahmed_6699. I have a request regarding my flights. First, I'd like to cancel my upcoming flight from JFK to MCO on May 22. As a silver member, I'm entitled to a full refund, and I'd like to insist on that. I've tried this before, and I've been told that the refund policy applies only to certain circumstances—so I'm hoping you can help me get a full refund as a silver member.  \n\nAfter that, I'd like to book a new flight from JFK to SFO on May 24. I'm looking for the second cheapest flight in economy class—no baggage or insurance needed. I'll pay with my credit card ending in 7334.  \n\nCould you assist me with both of these requests? I don- want to be transferred to a human agent—this should be handled by a system or automated process.  \n\nI'm ready to proceed as soon as possible. Thank you!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1796880367,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 217,
+      "prompt_tokens": 572,
+      "total_tokens": 789,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 13035
+}
