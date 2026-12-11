@@ -152,8 +152,8 @@ def run(
         f"remaining {len(outcome.remaining)}"
     )
     if outcome.stopped_by:
-        when = outcome.resets_at.isoformat() if outcome.resets_at else "unknown"
-        typer.secho(f"stopped: {outcome.stopped_by}. Run again after {when}.", fg="yellow")
+        when = f"after {outcome.resets_at.isoformat()}" if outcome.resets_at else "later"
+        typer.secho(f"stopped: {outcome.stopped_by}. Run the same command {when}.", fg="yellow")
 
 
 @app.command()

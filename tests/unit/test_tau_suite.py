@@ -7,6 +7,8 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+import httpx2 as httpx
+import openai
 import pytest
 from tau_fakes import FakeDomain, Script, ScriptedClient, happy_path_scripts
 
@@ -211,3 +213,36 @@ def test_committed_limits_follow_the_pilot() -> None:
     file = load_configs(_REPO / "data" / "tau" / "configs.toml")
     config = resolve_config(file, "baseline")
     assert (config.max_steps, config.agent_max_tokens, config.user_max_tokens) == (30, 8192, 2000)
+
+
+def _user_opening() -> Any:
+    return happy_path_scripts()[1][0]
+
+
+def _connection_error() -> Exception:
+    return openai.APIConnectionError(request=httpx.Request("POST", "https://x"))
+
+
+def test_one_transient_error_discards_the_episode_and_the_run_continues(tmp_path: Path) -> None:
+    episodes = _episodes(2)
+    scripts = _scripts(1)
+    # The discarded episode's user turn came first, then the agent call failed.
+    scripts["ollama"] = [_user_opening(), *scripts["ollama"]]
+    scripts["openrouter"] = [_connection_error(), *scripts["openrouter"]]
+    outcome = _suite(tmp_path, _Clients(scripts), episodes=episodes)
+    assert [r.reward for r in outcome.finished] == [1.0]
+    assert not episodes[0].directory(tmp_path / "runs").exists()  # discarded, never "finished"
+    assert outcome.remaining == [episodes[0]]  # so tomorrow's run retries it
+    assert outcome.stopped_by is None
+
+
+def test_two_transient_errors_in_a_row_stop_the_run(tmp_path: Path) -> None:
+    episodes = _episodes(3)
+    scripts = _scripts(1)
+    scripts["ollama"] = [_user_opening(), _user_opening(), *scripts["ollama"]]
+    scripts["openrouter"] = [_connection_error(), _connection_error(), *scripts["openrouter"]]
+    outcome = _suite(tmp_path, _Clients(scripts), episodes=episodes)
+    assert outcome.finished == []
+    assert "2 transient errors in a row" in (outcome.stopped_by or "")
+    assert outcome.remaining == episodes
+    assert not any(e.directory(tmp_path / "runs").exists() for e in episodes)

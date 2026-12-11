@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import httpx2 as httpx
+import openai
 import pytest
 from tau_fakes import (
     PRICE_TABLE,
@@ -287,3 +289,26 @@ def test_agent_and_user_get_their_own_token_limits(tmp_path: Path) -> None:
     # Above the gateway's streaming threshold, so agent calls stream; user calls do not.
     assert all(r.get("_streamed") for r in agent_client.requests)
     assert not any(r.get("_streamed") for r in user_client.requests)
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        openai.APIConnectionError(request=httpx.Request("POST", "https://x")),
+        openai.APITimeoutError(request=httpx.Request("POST", "https://x")),
+        openai.InternalServerError(
+            "bad gateway",
+            response=httpx.Response(502, request=httpx.Request("POST", "https://x")),
+            body=None,
+        ),
+    ],
+    ids=["connection", "timeout", "5xx"],
+)
+def test_transient_provider_errors_propagate_instead_of_scoring(
+    tmp_path: Path, error: Exception
+) -> None:
+    # A network failure says nothing about the agent: the suite discards the episode, as it
+    # does for a daily-quota stop, rather than recording an error outcome.
+    agent, user = happy_path_scripts()
+    with pytest.raises(type(error)):
+        _run(tmp_path, [error, *agent], user)

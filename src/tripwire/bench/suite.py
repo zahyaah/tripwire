@@ -30,6 +30,7 @@ from agents.tau.loop import EpisodeConfig, EpisodeResult, Seat, run_episode
 from tripwire.bench.protocol import Domain, TauDomain
 from tripwire.bench.quota import (
     DEFAULT_PROVIDERS,
+    EPISODE_STOPS,
     DailyQuotaReached,
     ProviderConfig,
     QuotaTracker,
@@ -42,6 +43,9 @@ from tripwire.cost.prices import PRICE_TABLE, PriceEntry
 from tripwire.llm.gateway import CassetteStore, Live, Mode, ModelGateway, Record, Replay
 
 type ModeName = Literal["live", "record", "replay"]
+# Transient errors (timeout, connection, 5xx) on this many episodes in a row mean the network or
+# provider is down: stop rather than spend quota on more failed starts.
+MAX_TRANSIENT_IN_A_ROW = 2
 
 
 class ConfigError(Exception):
@@ -252,7 +256,8 @@ def _run_one(
     *,
     trace: Path,
     suite_run_id: str | None,
-) -> EpisodeResult | DailyQuotaReached:
+) -> EpisodeResult | Exception:
+    """The episode's result, or the quota stop or transient error that cut it short."""
     run_id = new_run_id()
     assert config.agent_provider is not None
     assert config.user_provider is not None
@@ -273,7 +278,7 @@ def _run_one(
                 run_id=run_id,
                 suite_run_id=suite_run_id,
             )
-        except DailyQuotaReached as stop:
+        except EPISODE_STOPS as stop:
             return stop
 
 
@@ -310,7 +315,9 @@ def run_suite(  # noqa: PLR0913 - dependencies are injected so tests need no net
         sleep=sleep,
     )
     finished: list[EpisodeResult] = []
+    discarded: list[EpisodeKey] = []  # cut by a transient error: retried on the next run
     skipped = 0
+    transient_in_a_row = 0
     for index, key in enumerate(episodes):
         trace = key.trace_path(runs_root)
         if mode != "replay" and is_finished(trace):
@@ -325,16 +332,29 @@ def run_suite(  # noqa: PLR0913 - dependencies are injected so tests need no net
             trace=trace,
             suite_run_id=suite_run_id,
         )
-        if isinstance(result, DailyQuotaReached):
-            shutil.rmtree(key.directory(runs_root))
+        if isinstance(result, EpisodeResult):
+            transient_in_a_row = 0
+            finished.append(result)
+            if on_episode is not None:
+                on_episode(key, result)
+            continue
+        # A quota stop or a transient error: never a finished episode. Discard the partial
+        # trace (its cassettes stay, so a retry replays that prefix for free).
+        shutil.rmtree(key.directory(runs_root))
+        transient_in_a_row += 1
+        if isinstance(result, DailyQuotaReached) or transient_in_a_row >= MAX_TRANSIENT_IN_A_ROW:
+            reason = (
+                str(result)
+                if isinstance(result, DailyQuotaReached)
+                else f"{MAX_TRANSIENT_IN_A_ROW} transient errors in a row, last: "
+                f"{type(result).__name__}: {result}"
+            )
             return SuiteOutcome(
                 finished=finished,
                 skipped=skipped,
-                remaining=episodes[index:],
-                stopped_by=str(result),
-                resets_at=result.resets_at,
+                remaining=[*discarded, *episodes[index:]],
+                stopped_by=reason,
+                resets_at=result.resets_at if isinstance(result, DailyQuotaReached) else None,
             )
-        finished.append(result)
-        if on_episode is not None:
-            on_episode(key, result)
-    return SuiteOutcome(finished=finished, skipped=skipped, remaining=[])
+        discarded.append(key)
+    return SuiteOutcome(finished=finished, skipped=skipped, remaining=discarded)

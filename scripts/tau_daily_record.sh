@@ -34,6 +34,13 @@ if ! mkdir "$LOCK" 2>/dev/null; then
 fi
 trap 'rmdir "$LOCK"' EXIT
 
+# Ollama's default context is 4096 tokens. A long conversation overflows it, the request fails with
+# HTTP 400, and the episode would be scored as an agent failure. The server reads this at start;
+# it is lost on reboot, so set it every run.
+USER_MODEL="qwen3:4b-instruct"   # [user].model in data/tau/configs.toml
+USER_CONTEXT=8192
+launchctl setenv OLLAMA_CONTEXT_LENGTH "$USER_CONTEXT"
+
 # The simulated user runs on Ollama; start the app if its endpoint is not answering.
 if ! curl -sf http://localhost:11434/api/version >/dev/null; then
   log "Ollama not answering; starting it"
@@ -46,6 +53,13 @@ if ! curl -sf http://localhost:11434/api/version >/dev/null; then
     log "Ollama did not start; nothing recorded"
     exit 1
   fi
+fi
+
+# A server that was already running keeps its old context: load the model and check.
+curl -sf http://localhost:11434/api/generate -d "{\"model\":\"$USER_MODEL\"}" >/dev/null
+if ! curl -sf http://localhost:11434/api/ps | grep -q "\"context_length\":$USER_CONTEXT"; then
+  log "Ollama context is not $USER_CONTEXT; quit Ollama, then run this again. Nothing recorded"
+  exit 1
 fi
 
 for step in "${QUEUE[@]}"; do
@@ -63,7 +77,7 @@ for step in "${QUEUE[@]}"; do
     log "step complete: $config trials $trials"
     continue
   fi
-  log "daily quota reached during $config trials $trials; continuing tomorrow"
+  log "stopped during $config trials $trials (daily quota, or repeated network errors); continuing tomorrow"
   exit 0
 done
 log "recording queue complete"

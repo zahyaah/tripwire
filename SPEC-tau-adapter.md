@@ -197,7 +197,8 @@ Rate-limit handling:
 - Pacing waits so calls never exceed `requests_per_minute`.
 - A 429 from the provider is retried with exponential backoff, at most 3 times, then raises
   `DailyQuotaReached`. Each attempt counts against the local counter, since OpenRouter may count
-  failed attempts.
+  failed attempts. Clients are built with `max_retries=0`: the SDK's own hidden retries would be
+  counted by the provider but not by `quota.json`, so the local count would drift low.
 - Quota days: Gemini resets at midnight Pacific, OpenRouter at midnight UTC. Counters persist in
   `runs/tau/quota.json` so a restarted process does not overspend.
 
@@ -274,9 +275,11 @@ reward = env.reward(transcript) only when the episode ended on a user_sim stop t
 Outcome values reuse `LoopResult`'s `completed | budget_exceeded | error`. A user stop token is
 `completed`, whichever of the three it is. Only `completed` episodes get a reward.
 
-An episode cut by `DailyQuotaReached` is **discarded, not recorded as a failure**: its partial
+An episode cut by `DailyQuotaReached` or by a transient provider error (timeout, connection
+error, HTTP 5xx) is **discarded, not recorded as a failure**: its partial
 cassettes stay on disk, and the next run replays them up to the cut and continues live. Quota
-is a property of the free tier, not of the agent, so it must never lower pass^k. Episodes ended
+and the network are properties of the free tier, not of the agent, so they must never lower
+pass^k. Episodes ended
 by `max_steps` or `error` record `reward=None`, and `passk-metrics` counts them as failures.
 
 ### Limits (set from the pilot, 2026-12-09)
@@ -292,15 +295,23 @@ by `max_steps` or `error` record `reward=None`, and `passk-metrics` counts them 
 - Both token limits are part of the cassette key, so episodes recorded under other limits are
   not reused.
 
+### Simulated-user context
+
+The Ollama server must run with `OLLAMA_CONTEXT_LENGTH=8192`. Its 4096 default overflows on long
+conversations (observed prompts up to 3868 tokens by 2026-12-11), and the HTTP 400 would count
+against the agent. `scripts/tau_daily_record.sh` sets it and refuses to record without it. The
+model name is unchanged, so cassette keys are unaffected.
+
 ### Resumable suites
 
 A suite run is a list of `(config, domain, task_id, trial)` episodes, ordered trial by trial with
 domains interleaved. Traces go to `runs/tau/recorded/<config>/<domain>/<task_id>/trial-<n>/`
 (record and live) or `runs/tau/replay/...` (replay). In record and live mode it skips every
 episode with a finished run record; replay always re-runs everything, since it is free and is the
-check that recordings still reproduce. On `DailyQuotaReached` it writes what is finished, prints
-the remaining count and the quota reset time, and exits 0. Running the same command again the
-next day continues.
+check that recordings still reproduce. On `DailyQuotaReached`, or after transient errors on 2
+episodes in a row, it writes what is finished, prints the remaining count (discarded episodes
+included) and the quota reset time when there is one, and exits 0. A single transient error
+discards that episode and moves on. Running the same command again continues.
 
 ## Recording plan
 
