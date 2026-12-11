@@ -5,8 +5,9 @@ Every step is one model call through the gateway, so each is recorded and replay
 sees only agent messages (as `user` turns, its own replies as `assistant`), never tool calls.
 
 The episode ends on a user stop token (completed, then scored by τ²-bench's reward), max steps,
-or an error. `DailyQuotaReached` propagates: an episode cut by a free tier's quota is not an
-agent failure, so the suite runner discards it instead of scoring it.
+or an error. `DailyQuotaReached` and transient provider errors (timeout, connection, 5xx)
+propagate: an episode cut short by quota or the network is not an agent failure, so the suite
+runner discards it instead of scoring it.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from openai.types.chat import ChatCompletion, ChatCompletionMessageToolCallUnion
 from pydantic import BaseModel, ConfigDict, Field
 
 from tripwire.bench.protocol import TauDomain, TauEnv, TauTask, is_user_stop
-from tripwire.bench.quota import DailyQuotaReached
+from tripwire.bench.quota import EPISODE_STOPS
 from tripwire.core.ids import new_span_id
 from tripwire.core.records import AgentRunSpan, RunRecord, ToolCallSpan
 from tripwire.core.store import TraceWriter
@@ -209,7 +210,7 @@ def _play(conversation: _Conversation, user: Seat, agent: Seat) -> tuple[Outcome
                 speaker = "agent"
             elif conversation.agent_turn(agent, step):
                 speaker = "user"
-    except DailyQuotaReached:
+    except EPISODE_STOPS:
         raise
     except Exception as exc:  # noqa: BLE001 - any failure ends the episode; a failed call already wrote its span
         return "error", f"{type(exc).__name__}: {exc}"
@@ -228,7 +229,8 @@ def run_episode(  # noqa: PLR0913 - every argument is a distinct dependency of o
     run_id: str,
     suite_run_id: str | None = None,
 ) -> EpisodeResult:
-    """Run one episode and write its trace. Raises `DailyQuotaReached` unchanged."""
+    """Run one episode and write its trace. Raises `DailyQuotaReached` and transient provider
+    errors unchanged."""
     env = domain.new_env(task)
     template = (Path(__file__).parent / config.prompt_file).read_text(encoding="utf-8")
     # str.replace, not str.format: domain policies are free text and may contain braces.

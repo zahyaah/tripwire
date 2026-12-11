@@ -83,6 +83,15 @@ class DailyQuotaReached(Exception):  # noqa: N818 - a stop signal, not an error
         super().__init__(f"daily quota reached for {provider}/{model}{when}")
 
 
+# What ends an episode without scoring it: a daily quota, or a request that failed for reasons
+# outside the agent (APITimeoutError is an APIConnectionError; InternalServerError is any 5xx).
+TRANSIENT_ERRORS: tuple[type[Exception], ...] = (
+    openai.APIConnectionError,
+    openai.InternalServerError,
+)
+EPISODE_STOPS: tuple[type[Exception], ...] = (DailyQuotaReached, *TRANSIENT_ERRORS)
+
+
 class MissingApiKeyError(Exception):
     """A provider needs an API key and its environment variable is unset."""
 
@@ -91,14 +100,16 @@ def make_client(provider: ProviderConfig) -> OpenAI:
     """An `openai` client for the provider's OpenAI-compatible endpoint."""
     if provider.api_key_env is None:
         # The SDK refuses an empty key; Ollama ignores whatever is sent.
-        return OpenAI(api_key="ollama", base_url=provider.base_url)
+        return OpenAI(api_key="ollama", base_url=provider.base_url, max_retries=0)
     key = os.environ.get(provider.api_key_env)
     if not key:
         raise MissingApiKeyError(
             f"{provider.name} needs {provider.api_key_env} set (record/live modes only; "
             "replay needs no key)"
         )
-    return OpenAI(api_key=key, base_url=provider.base_url)
+    # No hidden SDK retries: the provider counts them and quota.json would not. 429 retry is
+    # call_with_rate_limit_retry's, and every attempt passes the quota hook.
+    return OpenAI(api_key=key, base_url=provider.base_url, max_retries=0)
 
 
 class _Counter(BaseModel):

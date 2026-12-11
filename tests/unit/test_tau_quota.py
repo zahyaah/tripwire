@@ -187,3 +187,11 @@ def test_committed_free_tier_limits(tmp_path: Path) -> None:
     assert info.value.resets_at == datetime(2026, 12, 8, 8, tzinfo=UTC)  # Pacific midnight
     tracker.before_call("gemini", "b")  # per model: another model has its own 20
     assert tracker.resets_at("openrouter") == datetime(2026, 12, 9, tzinfo=UTC)
+
+
+def test_clients_never_retry_behind_the_quota_counter(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The SDK retries twice by default; the provider counts those requests and quota.json would
+    # not, so the count would drift low. 429 retry is ours, and counted.
+    monkeypatch.setenv("OPENROUTER_API_KEY", "k")
+    assert make_client(DEFAULT_PROVIDERS["openrouter"]).max_retries == 0
+    assert make_client(DEFAULT_PROVIDERS["ollama"]).max_retries == 0
