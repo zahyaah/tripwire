@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-785",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for the detailed options. I appreciate you walking me through the available bookshelf variants.  \n\nI do see that the closest in price to my original bookshelf (glass, brown, 5 ft at $537.01) is the **glass, white, 6 ft** model at $531.57—only $5.44 less. That’s very close, and it keeps the same material and product type, which I think would work well.  \n\nHowever, I’m still hoping to get a camera instead, since that’s what I originally wanted. I understand that exchanging a bookshelf for a camera isn’t allowed under current policy due to different product types.  \n\nSo, to clarify:  \n- I can’t exchange the bookshelf for a camera directly.  \n- I can either:  \n   a) Modify the bookshelf to a different variant (like the glass white 6 ft), or  \n   b) Wait for delivery, return the bookshelf (and possibly the pet bed), and then buy a camera separately.  \n\nWould it be possible to get a refund on the bookshelf and pet bed, and then use that to purchase a camera? I’m not sure if that’s allowed, but I’d like to know if there’s a way to do that.  \n\nCould you confirm whether returning the items and purchasing a camera separately is an option? If so, what would be the process?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797087186,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 295,
+      "prompt_tokens": 1861,
+      "total_tokens": 2156,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 31310
+}

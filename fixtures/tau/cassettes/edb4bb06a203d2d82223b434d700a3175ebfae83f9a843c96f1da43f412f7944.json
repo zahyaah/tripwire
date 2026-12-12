@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797087756-yeU5yGyFxklbTyF6DdEE",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-4a9a2c8b-24e2-427c-8d84-776ab15cf37a",
+              "function": {
+                "arguments": "{\"order_id\": \"#W8661412\"}",
+                "name": "get_order_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "Now I need to check the orders to find which one contains the 500ml water bottle and the 1000ml water bottle. Let me check each order. First, let me get the details of each order.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I need to check the orders to find which one contains the 500ml water bottle and the 1000ml water bottle. Let me check each order. First, let me get the details of each order.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797087756,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 5974,
+      "total_tokens": 6057,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 48,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 2379
+}

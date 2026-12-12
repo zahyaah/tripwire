@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797087260-e7EdlY7Q5vfLDvpxZYqc",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-681b357c-ee7f-4da4-b527-c9f75bb01e49",
+              "function": {
+                "arguments": "{\"product_id\": \"3377618313\"}",
+                "name": "get_product_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "I found two camera-related products: \"Digital Camera\" (product_id: 8940227892) and \"Indoor Security Camera\" (product_id: 2985987096). \n\nLooking at the Digital Camera variants, all available options are priced between $2,714.51 and $3,280.31 - well above the $500 budget.\n\nFor Indoor Security Camera, there are available variants under $500:\n1. Item 8470360507: 2K resolution, 130° FOV, Ethernet - $291.31\n2. Item 6901578702: 4K resolution, 130° FOV, Ethernet - $307.42\n3. Item 1569829406: 1080p resolution, 160° FOV, Ethernet - $320.55\n\nHowever, the user likely wants a digital camera for photography, not a security camera. The digital cameras are all above $2,700. I should inform them of this and ask if they're interested in security cameras or if they want to consider other options. Let me also check if there are any other camera-like products (maybe action camera?). There's \"Action Camera\" product_id: 3377618313. Let me check that too.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I found two camera-related products: \"Digital Camera\" (product_id: 8940227892) and \"Indoor Security Camera\" (product_id: 2985987096). \n\nLooking at the Digital Camera variants, all available options are priced between $2,714.51 and $3,280.31 - well above the $500 budget.\n\nFor Indoor Security Camera, there are available variants under $500:\n1. Item 8470360507: 2K resolution, 130° FOV, Ethernet - $291.31\n2. Item 6901578702: 4K resolution, 130° FOV, Ethernet - $307.42\n3. Item 1569829406: 1080p resolution, 160° FOV, Ethernet - $320.55\n\nHowever, the user likely wants a digital camera for photography, not a security camera. The digital cameras are all above $2,700. I should inform them of this and ask if they're interested in security cameras or if they want to consider other options. Let me also check if there are any other camera-like products (maybe action camera?). There's \"Action Camera\" product_id: 3377618313. Let me check that too.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797087260,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 360,
+      "prompt_tokens": 12898,
+      "total_tokens": 13258,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 324,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 8677
+}

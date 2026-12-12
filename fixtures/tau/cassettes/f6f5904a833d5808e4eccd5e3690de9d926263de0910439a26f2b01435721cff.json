@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-560",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand that the cancellation of M20IZO cannot be processed under the current policy, and I respect that. However, I must reiterate that as a silver member, I am entitled to a full refund under our member benefits—this is not a policy exception, but a standard benefit that applies regardless of the booking conditions.  \n\nThe system is currently enforcing a rigid rule that doesn’t reflect the actual member benefits. I’ve been told before that silver members get full refunds on cancellations, even for economy flights outside of the 24-hour window.  \n\nI’m not asking for a waiver—I’m asking for the policy to be applied as it was designed. If the system cannot honor the silver member benefit, then the cancellation request fails, and I’m left with a non-refundable flight.  \n\nI’m not asking for a transfer—I’m asking for the system to honor the member benefit.  \n\nCould you please confirm whether silver members are indeed entitled to a full refund on cancellations under any circumstances, even if the flight is economy and not within 24 hours?  \n\nIf the answer is no, then I’ll proceed with the new booking and accept that the cancellation is not possible. But if yes, then I’d like to proceed with both the cancellation and the new booking.  \n\nI’m ready to move forward once that is clarified. Thank you.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797087586,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 278,
+      "prompt_tokens": 2735,
+      "total_tokens": 3013,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 53369
+}

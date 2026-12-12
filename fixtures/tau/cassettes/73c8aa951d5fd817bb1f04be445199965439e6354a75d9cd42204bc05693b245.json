@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-UQJYB4LXXJX5P2F6T56L7QUAZL",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes. I want to modify order #W8661412. Change the 500ml stainless steel black bottle to the 1000ml stainless steel red one. I understand the price difference is $3.28, and I'll accept that. I'll use my credit card ending in 8676 for the refund. \n\nI don’t want to cancel any orders—this is just a change of size and color to match my other bottle. I’m okay with the refund going back to my original payment method. \n\nCan you confirm this change is final and that I won’t have to do anything else? I’m really sorry I picked the wrong size at first—I just want to make sure I have the right one.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797088859,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 158,
+      "prompt_tokens": 1160,
+      "total_tokens": 1318,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 22006
+}

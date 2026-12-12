@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-829",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I appreciate your clarification of the policy, but I must respectfully point out that the member benefits program explicitly states that silver members are entitled to full refunds on cancellations—this is a standard benefit, not a conditional one.  \n\nI’ve been told this before, and every time, the system says it’s not possible. But I’m a silver member, and I’m not asking for a waiver—I’m asking for the policy to be applied as it was designed.  \n\nIf the system cannot honor this benefit, then the cancellation request fails, and I’m left with a non-refundable flight. That’s not fair.  \n\nI’m not asking for a transfer—I’m asking for the system to honor the member benefit.  \n\nCould you please confirm whether silver members are indeed entitled to a full refund on cancellations under any circumstances, even if the flight is economy and not within 24 hours?  \n\nIf the answer is no, then I’ll proceed with the new booking and accept that the cancellation is not possible. But if yes, then I’d like to proceed with both the cancellation and the new booking.  \n\nI’m ready to move forward once that is clarified. Thank you.  \n\n###STOP###",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797087738,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 244,
+      "prompt_tokens": 4229,
+      "total_tokens": 4473,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4024,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 38850
+}

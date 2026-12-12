@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797087250-GAbjUZHvrtakPDxbRxMx",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-95dc0484-7419-4791-a659-1899bcbbdb8b",
+              "function": {
+                "arguments": "{\"product_id\": \"2985987096\"}",
+                "name": "get_product_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "All digital cameras are well over $500 (they're all above $2700). Let me check the Indoor Security Camera product as well, though that's likely not what the user wants. But maybe there are other camera-like products? Let me check if there are any other camera-related products. The list shows \"Digital Camera\" and \"Indoor Security Camera\". The digital cameras are all expensive. Let me check the indoor security camera just in case.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "All digital cameras are well over $500 (they're all above $2700). Let me check the Indoor Security Camera product as well, though that's likely not what the user wants. But maybe there are other camera-like products? Let me check if there are any other camera-related products. The list shows \"Digital Camera\" and \"Indoor Security Camera\". The digital cameras are all expensive. Let me check the indoor security camera just in case.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797087250,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 131,
+      "prompt_tokens": 12118,
+      "total_tokens": 12249,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 95,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 9470
+}

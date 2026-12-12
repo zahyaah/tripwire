@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-LXABOQISI7L2JUFYOCRXO2GN4N",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'd like to exchange only the desk lamp, not the water bottle. I'll go with the AC adapter option—Item ID 7624783998—since it's the highest priority in my original request and is available. \n\nCould you confirm that this exchange will be processed using my PayPal account (paypal_7644869) for the price difference of $16.23? And that the water bottle will remain unchanged?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797089218,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 1079,
+      "total_tokens": 1178,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 14470
+}

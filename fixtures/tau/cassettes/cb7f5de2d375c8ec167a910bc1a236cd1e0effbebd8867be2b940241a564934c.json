@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1797088868-y7HY94Wh49RKUl8tbIfM",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "The modification has been completed successfully! Here's the confirmation:\n\n**Order #W8661412** has been updated:\n- **Water bottle changed from:** 500ml stainless steel black ($52.79)\n- **Water bottle changed to:** 1000ml stainless steel red ($49.51) - item ID: 2439754078\n- **Price difference refunded:** $3.28 back to your credit card ending in 8676 (credit_card_7239357)\n- **Order status:** \"pending (item modified)\"\n\n**Important notes:**\n1. This change is **final** - the order cannot be modified or cancelled anymore since item modifications can only be done once per order.\n2. You **don't need to do anything else** - the refund will be processed to your original payment method within 5-7 business days.\n3. The other items in your order (wristwatch and office chair) remain unchanged.\n\nYour order now contains the 1000ml stainless steel red water bottle that matches the color of your other bottle. The modification is complete!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The modification has been completed successfully. The order #W8661412 now shows the water bottle as the 1000ml stainless steel red variant (item ID: 2439754078) with a price of $49.51. The order status is now \"pending (item modified)\". A refund of $3.28 has been processed back to the credit card ending in 8676 (credit_card_7239357). The user won't need to do anything else - the change is final and the order cannot be modified or cancelled further. I should confirm this to the user.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The modification has been completed successfully. The order #W8661412 now shows the water bottle as the 1000ml stainless steel red variant (item ID: 2439754078) with a price of $49.51. The order status is now \"pending (item modified)\". A refund of $3.28 has been processed back to the credit card ending in 8676 (credit_card_7239357). The user won't need to do anything else - the change is final and the order cannot be modified or cancelled further. I should confirm this to the user.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797088868,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 392,
+      "prompt_tokens": 10276,
+      "total_tokens": 10668,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 140,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 11095
+}

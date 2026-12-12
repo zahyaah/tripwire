@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-836",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "That’s very helpful—thank you for clarifying the return process and the gift card details.  \n\nI’m comfortable with the plan:  \n- Wait for delivery of the order (currently in \"processed\" status)  \n- Return the bookshelf (and possibly the pet bed)  \n- Get the refund back to my original gift card (gift_card_2582853)  \n- Then use that balance to purchase a camera separately  \n\nSince I originally wanted a camera, and I now understand that I can’t exchange the bookshelf for one directly, this path makes sense.  \n\nWould you be able to help me find some camera options that are reasonably priced—say, under $500—so I can look at them while I wait for delivery? I’d like to see a few models with different features (like zoom, lens type, or size) to make an informed decision when I go to purchase.  \n\nI’m happy to go with any of the available cameras once I’ve reviewed them.  \n\nCould you please share a list of camera products that are under $500 and available in our catalog?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797087236,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 230,
+      "prompt_tokens": 2763,
+      "total_tokens": 2993,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 2155,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 23559
+}
