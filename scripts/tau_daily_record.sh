@@ -28,38 +28,60 @@ LOCK="runs/tau/record.lock"
 
 log() { print -r -- "$(date '+%H:%M:%S') $*" | tee -a "$LOG"; }
 
-if ! mkdir "$LOCK" 2>/dev/null; then
-  log "another recording run holds $LOCK; exiting"
+# The lock holds the owner's pid: a killed run must not block every later day.
+owner=$(cat "$LOCK/pid" 2>/dev/null)
+if [[ -n "$owner" ]] && kill -0 "$owner" 2>/dev/null; then
+  log "another recording run (pid $owner) holds $LOCK; exiting"
   exit 0
 fi
-trap 'rmdir "$LOCK"' EXIT
+mkdir -p "$LOCK" && print $$ > "$LOCK/pid"
+trap 'rm -rf "$LOCK"' EXIT
 
 # Ollama's default context is 4096 tokens. A long conversation overflows it, the request fails with
 # HTTP 400, and the episode would be scored as an agent failure. The server reads this at start;
 # it is lost on reboot, so set it every run.
 USER_MODEL="qwen3:4b-instruct"   # [user].model in data/tau/configs.toml
 USER_CONTEXT=8192
+# `open` hands the app this shell's environment, so export it too, not only setenv.
+export OLLAMA_CONTEXT_LENGTH="$USER_CONTEXT"
 launchctl setenv OLLAMA_CONTEXT_LENGTH "$USER_CONTEXT"
 
-# The simulated user runs on Ollama; start the app if its endpoint is not answering.
-if ! curl -sf http://localhost:11434/api/version >/dev/null; then
-  log "Ollama not answering; starting it"
+answers() { curl -sf http://localhost:11434/api/version >/dev/null; }
+
+start_ollama() {
   open -a Ollama
   for _ in {1..30}; do
     sleep 2
-    curl -sf http://localhost:11434/api/version >/dev/null && break
+    answers && return 0
   done
-  if ! curl -sf http://localhost:11434/api/version >/dev/null; then
+  return 1
+}
+
+# A server that was already running keeps its old context: load the model and check.
+context_ok() {
+  curl -sf http://localhost:11434/api/generate -d "{\"model\":\"$USER_MODEL\"}" >/dev/null
+  curl -sf http://localhost:11434/api/ps | grep -q "\"context_length\":$USER_CONTEXT"
+}
+
+# The simulated user runs on Ollama; start the app if its endpoint is not answering.
+if ! answers; then
+  log "Ollama not answering; starting it"
+  if ! start_ollama; then
     log "Ollama did not start; nothing recorded"
     exit 1
   fi
 fi
 
-# A server that was already running keeps its old context: load the model and check.
-curl -sf http://localhost:11434/api/generate -d "{\"model\":\"$USER_MODEL\"}" >/dev/null
-if ! curl -sf http://localhost:11434/api/ps | grep -q "\"context_length\":$USER_CONTEXT"; then
-  log "Ollama context is not $USER_CONTEXT; quit Ollama, then run this again. Nothing recorded"
-  exit 1
+# Started at login, before this script set the context: restart it once.
+if ! context_ok; then
+  log "Ollama context is not $USER_CONTEXT; restarting Ollama"
+  pkill -x Ollama
+  pkill -x ollama
+  sleep 5
+  if ! start_ollama || ! context_ok; then
+    log "Ollama context is still not $USER_CONTEXT; nothing recorded"
+    exit 1
+  fi
 fi
 
 for step in "${QUEUE[@]}"; do
