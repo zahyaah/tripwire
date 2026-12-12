@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797088950-OE364LN0W1B6eKRil3Sr",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-11f62035-af1a-4906-8237-a5304b79ab69",
+              "function": {
+                "arguments": "{\"origin\": \"ORD\", \"destination\": \"PHL\", \"date\": \"2024-05-10\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "Now I need to check the flight durations for these flights. Let me search for HAT271 ORD to PHL on 2024-05-10 and HAT197 PHL to ORD on 2024-05-11.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I need to check the flight durations for these flights. Let me search for HAT271 ORD to PHL on 2024-05-10 and HAT197 PHL to ORD on 2024-05-11.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797088950,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 121,
+      "prompt_tokens": 12407,
+      "total_tokens": 12528,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 62,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 7387
+}

@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-QATEIELFJWMJAE7JC3JM47OLRN",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for the clear explanation.  \n\nGiven that:  \n- I’m healthy and don’t have a medical issue,  \n- The reason for cancellation (\"flights longer than 4 hours\") is not covered by insurance,  \n- S61CZX was booked over 13 days ago and is not a business class flight,  \n- And no airline has cancelled the flight,  \n\n…I understand now that **I cannot cancel S61CZX** under current policy.  \n\nI also confirmed that I **do not want to upgrade** to business class — I specifically said I’m healthy and don’t need it, and I don’t want to upgrade and then cancel.  \n\nTherefore, **I do not want to upgrade any flights**, and I **do not want to cancel any reservations** that cannot be cancelled under policy.  \n\nSo, to conclude:  \n✅ I will **not** upgrade any flights to business class.  \n✅ I will **not** cancel any future reservations with flights longer than 4 hours — because they cannot be cancelled under policy.  \n✅ I will **not** proceed with any action that involves upgrading or cancelling based on flight duration alone.  \n\nI’ve reviewed all the details, and I’m satisfied with the final outcome.  \n\n###STOP###",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797089156,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 259,
+      "prompt_tokens": 2887,
+      "total_tokens": 3146,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 2340,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 22327
+}

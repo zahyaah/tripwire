@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1797087397-IPfNWOgoUZK9OKoGEb1W",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You've summarized the options well! To help you decide, I need to understand your intended use case better. You mentioned originally wanting a camera instead of a bookshelf, but didn't specify what you'd use it for.\n\n**Could you tell me what you'd primarily use the camera for?** For example:\n- Home/office monitoring (security, checking on pets, etc.)\n- Travel photography/videography\n- Outdoor activities (hiking, biking, water sports)\n- General photography (family events, portraits, etc.)\n- Something else?\n\nOnce I know your primary use case, I can give a more targeted recommendation between:\n1. **Indoor security cameras** (stationary, wired, for monitoring fixed locations)\n2. **Action cameras** (portable, rugged, waterproof, for dynamic activities)\n\n**Remember the process:**\n1. Wait for order #W5362037 to be delivered\n2. Return bookshelf (item 4894369688) and/or pet bed (item 2405281423)\n3. Refund goes to gift_card_2582853 (original payment method)\n4. Use gift card balance to purchase chosen camera separately\n\nWhat's your primary intended use for the camera?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The user is asking for help picking a camera based on their intended use, but they haven't specified what they want to use it for. They originally wanted a camera instead of a bookshelf, but didn't say why. I should ask them about their intended use case to give a proper recommendation. Also, I should remind them that they need to wait for delivery first, then return items, then purchase separately. I should also note that the refund will go to their gift card, and they can use that balance for the camera purchase. I should ask them what they plan to use the camera for, then recommend accordingly. Let me respond.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user is asking for help picking a camera based on their intended use, but they haven't specified what they want to use it for. They originally wanted a camera instead of a bookshelf, but didn't say why. I should ask them about their intended use case to give a proper recommendation. Also, I should remind them that they need to wait for delivery first, then return items, then purchase separately. I should also note that the refund will go to their gift card, and they can use that balance for the camera purchase. I should ask them what they plan to use the camera for, then recommend accordingly. Let me respond.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797087397,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 400,
+      "prompt_tokens": 15717,
+      "total_tokens": 16117,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 129,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 13152,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 13854
+}

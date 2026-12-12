@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797088939-GEmjmlBCNPhSWqdElOwQ",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-dbb4cf96-857a-4969-8a1e-68f9fa3af4c4",
+              "function": {
+                "arguments": "{\"origin\": \"EWR\", \"destination\": \"LAX\", \"date\": \"2024-05-25\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "Now I need to check the last flight HAT041 EWR to LAX on 2024-05-25.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I need to check the last flight HAT041 EWR to LAX on 2024-05-25.",
+              "format": "unknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797088939,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 10856,
+      "total_tokens": 10947,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 31,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 2157
+}

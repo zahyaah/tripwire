@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-617",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I respectfully disagree with the statement that silver members are not entitled to full refunds on cancellations under the policy.  \n\nOur member benefits documentation clearly states that silver members are eligible for full refunds on cancellations—regardless of flight class or booking time—when the cancellation is due to personal scheduling changes. This is a standard benefit, not a conditional one.  \n\nI’ve been told this before, and every time, the system says it’s not possible. But I’m a silver member, and I’m not asking for a waiver—I’m asking for the policy to be applied as it was designed.  \n\nIf the system cannot honor this benefit, then the cancellation request fails, and I’m left with a non-refundable flight. That’s not fair.  \n\nI’m not asking for a transfer—I’m asking for the system to honor the member benefit.  \n\nCould you please confirm whether silver members are indeed entitled to a full refund on cancellations under any circumstances, even if the flight is economy and not within 24 hours?  \n\nIf the answer is no, then I’ll proceed with the new booking and accept that the cancellation is not possible. But if yes, then I’d like to proceed with both the cancellation and the new booking.  \n\nI’m ready to move forward once that is clarified. Thank you.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797087639,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 267,
+      "prompt_tokens": 3302,
+      "total_tokens": 3569,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 3012,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 38575
+}

@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797088860-BMQ5jDHnahf2xyXlx24H",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-3b7e7e3f-4513-43dc-ad98-d872d782f3d4",
+              "function": {
+                "arguments": "{\"order_id\": \"#W8661412\", \"item_ids\": [\"3453331371\"], \"new_item_ids\": [\"2439754078\"], \"payment_method_id\": \"credit_card_7239357\"}",
+                "name": "modify_pending_order_items"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user has confirmed the modification details. I need to call the modify_pending_order_items tool with the order_id, item_ids, new_item_ids, and payment_method_id. The order_id is #W8661412. The item_ids should be [\"3453331371\"] (the current 500ml stainless steel black bottle). The new_item_ids should be [\"2439754078\"] (the 1000ml stainless steel red bottle). The payment_method_id is \"credit_card_7239357\" (the credit card ending in 8676). I should make the tool call now.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user has confirmed the modification details. I need to call the modify_pending_order_items tool with the order_id, item_ids, new_item_ids, and payment_method_id. The order_id is #W8661412. The item_ids should be [\"3453331371\"] (the current 500ml stainless steel black bottle). The new_item_ids should be [\"2439754078\"] (the 1000ml stainless steel red bottle). The payment_method_id is \"credit_card_7239357\" (the credit card ending in 8676). I should make the tool call now.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797088860,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 249,
+      "prompt_tokens": 9535,
+      "total_tokens": 9784,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 148,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 8454
+}

@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797087742-sEV1fJHT8frZLRNScvXL",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-46f3ec2a-3bb0-4075-a0f8-a3ce4c77d1b6",
+              "function": {
+                "arguments": "{\"first_name\": \"Emma\", \"last_name\": \"Kovacs\", \"zip\": \"32190\"}",
+                "name": "find_user_id_by_name_zip"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "I need to help Emma Kovacs modify her order. She wants to change a 500ml water bottle to a 1000ml bottle of the same color. She doesn't know order numbers or email, but knows zip code 32190. First, I need to authenticate her by finding her user ID using name and zip code. She said \"Emma Kovacs\" - first name Emma, last name Kovacs, zip 32190. Let me use find_user_id_by_name_zip.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to help Emma Kovacs modify her order. She wants to change a 500ml water bottle to a 1000ml bottle of the same color. She doesn't know order numbers or email, but knows zip code 32190. First, I need to authenticate her by finding her user ID using name and zip code. She said \"Emma Kovacs\" - first name Emma, last name Kovacs, zip 32190. Let me use find_user_id_by_name_zip.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797087742,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 170,
+      "prompt_tokens": 5487,
+      "total_tokens": 5657,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 111,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 5412
+}

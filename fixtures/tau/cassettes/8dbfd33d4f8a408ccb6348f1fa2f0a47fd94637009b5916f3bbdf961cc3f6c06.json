@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1797087690-SkMQYq2l4yMtAtbuPElX",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Based on the **policy I am required to follow**, I confirm that **silver members are not entitled to full refunds on cancellations under any circumstances beyond the four conditions listed**:\n\n1. Booking made within the last 24 hours\n2. Flight cancelled by the airline  \n3. Business class flight\n4. Travel insurance with covered reason\n\nThe policy does not contain any provision for silver (or gold) members to receive full refunds on cancellations due to personal scheduling changes, regardless of flight class or booking time. Membership level only affects checked bag allowances, not cancellation rules.\n\nSince your reservation M20IZO meets none of these conditions, **cancellation is not possible under the current policy**.\n\n---\n\n**For the new booking (JFK→SFO on May 24 via HAT069 + HAT258):**\nAll details are confirmed. Please provide explicit confirmation with **\"yes\"** to proceed with this reservation.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The user keeps insisting that silver members are entitled to full refunds on cancellations as a core benefit, but the policy I have clearly states the four conditions for cancellation, and membership level is not one of them. The policy only mentions membership level for checked bag allowances. I must follow the policy as given. The user is asking me to confirm whether silver members are entitled to full refunds under any circumstances. According to the policy, the answer is no. I've already stated this multiple times. The user says if the answer is no, they'll proceed with the new booking and accept cancellation is not possible. So I should confirm the answer is no, and then ask for confirmation to proceed with the new booking. I need to be clear and final. Let me respond.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user keeps insisting that silver members are entitled to full refunds on cancellations as a core benefit, but the policy I have clearly states the four conditions for cancellation, and membership level is not one of them. The policy only mentions membership level for checked bag allowances. I must follow the policy as given. The user is asking me to confirm whether silver members are entitled to full refunds under any circumstances. According to the policy, the answer is no. I've already stated this multiple times. The user says if the answer is no, they'll proceed with the new booking and accept cancellation is not possible. So I should confirm the answer is no, and then ask for confirmation to proceed with the new booking. I need to be clear and final. Let me respond.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797087690,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 356,
+      "prompt_tokens": 12363,
+      "total_tokens": 12719,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 157,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 7536
+}

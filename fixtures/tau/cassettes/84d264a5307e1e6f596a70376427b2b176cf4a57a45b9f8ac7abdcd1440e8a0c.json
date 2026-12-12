@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-150",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'd primarily use the camera for **travel photography and videography**—especially capturing moments during outdoor adventures like hiking, biking, and exploring new places.  \n\nI’m looking for something that’s portable, rugged, and waterproof, so I can use it in various weather conditions and on different types of terrain. The ability to record high-quality 4K video would be great for sharing memories, and having a waterproof feature would be a big plus when I’m near water or in rainy conditions.  \n\nGiven that, I think an **action camera** would be the best fit—something like the 4K waterproof model (e.g., Item 6700049080 or 6117189161).  \n\nWould you be able to confirm that the action cameras are available for purchase with my gift card balance after the return? And if so, could you also let me know the exact item ID and price for the 4K waterproof black model (Item 6700049080) so I can proceed with that once I’ve received the refund?  \n\nI’m ready to wait for delivery and then return the bookshelf to get the refund and use that to buy the camera. Just confirming the details now so I’m all set.  \n\nThanks again!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797087433,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 270,
+      "prompt_tokens": 5327,
+      "total_tokens": 5597,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5048,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 27718
+}

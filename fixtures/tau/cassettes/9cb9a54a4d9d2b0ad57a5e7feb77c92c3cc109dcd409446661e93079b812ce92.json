@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1797087269-jOcjE49PqOurixe3fsRQ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Based on our catalog, there are **three camera-related product types**, but only two have options under $500:\n\n## 1. **Digital Camera** (product_id: 8940227892)\n**All variants are $2,700+** - well above your $500 budget. Not suitable.\n\n## 2. **Indoor Security Camera** (product_id: 2985987096) - **Available under $500:**\n| Item ID | Resolution | Field of View | Connectivity | Price | Available |\n|---------|------------|---------------|--------------|-------|-----------|\n| 8470360507 | 2K | 130° | Ethernet | **$291.31** | ✅ Yes |\n| 6901578702 | 4K | 130° | Ethernet | **$307.42** | ✅ Yes |\n| 1569829406 | 1080p | 160° | Ethernet | **$320.55** | ✅ Yes |\n\n*Other variants are either unavailable or over $500.*\n\n## 3. **Action Camera** (product_id: 3377618313) - **Available under $500:**\n| Item ID | Resolution | Waterproof | Color | Price | Available |\n|---------|------------|------------|-------|-------|-----------|\n| 6700049080 | 4K | Yes | Black | **$466.75** | ✅ Yes |\n| 6117189161 | 4K | Yes | Silver | **$481.50** | ✅ Yes |\n\n*Other variants are either unavailable or over $500.*\n\n## Summary of Available Options Under $500:\n1. **Indoor Security Camera** (2K, Ethernet) - $291.31\n2. **Indoor Security Camera** (4K, Ethernet) - $307.42  \n3. **Indoor Security Camera** (1080p, 160°, Ethernet) - $320.55\n4. **Action Camera** (4K, Waterproof, Black) - $466.75\n5. **Action Camera** (4K, Waterproof, Silver) - $481.50\n\n**Note:** The Digital Cameras (photography cameras) are all professional-grade and priced $2,700+. The available options under $500 are either **indoor security cameras** (for home monitoring) or **action cameras** (for sports/adventure).\n\nWould you like more details on any of these specific models, or would you prefer to consider other product types within your budget?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "Now I have information on three camera-related products:\n\n1. **Digital Camera** (product_id: 8940227892) - All variants are $2,700+, well over $500 budget\n2. **Indoor Security Camera** (product_id: 2985987096) - Several variants under $500\n3. **Action Camera** (product_id: 3377618313) - Several variants under $500\n\nLet me compile the available options under $500 for the user.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I have information on three camera-related products:\n\n1. **Digital Camera** (product_id: 8940227892) - All variants are $2,700+, well over $500 budget\n2. **Indoor Security Camera** (product_id: 2985987096) - Several variants under $500\n3. **Action Camera** (product_id: 3377618313) - Several variants under $500\n\nLet me compile the available options under $500 for the user.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797087269,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 777,
+      "prompt_tokens": 14134,
+      "total_tokens": 14911,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 130,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 13152,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 11588
+}

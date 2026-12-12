@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797087768-8r0STxBQJpPDwOWkJHfI",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-e835c3c5-d91b-4fa5-882d-ed5aa55d8cb5",
+              "function": {
+                "arguments": "{\"product_id\": \"8310926033\"}",
+                "name": "get_product_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "Now I have a clear picture. Emma has two pending orders:\n1. Order #W8661412 contains a 500ml water bottle (item_id: 3453331371, color: black, material: stainless steel)\n2. Order #W9284598 contains a 1000ml water bottle (item_id: 1434748144, color: red, material: glass)\n\nShe wants to change the 500ml water bottle to a 1000ml bottle with the same color as the 1L bottle she already has. The 1L bottle she has is red (from order #W9284598). So she wants a 1000ml water bottle in red color.\n\nBut wait, she said \"the color should be the same as the 1L bottle I already have.\" The 1L bottle she has is red (from order #W9284598). However, the 500ml bottle is black. She wants to change the 500ml bottle to a 1000ml bottle in red.\n\nBut we need to check if there's a 1000ml water bottle in red available. The product_id for water bottle is 8310926033. Let me check the product details to see available variants.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I have a clear picture. Emma has two pending orders:\n1. Order #W8661412 contains a 500ml water bottle (item_id: 3453331371, color: black, material: stainless steel)\n2. Order #W9284598 contains a 1000ml water bottle (item_id: 1434748144, color: red, material: glass)\n\nShe wants to change the 500ml water bottle to a 1000ml bottle with the same color as the 1L bottle she already has. The 1L bottle she has is red (from order #W9284598). So she wants a 1000ml water bottle in red color.\n\nBut wait, she said \"the color should be the same as the 1L bottle I already have.\" The 1L bottle she has is red (from order #W9284598). However, the 500ml bottle is black. She wants to change the 500ml bottle to a 1000ml bottle in red.\n\nBut we need to check if there's a 1000ml water bottle in red available. The product_id for water bottle is 8310926033. Let me check the product details to see available variants.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797087768,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 344,
+      "prompt_tokens": 7758,
+      "total_tokens": 8102,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 308,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 8481
+}

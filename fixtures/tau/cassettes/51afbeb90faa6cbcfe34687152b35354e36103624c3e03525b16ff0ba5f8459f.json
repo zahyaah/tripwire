@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-771",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "No, that’s all perfectly clear—thank you so much for walking me through everything!  \n\nI’m confident now that:  \n- The action camera (Item 6700049080) is the best fit for my travel and outdoor use case  \n- I’ll wait for delivery of order #W5362037  \n- Once it’s delivered, I’ll return the bookshelf (and possibly the pet bed)  \n- The refund will go directly to my original gift card (gift_card_2582853)  \n- I’ll then use that balance to purchase the 4K waterproof black action camera  \n\nI’ve got all the details I need to proceed.  \n\nI’ll keep an eye on the delivery status and reach out as soon as the order is marked as \"delivered\" to initiate the return.  \n\nThank you again for your patience and support—this has been very helpful!  \n\n######STOP###",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797087496,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 199,
+      "prompt_tokens": 6220,
+      "total_tokens": 6419,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5596,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 35655
+}

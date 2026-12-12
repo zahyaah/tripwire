@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-BOME4CZFHMNFIXN34PE6TNUYRX",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you so much for helping me with this. I really appreciate it. I’m glad we were able to make the change so smoothly—having the right size and color matches my other bottle, which was exactly what I wanted.  \n\nI’m not going to cancel anything, and I’m happy with how this turned out. I just wish I’d known about the color match earlier.  \n\nI’ll just wait for the $3.28 refund to go through, and then I’ll be all set.  \n\nThank you again—this was such a relief. I feel much better now.  \n\n###STOP###",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797088890,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 124,
+      "prompt_tokens": 1575,
+      "total_tokens": 1699,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1317,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 11793
+}

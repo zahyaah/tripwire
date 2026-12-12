@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-311",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for the detailed breakdown—I appreciate it.  \n\nI see that the available options under $500 are either indoor security cameras or action cameras. Since I’m looking for a camera for general use (not specifically for home monitoring or action sports), I’d like to know more about the **indoor security cameras**—especially the 2K and 1080p models.  \n\nCould you please tell me more about the **2K indoor security camera (Item 8470360507)**? Specifically:  \n- What kind of environment is it best suited for?  \n- Does it have night vision or motion detection?  \n- Is it easy to install and connect to a smartphone or home system?  \n\nAlso, if I were to go with one of the action cameras (like the 4K waterproof one), would that be more suitable for something like travel or outdoor use? I’m curious about the differences in use cases.  \n\nI’d like to make a decision once I have a clearer picture of what each type offers. Could you help me with that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797087302,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 225,
+      "prompt_tokens": 3634,
+      "total_tokens": 3859,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 2992,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 22465
+}

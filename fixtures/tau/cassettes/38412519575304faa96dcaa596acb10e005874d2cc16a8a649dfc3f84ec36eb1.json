@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797088891-aBCWznxjIedEBaa3n8zO",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-142bf7ca-b61d-40ea-b460-a71c185f3c67",
+              "function": {
+                "arguments": "{\"user_id\": \"sophia_silva_7557\"}",
+                "name": "get_user_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "I need to help Sophia Silva with her request. First, I need to get her user details to see her reservations. Then I need to check each reservation's flights to determine flight durations. She wants to cancel all future flight reservations that have flights longer than 4 hours. But before that, she wants to know the total cost of upgrading any flights under or equal to 3 hours (including layovers) to business class. She also wants to know which specific flights meet the duration criteria.\n\nI need to understand what \"flights longer than 4 hours\" means - likely the flight duration (scheduled arrival - scheduled departure). Also \"flights under or equal to 3 hours (including layovers)\" - this might mean total travel time including layovers for one-stop flights? Or each segment? She says \"including layovers\" so probably total journey time for each reservation? But she says \"any flights under or equal to 3 hours\" - could be each flight segment.\n\nI need to get her reservations first. Let me call get_user_details.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to help Sophia Silva with her request. First, I need to get her user details to see her reservations. Then I need to check each reservation's flights to determine flight durations. She wants to cancel all future flight reservations that have flights longer than 4 hours. But before that, she wants to know the total cost of upgrading any flights under or equal to 3 hours (including layovers) to business class. She also wants to know which specific flights meet the duration criteria.\n\nI need to understand what \"flights longer than 4 hours\" means - likely the flight duration (scheduled arrival - scheduled departure). Also \"flights under or equal to 3 hours (including layovers)\" - this might mean total travel time including layovers for one-stop flights? Or each segment? She says \"including layovers\" so probably total journey time for each reservation? But she says \"any flights under or equal to 3 hours\" - could be each flight segment.\n\nI need to get her reservations first. Let me call get_user_details.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797088891,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 250,
+      "prompt_tokens": 5528,
+      "total_tokens": 5778,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 214,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 7087
+}
