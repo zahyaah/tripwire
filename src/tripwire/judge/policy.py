@@ -4,7 +4,7 @@
 domain's written policy on the way there. This judge answers two yes/no questions about an
 episode, and is trusted only as far as it agrees with the owner's hand labels on a holdout split.
 
-Judge calls go through `ModelGateway` as `kind="judge_call"` (recorded, replayable,
+Judge calls go through `ModelGateway` with `role="judge"` (recorded, replayable,
 quota-tracked) and agreement uses `tripwire.judge.stats`. Never imports `tau2` or the agent under
 test.
 """

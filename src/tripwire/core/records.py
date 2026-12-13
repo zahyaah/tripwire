@@ -62,8 +62,6 @@ class RunRecord(BaseModel):
 
     schema_version: int = SCHEMA_VERSION
     run_id: str
-    suite_run_id: str | None = None
-    case_id: str | None = None
     agent_name: str
     model: str
     prompt_hash: str
@@ -105,21 +103,14 @@ class _SpanBase(BaseModel):
     is_error: bool = False
 
 
-class AgentRunSpan(_SpanBase):
-    """The root span of a run: one per `trace.jsonl`, parent of every other span in it."""
-
-    kind: Literal["agent_run"] = "agent_run"
-    step_count: int = Field(ge=0)
-    total_micro_dollars: int = Field(ge=0)
-
-
 class ModelCallSpan(_SpanBase):
-    """One call to the agent's model, through the gateway (SPEC-trace-core.md § Model gateway)."""
+    """One model call through the gateway: the agent's, the simulated user's or the judge's."""
 
     kind: Literal["model_call"] = "model_call"
     # Whose call this is. "user_sim" marks a benchmark's simulated user, whose calls are part of
     # the benchmark, not the agent under test: cost and token figures for the agent exclude them.
-    role: Literal["agent", "user_sim"] = "agent"
+    role: Literal["agent", "user_sim", "judge"] = "agent"
+    rubric_version: str | None = None  # set on judge calls
     model: str
     stop_reason: str | None
     usage: TokenUsage
@@ -138,21 +129,7 @@ class ToolCallSpan(_SpanBase):
     result_bytes: int = Field(ge=0)
 
 
-class JudgeCallSpan(_SpanBase):
-    """One LLM-as-judge call, priced and traced like any other model call, kept separable for
-    cost rollups (agent cost vs. judge cost) even though the shape mirrors `ModelCallSpan`."""
-
-    kind: Literal["judge_call"] = "judge_call"
-    rubric_version: str
-    model: str
-    stop_reason: str | None
-    usage: TokenUsage
-    micro_dollars: int = Field(ge=0)
-    cassette_key: str
-    cassette_hit: bool
-
-
 Span = Annotated[
-    AgentRunSpan | ModelCallSpan | ToolCallSpan | JudgeCallSpan,
+    ModelCallSpan | ToolCallSpan,
     Field(discriminator="kind"),
 ]

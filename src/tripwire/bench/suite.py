@@ -255,7 +255,6 @@ def _run_one(
     seats: _Seats,
     *,
     trace: Path,
-    suite_run_id: str | None,
 ) -> EpisodeResult | Exception:
     """The episode's result, or the quota stop or transient error that cut it short."""
     run_id = new_run_id()
@@ -276,7 +275,6 @@ def _run_one(
                 ),
                 writer=writer,
                 run_id=run_id,
-                suite_run_id=suite_run_id,
             )
         except EPISODE_STOPS as stop:
             return stop
@@ -293,7 +291,6 @@ def run_suite(  # noqa: PLR0913 - dependencies are injected so tests need no net
     quota: QuotaTracker | None = None,
     providers: Mapping[str, ProviderConfig] = DEFAULT_PROVIDERS,
     client_factory: Callable[[ProviderConfig], OpenAI] = make_client,
-    suite_run_id: str | None = None,
     sleep: Callable[[float], None] = time.sleep,
     today: date | None = None,
     on_episode: Callable[[EpisodeKey, EpisodeResult], None] | None = None,
@@ -330,7 +327,6 @@ def run_suite(  # noqa: PLR0913 - dependencies are injected so tests need no net
             domains[key.domain],
             seats,
             trace=trace,
-            suite_run_id=suite_run_id,
         )
         if isinstance(result, EpisodeResult):
             transient_in_a_row = 0

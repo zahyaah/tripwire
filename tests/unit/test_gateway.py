@@ -11,7 +11,7 @@ import openai
 import pytest
 from openai.types.chat import ChatCompletion
 
-from tripwire.core.records import JudgeCallSpan, ModelCallSpan, RunRecord, Span
+from tripwire.core.records import ModelCallSpan, RunRecord, Span
 from tripwire.core.store import TraceWriter, load_trace
 from tripwire.cost.prices import PriceEntry, UnknownModelError
 from tripwire.llm.gateway import (
@@ -204,7 +204,7 @@ def test_unpriced_model_writes_real_usage_then_raises(tmp_path: Path) -> None:
 
 def test_rubric_version_makes_a_judge_span(tmp_path: Path) -> None:
     _, (span,) = _call(tmp_path, Live(_Client(_completion())), rubric_version="v1")  # type: ignore[arg-type]
-    assert isinstance(span, JudgeCallSpan) and span.rubric_version == "v1"
+    assert isinstance(span, ModelCallSpan) and (span.role, span.rubric_version) == ("judge", "v1")
 
 
 def test_large_max_tokens_streams_and_requests_usage(tmp_path: Path) -> None:

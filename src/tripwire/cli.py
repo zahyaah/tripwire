@@ -115,7 +115,6 @@ def run(
         run_suite,
     )
     from tripwire.bench.tau_binding import TauBenchDomain, TauDataMissingError
-    from tripwire.core.ids import new_run_id
 
     if mode not in ("live", "record", "replay"):
         _fail(f"--mode must be live, record or replay, got {mode!r}")
@@ -139,7 +138,6 @@ def run(
             runs_root=paths.runs / ("replay" if mode == "replay" else "recorded"),
             cassette_dir=paths.cassettes,
             quota=None if mode == "replay" else QuotaTracker(paths.runs / "quota.json"),
-            suite_run_id=new_run_id(),
             on_episode=lambda key, r: typer.echo(
                 f"{key.config} {key.domain}/{key.task_id} trial {key.trial}: {r.outcome}, "
                 f"reward={r.reward}, agent calls={r.agent_calls}, user calls={r.user_calls}"

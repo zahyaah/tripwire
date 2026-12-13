@@ -6,8 +6,8 @@ from pathlib import Path
 
 from tau_fakes import record_fake_episode
 
+from tripwire.metrics.passk import Episode
 from tripwire.report.tau_demos import (
-    Trial,
     estimate_false_failures,
     load_trials,
     render_demos,
@@ -23,9 +23,9 @@ def _trials(
     tasks: int = 10,
     model: str = "agent",
     tokens: int = 1000,
-) -> list[Trial]:
+) -> list[Episode]:
     return [
-        Trial(
+        Episode(
             config=config,
             agent_model=model,
             domain="retail",

@@ -143,7 +143,7 @@ def test_judge_call_sends_schema_at_temperature_zero_and_parses(tmp_path: Path) 
     assert request["response_format"]["json_schema"]["strict"] is True
     assert "<policy>\nConfirm first.\n</policy>" in request["messages"][1]["content"]
     span = json.loads((tmp_path / "judge.jsonl").read_text().splitlines()[0])
-    assert (span["kind"], span["rubric_version"]) == ("judge_call", TAU_RUBRIC_VERSION)
+    assert (span["role"], span["rubric_version"]) == ("judge", TAU_RUBRIC_VERSION)
 
 
 def test_malformed_judge_answer_raises(tmp_path: Path) -> None:

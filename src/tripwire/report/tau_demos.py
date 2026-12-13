@@ -12,9 +12,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
-from tripwire.core.records import ModelCallSpan
 from tripwire.core.store import load_trace
-from tripwire.metrics.passk import KS, MetricsReport, TaskMetrics, pass_hat_k
+from tripwire.metrics.passk import Episode, MetricsReport, read_episode, task_metrics
 from tripwire.report.tau_gate import TauGateResult, evaluate_tau_gate
 
 INJECTED: dict[str, str] = {
@@ -28,67 +27,22 @@ CLEAN_RUN = frozenset({5, 6, 7, 8})
 GATE_TRIALS = len(FIRST_RUN)
 
 
-class Trial(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    config: str
-    agent_model: str
-    domain: str
-    task_id: str
-    trial: int
-    success: bool
-    agent_tokens: int
-
-
-def load_trials(runs_dir: Path) -> list[Trial]:
+def load_trials(runs_dir: Path) -> list[Episode]:
+    """Every finished episode: a run cut off mid-episode is not a trial."""
     trials = []
     for path in sorted(runs_dir.rglob("trace.jsonl")):
         run, spans = load_trace(path)
-        if run.benchmark != "tau2" or run.finished_at is None:
-            continue
-        if run.config is None or run.domain is None or run.task_id is None or run.trial is None:
-            continue
-        trials.append(
-            Trial(
-                config=run.config,
-                agent_model=run.model,
-                domain=run.domain,
-                task_id=run.task_id,
-                trial=run.trial,
-                success=run.reward is not None and run.reward >= 1.0,
-                agent_tokens=sum(
-                    s.usage.total_tokens
-                    for s in spans
-                    if isinstance(s, ModelCallSpan) and s.role == "agent"
-                ),
-            )
-        )
+        if run.benchmark == "tau2" and run.finished_at is not None:
+            trials.append(read_episode(run, spans, path))
     return trials
 
 
-def report_from_trials(trials: list[Trial], *, config: str | None = None) -> MetricsReport:
-    """A `MetricsReport` (tasks only) from trials. `config`, when given, relabels every trial,
-    so two trial subsets of one config can be gated against each other."""
-    groups: dict[tuple[str, str, str, str], list[Trial]] = defaultdict(list)
-    for t in trials:
-        groups[(config or t.config, t.agent_model, t.domain, t.task_id)].append(t)
-    tasks = []
-    for (cfg, model, domain, task_id), members in sorted(groups.items()):
-        n = len(members)
-        c = sum(t.success for t in members)
-        tasks.append(
-            TaskMetrics(
-                config=cfg,
-                agent_model=model,
-                domain=domain,
-                task_id=task_id,
-                trials=n,
-                successes=c,
-                pass_k={k: pass_hat_k(n, c, k) for k in KS if k <= n},
-                mean_agent_tokens=sum(t.agent_tokens for t in members) / n,
-            )
-        )
-    return MetricsReport(runs_dir="(trials)", groups=[], tasks=tasks)
+def report_from_trials(trials: list[Episode], *, config: str | None = None) -> MetricsReport:
+    """A `MetricsReport` (tasks only). `config`, when given, relabels every trial, so two trial
+    subsets of one config can be gated against each other."""
+    if config is not None:
+        trials = [t.model_copy(update={"config": config}) for t in trials]
+    return MetricsReport(runs_dir="(trials)", groups=[], tasks=task_metrics(trials))
 
 
 class InjectedResult(BaseModel):
@@ -125,11 +79,11 @@ class DemoReport(BaseModel):
 
 
 def estimate_false_failures(
-    baseline_trials: list[Trial], *, splits: int = 1000, seed: int = 20261209
+    baseline_trials: list[Episode], *, splits: int = 1000, seed: int = 20261209
 ) -> FalseFailureEstimate | None:
     """Split each task's 8 baseline trials at random into two groups of 4 and gate one against
     the other, `splits` times. None when any task has fewer than 8 trials."""
-    by_task: dict[tuple[str, str], list[Trial]] = defaultdict(list)
+    by_task: dict[tuple[str, str], list[Episode]] = defaultdict(list)
     for t in baseline_trials:
         by_task[(t.domain, t.task_id)].append(t)
     if not by_task or any(len(members) < 2 * GATE_TRIALS for members in by_task.values()):
@@ -137,8 +91,8 @@ def estimate_false_failures(
     rng = random.Random(seed)
     failures = 0
     for _ in range(splits):
-        first: list[Trial] = []
-        second: list[Trial] = []
+        first: list[Episode] = []
+        second: list[Episode] = []
         for key in sorted(by_task):
             members = sorted(by_task[key], key=lambda t: t.trial)[:8]
             rng.shuffle(members)
@@ -151,7 +105,7 @@ def estimate_false_failures(
     return FalseFailureEstimate(splits=splits, seed=seed, failures=failures)
 
 
-def run_demos(trials: list[Trial]) -> DemoReport:
+def run_demos(trials: list[Episode]) -> DemoReport:
     baseline_trials = [t for t in trials if t.config == BASELINE]
     first = [t for t in baseline_trials if t.trial in FIRST_RUN]
     clean = [t for t in baseline_trials if t.trial in CLEAN_RUN]

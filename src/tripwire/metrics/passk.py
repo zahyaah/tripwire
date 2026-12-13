@@ -60,7 +60,7 @@ class MetricsReport(BaseModel):
     tasks: list[TaskMetrics]
 
 
-class _Episode(BaseModel):
+class Episode(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     config: str
@@ -70,7 +70,7 @@ class _Episode(BaseModel):
     trial: int
     success: bool
     agent_tokens: int
-    agent_latencies_ms: list[int]
+    agent_latencies_ms: list[int] = []
 
 
 def p95_nearest_rank(values: list[int]) -> int:
@@ -93,25 +93,17 @@ def build_report(runs_dir: Path) -> MetricsReport:
     if not paths:
         raise MetricsInputError(f"no trace.jsonl under {runs_dir}")
 
-    episodes: dict[tuple[str, str, str, str, int], _Episode] = {}
+    episodes: dict[tuple[str, str, str, str, int], Episode] = {}
     for path in paths:
         run, spans = load_trace(path)
-        episode = _episode(run, spans, path)
+        episode = read_episode(run, spans, path)
         key = (episode.config, episode.agent_model, episode.domain, episode.task_id, episode.trial)
         if key in episodes:
             raise MetricsInputError(f"duplicate trial {key} at {path}")
         episodes[key] = episode
 
-    by_task: dict[tuple[str, str, str, str], list[_Episode]] = defaultdict(list)
-    for episode in episodes.values():
-        by_task[(episode.config, episode.agent_model, episode.domain, episode.task_id)].append(
-            episode
-        )
-    tasks = sorted(
-        (_task_metrics(trials) for trials in by_task.values()),
-        key=lambda t: (t.config, t.agent_model, t.domain, task_sort_key(t.task_id)),
-    )
-
+    by_task = _by_task(list(episodes.values()))
+    tasks = task_metrics(list(episodes.values()))
     by_group: dict[tuple[str, str, str], list[TaskMetrics]] = defaultdict(list)
     for task in tasks:
         by_group[(task.config, task.agent_model, task.domain)].append(task)
@@ -121,6 +113,21 @@ def build_report(runs_dir: Path) -> MetricsReport:
         for key, members in sorted(by_group.items(), key=lambda item: item[0])
     ]
     return MetricsReport(runs_dir=str(runs_dir), groups=groups, tasks=tasks)
+
+
+def _by_task(episodes: list[Episode]) -> dict[tuple[str, str, str, str], list[Episode]]:
+    by_task: dict[tuple[str, str, str, str], list[Episode]] = defaultdict(list)
+    for e in episodes:
+        by_task[(e.config, e.agent_model, e.domain, e.task_id)].append(e)
+    return by_task
+
+
+def task_metrics(episodes: list[Episode]) -> list[TaskMetrics]:
+    """One row per config, model and task, in report order."""
+    return sorted(
+        (_task_metrics(trials) for trials in _by_task(episodes).values()),
+        key=lambda t: (t.config, t.agent_model, t.domain, task_sort_key(t.task_id)),
+    )
 
 
 def render_table(report: MetricsReport) -> str:
@@ -162,13 +169,13 @@ def render_table(report: MetricsReport) -> str:
     )
 
 
-def _episode(run: RunRecord, spans: list[Span], path: Path) -> _Episode:
+def read_episode(run: RunRecord, spans: list[Span], path: Path) -> Episode:
     if run.benchmark != "tau2":
         raise MetricsInputError(f"{path}: not a τ²-bench trace (benchmark={run.benchmark!r})")
     if run.config is None or run.domain is None or run.task_id is None or run.trial is None:
         raise MetricsInputError(f"{path}: run record lacks config, domain, task_id or trial")
     agent_calls = [s for s in spans if isinstance(s, ModelCallSpan) and s.role == "agent"]
-    return _Episode(
+    return Episode(
         config=run.config,
         agent_model=run.model,
         domain=run.domain,
@@ -180,7 +187,7 @@ def _episode(run: RunRecord, spans: list[Span], path: Path) -> _Episode:
     )
 
 
-def _task_metrics(trials: list[_Episode]) -> TaskMetrics:
+def _task_metrics(trials: list[Episode]) -> TaskMetrics:
     first = trials[0]
     n = len(trials)
     c = sum(e.success for e in trials)
@@ -199,7 +206,7 @@ def _task_metrics(trials: list[_Episode]) -> TaskMetrics:
 def _group_metrics(
     key: tuple[str, str, str],
     tasks: list[TaskMetrics],
-    by_task: dict[tuple[str, str, str, str], list[_Episode]],
+    by_task: dict[tuple[str, str, str, str], list[Episode]],
 ) -> GroupMetrics:
     config, agent_model, domain = key
     pass_k: dict[int, float | None] = {}

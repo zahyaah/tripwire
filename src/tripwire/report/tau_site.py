@@ -20,7 +20,6 @@ from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
-from pydantic import BaseModel, ConfigDict
 
 from tripwire.assertions.tau import AssertionReport, EpisodeAssertions
 from tripwire.core.store import load_trace
@@ -35,29 +34,6 @@ README_START = "<!-- tau-results:start -->"
 README_END = "<!-- tau-results:end -->"
 
 
-class TrialCell(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    trial: int
-    succeeded: bool
-    href: str
-
-
-class TaskRow(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    domain: str
-    task_id: str
-    trials: list[TrialCell]
-
-
-class ConfigSection(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-    config: str
-    tasks: list[TaskRow]
-
-
 def _fmt(value: float | None) -> str:
     return "—" if value is None else f"{value:.2f}"
 
@@ -69,34 +45,36 @@ def _env() -> Environment:
     )
 
 
-def _sections(episodes: list[EpisodeRef]) -> list[ConfigSection]:
+def _sections(episodes: list[EpisodeRef]) -> list[dict[str, Any]]:
+    """Per config, each task with its trials (`ConfigSection` in site-app/src/types.ts)."""
     by_config: dict[str, dict[tuple[str, str], list[EpisodeRef]]] = defaultdict(
         lambda: defaultdict(list)
     )
     for episode in episodes:
         by_config[episode.config][(episode.domain, episode.task_id)].append(episode)
-    sections = []
-    for config in sorted(by_config):
-        rows = []
-        for (domain, task_id), members in sorted(
-            by_config[config].items(), key=lambda item: (item[0][0], task_sort_key(item[0][1]))
-        ):
-            rows.append(
-                TaskRow(
-                    domain=domain,
-                    task_id=task_id,
-                    trials=[
-                        TrialCell(
-                            trial=e.trial,
-                            succeeded=e.succeeded,
-                            href=f"episodes/{e.run_id}.html",
-                        )
+    return [
+        {
+            "config": config,
+            "tasks": [
+                {
+                    "domain": domain,
+                    "task_id": task_id,
+                    "trials": [
+                        {
+                            "trial": e.trial,
+                            "succeeded": e.succeeded,
+                            "href": f"episodes/{e.run_id}.html",
+                        }
                         for e in sorted(members, key=lambda e: e.trial)
                     ],
+                }
+                for (domain, task_id), members in sorted(
+                    tasks.items(), key=lambda item: (item[0][0], task_sort_key(item[0][1]))
                 )
-            )
-        sections.append(ConfigSection(config=config, tasks=rows))
-    return sections
+            ],
+        }
+        for config, tasks in sorted(by_config.items())
+    ]
 
 
 def gate_results(
@@ -120,7 +98,7 @@ def _page_json(data: dict[str, Any]) -> Markup:
 
 
 def _index_data(
-    groups: list[GroupMetrics], gates: dict[str, TauGateResult], sections: list[ConfigSection]
+    groups: list[GroupMetrics], gates: dict[str, TauGateResult], sections: list[dict[str, Any]]
 ) -> dict[str, Any]:
     rows = [
         {
@@ -134,7 +112,7 @@ def _index_data(
     return {
         "page": "index",
         "groups": rows,
-        "sections": [section.model_dump(mode="json") for section in sections],
+        "sections": sections,
     }
 
 

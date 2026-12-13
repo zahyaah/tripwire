@@ -18,7 +18,7 @@ from tripwire.assertions.tau import (
     load_expectations,
     render_report,
 )
-from tripwire.core.records import AgentRunSpan, RunRecord, ToolCallSpan
+from tripwire.core.records import RunRecord, ToolCallSpan
 from tripwire.core.store import TraceWriter
 
 _REPO = Path(__file__).resolve().parents[2]
@@ -147,18 +147,6 @@ def _write_trace(
         )
         for span in tools:
             writer.append(span)
-        writer.append(
-            AgentRunSpan(
-                span_id="root",
-                parent_span_id=None,
-                run_id="r",
-                step_index=0,
-                started_at=datetime(2026, 1, 1, tzinfo=UTC),
-                latency_ms=1,
-                step_count=1,
-                total_micro_dollars=0,
-            )
-        )
 
 
 _EXPECTATIONS = TauExpectations(

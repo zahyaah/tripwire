@@ -19,7 +19,7 @@ from tau_fakes import (
 
 from agents.tau.loop import EpisodeConfig, Seat, _tools, run_episode
 from tripwire.bench.quota import DailyQuotaReached
-from tripwire.core.records import AgentRunSpan, ModelCallSpan, ToolCallSpan
+from tripwire.core.records import ModelCallSpan, ToolCallSpan
 from tripwire.core.store import TraceWriter, load_trace
 from tripwire.llm.gateway import CassetteStore, Mode, ModelGateway, Record, Replay
 
@@ -106,7 +106,6 @@ def test_happy_path_records_spans_transcript_and_reward(tmp_path: Path) -> None:
         "get_order",
         "cancel_order",
     ]
-    assert sum(isinstance(s, AgentRunSpan) for s in spans) == 1
 
     transcript = domain.envs[0].reward_transcripts[0]
     assert transcript[0] == {"role": "assistant", "content": "Hi! How can I help you today?"}

@@ -30,7 +30,7 @@ from openai.types.chat import ChatCompletion
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, ValidationError
 
 from tripwire.core.ids import new_span_id
-from tripwire.core.records import JudgeCallSpan, ModelCallSpan, TokenUsage
+from tripwire.core.records import ModelCallSpan, TokenUsage
 from tripwire.core.store import TraceWriter
 from tripwire.cost.prices import PRICE_TABLE, PriceEntry, UnknownModelError, price_call
 
@@ -244,10 +244,8 @@ class ModelGateway:
             "is_error": usage is None or error is not None,
             "stop_reason": span.get("stop_reason"),
         }
-        if rubric_version is None:
-            self._writer.append(ModelCallSpan(role=self._role, **fields))
-        else:
-            self._writer.append(JudgeCallSpan(rubric_version=rubric_version, **fields))
+        role = self._role if rubric_version is None else "judge"
+        self._writer.append(ModelCallSpan(role=role, rubric_version=rubric_version, **fields))
         if error is not None:
             raise error
 

@@ -27,10 +27,9 @@ from pydantic import BaseModel, ConfigDict, Field
 from tripwire.bench.protocol import TauDomain, TauEnv, TauTask, is_user_stop
 from tripwire.bench.quota import EPISODE_STOPS
 from tripwire.core.ids import new_span_id
-from tripwire.core.records import AgentRunSpan, RunRecord, ToolCallSpan
+from tripwire.core.records import RunRecord, ToolCallSpan
 from tripwire.core.store import TraceWriter
-from tripwire.cost.prices import price_call
-from tripwire.llm.gateway import ModelGateway, ModelRequest, usage_from_completion
+from tripwire.llm.gateway import ModelGateway, ModelRequest
 
 HARNESS_VERSION = "0.1.0"
 _RESULT_TRUNCATE_BYTES = 16_384
@@ -109,7 +108,6 @@ class _Conversation:
     agent_messages: list[Message]
     user_messages: list[Message]
     calls: dict[Speaker, int] = field(default_factory=lambda: {"user": 0, "agent": 0})
-    agent_micro_dollars: int = 0
 
     def _call(
         self, speaker: Speaker, seat: Seat, request: ModelRequest, step: int
@@ -149,11 +147,6 @@ class _Conversation:
             temperature=self.config.agent_temperature,
         )
         completion = self._call("agent", seat, request, step)
-        self.agent_micro_dollars += price_call(
-            self.config.agent_model,
-            usage_from_completion(completion),
-            table=seat.gateway.price_table,
-        )
         choice = completion.choices[0]
         message = choice.message
         # Echo back as raw a dict as the API accepts, minus nulls: Gemini needs its thought
@@ -227,7 +220,6 @@ def run_episode(  # noqa: PLR0913 - every argument is a distinct dependency of o
     user: Seat,
     writer: TraceWriter,
     run_id: str,
-    suite_run_id: str | None = None,
 ) -> EpisodeResult:
     """Run one episode and write its trace. Raises `DailyQuotaReached` and transient provider
     errors unchanged."""
@@ -237,7 +229,6 @@ def run_episode(  # noqa: PLR0913 - every argument is a distinct dependency of o
     system_prompt = template.replace("{policy}", domain.policy_text())
     run = RunRecord(
         run_id=run_id,
-        suite_run_id=suite_run_id,
         agent_name="tau",
         model=config.agent_model,
         prompt_hash=hashlib.sha256(system_prompt.encode()).hexdigest(),
@@ -256,7 +247,6 @@ def run_episode(  # noqa: PLR0913 - every argument is a distinct dependency of o
         user_temperature=config.user_temperature,
     )
     writer.write_run(run)
-    started = time.monotonic()
     opener: Message = {"role": "assistant", "content": task.agent_opener}
     conversation = _Conversation(
         config=config,
@@ -281,18 +271,6 @@ def run_episode(  # noqa: PLR0913 - every argument is a distinct dependency of o
             outcome, error = "error", f"reward failed: {type(exc).__name__}: {exc}"
 
     steps = sum(conversation.calls.values())
-    writer.append(
-        AgentRunSpan(
-            span_id=conversation.root,
-            parent_span_id=None,
-            run_id=run_id,
-            step_index=0,
-            started_at=datetime.now(UTC),
-            latency_ms=int((time.monotonic() - started) * 1000),
-            step_count=steps,
-            total_micro_dollars=conversation.agent_micro_dollars,
-        )
-    )
     finished = {"finished_at": datetime.now(UTC), "outcome": outcome, "error": error}
     writer.write_run(run.model_copy(update={**finished, "reward": reward}))
     return EpisodeResult(
