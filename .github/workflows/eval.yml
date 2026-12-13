@@ -38,8 +38,8 @@ jobs:
 
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run mypy
-      - run: uv run pytest -q
+      - run: uv run --group tau mypy
+      - run: uv run --group tau pytest -q
 
       - name: Check for a τ²-bench baseline
         id: baseline
