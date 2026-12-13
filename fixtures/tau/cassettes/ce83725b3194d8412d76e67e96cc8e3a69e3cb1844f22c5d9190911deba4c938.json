@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-4HKKOQCBGRM72ISFM3XQXJQDST",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, that's correct. I want to return the Electric Kettle and the Mechanical Keyboard, and I'd like to keep the Pet Bed. The refund should go back to my PayPal account. Could you please proceed with processing the return? I’ll make sure to follow the instructions once it’s sent to me. Thank you so much for your help!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797140591,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 1010,
+      "total_tokens": 1082,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 624,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 6027
+}

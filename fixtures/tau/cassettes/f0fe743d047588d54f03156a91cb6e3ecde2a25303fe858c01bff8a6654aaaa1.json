@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797141260-fGtkKIRGig2O8qMImvVS",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-bf8514b1-2389-4fcd-8060-c4600988ec5d",
+              "function": {
+                "arguments": "{\"reservation_id\": \"1N99U6\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT266\", \"date\": \"2024-05-19\"}, {\"flight_number\": \"HAT112\", \"date\": \"2024-05-27\"}], \"payment_id\": \"gift_card_5634230\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user confirmed they want to proceed with changing to HAT266 and receiving the $414 refund to their gift card. They also acknowledged they cannot remove the checked bag and will keep it as is.\n\nNow I need to call the update_reservation_flights tool with the new flight details. The reservation ID is 1N99U6. The cabin remains economy. The flights array should include both the new outbound flight (HAT266 on 2024-05-19) and the existing return flight (HAT112 on 2024-05-27). The payment_id should be gift_card_5634230 (the gift card they want to use for the refund).\n\nLet me structure the flights array:\n- Flight 1: HAT266, date 2024-05-19\n- Flight 2: HAT112, date 2024-05-27\n\nI need to ensure the flight numbers and dates are correct. The return flight is HAT112 on 2024-05-27 as per the reservation details.\n\nNow call the tool.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user confirmed they want to proceed with changing to HAT266 and receiving the $414 refund to their gift card. They also acknowledged they cannot remove the checked bag and will keep it as is.\n\nNow I need to call the update_reservation_flights tool with the new flight details. The reservation ID is 1N99U6. The cabin remains economy. The flights array should include both the new outbound flight (HAT266 on 2024-05-19) and the existing return flight (HAT112 on 2024-05-27). The payment_id should be gift_card_5634230 (the gift card they want to use for the refund).\n\nLet me structure the flights array:\n- Flight 1: HAT266, date 2024-05-19\n- Flight 2: HAT112, date 2024-05-27\n\nI need to ensure the flight numbers and dates are correct. The return flight is HAT112 on 2024-05-27 as per the reservation details.\n\nNow call the tool.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797141260,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 392,
+      "prompt_tokens": 7266,
+      "total_tokens": 7658,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 260,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 26244
+}

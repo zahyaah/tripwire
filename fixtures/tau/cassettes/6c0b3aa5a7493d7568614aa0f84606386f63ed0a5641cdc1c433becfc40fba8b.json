@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-7QBRXDYHMCDXUGHPYU7FZYVXAC",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, I'd like to proceed with changing to HAT266 and receiving the $414 refund to my gift card. \n\nJust to confirm, I'm not removing my checked bag—since I can't do that, I'll keep it as it is. The rest of the details look correct. Thank you!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797140931,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 68,
+      "prompt_tokens": 1186,
+      "total_tokens": 1254,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 9661
+}

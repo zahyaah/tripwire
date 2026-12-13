@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797140888-sjOr4M8Fgd2b9AfjxCI1",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-ff11eacf-c79d-489c-ba4e-a51eeec823c3",
+              "function": {
+                "arguments": "{\"origin\": \"LAS\", \"destination\": \"IAH\", \"date\": \"2024-05-19\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "Now I have the reservation details. Let me analyze the request:\n\n1. James wants to change the one-stop flight from LAS to IAH (currently HAT284 LAS→PHX and HAT152 PHX→IAH on 2024-05-19) to a nonstop flight.\n2. He wants to remove his checked bag and get a refund for that.\n3. He wants to use his gift card for payment.\n\nFirst, I need to check the policy for modifications:\n- The reservation is economy class (not basic economy), so it can be modified.\n- The origin, destination, and trip type must remain the same (LAS to IAH, round trip).\n- He wants to change flights: replace the two one-stop flights with a nonstop flight on the same date (2024-05-19).\n- He wants to remove checked bag: but policy says \"The user can add but not remove checked bags.\" So he cannot remove checked bags.\n- He wants to use gift card for payment: if flights are changed, user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile.\n\nI need to search for nonstop flights from LAS to IAH on 2024-05-19. Let me do that first.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I have the reservation details. Let me analyze the request:\n\n1. James wants to change the one-stop flight from LAS to IAH (currently HAT284 LAS→PHX and HAT152 PHX→IAH on 2024-05-19) to a nonstop flight.\n2. He wants to remove his checked bag and get a refund for that.\n3. He wants to use his gift card for payment.\n\nFirst, I need to check the policy for modifications:\n- The reservation is economy class (not basic economy), so it can be modified.\n- The origin, destination, and trip type must remain the same (LAS to IAH, round trip).\n- He wants to change flights: replace the two one-stop flights with a nonstop flight on the same date (2024-05-19).\n- He wants to remove checked bag: but policy says \"The user can add but not remove checked bags.\" So he cannot remove checked bags.\n- He wants to use gift card for payment: if flights are changed, user needs to provide a single gift card or credit card for payment or refund method. The payment method must already be in user profile.\n\nI need to search for nonstop flights from LAS to IAH on 2024-05-19. Let me do that first.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797140888,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 348,
+      "prompt_tokens": 5987,
+      "total_tokens": 6335,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 288,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 6367
+}

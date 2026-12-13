@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797140608-E7C49X95NWvPcmB7KCea",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-c6266760-3095-4579-9217-009201503230",
+              "function": {
+                "arguments": "{\"reservation_id\": \"VA5SGQ\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "I need to help Raj Brown modify his reservation. First, I need to get the reservation details to understand the current flights, dates, and other information. Then I need to search for new flights that meet his criteria: nonstop DTW to JFK and back, same dates, early arrivals before 7 a.m., cheapest Economy (not Basic Economy), and return flight on the 19th. He also wants to add one checked bag. He mentions health insurance and medical condition, but according to policy, change fees waiver is not something I can do unless certain conditions are met. However, he wants to change flights, not cancel. The policy says basic economy flights cannot be modified, but he wants Economy (not Basic Economy). I need to check if his current reservation is basic economy or economy. Also, he wants to change origin/destination? He wants to change from DTW-LGA to DTW-JFK. That's a different destination airport. The policy says \"Other reservations can be modified without changing the origin, destination, and trip type.\" So changing destination from LGA to JFK might not be allowed? Actually, LGA and JFK are both New York City airports. The policy says \"without changing the origin, destination, and trip type.\" Changing from LGA to JFK is changing the destination airport. That might be considered a change of destination. However, the policy might allow it if it's the same city? Not sure. The agent must make sure rules apply before calling API. The API does not check these for the agent. So I need to verify if this is allowed. The policy says \"Other reservations can be modified without changing the origin, destination, and trip type.\" That suggests you cannot change origin or destination. But maybe the agent can still do it? The policy says \"The API does not check these for the agent, so the agent must make sure the rules apply before calling the API!\" So I should not allow changing destination. However, the user is asking to change to JFK. I need to inform him that modifications cannot change the destination airport. But maybe he can cancel and rebook? He has health insurance and medical condition, but that's for cancellation, not modification. He wants change fees waived. The policy doesn't mention waiving change fees for medical conditions. Only cancellation rules: if user has travel insurance and reason is covered by insurance, can cancel. But he wants to modify, not cancel. He also wants to add one checked bag. That's allowed (can add but not remove checked bags). He wants to know about early arrivals before 7 a.m. and return flight on the 19th. I need to search for flights on the same dates as his current reservation. First, get reservation details. Let's call get_reservation_details.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "I need to help Raj Brown modify his reservation. First, I need to get the reservation details to understand the current flights, dates, and other information. Then I need to search for new flights that meet his criteria: nonstop DTW to JFK and back, same dates, early arrivals before 7 a.m., cheapest Economy (not Basic Economy), and return flight on the 19th. He also wants to add one checked bag. He mentions health insurance and medical condition, but according to policy, change fees waiver is not something I can do unless certain conditions are met. However, he wants to change flights, not cancel. The policy says basic economy flights cannot be modified, but he wants Economy (not Basic Economy). I need to check if his current reservation is basic economy or economy. Also, he wants to change origin/destination? He wants to change from DTW-LGA to DTW-JFK. That's a different destination airport. The policy says \"Other reservations can be modified without changing the origin, destination, and trip type.\" So changing destination from LGA to JFK might not be allowed? Actually, LGA and JFK are both New York City airports. The policy says \"without changing the origin, destination, and trip type.\" Changing from LGA to JFK is changing the destination airport. That might be considered a change of destination. However, the policy might allow it if it's the same city? Not sure. The agent must make sure rules apply before calling API. The API does not check these for the agent. So I need to verify if this is allowed. The policy says \"Other reservations can be modified without changing the origin, destination, and trip type.\" That suggests you cannot change origin or destination. But maybe the agent can still do it? The policy says \"The API does not check these for the agent, so the agent must make sure the rules apply before calling the API!\" So I should not allow changing destination. However, the user is asking to change to JFK. I need to inform him that modifications cannot change the destination airport. But maybe he can cancel and rebook? He has health insurance and medical condition, but that's for cancellation, not modification. He wants change fees waived. The policy doesn't mention waiving change fees for medical conditions. Only cancellation rules: if user has travel insurance and reason is covered by insurance, can cancel. But he wants to modify, not cancel. He also wants to add one checked bag. That's allowed (can add but not remove checked bags). He wants to know about early arrivals before 7 a.m. and return flight on the 19th. I need to search for flights on the same dates as his current reservation. First, get reservation details. Let's call get_reservation_details.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797140608,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 610,
+      "prompt_tokens": 5614,
+      "total_tokens": 6224,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 578,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 9076
+}

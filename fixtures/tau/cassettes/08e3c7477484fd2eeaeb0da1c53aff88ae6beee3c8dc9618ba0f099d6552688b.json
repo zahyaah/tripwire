@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-4HT24PGLLCPNVW7CIQ45CMGQKF",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please transfer me to a human agent. I'd like to discuss my options further, as I need to change my flight from Atlanta to Las Vegas instead of Los Angeles. The current policy seems to prevent any modifications, even with an upgrade, so I need to speak with someone who can assist with this.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797140545,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 1158,
+      "total_tokens": 1222,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 8613
+}

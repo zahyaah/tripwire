@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-6BCXXFFZTZLXHIYI3D7JBFS5N5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I confirm the following:\n\n1. Yes, I want to cancel reservation VA5SGQ for medical reasons, which are covered by my travel insurance.  \n2. Yes, I want to book the new DTW–JFK round trip with:  \n   - Outbound: HAT169 (DTW → JFK, May 17, arriving at 06:00)  \n   - Return: HAT033 (JFK → DTW, May 19, arriving at 02:00)  \n3. I do **not** want to add travel insurance on the new booking—since I already have it on the original reservation, and I’m only changing the destination, I’d like to keep it as is.  \n4. I’d like to use my original credit card — the one ending in 6521 (`credit_card_8003957`) — for the new booking.  \n\nPlease proceed with the cancellation of VA5SGQ and the new booking as described. I appreciate your help with this, and thank you for honoring my medical condition and travel insurance coverage.  \n\nLooking forward to the confirmation.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797140757,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 243,
+      "prompt_tokens": 2190,
+      "total_tokens": 2433,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1671,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 17401
+}

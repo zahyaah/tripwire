@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1797140596-x4R3exja2T5fyumfu306",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "The return has been successfully processed! \n\n**Order #W5565470** status is now **\"return requested\"**.\n\n**Items to be returned:**\n- Electric Kettle (item_id: 7602931732) - $153.25\n- Mechanical Keyboard (item_id: 9570044148) - $231.37\n\n**Item you're keeping:**\n- Pet Bed (item_id: 6857426243) - $196.53\n\n**Refund details:**\n- Total refund amount: **$384.62**\n- Refund method: **PayPal account (paypal_3024827)**\n\nYou will receive an email shortly with instructions on how and where to return the Electric Kettle and Mechanical Keyboard. Please follow those instructions to complete the return process.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The return has been processed successfully. The order status is now \"return requested\". The user will receive an email with instructions on how to return the items. I should inform them of this and provide the details. The refund will go to their PayPal account (paypal_3024827). The total refund amount will be $153.25 + $231.37 = $384.62. I should also mention that the pet bed remains in the order. Let me provide this information.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The return has been processed successfully. The order status is now \"return requested\". The user will receive an email with instructions on how to return the items. I should inform them of this and provide the details. The refund will go to their PayPal account (paypal_3024827). The total refund amount will be $153.25 + $231.37 = $384.62. I should also mention that the pet bed remains in the order. Let me provide this information.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797140596,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 324,
+      "prompt_tokens": 9353,
+      "total_tokens": 9677,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 112,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 5850
+}

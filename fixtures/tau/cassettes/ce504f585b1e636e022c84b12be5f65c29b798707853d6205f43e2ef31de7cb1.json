@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797140769-s0acrLmDhsLFJQeOSmHK",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-dcbce469-0201-4b32-a9b2-7f5e6789109c",
+              "function": {
+                "arguments": "{\"user_id\": \"raj_brown_5782\", \"origin\": \"DTW\", \"destination\": \"JFK\", \"flight_type\": \"round_trip\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT169\", \"date\": \"2024-05-17\"}, {\"flight_number\": \"HAT033\", \"date\": \"2024-05-19\"}], \"passengers\": [{\"first_name\": \"Raj\", \"last_name\": \"Brown\", \"dob\": \"1967-03-12\"}], \"payment_methods\": [{\"payment_id\": \"credit_card_8003957\", \"amount\": 282}], \"total_baggages\": 1, \"nonfree_baggages\": 0, \"insurance\": \"no\"}",
+                "name": "book_reservation"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The cancellation was successful. The reservation VA5SGQ is now cancelled, and a refund of $686 has been processed back to credit_card_8003957 (the Visa ending in 6521). Now I need to book the new reservation. Let me gather the required information:\n\n- User ID: raj_brown_5782\n- Origin: DTW\n- Destination: JFK\n- Flight type: round_trip\n- Cabin: economy\n- Flights: \n  - HAT169 on 2024-05-17 (DTW to JFK)\n  - HAT033 on 2024-05-19 (JFK to DTW)\n- Passengers: Raj Brown, DOB 1967-03-12\n- Payment methods: credit_card_8003957 (amount to be determined)\n- Total baggages: 1 (since 1 free checked bag for regular member in economy)\n- Nonfree baggages: 0 (since it's free)\n- Insurance: no (user doesn't want travel insurance on new booking)\n\nI need to calculate the total amount for the new booking. The flights are $171 + $111 = $282. No insurance cost. So total is $282. I'll use credit_card_8003957 for $282.\n\nNow I'll call book_reservation.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The cancellation was successful. The reservation VA5SGQ is now cancelled, and a refund of $686 has been processed back to credit_card_8003957 (the Visa ending in 6521). Now I need to book the new reservation. Let me gather the required information:\n\n- User ID: raj_brown_5782\n- Origin: DTW\n- Destination: JFK\n- Flight type: round_trip\n- Cabin: economy\n- Flights: \n  - HAT169 on 2024-05-17 (DTW to JFK)\n  - HAT033 on 2024-05-19 (JFK to DTW)\n- Passengers: Raj Brown, DOB 1967-03-12\n- Payment methods: credit_card_8003957 (amount to be determined)\n- Total baggages: 1 (since 1 free checked bag for regular member in economy)\n- Nonfree baggages: 0 (since it's free)\n- Insurance: no (user doesn't want travel insurance on new booking)\n\nI need to calculate the total amount for the new booking. The flights are $171 + $111 = $282. No insurance cost. So total is $282. I'll use credit_card_8003957 for $282.\n\nNow I'll call book_reservation.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797140769,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 581,
+      "prompt_tokens": 9772,
+      "total_tokens": 10353,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 323,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 9254
+}
