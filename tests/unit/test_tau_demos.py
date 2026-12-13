@@ -1,4 +1,4 @@
-"""Injected-regression demos and the clean-run check (SPEC-regression-demos.md § Testing)."""
+"""Injected-regression demos and the clean-run check."""
 
 from __future__ import annotations
 

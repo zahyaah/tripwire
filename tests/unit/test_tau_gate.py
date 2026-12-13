@@ -1,4 +1,4 @@
-"""The τ²-bench gate on hand-built metrics reports (SPEC-tau-gate.md § Testing strategy)."""
+"""The τ²-bench gate on hand-built metrics reports."""
 
 from __future__ import annotations
 

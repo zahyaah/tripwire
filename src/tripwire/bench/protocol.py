@@ -1,4 +1,4 @@
-"""The τ²-bench shape TripWire depends on (SPEC-tau-adapter.md § τ²-bench protocol).
+"""The τ²-bench shape TripWire depends on.
 
 Everything downstream — the episode loop, the suite runner, the tests — uses only these types.
 `tau_binding.py` implements them over the real `tau2` package; unit tests implement them with a

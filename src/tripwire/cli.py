@@ -180,7 +180,7 @@ def metrics(
     runs: Path | None = typer.Option(None, "--runs", help="Default: runs/tau/recorded"),
     out: Path | None = typer.Option(None, "--out", help="Default: runs/tau/metrics.json"),
 ) -> None:
-    """pass^1..pass^4, agent tokens per task and p95 agent-call latency (SPEC-passk-metrics.md)."""
+    """pass^1..pass^4, agent tokens per task and p95 agent-call latency."""
     from tripwire.metrics.passk import MetricsInputError, build_report, render_table
 
     paths = _paths()
@@ -228,7 +228,7 @@ def gate(  # noqa: PLR0913 - one option per gate setting
     summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
 ) -> None:
     """Fail when pass^4 drops or agent tokens per task rise against the baseline, forgiving
-    flaky tasks (SPEC-tau-gate.md). Exits 1 on failure."""
+    flaky tasks. Exits 1 on failure."""
     from tripwire.metrics.passk import MetricsReport
     from tripwire.report.tau_gate import (
         DEFAULT_TAU_THRESHOLDS,
@@ -489,7 +489,7 @@ def site(
     out: Path | None = typer.Option(None, "--out", help="Default: site/"),
     readme: bool = typer.Option(False, "--readme", help="Also refresh the README table"),
 ) -> None:
-    """Build the static results site from recorded files (SPEC-results-site.md)."""
+    """Build the static results site from recorded files."""
     from tripwire.assertions.tau import AssertionReport
     from tripwire.judge.policy import list_episodes
     from tripwire.llm.gateway import CassetteStore
@@ -520,8 +520,7 @@ def demos(
     runs: Path | None = typer.Option(None, "--runs", help="Default: runs/tau/recorded"),
     out: Path | None = typer.Option(None, "--out", help="Default: docs/regressions.md"),
 ) -> None:
-    """Gate each injected regression against the baseline and estimate the false-failure rate
-    (SPEC-regression-demos.md)."""
+    """Gate each injected regression against the baseline and estimate the false-failure rate."""
     from tripwire.report.tau_demos import load_trials, render_demos, run_demos
 
     paths = _paths()

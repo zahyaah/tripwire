@@ -91,8 +91,7 @@ enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool", "po
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # Repo root on sys.path so tests can `import agents...` — `agents/` is a top-level package
-# alongside `src/`, not part of the installed `tripwire` wheel (SPEC.md Project Structure: the
-# agent under test is not shipped as part of the harness).
+# alongside `src/`, not part of the installed `tripwire` wheel.
 pythonpath = ["."]
 addopts = "-ra"
 

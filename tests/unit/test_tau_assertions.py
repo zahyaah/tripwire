@@ -1,4 +1,4 @@
-"""Diagnostic τ²-bench tool-call assertions (SPEC-tau-assertions.md § Testing strategy)."""
+"""Diagnostic τ²-bench tool-call assertions."""
 
 from __future__ import annotations
 

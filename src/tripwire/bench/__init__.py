@@ -1,1 +1,1 @@
-"""Public-benchmark support (CAPABILITY-MAP.md § τ²-bench extension)."""
+"""Public-benchmark support."""

@@ -7,7 +7,7 @@ Accepted
 2026-09-23
 
 ## Context
-SPEC.md's whole premise is that a PR can fail CI on a routing regression "without running
+the project's whole premise is that a PR can fail CI on a routing regression "without running
 anything locally," and that CI needs no API key and costs nothing per build (Assumption 2). That
 requires every model call the regression suite makes to be reproducible offline: same request,
 same response, every time, on a machine with no network access and no secret.
@@ -53,7 +53,7 @@ loudly rather than silently degrading to a live call.
 ### Record once, hand-edit cassettes to cover more cases
 - Pros: fewer real API calls needed.
 - Cons: a hand-edited cassette is not something the model actually said — using it in the
-  regression suite would silently violate "never fabricate a metric" (SPEC.md § Boundaries): a
+  regression suite would silently violate "never fabricate a metric": a
   case would be asserted as passing (or failing) against content that was authored, not observed.
 - Rejected outright; the one place a scripted/non-live response is used
   (`tests/regression/test_broken_prompt.py`) is explicitly a harness-mechanism test, clearly
@@ -61,13 +61,13 @@ loudly rather than silently degrading to a live call.
 
 ### OpenTelemetry-style live tracing with a recording proxy
 - Pros: transport-level, no per-SDK-call code needed.
-- Cons: SPEC.md's Assumption 5 explicitly rules out a collector/exporter for v1; this would also
+- Cons: a v1 assumption explicitly rules out a collector/exporter for v1; this would also
   still need a cassette-equivalent storage format underneath, just moved to a different layer.
 - Rejected as out of scope for v1.
 
 ## Consequences
 - Every committed cassette is tied to the exact prompt hash, model, and tool schema that produced
-  it — SPEC.md § Boundaries lists "re-recording cassettes in bulk" and "changing the agent's
+  it — the project rules list "re-recording cassettes in bulk" and "changing the agent's
   model" as "ask first" actions, because both invalidate every committed cassette and baseline at
   once.
 - The regression suite (`tests/regression/test_golden_set.py`) genuinely cannot pass until

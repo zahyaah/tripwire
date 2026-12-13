@@ -1,4 +1,4 @@
-"""pass^k and agent cost rollups over recorded τ²-bench traces (SPEC-passk-metrics.md).
+"""pass^k and agent cost rollups over recorded τ²-bench traces.
 
 Every grouping field comes from the `RunRecord`, never from a file path. An episode succeeds when
 its reward is at least 1.0; a missing reward (error, max steps, budget stop) is a failed trial,

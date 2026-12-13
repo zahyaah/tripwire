@@ -9,8 +9,7 @@ that provider)
 
 ## Context
 TripWire needs one concrete model provider for the Inbox Triage Agent and the judge: something
-reachable through the `openai` Python SDK (SPEC.md's stack choice, to keep the gateway
-provider-agnostic in shape), with native tool/function calling, and cheap or free enough to
+reachable through the `openai` Python SDK, with native tool/function calling, and cheap or free enough to
 support a 60-case golden set plus ~120 judge-scored runs during development without a real budget.
 
 The provider changed twice over the course of building this harness:
@@ -19,7 +18,7 @@ The provider changed twice over the course of building this harness:
    OpenAI-compatible target instead so the gateway's request/response shape matches the `openai`
    SDK directly rather than translating Anthropic's own block-content format.
 2. **NVIDIA API catalog**, `nvidia/nemotron-3.5-lightning` — the plan documented in this repo's
-   `SPEC.md` through Task 3. Dropped before any code was written
+   the project notes until then. Dropped before any code was written
    against it.
 3. **Google Gemini**, `gemini-3-flash-preview`, via `https://generativelanguage.googleapis.com/v1beta/openai/`
    — the provider actually implemented, tested, and used for every task from Task 4 onward.
@@ -59,15 +58,14 @@ assumed from documentation:
 ### NVIDIA API catalog (`nvidia/nemotron-3.5-lightning`)
 - Pros: OpenAI-compatible, tool-calling support documented on the model's own page.
 - Cons: catalog model id string was unconfirmed even from the vendor's own sample code (`model=""`,
-  populated by page JS, not visible to a static fetch) — SPEC.md's Open Questions tracked this as
+  populated by page JS, not visible to a static fetch) — an open question tracked this as
   unresolved through Task 3.
 - Rejected: before Task 4 (the gateway) was implemented against it.
   No cost or behavior was ever measured against this provider.
 
 ## Consequences
 - `PRICE_TABLE` (`src/tripwire/cost/prices.py`) has one real entry, `gemini-3-flash-preview`, with
-  `billable=False` — costs are tracked as zero-priced tokens, not a fabricated dollar figure
-  (SPEC.md § Success criteria).
+  `billable=False` — costs are tracked as zero-priced tokens, not a fabricated dollar figure.
 - `TokenUsage.reasoning_tokens` (`src/tripwire/core/records.py`) exists specifically to recover
   Gemini 3's hidden-thinking-token billing gap; see `usage_from_completion` in
   `src/tripwire/llm/gateway.py`.
@@ -76,4 +74,4 @@ assumed from documentation:
   a single pass, so recording has to happen in small batches across multiple days.
 - A third provider swap would mean re-verifying every source-verified fact above against the new
   endpoint, and re-recording every committed cassette — this is why the endpoint and model id are
-  listed under SPEC.md § Boundaries "Ask first."
+  listed under "Ask first" in the project rules.

@@ -54,5 +54,4 @@ paces per-minute limits, and stops a suite cleanly before a daily cap.
 
 The policy judge answers two yes/no questions per episode through structured output. Its answers
 are compared with the owner's hand labels on a dev/holdout split chosen by a hash of the run id;
-a question counts only once its holdout kappa is at least 0.7 on at least 20 episodes
-(SPEC-policy-judge.md). The statistics are hand-written so the number can be checked (ADR-0003).
+a question counts only once its holdout kappa is at least 0.7 on at least 20 episodes. The statistics are hand-written so the number can be checked (ADR-0003).

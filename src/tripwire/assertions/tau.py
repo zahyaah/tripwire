@@ -1,4 +1,4 @@
-"""Diagnostic tool-call assertions for τ²-bench episodes (SPEC-tau-assertions.md).
+"""Diagnostic tool-call assertions for τ²-bench episodes.
 
 The reward says whether an episode passed; these say which call went wrong. They never block a
 build or change a reward. Expectations come from `data/tau/expectations.json`, derived from

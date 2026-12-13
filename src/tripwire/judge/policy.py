@@ -1,4 +1,4 @@
-"""Policy judge for τ²-bench episodes (SPEC-policy-judge.md).
+"""Policy judge for τ²-bench episodes.
 
 τ²-bench's reward checks the final database; it does not check whether the agent followed the
 domain's written policy on the way there. This judge answers two yes/no questions about an
@@ -370,7 +370,7 @@ def render_calibration(report: PolicyCalibration) -> str:
         "",
         (
             f"Judge: `{report.judge_model}`. Rubric: `{report.rubric_version}`. Written by "
-            "`tripwire calibrate` (SPEC-policy-judge.md). Agreement is against the owner's hand "
+            "`tripwire calibrate`. Agreement is against the owner's hand "
             "labels; only the holdout split decides gate eligibility."
         ),
         "",

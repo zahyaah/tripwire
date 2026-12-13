@@ -1,6 +1,6 @@
 """`tripwire.bench.protocol` over the real `tau2` package — the only file that imports it.
 
-Pinned: `tau2` 2.0.0 at commit 65e418bb (SPEC-tau-adapter.md § τ²-bench binding). Install the
+Pinned: `tau2` 2.0.0 at commit 65e418bb. Install the
 `tau` dependency group and run `scripts/fetch_tau_data.py` first.
 
 What it guarantees:
@@ -182,7 +182,7 @@ class TauBenchDomain:
         return {name: str(kind.value) for name, kind in sorted(kinds.items())}
 
     def expected_actions(self, task_id: str) -> list[dict[str, Any]]:
-        """The task's expected agent actions, in order, as plain data (SPEC-tau-assertions.md).
+        """The task's expected agent actions, in order, as plain data.
         Only `compare_args` are kept when the task sets them, because τ²-bench compares only
         those."""
         kinds = self.tool_kinds()

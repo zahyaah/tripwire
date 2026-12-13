@@ -13,7 +13,7 @@ those modules, it could — accidentally or otherwise — see how it's being sco
 expected tool calls, a matcher's pass/fail logic, the judge's rubric weighting. That would make
 every reported number worthless, the same failure class as a student seeing the answer key.
 
-Separately, `CAPABILITY-MAP.md` states a second, related goal: keep `trace-core`
+Separately, the module plan states a second, related goal: keep `trace-core`
 (`src/tripwire/core/`) reusable for evaluating a second agent later, which means it must not
 encode anything specific to inbox triage.
 
@@ -25,14 +25,14 @@ Two distinct rules, enforced at different strictness:
    the build if this is ever violated. No exception.
 2. **`src/tripwire/core` never imports `agents`.** The agent depends on the trace schema for
    instrumentation; the trace schema never depends back on the agent — a one-way edge, matching
-   `CAPABILITY-MAP.md`'s stated build order (`trace-core` before `agent`).
+   the module plan's stated build order (`trace-core` before `agent`).
 
 `src/tripwire/assertions` itself splits in two: `matchers.py` and `results.py` (the actual scoring
 logic) hold to rule 2's shape exactly — they evaluate a recorded `list[Span]` and never import
 `agents` at all, so they could score a second agent's trace unmodified. `runner.py` is the one
 documented exception: it is the orchestrator that actually executes the agent (via
 `agents.inbox_triage.loop.run_agent`) to produce the trace the matchers then read — something has
-to call the thing being measured. `CAPABILITY-MAP.md` records this exception explicitly, with a
+to call the thing being measured. The module plan records this exception explicitly, with a
 correction note: an earlier draft of that map stated the no-import rule too broadly, before
 Task 10 showed it couldn't hold for the runner specifically.
 
@@ -48,7 +48,7 @@ Task 10 showed it couldn't hold for the runner specifically.
 ### Enforce the boundary by convention/code review only, no automated test
 - Pros: less test-maintenance surface.
 - Cons: a convention with no automated check drifts silently — exactly the failure this project's
-  own `SPEC.md` was caught by once already (the NVIDIA-to-Gemini provider swap left `SPEC.md`
+  own notes was caught by once already (the NVIDIA-to-Gemini provider swap left the notes
   itself stale for a stretch; see ADR-0001). A boundary this load-bearing needs a test, not a
   memory.
 - Rejected: `tests/unit/test_boundaries.py` exists specifically so this can't drift unnoticed.
@@ -63,7 +63,7 @@ Task 10 showed it couldn't hold for the runner specifically.
 ## Consequences
 - A second agent could reuse `matchers.py`/`results.py`, `trace-core`, and `report` entirely
   unmodified — only a new `runner.py`-equivalent orchestrator and a new golden set would be
-  agent-specific work (this is explicitly future work, not built in v1: `CAPABILITY-MAP.md`).
+  agent-specific work (this is explicitly future work, not built in v1: the module plan).
 - Every PR that touches `agents/inbox_triage/` is implicitly checked against rule 1 by
   `test_boundaries.py` running in the normal test suite — no separate lint step needed.
 - The one exception (`runner.py`) is a permanent, load-bearing asymmetry: it is trusted with

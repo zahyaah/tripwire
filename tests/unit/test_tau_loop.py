@@ -1,4 +1,4 @@
-"""The τ²-bench episode loop over the fake domain (SPEC-tau-adapter.md § Episode loop)."""
+"""The τ²-bench episode loop over the fake domain."""
 
 from __future__ import annotations
 

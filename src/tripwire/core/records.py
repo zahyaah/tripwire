@@ -1,6 +1,6 @@
 """The trace schema: what a run is, what a step is.
 
-This is the contract every other module reads or writes (see SPEC-trace-core.md § Contracts).
+This is the contract every other module reads or writes.
 `agent` emits spans; `assertions`, `judge`, and `report` only ever read them. Nothing here knows
 about inbox triage, matchers, or scoring — that boundary is what lets a second agent reuse this
 module without a rewrite.
@@ -11,7 +11,7 @@ checking from mypy, instead of guessing which optional fields apply to which rec
 
 Schema evolution is additive-only (new optional fields), following the "prefer addition
 over modification" rule. `SCHEMA_VERSION` is bumped only for a breaking change, and bumping it is
-an "ask first" action (SPEC-trace-core.md § Boundaries) — every consumer, and every committed
+an "ask first" action — every consumer, and every committed
 trace and cassette, depends on this shape.
 """
 
@@ -26,7 +26,7 @@ SCHEMA_VERSION = 1
 
 
 class TokenUsage(BaseModel):
-    """Usage reported by the model API for one call. See SPEC.md: `response.usage` only.
+    """Usage reported by the model API for one call. From `response.usage` only.
 
     `reasoning_tokens` exists because Gemini 3's usage doesn't add up otherwise: live testing
     (2026-09-23, `gemini-3-flash-preview` via its OpenAI-compat endpoint) showed
@@ -72,7 +72,7 @@ class RunRecord(BaseModel):
     outcome: Literal["completed", "budget_exceeded", "error"] | None = None
     error: str | None = None
 
-    # Benchmark fields (SPEC-tau-adapter.md § Run record). All optional and None by default, so
+    # Benchmark fields. All optional and None by default, so
     # every trace written before they existed still loads under the same schema version.
     benchmark: Literal["tau2"] | None = None
     domain: str | None = None

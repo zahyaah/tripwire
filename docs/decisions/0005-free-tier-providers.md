@@ -7,7 +7,7 @@ Accepted
 2026-12-08
 
 ## Context
-The τ²-bench extension (SPEC-tau-adapter.md) needs about 200 recorded episodes, each with tens of
+The τ²-bench extension needs about 200 recorded episodes, each with tens of
 model calls from the agent and from a simulated user. The owner cannot spend money on model APIs:
 a $100 paid budget was rejected on 2026-12-07. The available resources are OpenRouter's free
 models, Gemini's free tier, and an Apple M1 laptop with 8 GB of RAM that can run a small local

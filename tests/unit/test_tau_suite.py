@@ -1,5 +1,4 @@
-"""Config resolution, episode planning, resumable suites, quota stops and replay
-(SPEC-tau-adapter.md § Resumable suites)."""
+"""Config resolution, episode planning, resumable suites, quota stops and replay."""
 
 from __future__ import annotations
 

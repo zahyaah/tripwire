@@ -2,7 +2,7 @@
 
 Fails a pull request when an agent gets measurably worse on τ²-bench: pass^4 drops by more than a
 set amount, or agent tokens per task rise by more than a set fraction. One task that lost a single
-trial is forgiven as flaky. See `SPEC-tau-gate.md` for the exact rules.
+trial is forgiven as flaky.
 
 The action compares two metrics reports written by `tripwire metrics`. It never calls a
 model and needs no API key: recording happens elsewhere, and this only compares numbers.

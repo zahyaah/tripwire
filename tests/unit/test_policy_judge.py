@@ -1,4 +1,4 @@
-"""Policy judge for τ²-bench episodes (SPEC-policy-judge.md § Testing strategy)."""
+"""Policy judge for τ²-bench episodes."""
 
 from __future__ import annotations
 

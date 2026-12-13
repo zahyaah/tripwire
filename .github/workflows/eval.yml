@@ -1,6 +1,6 @@
 name: eval
 
-# Lint, types and tests, then the τ²-bench gate (SPEC-tau-gate.md § CI): replay the committed
+# Lint, types and tests, then the τ²-bench gate: replay the committed
 # recordings of the baseline config, recompute pass^k, and gate against baselines/tau.json.
 # Replay only: recording happens on the owner's machine with free tiers. No API key is available
 # here, and a step asserts that rather than letting a key change what runs.

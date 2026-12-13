@@ -1,8 +1,8 @@
 """Download τ²-bench's retail and airline data at the pinned commit and verify each file.
 
 The `tau2` package does not ship its data, so TripWire fetches the files it needs into
-`data/tau/upstream/` (gitignored) and points `TAU2_DATA_DIR` there (SPEC-tau-adapter.md
-§ τ²-bench binding). Each file is checked against `data/tau/upstream.sha256`; a mismatch deletes
+`data/tau/upstream/` (gitignored) and points `TAU2_DATA_DIR` there.
+Each file is checked against `data/tau/upstream.sha256`; a mismatch deletes
 the file and exits non-zero. No API key is needed, so replay CI runs this too.
 
     uv run python scripts/fetch_tau_data.py            # fetch missing files, verify all

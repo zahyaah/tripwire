@@ -1,5 +1,5 @@
 """The model gateway: every call writes one span, and calls are recorded to or replayed from
-cassettes (SPEC-trace-core.md § Model gateway, § Cassettes; ADR-0002).
+cassettes (ADR-0002).
 
 The mode is a tagged union, so each mode carries exactly what it needs:
 

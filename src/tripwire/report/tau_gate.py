@@ -1,4 +1,4 @@
-"""The τ²-bench regression gate (SPEC-tau-gate.md).
+"""The τ²-bench regression gate.
 
 Compares one config's tasks in a candidate metrics report against a committed baseline report.
 It fails when pass^4 drops by more than `max_pass4_drop` after the flake rule, when agent tokens

@@ -1,4 +1,4 @@
-"""Free-tier providers and their daily request quotas (SPEC-tau-adapter.md § Budget, § Providers).
+"""Free-tier providers and their daily request quotas.
 
 TripWire spends nothing on model calls: every call uses a free tier (Gemini, OpenRouter) or a
 local model (Ollama). Free tiers limit requests per day and per minute, so budget here is a count

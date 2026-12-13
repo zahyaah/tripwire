@@ -1,12 +1,12 @@
 #!/bin/zsh
-# Record today's share of the τ²-bench plan (SPEC-tau-adapter.md § Recording plan).
+# Record today's share of the τ²-bench plan.
 #
 # Works through the queue below in order. Each step is the same resumable command a person would
 # run; it stops cleanly at the free tier's daily quota, and the next day's run continues it. A step
 # is done when its run reports "remaining 0". Safe to run by hand, from cron, or from the launchd
 # job in scripts/launchd/. Never runs twice at once.
 #
-# model_swap is not in the queue yet: SPEC-tau-adapter.md asks for Google's Gemini 3 temperature
+# model_swap is not in the queue yet: it first needs Google's Gemini 3 temperature
 # guidance to be checked before it is recorded.
 
 set -u

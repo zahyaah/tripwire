@@ -1,4 +1,4 @@
-"""Resumable τ²-bench suite runs (SPEC-tau-adapter.md § Resumable suites).
+"""Resumable τ²-bench suite runs.
 
 One trace per episode at `<runs_root>/<config>/<domain>/<task_id>/trial-<n>/trace.jsonl`. Record
 and live runs skip finished episodes; replay re-runs everything (it is free, and it is the check

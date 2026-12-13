@@ -1,4 +1,4 @@
-"""The injected-regression demos and the clean-run false-failure check (SPEC-regression-demos.md).
+"""The injected-regression demos and the clean-run false-failure check.
 
 Shows the gate working in both directions: each deliberately harmful config should fail it, and
 an independent clean re-run of the unchanged agent should pass it. Reads recorded traces only.
@@ -140,7 +140,7 @@ def render_demos(report: DemoReport) -> str:
         "# Injected regressions and the clean-run check",
         "",
         (
-            "Written by `tripwire demos` from recorded episodes (SPEC-regression-demos.md). Each "
+            "Written by `tripwire demos` from recorded episodes. Each "
             "injected config is gated against baseline trials 1-4 with the default thresholds "
             "(pass^4 drop above 0.10 after forgiving one flaky task, or agent tokens per task up "
             "more than 25%)."

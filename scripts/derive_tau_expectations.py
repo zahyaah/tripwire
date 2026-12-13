@@ -1,5 +1,5 @@
 """Write `data/tau/expectations.json`: each eligible τ²-bench test task's expected agent actions,
-plus each domain's write tools (SPEC-tau-assertions.md § Expectations file).
+plus each domain's write tools.
 
 Derived only from τ²-bench's own task data at the pinned commit; never edit the output by hand.
 

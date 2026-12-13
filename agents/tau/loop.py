@@ -1,4 +1,4 @@
-"""One τ²-bench episode through TripWire's own loop (SPEC-tau-adapter.md § Episode loop).
+"""One τ²-bench episode through TripWire's own loop.
 
 Turns alternate: the simulated user speaks, then the agent calls tools until it sends a message.
 Every step is one model call through the gateway, so each is recorded and replayable. The user

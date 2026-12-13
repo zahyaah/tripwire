@@ -1,4 +1,4 @@
-"""Daily quotas, pacing, persistence, and 429 retry (SPEC-tau-adapter.md § Providers)."""
+"""Daily quotas, pacing, persistence, and 429 retry."""
 
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
-# τ²-bench agent configurations (SPEC-tau-adapter.md § Recording plan).
+# τ²-bench agent configurations.
 #
 # Every model is free: OpenRouter `:free` models, Gemini's free tier, or a local Ollama model.
-# Models chosen at the pilot (SPEC open question 3): agent `nvidia/nemotron-3-ultra-550b-a55b:free`,
+# Models chosen at the pilot: agent `nvidia/nemotron-3-ultra-550b-a55b:free`,
 # simulated user `qwen3:4b-instruct`. Each config sets exactly one of `model` and `model_from`.
 #
 # Temperature: 0.0, τ²-bench's own default. Exception in the spec: a model whose provider docs

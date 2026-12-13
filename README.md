@@ -55,7 +55,7 @@ uv run tripwire site --readme                                      # results sit
 Configs → resumable suite → episode loop (simulated user and agent, every call through the
 recording gateway) → append-only traces → pass^k, assertions and judge, all reading traces only →
 gate, demos and results site. `docs/architecture.md` has the walkthrough; `docs/decisions/` has
-the ADRs; `CAPABILITY-MAP.md` indexes the module specs.
+the ADRs.
 
 ## Project structure
 

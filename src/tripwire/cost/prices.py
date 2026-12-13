@@ -1,10 +1,10 @@
 """Price a model call from reported usage against a versioned price table.
 
-Money is integer micro-dollars (1 micro-dollar = 1e-6 USD) end to end, never a float — see
-SPEC.md § Code Style. Rates are stored as micro-dollars per million tokens, also an integer, so
+Money is integer micro-dollars (1 micro-dollar = 1e-6 USD) end to end, never a float, so sums
+never drift. Rates are stored as micro-dollars per million tokens, also an integer, so
 `price_call` never introduces a floating-point rounding step of its own.
 
-Per SPEC-trace-core.md § Cost: an *unknown* model raises (a silent zero would turn a real cost
+An *unknown* model raises (a silent zero would turn a real cost
 regression into a passing build); a *known* free-tier/preview model is an explicit zero-price
 row, which is a documented fact about that model, not a gap in the table.
 """
@@ -31,15 +31,15 @@ class UnknownModelError(Exception):
 class PriceEntry(BaseModel):
     """One priced (or explicitly free) model, as of a given date.
 
-    `billable=False` marks a *known* free-tier/preview model (SPEC.md Open Question 7) — distinct
+    `billable=False` marks a *known* free-tier/preview model — distinct
     from the model being absent from the table entirely, which is `UnknownModelError`.
 
     Known limitation: `as_of` records when a rate was published but is not consulted by
     `price_call` — `PRICE_TABLE` is keyed by model name only, so there is exactly one live rate
     per model at a time. If the provider revises a rate, updating the entry in place reprices any
     *future* `price_call` correctly, but re-deriving cost for *already-recorded* spans (whose
-    `micro_dollars` was computed at call time and stored on the span, per SPEC-trace-core.md
-    § Contracts) would silently use the new rate rather than the one billed. `rollup` never hits
+    `micro_dollars` was computed at call time and stored on the span)
+    would silently use the new rate rather than the one billed. `rollup` never hits
     this — it sums the stored `span.micro_dollars`, not a fresh `price_call` — but a future tool
     that recomputes cost from raw usage would need date-ranged pricing first.
     """
@@ -130,7 +130,7 @@ def price_call(
     if entry is None:
         raise UnknownModelError(
             f"no price table entry for model {model!r} — add one to PRICE_TABLE "
-            "before pricing calls to it (see SPEC-trace-core.md § Cost)"
+            "before pricing calls to it"
         )
     # reasoning_tokens (TokenUsage's hidden-thinking-token gap, see records.py) is priced at the
     # completion rate: it is generation-side compute the same way visible completion tokens are,

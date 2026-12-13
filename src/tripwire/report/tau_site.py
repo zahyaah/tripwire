@@ -1,4 +1,4 @@
-"""The τ²-bench results site and README table (SPEC-results-site.md).
+"""The τ²-bench results site and README table.
 
 Builds the site from recorded files only: the metrics report, traces and their recordings, and,
 when present, assertion results and the gate against the committed baseline.

@@ -10,7 +10,7 @@ __pycache__/
 htmlcov/
 
 # uv
-# uv.lock IS committed (SPEC.md: uv.lock is committed)
+# uv.lock IS committed
 
 # TripWire run output
 runs/

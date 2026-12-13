@@ -1,1 +1,1 @@
-"""The instrumented model gateway and cassette record/replay. See SPEC-trace-core.md."""
+"""The instrumented model gateway and cassette record/replay."""

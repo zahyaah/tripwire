@@ -1,4 +1,4 @@
-"""pass^k metrics over hand-built τ²-bench traces (SPEC-passk-metrics.md)."""
+"""pass^k metrics over hand-built τ²-bench traces."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""The τ²-bench results site and README block (SPEC-results-site.md § Testing strategy)."""
+"""The τ²-bench results site and README block."""
 
 from __future__ import annotations
 

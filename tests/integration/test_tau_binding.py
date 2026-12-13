@@ -1,4 +1,4 @@
-"""The real τ²-bench binding (SPEC-tau-adapter.md § Testing strategy, binding tests).
+"""The real τ²-bench binding.
 
 Skipped unless the `tau` dependency group is installed (`uv sync --group tau`) and the data is
 fetched (`uv run python scripts/fetch_tau_data.py`). No network, no model calls: every LLM entry
@@ -29,7 +29,7 @@ from tripwire.bench.tau_binding import (
 if not (DEFAULT_DATA_DIR / "tau2").exists():
     pytest.skip("run scripts/fetch_tau_data.py first", allow_module_level=True)
 
-# SPEC-tau-adapter.md § τ²-bench binding: test-split tasks whose reward needs an LLM grader.
+# Test-split tasks whose reward needs an LLM grader.
 EXCLUDED = {
     "retail": ["36", "38", "39", "40", "45", "60", "62", "68", "70", "108", "111"],
     "airline": ["18"],

@@ -1,5 +1,5 @@
-"""Draw the τ²-bench gate subset at random, with a recorded seed (SPEC-tau-adapter.md
-§ Recording plan). Run once, commit `data/tau/subsets.json`, and never re-draw after any episode
+"""Draw the τ²-bench gate subset at random, with a recorded seed.
+Run once, commit `data/tau/subsets.json`, and never re-draw after any episode
 result exists — that would let the subset be picked to look good.
 
     uv run --group tau python scripts/draw_tau_subset.py
