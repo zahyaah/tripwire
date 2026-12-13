@@ -37,6 +37,19 @@ fi
 mkdir -p "$LOCK" && print $$ > "$LOCK/pid"
 trap 'rm -rf "$LOCK"' EXIT
 
+# launchd may run this during a short background wake: stay awake until done, then wait for the
+# network, which comes up after the wake.
+caffeinate -i -s -w $$ &
+online() { curl -sf --max-time 10 https://openrouter.ai/api/v1/models >/dev/null; }
+for _ in {1..60}; do
+  online && break
+  sleep 10
+done
+if ! online; then
+  log "no network after 10 minutes; nothing recorded"
+  exit 1
+fi
+
 # Ollama's default context is 4096 tokens. A long conversation overflows it, the request fails with
 # HTTP 400, and the episode would be scored as an agent failure. The server reads this at start;
 # it is lost on reboot, so set it every run.
@@ -84,22 +97,32 @@ if ! context_ok; then
   fi
 fi
 
+RETRIES=3
 for step in "${QUEUE[@]}"; do
   config="${step%% *}"
   trials="${step##* }"
   log "step: $config trials $trials"
-  output=$(uv run --group tau tripwire run --config "$config" --trials "$trials" --mode record 2>&1)
-  rc=$?
-  print -r -- "$output" >> "$LOG"
-  if (( rc != 0 )); then
-    log "step failed (exit $rc); stopping for today"
-    exit "$rc"
-  fi
+  for (( attempt = 0; ; attempt++ )); do
+    output=$(uv run --group tau tripwire run --config "$config" --trials "$trials" --mode record 2>&1)
+    rc=$?
+    print -r -- "$output" >> "$LOG"
+    if (( rc != 0 )); then
+      log "step failed (exit $rc); stopping for today"
+      exit "$rc"
+    fi
+    print -r -- "$output" | grep -q "transient errors" || break
+    if (( attempt == RETRIES )); then
+      log "network still failing after $RETRIES retries; continuing tomorrow"
+      exit 1
+    fi
+    log "network errors; retrying in 5 minutes"
+    sleep 300
+  done
   if print -r -- "$output" | grep -q "remaining 0"; then
     log "step complete: $config trials $trials"
     continue
   fi
-  log "stopped during $config trials $trials (daily quota, or repeated network errors); continuing tomorrow"
+  log "daily quota reached during $config trials $trials; continuing tomorrow"
   exit 0
 done
 log "recording queue complete"
