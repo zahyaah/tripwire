@@ -1,0 +1,68 @@
+{
+  "completion": {
+    "id": "gen-1797259574-FkDy9GOUefLyShlZtFkw",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your new flight has been successfully booked. Here are the details:\n\n**Reservation ID:** HATHAT  \n**Flight:** JFK → SEA (HAT069) → SFO (HAT258) on May 24, 2024  \n**Cabin:** Economy  \n**Passenger:** Aarav Ahmed (DOB 1981-05-26)  \n**Total Price:** $290 ($123 + $167)  \n**Payment:** Credit card ending in 7334 (credit_card_9074831)  \n**Baggage:** 0 checked bags  \n**Insurance:** No  \n**Booking Time:** 2024-05-15 15:00:00 EST\n\nThe reservation is confirmed. Is there anything else you need assistance with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null,
+          "reasoning": "The booking was successful. The reservation ID is HATHAT. I should inform the user that the new flight has been booked. I'll provide the reservation details.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The booking was successful. The reservation ID is HATHAT. I should inform the user that the new flight has been booked. I'll provide the reservation details.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797259574,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 228,
+      "prompt_tokens": 12530,
+      "total_tokens": 12758,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 33,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 29239
+}

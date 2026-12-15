@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-TWT6R56C7YJIQWIJ47NI3N2G55",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'd like to exchange only the desk lamp, and I'd prefer the white, high brightness model with USB power—Item ID 9083642334. That matches the color of my current lamp and meets my preference for a brighter option with USB.  \n\nI also confirm that I want to exchange only the desk lamp (Item ID 8384507844) from order #W6390527, and I agree to pay the price difference of $26.34 via PayPal (paypal_7644869).  \n\nCould you please proceed with this exchange?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797310519,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 135,
+      "prompt_tokens": 1056,
+      "total_tokens": 1191,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 15217
+}

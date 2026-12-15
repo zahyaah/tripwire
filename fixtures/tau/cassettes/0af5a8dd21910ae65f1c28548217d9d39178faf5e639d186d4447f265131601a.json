@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797310265-j0IgpZz7fAvOIIxGua52",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-06030f3f-3f9d-4700-939e-1e9f8c183dac",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT197\", \"date\": \"2024-05-11\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "Now I have all the flight statuses. Let me summarize the reservations:\n\n1. **NM1VX1** (round_trip, basic_economy): MSP→EWR (HAT300, 2024-05-25), EWR→MSP (HAT208, 2024-05-27) - both available\n2. **KC18K6** (one_way, basic_economy): MSP→EWR (HAT300, 2024-05-21), EWR→CLT (HAT215, 2024-05-21) - both available\n3. **S61CZX** (round_trip, economy): LAX→EWR (HAT228, 2024-05-23), EWR→CLT (HAT043, 2024-05-24), CLT→EWR (HAT157, 2024-05-24), EWR→LAX (HAT041, 2024-05-25) - all available\n4. **H8Q05L** (one_way, basic_economy): JFK→ATL (HAT268, 2024-05-24) - available\n5. **WUNA5K** (round_trip, economy): ORD→PHL (HAT271, 2024-05-10) - landed, PHL→ORD (HAT197, 2024-05-11) - need to check\n\nLet me check HAT197.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I have all the flight statuses. Let me summarize the reservations:\n\n1. **NM1VX1** (round_trip, basic_economy): MSP→EWR (HAT300, 2024-05-25), EWR→MSP (HAT208, 2024-05-27) - both available\n2. **KC18K6** (one_way, basic_economy): MSP→EWR (HAT300, 2024-05-21), EWR→CLT (HAT215, 2024-05-21) - both available\n3. **S61CZX** (round_trip, economy): LAX→EWR (HAT228, 2024-05-23), EWR→CLT (HAT043, 2024-05-24), CLT→EWR (HAT157, 2024-05-24), EWR→LAX (HAT041, 2024-05-25) - all available\n4. **H8Q05L** (one_way, basic_economy): JFK→ATL (HAT268, 2024-05-24) - available\n5. **WUNA5K** (round_trip, economy): ORD→PHL (HAT271, 2024-05-10) - landed, PHL→ORD (HAT197, 2024-05-11) - need to check\n\nLet me check HAT197.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797310265,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 452,
+      "prompt_tokens": 9860,
+      "total_tokens": 10312,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 401,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 10790
+}

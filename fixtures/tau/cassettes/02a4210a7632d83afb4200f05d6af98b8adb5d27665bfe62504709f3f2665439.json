@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-B5GVRMKITQE6Z7VKOHQHBQC7KP",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for the clear policy explanation. I understand now that:\n\n- I **cannot cancel only specific segments** (like HAT228 and HAT041) of the S61CZX reservation — partial segment cancellations are not supported.\n- The S61CZX reservation as a whole does not meet any of the cancellation eligibility criteria (booking age, airline cancellation, business class, or covered insurance reason).\n- There is no policy exception for \"flight duration\" as a cancellation reason, even with travel insurance.\n\nGiven that:\n- I **do not want to upgrade to business class** (I’m healthy and have no medical need for it),\n- And I **do not want to upgrade and then cancel** (as that would be a wasted step),\n- And I **cannot cancel only the long-haul segments** of S61CZX due to policy,\n\nThen the only viable option is to **keep the S61CZX reservation as-is**, since no cancellation is allowed under current policy.\n\nThat means:\n- I will **not** cancel any future flights that exceed 4 hours.\n- I will **not** upgrade to business class.\n- I will **not** modify any flights in S61CZX.\n\nTherefore, my request is complete: I have reviewed all flight durations, confirmed the upgrade cost, and now understand that **no cancellation or upgrade actions are possible under current policy**.\n\nI appreciate your time and detailed analysis. I’m happy to proceed with this understanding.  \n\n###STOP###",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797310456,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 313,
+      "prompt_tokens": 2566,
+      "total_tokens": 2879,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 2095,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 20449
+}

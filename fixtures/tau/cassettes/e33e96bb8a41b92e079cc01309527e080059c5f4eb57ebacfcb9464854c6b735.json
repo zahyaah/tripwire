@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-E4WP4G5XW7SM7SX2AJOKNLZM7A",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I... I don't know if I can do that. I'm really sorry, but I'm not comfortable changing the item like that. I didn't mean to make a bad choice—I just didn't think about it at the time.  \n\nI don't want to cancel any of my orders. I just want to make sure I get the right size. The 1000ml bottle is what I actually need, and I already have the red one. I just want to switch the 500ml one to match.  \n\nBut I don't know if the stainless steel red one is really the same as the one I have. I don't want to end up with something that's not what I expected.  \n\nCan you check if there's another option? Maybe a different material or a different color that still matches the red one I have? I just want to make sure I'm not making a mistake.  \n\nI don't want to cancel anything. I just want to fix this. I'm really sorry for being so rigid—I just don't want to lose anything.  \n\nCould you please help me find another option? I don't want to go through this again.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797259825,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 241,
+      "prompt_tokens": 1144,
+      "total_tokens": 1385,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 49144
+}

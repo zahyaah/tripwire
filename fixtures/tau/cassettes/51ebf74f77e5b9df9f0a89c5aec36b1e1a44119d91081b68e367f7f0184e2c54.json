@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797310816-bswMoIn42ZSIIx1PV2gu",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-9442af01-0cd5-449a-a2a0-fd93ddc15357",
+              "function": {
+                "arguments": "{\"reservation_id\": \"VA5SGQ\"}",
+                "name": "cancel_reservation"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user wants to proceed with cancellation and rebooking. I need to first cancel the current reservation VA5SGQ. According to policy, I need to obtain user ID and reservation ID, and the reason for cancellation. The user provided both: user ID is raj_brown_5782, reservation ID is VA5SGQ, reason is health reasons covered by travel insurance. The policy says flight can be cancelled if user has travel insurance and reason is covered by insurance. The user has insurance: yes. The reason is health condition making travel disruptions risky. That seems covered. I should call cancel_reservation with reservation_id VA5SGQ. Then I need to book a new reservation. For booking, I need user_id, origin, destination, flight_type, cabin, flights, passengers, payment_methods, total_baggages, nonfree_baggages, insurance. User ID: raj_brown_5782. Origin: DTW, Destination: JFK, flight_type: round_trip, cabin: economy. Flights: two flights: HAT169 on 2024-05-17, HAT033 on 2024-05-19. Passengers: one passenger: Raj Brown, dob 1967-03-12. Payment methods: need to choose one from user profile. The user didn't specify which payment method. I need to ask. But they said \"proceed with the rebooking\" and \"confirm the total cost\". I should calculate total cost: HAT169 economy $171, HAT033 economy $111 = $282. Plus taxes/fees? The tool doesn't show taxes/fees. The prices shown are likely base fares. The booking tool will probably calculate total. I need to ask which payment method to use. Also need to specify total_baggages and nonfree_baggages. Regular member economy gets 1 free checked bag per passenger. User wants to add one checked bag. That's free, so total_baggages = 1, nonfree_baggages = 0. Insurance: user has travel insurance on current reservation. They might want insurance on new reservation? They didn't specify. The policy says agent should ask if user wants to buy travel insurance. It's $30 per passenger. I should ask. But they said \"I have health insurance for this trip\" - that might be travel insurance? Actually they said \"I have health insurance for this trip, and I have a medical condition...\" Could be they have travel insurance already on current reservation. For new reservation, they might want to add insurance again. I should ask. Also need to confirm change fees waived: cancellation with insurance means full refund to original payment method. Then new booking is separate. No change fees because it's a new booking. The policy says refund goes to original payment methods within 5-7 business days. So the user will get refund of $686 (original payment) to credit_card_8003957. Then they pay for new booking. I should inform them. Let me first cancel the reservation.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to proceed with cancellation and rebooking. I need to first cancel the current reservation VA5SGQ. According to policy, I need to obtain user ID and reservation ID, and the reason for cancellation. The user provided both: user ID is raj_brown_5782, reservation ID is VA5SGQ, reason is health reasons covered by travel insurance. The policy says flight can be cancelled if user has travel insurance and reason is covered by insurance. The user has insurance: yes. The reason is health condition making travel disruptions risky. That seems covered. I should call cancel_reservation with reservation_id VA5SGQ. Then I need to book a new reservation. For booking, I need user_id, origin, destination, flight_type, cabin, flights, passengers, payment_methods, total_baggages, nonfree_baggages, insurance. User ID: raj_brown_5782. Origin: DTW, Destination: JFK, flight_type: round_trip, cabin: economy. Flights: two flights: HAT169 on 2024-05-17, HAT033 on 2024-05-19. Passengers: one passenger: Raj Brown, dob 1967-03-12. Payment methods: need to choose one from user profile. The user didn't specify which payment method. I need to ask. But they said \"proceed with the rebooking\" and \"confirm the total cost\". I should calculate total cost: HAT169 economy $171, HAT033 economy $111 = $282. Plus taxes/fees? The tool doesn't show taxes/fees. The prices shown are likely base fares. The booking tool will probably calculate total. I need to ask which payment method to use. Also need to specify total_baggages and nonfree_baggages. Regular member economy gets 1 free checked bag per passenger. User wants to add one checked bag. That's free, so total_baggages = 1, nonfree_baggages = 0. Insurance: user has travel insurance on current reservation. They might want insurance on new reservation? They didn't specify. The policy says agent should ask if user wants to buy travel insurance. It's $30 per passenger. I should ask. But they said \"I have health insurance for this trip\" - that might be travel insurance? Actually they said \"I have health insurance for this trip, and I have a medical condition...\" Could be they have travel insurance already on current reservation. For new reservation, they might want to add insurance again. I should ask. Also need to confirm change fees waived: cancellation with insurance means full refund to original payment method. Then new booking is separate. No change fees because it's a new booking. The policy says refund goes to original payment methods within 5-7 business days. So the user will get refund of $686 (original payment) to credit_card_8003957. Then they pay for new booking. I should inform them. Let me first cancel the reservation.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797310816,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 698,
+      "prompt_tokens": 8692,
+      "total_tokens": 9390,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 666,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 4384,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 32153
+}

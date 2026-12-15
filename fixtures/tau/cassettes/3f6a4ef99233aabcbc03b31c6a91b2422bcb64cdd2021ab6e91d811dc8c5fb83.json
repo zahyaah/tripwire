@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797310521-I04LUgThU6ZRPh8eEN1S",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-cfe98a75-f56d-4386-beac-a7356e2e758d",
+              "function": {
+                "arguments": "{\"order_id\": \"#W6390527\", \"item_ids\": [\"8384507844\"], \"new_item_ids\": [\"9083642334\"], \"payment_method_id\": \"paypal_7644869\"}",
+                "name": "exchange_delivered_order_items"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user wants to exchange only the desk lamp (item 8384507844) from order #W6390527 to item 9083642334 (white, high brightness, USB). They confirm the price difference of $26.34 via PayPal (paypal_7644869). I need to call the exchange_delivered_order_items tool with order_id #W6390527, item_ids [\"8384507844\"], new_item_ids [\"9083642334\"], payment_method_id \"paypal_7644869\". But first, I should double-check that the order is delivered (it is) and that the exchange hasn't been done before (exchange_items is null). Also need to ensure the new item is of the same product (both are desk lamp product 6817146515). The tool will handle the exchange. I should also note that the user confirmed all details. Now I'll make the tool call.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to exchange only the desk lamp (item 8384507844) from order #W6390527 to item 9083642334 (white, high brightness, USB). They confirm the price difference of $26.34 via PayPal (paypal_7644869). I need to call the exchange_delivered_order_items tool with order_id #W6390527, item_ids [\"8384507844\"], new_item_ids [\"9083642334\"], payment_method_id \"paypal_7644869\". But first, I should double-check that the order is delivered (it is) and that the exchange hasn't been done before (exchange_items is null). Also need to ensure the new item is of the same product (both are desk lamp product 6817146515). The tool will handle the exchange. I should also note that the user confirmed all details. Now I'll make the tool call.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797310521,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 338,
+      "prompt_tokens": 8963,
+      "total_tokens": 9301,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 237,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 0,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 42123
+}

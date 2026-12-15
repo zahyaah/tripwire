@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797259449-MmScO32pJ9nux0vx0qTB",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-9b0b1861-eaec-476a-9410-ea434c8f025a",
+              "function": {
+                "arguments": "{\"user_id\": \"aarav_ahmed_6699\", \"origin\": \"JFK\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT069\", \"date\": \"2024-05-24\"}, {\"flight_number\": \"HAT258\", \"date\": \"2024-05-24\"}], \"passengers\": [{\"first_name\": \"Aarav\", \"last_name\": \"Ahmed\", \"dob\": \"1981-05-26\"}], \"payment_methods\": [{\"payment_id\": \"credit_card_9074831\", \"amount\": 290}], \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\"}",
+                "name": "book_reservation"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "The user wants to book the new flight. They've confirmed all details: HAT069 + HAT258 on May 24, economy class, one passenger (Aarav Ahmed, DOB 1981-05-26), no bags, no insurance, payment via credit_card_9074831. I need to book this reservation. First, I should confirm the booking details and then call book_reservation. Let me structure the booking request.\n\nUser ID: aarav_ahmed_6699\nOrigin: JFK\nDestination: SFO\nFlight type: one_way (since it's JFK to SFO only)\nCabin: economy\nFlights: two segments: HAT069 on 2024-05-24 and HAT258 on 2024-05-24\nPassengers: one passenger with first_name Aarav, last_name Ahmed, dob 1981-05-26\nPayment methods: one payment method: credit_card_9074831 with amount 290\nTotal baggages: 0\nNonfree baggages: 0\nInsurance: no\n\nI need to call book_reservation with these parameters. Let me do that.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "The user wants to book the new flight. They've confirmed all details: HAT069 + HAT258 on May 24, economy class, one passenger (Aarav Ahmed, DOB 1981-05-26), no bags, no insurance, payment via credit_card_9074831. I need to book this reservation. First, I should confirm the booking details and then call book_reservation. Let me structure the booking request.\n\nUser ID: aarav_ahmed_6699\nOrigin: JFK\nDestination: SFO\nFlight type: one_way (since it's JFK to SFO only)\nCabin: economy\nFlights: two segments: HAT069 on 2024-05-24 and HAT258 on 2024-05-24\nPassengers: one passenger with first_name Aarav, last_name Ahmed, dob 1981-05-26\nPayment methods: one payment method: credit_card_9074831 with amount 290\nTotal baggages: 0\nNonfree baggages: 0\nInsurance: no\n\nI need to call book_reservation with these parameters. Let me do that.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797259449,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 546,
+      "prompt_tokens": 11684,
+      "total_tokens": 12230,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 284,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 96236
+}

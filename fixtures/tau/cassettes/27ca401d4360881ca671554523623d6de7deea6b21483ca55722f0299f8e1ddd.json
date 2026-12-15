@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-UFDVYRRXWNX5MUO5JHW4R2CTEZ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, I'd like to proceed. I want to return the Electric Kettle and the Mechanical Keyboard, and I'd like the refund to go to my PayPal account (paypal_3024827). Please process the return and send me the instructions on how to return the items. Thank you so much for your help!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797310636,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 69,
+      "prompt_tokens": 999,
+      "total_tokens": 1068,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 618,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 6940
+}

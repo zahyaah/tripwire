@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-55DJC6OCGWF6ZWPWV5DZ6HGJEJ",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for booking the new flight. I’ve confirmed all the details:  \n\n- Reservation ID: HATHAT  \n- Flight: JFK → SEA (HAT069) → SFO (HAT258) on May 24  \n- Cabin: Economy  \n- Passenger: Aarav Ahmed (DOB 1981-05-26)  \n- Total Price: $290  \n- Payment: Credit card ending in 7334  \n- No checked bags, no insurance  \n\nI understand that the original flight from JFK to MCO on May 22 cannot be cancelled due to policy, and I respect that. However, as a silver member, I expected a full refund for cancellation—regardless of the policy.  \n\nThat said, since the new flight has been successfully booked and all my requirements have been met, I’m satisfied with the outcome.  \n\nI do not need any further assistance.  \n\n###STOP###",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797259610,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 200,
+      "prompt_tokens": 2813,
+      "total_tokens": 3013,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 2620,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 27086
+}

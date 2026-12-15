@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-R3AVKOSZW7E6XQYVQB67HZ25QN",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for the clear and thorough explanation of the return process. I now fully understand the steps and timeline—especially that the $537.01 refund will be added immediately to my gift card balance (from $72.00 to $609.01) once the bookshelf is returned.  \n\nI also appreciate knowing that the pet bed will remain on the order and that I’ll need the original packaging for the return. I’ll make sure to keep the bookshelf in its original box when I return it.  \n\nSince I’m not planning to purchase a camera right now, I’m confident that waiting for delivery and then returning the bookshelf will work best for my situation.  \n\nI’ll monitor order #W5362037 for delivery and contact you again as soon as it arrives to initiate the return.  \n\nNo further questions at this time—thank you again for your help!  \n\n###STOP###",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797258886,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 193,
+      "prompt_tokens": 3132,
+      "total_tokens": 3325,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 2669,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 37330
+}

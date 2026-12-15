@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-TAQGBMRZYX55VUZXJHYTH3TCKR",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I see that I can't exchange the bookshelf for a camera due to the product type restriction and the order status. Since I'm looking for a camera that's closest in price but not more expensive than the bookshelf, I'd still like to know if there's any camera available at or below $537.01—just in case I can get one through a different process.  \n\nCould you please check what cameras are available at or below $537.01? I'm not sure if I can get a camera through a return or a new order, but I'd like to know the options.  \n\nAlso, I don’t remember my email address—could you help me find it or confirm how I can access it from my account?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797258710,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 156,
+      "prompt_tokens": 990,
+      "total_tokens": 1146,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 320,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 13253
+}

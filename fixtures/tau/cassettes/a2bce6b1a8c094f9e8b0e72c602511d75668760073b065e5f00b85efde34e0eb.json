@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797310297-wsmOLJCeqVDvNYQGGHuc",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-25123eac-a4de-4b11-95f1-e5f44fc3bf87",
+              "function": {
+                "arguments": "{\"origin\": \"EWR\", \"destination\": \"CLT\", \"date\": \"2024-05-21\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "Now I need to check the other flights. Let me check HAT215 (EWR to CLT) and HAT228 (LAX to EWR), HAT043 (EWR to CLT), HAT157 (CLT to EWR), HAT041 (EWR to LAX), HAT268 (JFK to ATL). Also need to check HAT300 on 2024-05-21 (already have that data from the first search, but that was for 2024-05-25; the flight times might be the same for HAT300 on different dates). Let me check each flight.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I need to check the other flights. Let me check HAT215 (EWR to CLT) and HAT228 (LAX to EWR), HAT043 (EWR to CLT), HAT157 (CLT to EWR), HAT041 (EWR to LAX), HAT268 (JFK to ATL). Also need to check HAT300 on 2024-05-21 (already have that data from the first search, but that was for 2024-05-25; the flight times might be the same for HAT300 on different dates). Let me check each flight.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797310297,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 214,
+      "prompt_tokens": 12225,
+      "total_tokens": 12439,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 154,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 4519
+}

@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-4VVNH6UBNOMDAS4B3QSULD3N2X",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for clarifying the options. I understand that I can't place a new order through customer service, but I do appreciate the detailed information about the available cameras and the return process.  \n\nSince I’m looking for a camera that’s closest in price to my bookshelf—$537.01—and I can’t exchange the bookshelf for a camera due to product type and order status restrictions, I’ll go with **Option 2**: waiting for the order to be delivered, then returning the bookshelf for a refund.  \n\nThat way, I can use the $537.01 refund to purchase a camera later—either through the website or app—using my email **james.kovacs7629@example.com** and my original payment method (gift card_2582853).  \n\nI’ll keep an eye on the delivery status of order #W5362037 and follow up once it’s delivered.  \n\nIs there anything else I should know about the return process or how long it might take to receive the refund after the bookshelf is returned?  \n\nThank you again for your help!",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797258817,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 238,
+      "prompt_tokens": 2432,
+      "total_tokens": 2670,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 2077,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 18482
+}

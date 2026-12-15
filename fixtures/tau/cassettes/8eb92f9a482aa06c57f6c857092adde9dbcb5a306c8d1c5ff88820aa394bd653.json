@@ -1,0 +1,42 @@
+{
+  "completion": {
+    "id": "chatcmpl-DU6AIVEF4DILJOECPS4O3ZZ33F",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand that the cancellation policy does not allow it under the current circumstances, and I respect that. However, I’m still a silver member, and I’m not asking for a loophole—I’m asking for the system to honor the benefits that come with membership.  \n\nThe policy as stated does not include silver member benefits for full refunds on cancellations. But I want to be clear: I’m not asking for a waiver or an exception—I’m asking for the system to recognize that silver members are entitled to full refunds when flights are cancelled, especially when the booking was made in advance and the flight is not operated by the airline.  \n\nThat said, I’m not insisting on a cancellation that can’t happen. I’m simply stating that, as a silver member, I expect full refund rights when a flight is cancelled—regardless of the booking date or class.  \n\nSo, to be clear:  \n- I will not be transferring to a human agent.  \n- I will not accept a partial refund.  \n- I will not accept a cancellation that doesn’t result in a full refund.  \n\nTherefore, I’m now asking: **Can you book the new flight for me—HAT069 (JFK→SEA) + HAT258 (SEA→SFO) on May 24—for $290, with no checked bags, no insurance, and payment via card ending in 7334?**  \n\nI’m not asking for a refund on the original flight—because I understand it can’t be cancelled. But I’m asking for the new booking to proceed, and I want to ensure that the system handles this as a silver member with full benefits.  \n\nIf you can book this flight, I’ll consider the matter closed. If not, I will have to escalate to a higher-level system.  \n\nPlease confirm whether the new flight can be booked under these conditions.  \n\nThank you.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1797259371,
+    "model": "qwen3:4b-instruct",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "fp_ollama",
+    "usage": {
+      "completion_tokens": 391,
+      "prompt_tokens": 2230,
+      "total_tokens": 2621,
+      "completion_tokens_details": null,
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1926,
+        "image_tokens": null,
+        "text_tokens": null
+      }
+    }
+  },
+  "latency_ms": 111823
+}

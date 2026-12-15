@@ -1,0 +1,77 @@
+{
+  "completion": {
+    "id": "gen-1797310276-s7vQnZEf8OjDaKJfF9x4",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call-dcf77ea4-db0a-4404-94cc-e1166cf2e74e",
+              "function": {
+                "arguments": "{\"origin\": \"MSP\", \"destination\": \"EWR\", \"date\": \"2024-05-25\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function"
+            }
+          ],
+          "reasoning": "Now I have all the flight statuses. Let me summarize the reservations and their flight statuses:\n\n1. **NM1VX1** (round_trip, basic_economy): MSP→EWR (HAT300, 2024-05-25) - available, EWR→MSP (HAT208, 2024-05-27) - available\n2. **KC18K6** (one_way, basic_economy): MSP→EWR (HAT300, 2024-05-21) - available, EWR→CLT (HAT215, 2024-05-21) - available\n3. **S61CZX** (round_trip, economy): LAX→EWR (HAT228, 2024-05-23) - available, EWR→CLT (HAT043, 2024-05-24) - available, CLT→EWR (HAT157, 2024-05-24) - available, EWR→LAX (HAT041, 2024-05-25) - available\n4. **H8Q05L** (one_way, basic_economy): JFK→ATL (HAT268, 2024-05-24) - available\n5. **WUNA5K** (round_trip, economy): ORD→PHL (HAT271, 2024-05-10) - landed, PHL→ORD (HAT197, 2024-05-11) - landed\n\nNow, the user wants to cancel all future flight reservations that have flights longer than 4 hours. I need to determine flight durations. However, I don't have a tool to get flight duration directly. The policy mentions that flights have scheduled departure and arrival times, but the tools don't provide that information. I need to search for flights to get more details? The search_direct_flight and search_onestop_flight tools might provide duration information. Let me check if those tools return duration.\n\nActually, looking at the tools, search_direct_flight and search_onestop_flight might return flight details including duration. But I need to know the origin, destination, and date. I have that information from the reservations.\n\nBut wait, the user also wants to know the total cost of upgrading any flights under or equal to 3 hours (including layovers) to business class. And they want to know which specific flights meet the duration criteria.\n\nI need to get flight duration information. Let me try using search_direct_flight for one of the flights to see what information it returns. But I need to be careful - the search tools might only show available flights for booking, not necessarily the exact flight details for already booked flights.\n\nActually, the policy says: \"A flight can be available at multiple dates. For each date: If the status is available, the flight has not taken off, available seats and prices are listed.\" The search tools might return the same flight information including duration.\n\nLet me try searching for one flight to see the response format. But first, I should check if there's a way to get flight duration from the existing tools. The get_flight_status only returns status. The reservation details don't include duration.\n\nI think I need to use search_direct_flight for each flight segment to get duration information. However, some reservations have connecting flights (like KC18K6: MSP→EWR→CLT). The user mentions \"including layovers\" for flights under or equal to 3 hours. So for connecting itineraries, the total travel time including layovers matters.\n\nThis is complex. Let me start by searching for the direct flights to get their durations. I'll need to search for each flight segment.\n\nBut first, let me identify which reservations are \"future\" (all flights available). WUNA5K has both flights landed, so it's not future. The other four reservations have all flights available.\n\nNow, the user wants to cancel reservations that have flights longer than 4 hours. I need to check each flight segment's duration. If any flight segment in a reservation is longer than 4 hours, the entire reservation qualifies for cancellation? Or only reservations where all flights are longer than 4 hours? The user says \"cancel all my future flight reservations that have flights longer than 4 hours.\" This could mean reservations that contain at least one flight longer than 4 hours.\n\nAlso, they want to know the cost of upgrading flights under or equal to 3 hours (including layovers) to business class. This suggests they might want to upgrade short flights instead of canceling.\n\nI need to get duration data. Let me search for a few flights to see the response format.",
+          "reasoning_details": [
+            {
+              "type": "reasoning.text",
+              "text": "Now I have all the flight statuses. Let me summarize the reservations and their flight statuses:\n\n1. **NM1VX1** (round_trip, basic_economy): MSP→EWR (HAT300, 2024-05-25) - available, EWR→MSP (HAT208, 2024-05-27) - available\n2. **KC18K6** (one_way, basic_economy): MSP→EWR (HAT300, 2024-05-21) - available, EWR→CLT (HAT215, 2024-05-21) - available\n3. **S61CZX** (round_trip, economy): LAX→EWR (HAT228, 2024-05-23) - available, EWR→CLT (HAT043, 2024-05-24) - available, CLT→EWR (HAT157, 2024-05-24) - available, EWR→LAX (HAT041, 2024-05-25) - available\n4. **H8Q05L** (one_way, basic_economy): JFK→ATL (HAT268, 2024-05-24) - available\n5. **WUNA5K** (round_trip, economy): ORD→PHL (HAT271, 2024-05-10) - landed, PHL→ORD (HAT197, 2024-05-11) - landed\n\nNow, the user wants to cancel all future flight reservations that have flights longer than 4 hours. I need to determine flight durations. However, I don't have a tool to get flight duration directly. The policy mentions that flights have scheduled departure and arrival times, but the tools don't provide that information. I need to search for flights to get more details? The search_direct_flight and search_onestop_flight tools might provide duration information. Let me check if those tools return duration.\n\nActually, looking at the tools, search_direct_flight and search_onestop_flight might return flight details including duration. But I need to know the origin, destination, and date. I have that information from the reservations.\n\nBut wait, the user also wants to know the total cost of upgrading any flights under or equal to 3 hours (including layovers) to business class. And they want to know which specific flights meet the duration criteria.\n\nI need to get flight duration information. Let me try using search_direct_flight for one of the flights to see what information it returns. But I need to be careful - the search tools might only show available flights for booking, not necessarily the exact flight details for already booked flights.\n\nActually, the policy says: \"A flight can be available at multiple dates. For each date: If the status is available, the flight has not taken off, available seats and prices are listed.\" The search tools might return the same flight information including duration.\n\nLet me try searching for one flight to see the response format. But first, I should check if there's a way to get flight duration from the existing tools. The get_flight_status only returns status. The reservation details don't include duration.\n\nI think I need to use search_direct_flight for each flight segment to get duration information. However, some reservations have connecting flights (like KC18K6: MSP→EWR→CLT). The user mentions \"including layovers\" for flights under or equal to 3 hours. So for connecting itineraries, the total travel time including layovers matters.\n\nThis is complex. Let me start by searching for the direct flights to get their durations. I'll need to search for each flight segment.\n\nBut first, let me identify which reservations are \"future\" (all flights available). WUNA5K has both flights landed, so it's not future. The other four reservations have all flights available.\n\nNow, the user wants to cancel reservations that have flights longer than 4 hours. I need to check each flight segment's duration. If any flight segment in a reservation is longer than 4 hours, the entire reservation qualifies for cancellation? Or only reservations where all flights are longer than 4 hours? The user says \"cancel all my future flight reservations that have flights longer than 4 hours.\" This could mean reservations that contain at least one flight longer than 4 hours.\n\nAlso, they want to know the cost of upgrading flights under or equal to 3 hours (including layovers) to business class. This suggests they might want to upgrade short flights instead of canceling.\n\nI need to get duration data. Let me search for a few flights to see the response format.",
+              "format": "unknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknownunknown",
+              "index": 0
+            }
+          ]
+        },
+        "native_finish_reason": null
+      }
+    ],
+    "created": 1797310276,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "completion_tokens": 1125,
+      "prompt_tokens": 10331,
+      "total_tokens": 11456,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": 0,
+        "reasoning_tokens": 1065,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "image_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cache_write_tokens": 0,
+        "cached_tokens": 8768,
+        "image_tokens": null,
+        "text_tokens": null,
+        "video_tokens": 0
+      },
+      "cost": 0,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 0,
+        "upstream_inference_prompt_cost": 0,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "provider": "Nvidia"
+  },
+  "latency_ms": 17508
+}
