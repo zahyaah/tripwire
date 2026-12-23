@@ -32,3 +32,6 @@ site/
 
 # site-app build tooling
 site-app/node_modules/
+
+# Local, never committed: a tokenizer download used for a cost estimate.
+deepseek_tokeniser/

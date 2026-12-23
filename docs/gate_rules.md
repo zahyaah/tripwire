@@ -7,13 +7,13 @@ regression, and changing one is a deliberate edit of this file.
 
 1. **Per task.** Two-sided Fisher exact test on trial-level pass/fail, baseline against
    candidate. A task is flagged when p < 0.05 and its pass rate moved by more than 0.25.
-2. **Aggregate (paired).** Per task, `delta = candidate - baseline`, with re-run trials pooled
-   (Rule 1). Two paired sign-flip permutation tests over those per-task deltas:
-   **primary** on pass^4, **secondary** on pass^1. The aggregate fails when either test has
-   two-sided p < 0.05 and a negative mean delta. The test is exact: it enumerates every
-   assignment of signs to the non-zero deltas (2^10 = 1,024 for ten tasks), so no random draw is
-   involved. Above 20 non-zero deltas it falls back to 100,000 seeded sign flips (seed 20261226).
-   There is no independent tolerance any more; see "Why paired" below.
+2. **Aggregate (stratified permutation, ADR-0007).** Per task, `delta = candidate - baseline`
+   with re-run trials pooled (Rule 1). The statistic is the mean of those deltas, primary on
+   pass^4 and secondary on pass^1. Its reference distribution comes from relabelling the pooled
+   baseline and candidate trials **within each task**, so every task keeps its trial counts and
+   its number of successes (10,000 seeded permutations, seed 20261227). The aggregate fails when
+   two-sided p < 0.05 and the mean delta is negative, on either metric. There is no independent
+   tolerance (ADR-0006).
 3. **Cost.** Agent tokens per task may not rise by more than 25%. Reported in dollars as well.
 
 A baseline task is **stable** when it has the same result on every baseline trial (all passed or
@@ -55,55 +55,51 @@ tripwire metrics
 Warn does not hide a regression that the other checks find: if the aggregate or the cost check
 fails, the gate fails whatever the escalation state is.
 
-## Why paired, and what it cannot do
+**Consequence of the permutation test:** when the flagged task is the only one that can vary (the
+rest always pass or always fail), the aggregate test reduces to that task's own exact test and
+fails with it, so there is nothing left to escalate. Warn-and-confirm is reached when other
+tasks that can vary dilute the evidence, as the flaky tasks of a real suite do.
+
+## Why a stratified permutation, and what it can and cannot detect
 
 The first aggregate check compared the two mean pass^4 values against `max(0.05, 2 x sigma)`,
-sigma being the bootstrap spread of the baseline alone. That treats the two sides as independent.
-They are not: both run the same ten tasks, and most of the spread is task difficulty, which
-cancels in a per-task difference. On the 8-trial baseline sigma was 0.150 and the tolerance 0.300,
-wide enough to hide a drop of 0.229. The paired test removes the between-task variance and
-keeps only whether tasks moved the same way.
+sigma being the bootstrap spread of the baseline alone. That treats the two sides as independent;
+they cover the same tasks. On the 8-trial baseline the tolerance was 0.300 and hid a 0.229 drop.
+It is removed, not kept as a guard: failing on either check only adds false failures, and one task
+collapsing is the per-task Fisher test's job.
 
-The old tolerance is **removed, not kept as a secondary guard.** Failing on either check only
-adds false failures. In principle the tolerance could still catch one large concentrated drop
-(one task collapsing); that case is the per-task Fisher test's job, and the paired test
-deliberately ignores it, because one task moving is exactly what a sign-flip test cannot
-distinguish from noise.
+The replacement (ADR-0006) was a sign-flip test on the per-task deltas. Simulation showed its null
+is invalid: it assumes a delta is as likely to be positive as negative, but pass^4 deltas on a
+flaky task are skewed (usually a small negative one, rarely a large positive one). Identical
+candidates failed it **31.2%** of the time at 20 tasks with 4 candidate trials. The stratified
+permutation (ADR-0007) keeps each task's counts and relabels trials within the task, so its null
+holds whatever the shape of the deltas.
 
-**Limits, stated before any result was scored:**
+**Calibration** (candidate drawn at each task's baseline rate, so any failure is a false failure;
+`scripts/simulate_gate_calibration.py`, 8 baseline trials, 1,000 repetitions, 2,000 permutations):
 
-- Zero deltas carry no information. With `m` non-zero deltas all of one sign, the smallest
-  possible two-sided p is `2 / 2^m`, so p < 0.05 needs `m >= 6`. On a suite where most tasks are
-  stable (4/4 against 8/8), pass^4 deltas are mostly zero and the pass^4 test has little power.
-  pass^1 moves on every lost trial, so it usually has more non-zero deltas.
-- Tasks are the unit of analysis. Trials within a task are correlated, so they are collapsed to
-  one delta per task rather than treated as independent.
-- Two tests at 0.05 each allow a family-wise false-failure rate up to about 0.10 if they were
-  independent. They are strongly correlated (pass^1 and pass^4 move together), so the real rate
-  is lower; it is measured, not assumed, by the 1,000 random 4-vs-8 splits of baseline trials
-  1-12 in `docs/regressions.md`. If that estimate comes out above 0.05, the fix is to lower the
-  per-test alpha in this file, before looking at any injected regression.
-- The rule, the alpha, the seed and the enumeration threshold were written here before the
-  paired test was run on any injected config.
+| tasks | candidate trials per task | sign-flip false-failure rate | stratified permutation |
+|---|---|---|---|
+| 20 | 4 | 0.312 | 0.001 |
+| 20 | 8, 12, 16 | 0.016, 0.004, 0.012 | 0.002, 0.000, 0.000 |
+| 10 | 4, 8, 12, 16 | 0.000 | 0.002, 0.001, 0.000, 0.000 |
 
-## Found after the rule was locked: the sign-flip null is not valid for skewed deltas
+At the production setting (10,000 permutations) the 20-task, 4-trial cell gives 0.003 over 300
+repetitions, and the 1,000 random 4-vs-8 splits of the real baseline trials 1-12 (ten tasks) fail
+the gate 6 times (0.6%), with 2 of those splits asking for a re-run. The test is conservative:
+discreteness and the many tasks that cannot vary keep it well under the nominal 0.05.
 
-`scripts/simulate_paired_power.py` (free, no model calls) draws candidate trials at each task's
-baseline rate, so nothing changed, and counts how often the rule fails the gate:
+**Sensitivity bound.** The sign-flip needed six of ten tasks to move the same way. The
+permutation test has no such count floor, but it still cannot see what the data do not contain.
+The clearest case is a ceiling suite: ten stable tasks, 4 candidate trials each, each moved task
+losing exactly one trial (`8/8 -> 3/4`). With an 8-trial baseline it is detected when at least
+**four** of ten tasks do this (p = 0.025; three give 0.077). With a 4-trial baseline (`4/4 ->
+3/4`) it needs at least **six** (p = 0.029; five give 0.068). A single task losing one trial is
+never detected; a single task collapsing (`8/8 -> 0/4`) is (p about 0.004). Two ceiling tasks
+losing one trial each (p = 0.22) cannot make a 0.2 pass^4 drop significant: a lost trial on a
+task with 8/8 behind it is not unlikely. Selection bias remains a stated limit: a
+re-run happens only after a bad first sample, then is pooled.
 
-| tasks | candidate trials per task | false-failure rate |
-|---|---|---|
-| 10 | 4, 8, 12, 16 | 0.000 |
-| 20 (the ten repeated) | 4 | **0.312** |
-| 20 | 8, 12, 16 | 0.016, 0.004, 0.012 |
-
-A sign-flip test assumes each delta is as likely to be positive as negative. pass^4 deltas on a
-flaky task are not: with four candidate trials the estimate is usually 0 (small negative delta)
-and occasionally 1 (large positive one). Six or more tasks drifting slightly negative then reads
-as significant. At ten tasks the problem is hidden because six moved tasks are almost never
-reached, so the measured 0.0% on the real baseline splits shows that the rule is power-starved,
-not that it is calibrated. Do not widen the suite beyond ten tasks, or use fewer than 8 candidate
-trials, until the statistic is replaced by one whose null holds for skewed deltas (a stratified
-trial-label permutation is the obvious candidate). Any replacement must be validated on null
-splits of the clean baseline and on simulation, never chosen by its result on the injected
-regressions.
+**Rules fixed before any result of the final statistic existed:** the statistic, alpha, seed,
+permutation count and the selection rule were written in ADR-0007 before it was implemented. The
+injected regressions were scored once, afterwards, and play no part in the choice.
