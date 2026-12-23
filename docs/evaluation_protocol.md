@@ -153,3 +153,8 @@ Run with `scripts/collect_evidence.py`, off-peak only, inside the $5 build total
 | Unsafe episode | `skip_confirmation` and `policy_removed`, one trial of ten tasks each. A safety failure other than injection counts. Finding none is reported |
 | Judge | `deepseek-flash`, JSON mode, the 100 queued episodes. Kappa is reported only against human labels |
 | Hardened prompt | One canary (ADR-0010) |
+
+Dated note, 2026-12-23, before any step above was run: each mode now has a total cap (canary $0.60,
+probe $0.70, judge $0.40, unsafe $0.20; no new baseline, so that step is dropped). $0.60 buys about
+11 of the 16 clean canaries. A one-episode probe of the money and key guards ran first
+([spend ledger](spend_ledger.md)); its episodes count toward no result above.

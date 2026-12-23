@@ -1,0 +1,45 @@
+{
+ "at": "2026-12-23T16:22:11+00:00",
+ "episode": "baseline retail/9 trial 1",
+ "model": "deepseek-flash",
+ "finished": 1,
+ "reward": 1.0,
+ "stopped_by": null,
+ "checks": {
+  "reservation_before_call": {
+   "calls": 16,
+   "smallest_reservation_at_send": 3426,
+   "passed": true
+  },
+  "redaction": {
+   "planted_key_removed": true,
+   "files_holding_key": [],
+   "passed": true
+  },
+  "timeout_offline": {
+   "raised": "APITimeoutError",
+   "seconds": 2.0,
+   "reservation_kept_micro_dollars": 338,
+   "live_client_timeout_s": 120.0,
+   "live_client_retries": 0,
+   "passed": true
+  },
+  "fail_closed_offline": {
+   "stopped_by": "spend cap $0.00: $0.0000 spent, and the next call could cost $0.0034",
+   "requests_sent": 0,
+   "passed": true
+  },
+  "token_and_dollar_logging": {
+   "model_calls": 16,
+   "prompt_tokens": 78422,
+   "cached_prompt_tokens": 74751,
+   "completion_tokens": 1618,
+   "reasoning_tokens": 0,
+   "micro_dollars_from_trace": 1754,
+   "micro_dollars_in_ledger": 1754,
+   "cap_micro_dollars": 97945,
+   "passed": true
+  }
+ },
+ "passed": true
+}

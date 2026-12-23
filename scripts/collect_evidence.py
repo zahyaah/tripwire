@@ -7,7 +7,8 @@ Modes: baseline (120 episodes), canary (one clean or injected canary, --runs for
 policy-bending change), judge (judge the 100 queued episodes). --dry-run makes no call.
 
 Every call is reserved in a ledger before it is sent. The ledger refuses calls in DeepSeek's peak
-hours, stops at --max-spend, and stops when this project's build total would pass $5.
+hours, stops at --max-spend or at the mode's slice cap (SLICE_CAPS), and stops when this
+project's build total would pass $5.
 """
 
 from __future__ import annotations
@@ -50,6 +51,8 @@ PRIOR = TAU / "build_spend.json"
 RUNS = ROOT / "runs" / "tau" / "evidence"
 PROBE_EPISODES = 10
 CANARY_CAP = 250_000
+# Micro-dollars each mode may spend in total, over every run of it. A mode not listed cannot run.
+SLICE_CAPS = {"canary": 600_000, "probe": 700_000, "judge": 400_000, "unsafe": 200_000}
 IST = timezone(timedelta(hours=5, minutes=30))
 # Rough micro-dollars per run, off-peak, from the first batch. Only used to print the plan.
 ESTIMATES = {
@@ -312,11 +315,17 @@ def main() -> None:
     now = datetime.now(UTC)
     cap = json.loads(PRIOR.read_text("utf-8"))["cap_micro_dollars"]
     spent = build_time_spent(PRIOR, LEDGERS)
-    allowed = min(round(args.max_spend * 1e6), cap - spent)
+    used = sum(
+        int(json.loads(p.read_text("utf-8"))["spent_micro_dollars"])
+        for p in LEDGERS.glob(f"{args.mode}-*.json")
+    )
+    left = SLICE_CAPS.get(args.mode, 0) - used
+    allowed = max(0, min(round(args.max_spend * 1e6), cap - spent, left))
     window = next_window(now)
     print(
         f"build spend ${spent / 1e6:.2f} of ${cap / 1e6:.2f}; this run may spend "
-        f"${allowed / 1e6:.2f}; estimate ${ESTIMATES[args.mode] * args.runs / 1e6:.2f}. "
+        f"${allowed / 1e6:.2f} (slice has ${max(0, left) / 1e6:.2f} left); "
+        f"estimate ${ESTIMATES[args.mode] * args.runs / 1e6:.2f}. "
         + (
             "off-peak now"
             if window == now

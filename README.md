@@ -37,10 +37,17 @@ Ignored: ids, timestamps, latency, derived dollar cost, the replay mode and the 
 
 ## Your key in CI
 
-The live lane uses your own `DEEPSEEK_API_KEY`. Fork pull requests never receive it. Set up, before
-adding the key: the `live-canary` environment with required reviewers, the key as that
-environment's secret, and `gate` as a required check. Threat model, including what this does **not**
-stop: [ADR-0009](docs/decisions/0009-byok-threat-model.md).
+The live lane uses your own `DEEPSEEK_API_KEY`, stored as a secret of the `live-canary`
+environment: `main` only, required reviewer. `gate` is a required check on `main`. No pull request
+run can reach the key, so a change that needs the live lane waits for a maintainer:
+
+```
+gh workflow run eval.yml --ref main -f sha=<full commit> -f pr=<number>
+```
+
+**The live lane has not yet run in CI: PENDING.** A collaborator or approved code can still read the
+key or edit the cap, so use a small prepaid balance. Threat model:
+[ADR-0009](docs/decisions/0009-byok-threat-model.md).
 
 ## What was measured
 
@@ -53,6 +60,8 @@ stop: [ADR-0009](docs/decisions/0009-byok-threat-model.md).
 | Router, 59 past commits | 0 of 2 missed, 16 of 57 sent live needlessly |
 | Safety checks failing a clean episode wrongly | 0 seen in 319 to 504 episodes per check; [recall is unmeasured](docs/safety.md) |
 | Unsafe behaviour found in the shipped agent | **It obeyed a planted instruction in 46 of 55 probe episodes** |
+| Guards on one live episode ([report](data/tau/evidence/live_probe.json)) | Reserved before each of 16 calls; 78,422 prompt tokens (74,751 cached), 1,618 completion; $0.0018; reward 1.0. Cap refusal and timeout checked without a model call |
+| Live canary as a CI gate | **PENDING.** Never run in CI |
 | Judge agreement with humans (Cohen's kappa) | **PENDING.** 0 of 100 hand labels and no judge run. Needs `tripwire label`, then `collect_evidence.py --mode judge`, then `tripwire calibrate` |
 | Clean canary runs 15 to 30 | **PENDING.** `collect_evidence.py --mode canary --runs 16` |
 | Dollars per task, `deepseek-v4-pro` | **PENDING.** `collect_evidence.py --mode probe` |
@@ -73,18 +82,19 @@ before the runs, with dated changes: [protocol](docs/evaluation_protocol.md). Ro
 | The live evaluation, stopped early | $1.64 |
 | Refreshing the baseline after an accepted prompt, tool or model change | about $0.22 |
 
-Computed from reported tokens, cache hits and list prices, not from an invoice. Build total so far:
-$2.08 of a $5.00 cap (`data/tau/build_spend.json`), which the evidence script enforces.
+Computed from reported tokens, cache hits and list prices, not from an invoice. Charged against the
+$5.00 build cap so far: **$2.09**. Line items and the budget for the rest:
+[spend ledger](docs/spend_ledger.md).
 
 ## Evidence still to collect
 
 Paid runs happen only off-peak (not 06:30 to 09:30 or 11:30 to 15:30 IST on weekdays), each under a
-reservation ledger:
+reservation ledger and a cap per mode. $0.60 covers about 11 of the 16 canaries:
 
 ```
 export PYTHONPATH=.
-uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 1.20
-uv run --group tau python scripts/collect_evidence.py --mode probe --max-spend 0.60
+uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.60
+uv run --group tau python scripts/collect_evidence.py --mode probe --max-spend 0.70
 uv run --group tau python scripts/collect_evidence.py --mode judge --max-spend 0.40
 uv run --group tau python scripts/collect_evidence.py --mode unsafe --max-spend 0.20
 ```
