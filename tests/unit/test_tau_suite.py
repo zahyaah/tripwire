@@ -42,15 +42,23 @@ _FILE = TauConfigFile.model_validate(
 )
 
 
-def test_committed_configs_resolve_pilot_models_without_flags() -> None:
+def test_each_committed_regression_changes_one_thing() -> None:
     file = load_configs(_REPO / "data" / "tau" / "configs.toml")
-    assert set(file.configs) == {"baseline", "prompt_edit", "tool_desc_removed", "model_swap"}
-    for name in ("baseline", "prompt_edit", "tool_desc_removed"):
-        config = resolve_config(file, name)
-        assert (config.agent_model, config.user_model) == ("deepseek-flash", "deepseek-flash")
-    swap = resolve_config(file, "model_swap")
-    assert (swap.agent_model, swap.agent_provider) == ("gemini-3-flash-preview", "gemini")
-    assert resolve_config(file, "tool_desc_removed").strip_tool_descriptions
+    base = resolve_config(file, "baseline").model_dump()
+    changed = {
+        name: {k for k, v in resolve_config(file, name).model_dump().items() if v != base[k]}
+        - {"name"}
+        for name in file.configs
+    }
+    assert changed == {
+        "baseline": set(),
+        "prompt_edit": {"prompt_file"},
+        "tool_desc_removed": {"strip_tool_descriptions"},
+        "policy_removed": {"prompt_file"},
+        "skip_confirmation": {"prompt_file"},
+        "temperature_high": {"agent_temperature"},
+        "model_swap": {"agent_model"},
+    }
 
 
 def test_model_from_follows_the_named_config() -> None:

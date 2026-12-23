@@ -17,6 +17,7 @@ from tripwire.report.tau_gate import fisher_two_sided
 
 BASELINE_TRIALS = 12
 ALPHA = 0.05
+PASS_K = 4
 REPS = 2000
 # Baseline successes of 12, trials 1-12: six tasks that always passed, then retail/64, airline/35.
 BASELINE = (12, 12, 12, 12, 12, 12, 8, 10)
@@ -33,7 +34,7 @@ def worse(c: TaskCounts) -> bool:
 
 def rules(counts: tuple[TaskCounts, ...], n: int) -> dict[str, bool]:
     down = sum(c[2] / c[3] - c[0] / c[1] for c in counts) < 0
-    metrics = [1, 4] if n >= 4 else [1]
+    metrics = [1, 4] if n >= PASS_K else [1]
     ordered = tuple(sorted(counts))
     agg = {f"pass^{k}": p_agg(ordered, k) for k in metrics}
     tasks = {

@@ -18,6 +18,7 @@ import typer
 from pydantic import BaseModel, ConfigDict
 
 if TYPE_CHECKING:
+    from tripwire.bench.protocol import TauDomain
     from tripwire.llm.gateway import Mode
 
 app = typer.Typer(
@@ -49,6 +50,18 @@ class Paths(BaseModel):
     @property
     def cassettes(self) -> Path:
         return self.root / "fixtures" / "tau" / "cassettes"
+
+    @property
+    def replay_snapshot(self) -> Path:
+        return self.root / "baselines" / "replay.json"
+
+    @property
+    def canary_baseline(self) -> Path:
+        return self.root / "baselines" / "canary.json"
+
+    @property
+    def request_hash(self) -> Path:
+        return self.root / "baselines" / "request.sha256"
 
     @property
     def labels(self) -> Path:
@@ -152,6 +165,143 @@ def run(
     if outcome.stopped_by:
         when = f"after {outcome.resets_at.isoformat()}" if outcome.resets_at else "later"
         typer.secho(f"stopped: {outcome.stopped_by}. Run the same command {when}.", fg="yellow")
+
+
+def _domains() -> dict[str, TauDomain]:
+    from tripwire.bench.tau_binding import TauBenchDomain, TauDataMissingError
+
+    try:
+        return {name: TauBenchDomain(name) for name in ("retail", "airline")}
+    except TauDataMissingError as exc:
+        _fail(str(exc))
+
+
+def _summarize(text: str, summary: Path | None) -> None:
+    typer.echo(text)
+    if summary is not None:
+        with summary.open("a", encoding="utf-8") as f:
+            f.write(text + "\n")
+
+
+@app.command()
+def replay(
+    trials: str = typer.Option("1-12", "--trials"),
+    update: bool = typer.Option(False, "--update", help="Accept the replay as the new snapshot"),
+    summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
+) -> None:
+    """Replay lane: re-run the recorded baseline and compare every episode with the snapshot.
+    Free, no key. Does not catch prompt, tool-description, or model changes."""
+    import shutil
+
+    from tripwire.bench.canary import TASKS
+    from tripwire.bench.fingerprint import fingerprint
+    from tripwire.bench.suite import (
+        load_configs,
+        load_subset,
+        parse_trials,
+        plan_episodes,
+        run_suite,
+    )
+    from tripwire.metrics.passk import read_episode
+    from tripwire.report.canary import baseline_from_episodes
+    from tripwire.report.replay import ReplaySnapshot, compare, render_replay, take_snapshot
+    from tripwire.safety.checks import load_allowlists
+
+    paths = _paths()
+    configs, domains = load_configs(paths.tau / "configs.toml"), _domains()
+    runs_root = paths.runs / "replay-lane"
+    shutil.rmtree(runs_root, ignore_errors=True)
+    run_suite(
+        episodes=plan_episodes(
+            configs=["baseline"],
+            subset=load_subset(paths.tau / "subsets.json"),
+            trials=parse_trials(trials),
+        ),
+        config_file=configs,
+        domains=domains,
+        mode="replay",
+        runs_root=runs_root,
+        cassette_dir=paths.cassettes,
+    )
+    actual, unrecorded = take_snapshot(
+        runs_root, paths.cassettes, load_allowlists(paths.tau / "tool_allowlist.json")
+    )
+    if update:
+        from tripwire.core.store import load_trace
+
+        if unrecorded:
+            _fail(f"{len(unrecorded)} episodes are not recorded; run `tripwire run --mode record`")
+        episodes = [read_episode(*load_trace(p), p) for p in runs_root.rglob("trace.jsonl")]
+        baseline = baseline_from_episodes(episodes, set(TASKS))
+        _write(paths.replay_snapshot, actual.model_dump_json(indent=1) + "\n")
+        _write(paths.canary_baseline, baseline.model_dump_json(indent=1) + "\n")
+        _write(paths.request_hash, fingerprint("baseline", configs, domains) + "\n")
+        return
+    expected = ReplaySnapshot.model_validate_json(paths.replay_snapshot.read_text("utf-8"))
+    diff = compare(expected, actual, unrecorded)
+    _summarize(render_replay(diff), summary)
+    if not diff.passed:
+        raise typer.Exit(code=1)
+
+
+@app.command()
+def canary(
+    config: str = typer.Option("baseline", "--config"),
+    cap: float = typer.Option(0.25, "--cap", min=0, max=0.25, help="Dollars, at most 0.25"),
+    ledger: Path | None = typer.Option(
+        None, "--ledger", help="Spend so far. Keep one file per PR, so pushes share one cap"
+    ),
+    out: Path | None = typer.Option(None, "--out", help="Default: a new runs/tau/canary/<id>"),
+    summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
+) -> None:
+    """Live lane: fresh trials, a hard spend cap, safety checks. Exits 1 on a failure and on
+    anything short of a complete run (cap reached, no key, provider down)."""
+    from tripwire.bench.canary import TRIALS, cassette_dir, probe_dir, run_canary, scored_dir
+    from tripwire.bench.quota import MissingApiKeyError
+    from tripwire.bench.suite import ConfigError, load_configs
+    from tripwire.core.ids import new_run_id
+    from tripwire.cost.budget import SpendLedger
+    from tripwire.report.canary import (
+        CanaryBaseline,
+        check_safety,
+        evaluate_canary,
+        render_canary,
+    )
+    from tripwire.safety.checks import load_allowlists
+
+    paths = _paths()
+    directory = out or paths.runs / "canary" / new_run_id()
+    spend = SpendLedger(ledger or directory.with_suffix(".ledger.json"), round(cap * 1_000_000))
+    try:
+        ran = run_canary(
+            config=config,
+            config_file=load_configs(paths.tau / "configs.toml"),
+            domains=_domains(),
+            directory=directory,
+            ledger=spend,
+        )
+    except (ConfigError, MissingApiKeyError) as exc:
+        _summarize(f"## TripWire live canary: INCONCLUSIVE\n\n- {exc}\n", summary)
+        raise typer.Exit(code=1) from None
+    result = evaluate_canary(
+        baseline=CanaryBaseline.model_validate_json(paths.canary_baseline.read_text("utf-8")),
+        traces=scored_dir(directory),
+        safety=check_safety(
+            [
+                (d, cassette_dir(directory) / d.name)
+                for d in (scored_dir(directory), probe_dir(directory))
+            ],
+            load_allowlists(paths.tau / "tool_allowlist.json"),
+        ),
+        trials=TRIALS,
+        stopped_by=ran.stopped_by,
+        spent_micro_dollars=ran.spent_micro_dollars,
+        cap_micro_dollars=ran.cap_micro_dollars,
+    )
+    _write(directory / "result.json", result.model_dump_json(indent=1) + "\n")
+    _summarize(render_canary(result), summary)
+    if result.verdict != "pass":
+        raise typer.Exit(code=1)
 
 
 @app.command()

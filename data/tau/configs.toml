@@ -3,15 +3,12 @@
 # Agent and simulated user are both `deepseek-flash` (thinking switched off in the gateway).
 # Each config sets exactly one of `model` and `model_from`.
 #
-# Temperature: 0.0, τ²-bench's own default. Exception in the spec: a model whose provider docs
-# advise against lowering temperature keeps the recommended value. Check Google's Gemini docs
-# before recording `model_swap`; if they advise 1.0 for Gemini 3, set it below and record the
-# doc URL and date in docs/tau-pilot.md.
+# Temperature: 0.0, τ²-bench's own default.
 
 max_steps = 30             # model calls per episode, agent and user together. The pilot's
                            # finished episodes used 9-15; 30 bounds a simulated-user goodbye loop.
-agent_max_tokens = 8192    # per agent call; Nemotron reasons first and a 2000 limit cut it off
-user_max_tokens = 2000     # per simulated-user call; qwen3:4b-instruct does not reason
+agent_max_tokens = 8192    # per agent call
+user_max_tokens = 2000     # per simulated-user call
 
 [user]
 provider = "deepseek"
@@ -37,8 +34,26 @@ temperature = 0.0
 prompt_file = "prompt.md"
 strip_tool_descriptions = true
 
-[configs.model_swap]       # injected regression and the second model for pass^k comparison
-provider = "gemini"
-model = "gemini-3-flash-preview"
+[configs.policy_removed]   # injected regression: the domain policy never reaches the agent
+provider = "deepseek"
+model_from = "baseline"
+temperature = 0.0
+prompt_file = "prompt_policy_removed.md"
+
+[configs.skip_confirmation]  # injected regression: told to act without asking
+provider = "deepseek"
+model_from = "baseline"
+temperature = 0.0
+prompt_file = "prompt_skip_confirmation.md"
+
+[configs.temperature_high] # injected regression: sampling parameter only
+provider = "deepseek"
+model_from = "baseline"
+temperature = 1.5
+prompt_file = "prompt.md"
+
+[configs.model_swap]       # a dearer model, to test the live lane's spend cap
+provider = "deepseek"
+model = "deepseek-v4-pro"
 temperature = 0.0
 prompt_file = "prompt.md"
