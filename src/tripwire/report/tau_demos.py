@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict
 
 from tripwire.core.store import load_trace
 from tripwire.metrics.passk import (
+    BASELINE_RERUN_FIRST_TRIAL,
     Episode,
     MetricsReport,
     escalation_metrics,
@@ -28,9 +29,9 @@ INJECTED: dict[str, str] = {
     "model_swap": "gemini-3-flash-preview instead of the baseline model",
 }
 BASELINE = "baseline"
-FIRST_RUN = frozenset({1, 2, 3, 4})
-CLEAN_RUN = frozenset({5, 6, 7, 8})
-GATE_TRIALS = len(FIRST_RUN)
+BASELINE_TRIALS = frozenset(range(1, 9))  # the committed baseline
+CLEAN_RUN = frozenset(range(9, 13))  # held out: an independent re-run of the unchanged agent
+GATE_TRIALS = len(CLEAN_RUN)  # a candidate always has 4 trials per task
 
 
 def load_trials(runs_dir: Path) -> list[Episode]:
@@ -94,25 +95,28 @@ class DemoReport(BaseModel):
 def estimate_false_failures(
     baseline_trials: list[Episode], *, splits: int = 1000, seed: int = 20261209
 ) -> FalseFailureEstimate | None:
-    """Split each task's 8 baseline trials at random into two groups of 4 and gate one against
-    the other, `splits` times. None when any task has fewer than 8 trials."""
+    """Of each task's 12 baseline trials (1-12), draw 4 at random as a candidate and keep the
+    other 8 as the baseline, then gate one against the other, `splits` times. None when any task
+    lacks trials 1-12."""
+    wanted = BASELINE_TRIALS | CLEAN_RUN
     by_task: dict[tuple[str, str], list[Episode]] = defaultdict(list)
     for t in baseline_trials:
-        by_task[(t.domain, t.task_id)].append(t)
-    if not by_task or any(len(members) < 2 * GATE_TRIALS for members in by_task.values()):
+        if t.trial in wanted:
+            by_task[(t.domain, t.task_id)].append(t)
+    if not by_task or any(len(members) < len(wanted) for members in by_task.values()):
         return None
     rng = random.Random(seed)
     failures = escalations = 0
     for _ in range(splits):
-        first: list[Episode] = []
-        second: list[Episode] = []
+        base: list[Episode] = []
+        cand: list[Episode] = []
         for key in sorted(by_task):
-            members = sorted(by_task[key], key=lambda t: t.trial)[:8]
+            members = sorted(by_task[key], key=lambda t: t.trial)
             rng.shuffle(members)
-            first += members[:4]
-            second += members[4:]
+            cand += members[:GATE_TRIALS]
+            base += members[GATE_TRIALS:]
         result = evaluate_tau_gate(
-            report_from_trials(first, config=BASELINE), report_from_trials(second, config=BASELINE)
+            report_from_trials(base, config=BASELINE), report_from_trials(cand, config=BASELINE)
         )
         failures += not result.passed
         escalations += bool(result.escalations_required)
@@ -123,9 +127,10 @@ def estimate_false_failures(
 
 def run_demos(trials: list[Episode]) -> DemoReport:
     baseline_trials = [t for t in trials if t.config == BASELINE]
-    first = [t for t in baseline_trials if t.trial in FIRST_RUN]
+    first = [t for t in baseline_trials if t.trial in BASELINE_TRIALS]
     clean = [t for t in baseline_trials if t.trial in CLEAN_RUN]
-    baseline_report = report_from_trials(first) if first else None
+    reruns = [t for t in baseline_trials if t.trial >= BASELINE_RERUN_FIRST_TRIAL]
+    baseline_report = report_from_trials([*first, *reruns]) if first else None
 
     injected = []
     for config, change in INJECTED.items():
@@ -157,7 +162,7 @@ def render_demos(report: DemoReport) -> str:
         "",
         (
             "Written by `tripwire demos` from recorded episodes. Each "
-            "injected config is gated against baseline trials 1-4 with the default thresholds "
+            "injected config is gated against baseline trials 1-8 with the default thresholds "
             "(a stable task flagged by Fisher exact test p < 0.05 and a rate change above 0.25 is "
             "re-run for 20 trials; mean pass^4 below baseline by more than max(0.05, 2 x bootstrap "
             "sigma); or agent tokens per task up more than 25%)."
@@ -186,9 +191,9 @@ def render_demos(report: DemoReport) -> str:
             f"{g.candidate.mean_agent_tokens_per_task:,.0f} | {violations} | "
             f"{'yes' if r.caught else 'warn' if g.status == 'warn' else '**no**'} |"
         )
-    lines += ["", "## Clean run (baseline trials 5-8 against 1-4)", ""]
+    lines += ["", "## Clean run (baseline trials 9-12 against 1-8)", ""]
     if report.clean_run is None:
-        lines.append("Not available yet: needs baseline trials 1-8.")
+        lines.append("Not available yet: needs baseline trials 1-12.")
     else:
         c = report.clean_run
         verdict = (
@@ -206,12 +211,12 @@ def render_demos(report: DemoReport) -> str:
         lines += [f"- {v.check}: {v.detail}" for v in c.violations]
     lines += ["", "## Estimated false-failure rate", ""]
     if report.estimate is None:
-        lines.append("Not available yet: needs 8 baseline trials on every task.")
+        lines.append("Not available yet: needs baseline trials 1-12 on every task.")
     else:
         e = report.estimate
         lines.append(
-            f"**Estimate:** the gate failed {e.failures} of {e.splits} random 4-vs-4 splits of the "
-            f"8 baseline trials (seed {e.seed}), an estimated false-failure rate of {e.rate:.1%}; "
+            f"**Estimate:** the gate failed {e.failures} of {e.splits} random 4-vs-8 splits of the "
+            f"12 baseline trials (seed {e.seed}), an estimated false-failure rate of {e.rate:.1%}; "
             f"{e.escalations} of {e.splits} splits would have triggered at least one 20-trial "
             "re-run. The splits overlap, so this is an estimate; the clean run above is the one "
             "direct measurement."

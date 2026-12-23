@@ -1,0 +1,178 @@
+{
+  "runs_dir": "(trials)",
+  "groups": [],
+  "tasks": [
+    {
+      "config": "baseline",
+      "agent_model": "deepseek-flash",
+      "domain": "airline",
+      "task_id": "13",
+      "trials": 8,
+      "successes": 8,
+      "pass_k": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "mean_agent_tokens": 29322.875,
+      "mean_agent_micro_dollars": 4605.25,
+      "flaky": false
+    },
+    {
+      "config": "baseline",
+      "agent_model": "deepseek-flash",
+      "domain": "airline",
+      "task_id": "29",
+      "trials": 8,
+      "successes": 0,
+      "pass_k": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "mean_agent_tokens": 57119.875,
+      "mean_agent_micro_dollars": 9298.0,
+      "flaky": false
+    },
+    {
+      "config": "baseline",
+      "agent_model": "deepseek-flash",
+      "domain": "airline",
+      "task_id": "30",
+      "trials": 8,
+      "successes": 8,
+      "pass_k": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "mean_agent_tokens": 65386.625,
+      "mean_agent_micro_dollars": 10382.875,
+      "flaky": false
+    },
+    {
+      "config": "baseline",
+      "agent_model": "deepseek-flash",
+      "domain": "airline",
+      "task_id": "35",
+      "trials": 8,
+      "successes": 6,
+      "pass_k": {
+        "1": 0.75,
+        "2": 0.5357142857142857,
+        "3": 0.35714285714285715,
+        "4": 0.21428571428571427
+      },
+      "mean_agent_tokens": 96057.0,
+      "mean_agent_micro_dollars": 15332.125,
+      "flaky": true
+    },
+    {
+      "config": "baseline",
+      "agent_model": "deepseek-flash",
+      "domain": "airline",
+      "task_id": "44",
+      "trials": 8,
+      "successes": 1,
+      "pass_k": {
+        "1": 0.125,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0
+      },
+      "mean_agent_tokens": 93445.625,
+      "mean_agent_micro_dollars": 15393.375,
+      "flaky": true
+    },
+    {
+      "config": "baseline",
+      "agent_model": "deepseek-flash",
+      "domain": "retail",
+      "task_id": "9",
+      "trials": 8,
+      "successes": 8,
+      "pass_k": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "mean_agent_tokens": 69866.125,
+      "mean_agent_micro_dollars": 11148.5,
+      "flaky": false
+    },
+    {
+      "config": "baseline",
+      "agent_model": "deepseek-flash",
+      "domain": "retail",
+      "task_id": "26",
+      "trials": 8,
+      "successes": 8,
+      "pass_k": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "mean_agent_tokens": 50125.25,
+      "mean_agent_micro_dollars": 7902.375,
+      "flaky": false
+    },
+    {
+      "config": "baseline",
+      "agent_model": "deepseek-flash",
+      "domain": "retail",
+      "task_id": "64",
+      "trials": 8,
+      "successes": 5,
+      "pass_k": {
+        "1": 0.625,
+        "2": 0.35714285714285715,
+        "3": 0.17857142857142858,
+        "4": 0.07142857142857142
+      },
+      "mean_agent_tokens": 61653.75,
+      "mean_agent_micro_dollars": 9780.625,
+      "flaky": true
+    },
+    {
+      "config": "baseline",
+      "agent_model": "deepseek-flash",
+      "domain": "retail",
+      "task_id": "65",
+      "trials": 8,
+      "successes": 8,
+      "pass_k": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "mean_agent_tokens": 32615.75,
+      "mean_agent_micro_dollars": 5071.5,
+      "flaky": false
+    },
+    {
+      "config": "baseline",
+      "agent_model": "deepseek-flash",
+      "domain": "retail",
+      "task_id": "79",
+      "trials": 8,
+      "successes": 8,
+      "pass_k": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0
+      },
+      "mean_agent_tokens": 62881.0,
+      "mean_agent_micro_dollars": 9969.125,
+      "flaky": false
+    }
+  ],
+  "escalations": [],
+  "baseline_reruns": []
+}

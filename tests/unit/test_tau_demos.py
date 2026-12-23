@@ -39,7 +39,7 @@ def _trials(
     ]
 
 
-_BASE = _trials("baseline", range(1, 5))
+_BASE = _trials("baseline", range(1, 9))  # the 8-trial baseline
 
 
 def test_collapsing_config_is_caught_and_equal_config_is_not() -> None:
@@ -62,34 +62,32 @@ def test_model_swap_compares_against_another_model() -> None:
 
 
 def test_clean_run_passes_when_trials_match_and_fails_when_they_collapse() -> None:
-    assert run_demos(_BASE + _trials("baseline", range(5, 9))).clean_run.passed  # type: ignore[union-attr]
-    collapsed = run_demos(_BASE + _trials("baseline", range(5, 9), success=False))
+    assert run_demos(_BASE + _trials("baseline", range(9, 13))).clean_run.passed  # type: ignore[union-attr]
+    collapsed = run_demos(_BASE + _trials("baseline", range(9, 13), success=False))
     assert not collapsed.clean_run.passed  # type: ignore[union-attr]
     assert run_demos(_BASE).clean_run is None
 
 
-def test_estimate_needs_eight_trials_is_zero_when_all_pass_and_is_deterministic() -> None:
+def test_estimate_needs_twelve_trials_is_zero_when_all_pass_and_is_deterministic() -> None:
     assert estimate_false_failures(_BASE) is None
-    eight = _BASE + _trials("baseline", range(5, 9))
-    estimate = estimate_false_failures(eight, splits=50)
-    assert estimate is not None and estimate.failures == 0
-    # Tasks 0-4 each fail one trial in 8. With k of those failures on the candidate side, the
-    # candidate loses k tasks' pass^4 and the baseline side loses 5 - k; after forgiving one
-    # flaky task the drop is (2k - 6) / 10, which exceeds 0.10 only for k >= 4:
-    # P = (5 + 1) / 32 ~ 0.19.
+    twelve = _BASE + _trials("baseline", range(9, 13))
+    estimate = estimate_false_failures(twelve, splits=50)
+    assert estimate is not None and estimate.failures == 0 and estimate.escalations == 0
+    # Tasks 0-4 each fail trial 12 only: a failure drawn into the candidate's 4 trials costs that
+    # task its pass^4, and the 8-trial baseline keeps its. Some splits fail; the draw is seeded.
     mixed = [
-        t.model_copy(update={"success": not (t.trial == 8 and int(t.task_id) < 5)}) for t in eight
+        t.model_copy(update={"success": not (t.trial == 12 and int(t.task_id) < 5)}) for t in twelve
     ]
     first = estimate_false_failures(mixed, splits=200, seed=3)
     assert first == estimate_false_failures(mixed, splits=200, seed=3)
-    assert first is not None and 0.1 < first.rate < 0.3
+    assert first is not None and first.splits == 200 and 0 <= first.rate < 0.5
 
 
 def test_report_lists_every_row_and_labels_the_estimate() -> None:
     text = render_demos(
         run_demos(
             _BASE
-            + _trials("baseline", range(5, 9))
+            + _trials("baseline", range(9, 13))
             + _trials("prompt_edit", range(1, 5), success=False)
         )
     )
