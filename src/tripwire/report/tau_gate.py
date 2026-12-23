@@ -1,24 +1,21 @@
-"""The τ²-bench regression gate.
+"""The τ²-bench regression gate. The rules are written down in docs/gate_rules.md.
 
-Compares one config's tasks in a candidate metrics report against a committed baseline report.
-Two checks decide pass or fail on pass^4, plus a separate cost check:
+Compares one config's tasks in a candidate metrics report against a committed baseline report:
 
-1. **Per task.** Two-sided Fisher exact test on trial-level pass/fail, baseline against candidate.
-   A task is flagged when p < 0.05 and its pass rate moved by more than 0.25. A flagged *stable*
-   baseline task (it always passed, or always failed) that got worse is escalated: the candidate
-   is re-run for 20 fresh trials (trial numbers from 101). If those still sit significantly below
-   the baseline the gate fails and names the task; if they match it, the first result was a
-   single-trial flake and the task passes. A re-run supersedes the first sample of its task in
-   the aggregate check. A flaky baseline task (mixed results) is never escalated. There is no
-   "forgive one task" rule.
-2. **Aggregate.** The candidate's mean pass^4 must not fall below the baseline's by more than
-   max(0.05, 2 x sigma), sigma being the bootstrap standard deviation of the baseline's own mean
-   pass^4 (1,000 resamples of tasks and trials, fixed seed). Applied once.
-3. **Cost.** Agent tokens per task may not rise by more than `max_token_rise`. Reported in dollars
-   too.
+1. **Per task.** Two-sided Fisher exact test on trial-level pass/fail, baseline against
+   candidate. A task is flagged when p < 0.05 and its pass rate moved by more than 0.25. A flagged
+   *stable* baseline task (it always passed, or always failed) that got worse is escalated: both
+   sides are re-run for 20 fresh trials (candidate trials 101-120, baseline trials 201-220) and the
+   two samples are compared with the same Fisher test. Confirmed only if that test is significant
+   *and* a Beta-posterior check says the candidate is worse with probability above 0.95.
+   Until both re-runs are recorded the gate warns ("escalation required") and does not fail.
+2. **Aggregate.** Mean pass^4 may not fall below the baseline's by more than max(0.05, 2 x sigma),
+   sigma being the bootstrap standard deviation of the baseline's own mean pass^4. Re-run trials
+   are pooled with the first sample on both sides, never substituted for it.
+3. **Cost.** Agent tokens per task may not rise by more than `max_token_rise`; also in dollars.
 
-The constants below are fixed by design and were not tuned on any injected regression.
-Updating the baseline is a separate, explicit action.
+The constants below are fixed by design and were not tuned on any injected regression. Updating
+the baseline is a separate, explicit action.
 """
 
 from __future__ import annotations
@@ -32,6 +29,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from tripwire.metrics.passk import (
+    BASELINE_RERUN_FIRST_TRIAL,
     ESCALATION_FIRST_TRIAL,
     EscalationMetrics,
     MetricsReport,
@@ -48,6 +46,9 @@ MIN_TOLERANCE = 0.05
 TOLERANCE_SIGMAS = 2
 BOOTSTRAP_RESAMPLES = 1000
 BOOTSTRAP_SEED = 20261224
+POSTERIOR_THRESHOLD = 0.95
+POSTERIOR_DRAWS = 20_000
+POSTERIOR_SEED = 20261225
 
 
 class TauGateThresholds(BaseModel):
@@ -98,10 +99,16 @@ class TaskReport(BaseModel):
     fisher_p: float
     flagged: bool
     escalation: Escalation
-    escalation_successes: int | None = None
+    escalation_successes: int | None = None  # the candidate's re-run
     escalation_trials: int | None = None
-    escalation_p: float | None = None
     escalated_pass_k: float | None = None
+    baseline_rerun_successes: int | None = None
+    baseline_rerun_trials: int | None = None
+    baseline_rerun_pass_k: float | None = None
+    escalation_p: float | None = None  # Fisher, candidate re-run against baseline re-run
+    escalation_posterior: float | None = None  # P(candidate rate < baseline rate)
+    pooled_baseline_pass_k: float | None = None
+    pooled_candidate_pass_k: float | None = None
     evidence: list[str] = []
 
     @property
@@ -125,15 +132,20 @@ class SideSummary(BaseModel):
 class TauGateResult(BaseModel):
     model_config = ConfigDict(frozen=True)
 
-    passed: bool
+    passed: bool  # False only on `fail`; `warn` is a merge state that needs a person to confirm
+    status: Literal["pass", "warn", "fail"]
     baseline: SideSummary
     candidate: SideSummary
     tolerance: float
     sigma: float
+    aggregate_baseline_pass_4: float | None  # pooled with any re-run trials
+    aggregate_candidate_pass_4: float | None
+    margin: float | None  # candidate - (baseline - tolerance): negative fails
     tasks: list[TaskReport]
     escalations_required: list[str]
-    recorded_trials: int  # candidate trials gated, plus escalation trials
+    recorded_trials: int  # candidate trials gated, plus every re-run trial used
     violations: list[GateViolation]
+    warnings: list[GateViolation] = []
 
 
 def fisher_two_sided(a_successes: int, a_trials: int, b_successes: int, b_trials: int) -> float:
@@ -149,6 +161,20 @@ def fisher_two_sided(a_successes: int, a_trials: int, b_successes: int, b_trials
     low, high = max(0, successes - b_trials), min(a_trials, successes)
     p = sum(q for x in range(low, high + 1) if (q := prob(x)) <= observed * (1 + 1e-9))
     return min(1.0, p)
+
+
+def prob_candidate_worse(
+    cand_successes: int, cand_trials: int, base_successes: int, base_trials: int
+) -> float:
+    """P(candidate pass rate < baseline pass rate) under independent Beta(1, 1) priors, by seeded
+    Monte Carlo over both posteriors."""
+    rng = random.Random(POSTERIOR_SEED)
+    worse = sum(
+        rng.betavariate(1 + cand_successes, 1 + cand_trials - cand_successes)
+        < rng.betavariate(1 + base_successes, 1 + base_trials - base_successes)
+        for _ in range(POSTERIOR_DRAWS)
+    )
+    return worse / POSTERIOR_DRAWS
 
 
 def _tasks_for(report: MetricsReport, config: str, side: str) -> dict[tuple[str, str], TaskMetrics]:
@@ -226,7 +252,10 @@ def _coverage(
 
 
 def _task_report(
-    base: TaskMetrics, cand: TaskMetrics, rerun: EscalationMetrics | None
+    base: TaskMetrics,
+    cand: TaskMetrics,
+    cand_rerun: EscalationMetrics | None,
+    base_rerun: EscalationMetrics | None,
 ) -> TaskReport:
     base_rate, cand_rate = base.successes / base.trials, cand.successes / cand.trials
     p = fisher_two_sided(base.successes, base.trials, cand.successes, cand.trials)
@@ -235,15 +264,32 @@ def _task_report(
     escalation: Escalation = "none"
     if flagged and cand_rate < base_rate and not base.flaky:
         escalation = "required"
-        if rerun is not None and rerun.trials >= ESCALATION_TRIALS:
-            rerun_p = fisher_two_sided(base.successes, base.trials, rerun.successes, rerun.trials)
-            below = rerun.successes / rerun.trials < base_rate and rerun_p < FISHER_ALPHA
-            escalation = "confirmed" if below else "reverted"
+        if (
+            cand_rerun is not None
+            and base_rerun is not None
+            and min(cand_rerun.trials, base_rerun.trials) >= ESCALATION_TRIALS
+        ):
+            c, b = cand_rerun, base_rerun
+            rerun_p = fisher_two_sided(b.successes, b.trials, c.successes, c.trials)
+            posterior = prob_candidate_worse(c.successes, c.trials, b.successes, b.trials)
+            worse = c.successes / c.trials < b.successes / b.trials
+            confirmed = worse and rerun_p < FISHER_ALPHA and posterior > POSTERIOR_THRESHOLD
+            escalation = "confirmed" if confirmed else "reverted"
             fields = {
-                "escalation_successes": rerun.successes,
-                "escalation_trials": rerun.trials,
+                "escalation_successes": c.successes,
+                "escalation_trials": c.trials,
+                "escalated_pass_k": pass_hat_k(c.trials, c.successes, GATE_K),
+                "baseline_rerun_successes": b.successes,
+                "baseline_rerun_trials": b.trials,
+                "baseline_rerun_pass_k": pass_hat_k(b.trials, b.successes, GATE_K),
                 "escalation_p": rerun_p,
-                "escalated_pass_k": pass_hat_k(rerun.trials, rerun.successes, GATE_K),
+                "escalation_posterior": posterior,
+                "pooled_baseline_pass_k": pass_hat_k(
+                    base.trials + b.trials, base.successes + b.successes, GATE_K
+                ),
+                "pooled_candidate_pass_k": pass_hat_k(
+                    cand.trials + c.trials, cand.successes + c.successes, GATE_K
+                ),
             }
     base_pass = pass_hat_k(base.trials, base.successes, GATE_K)
     cand_pass = pass_hat_k(cand.trials, cand.successes, GATE_K)
@@ -278,41 +324,60 @@ def _token_rise(base: float, cand: float, limit: float) -> GateViolation | None:
     )
 
 
-def _task_violation(t: TaskReport, config: str) -> GateViolation | None:
-    detail: str
-    match t.escalation:
-        case "confirmed":
-            detail = (
-                f"{t.name} went {t.baseline_successes}/{t.baseline_trials} -> "
-                f"{t.candidate_successes}/{t.candidate_trials} (Fisher p {t.fisher_p:.3f}) and "
-                f"{t.escalation_successes}/{t.escalation_trials} on the re-run (Fisher p "
-                f"{t.escalation_p:.3f}): a confirmed regression"
-            )
-            return GateViolation(
-                check="task regression",
-                baseline=f"{t.baseline_successes}/{t.baseline_trials}",
-                current=f"{t.escalation_successes}/{t.escalation_trials}",
-                delta=f"{t.delta:+.3f}",
-                detail=detail,
-            )
-        case "required":
-            detail = (
-                f"{t.name} went {t.baseline_successes}/{t.baseline_trials} -> "
-                f"{t.candidate_successes}/{t.candidate_trials} (Fisher p {t.fisher_p:.3f}). "
-                f"Re-run it for {ESCALATION_TRIALS} fresh trials: tripwire run --config {config} "
-                f"--tasks {t.name} --trials {ESCALATION_FIRST_TRIAL}-"
-                f"{ESCALATION_FIRST_TRIAL + ESCALATION_TRIALS - 1} --mode record, then "
-                "`tripwire metrics`"
-            )
-            return GateViolation(
-                check="escalation required",
-                baseline=f"{t.baseline_successes}/{t.baseline_trials}",
-                current=f"{t.candidate_successes}/{t.candidate_trials}",
-                delta=f"{t.delta:+.3f}",
-                detail=detail,
-            )
-        case _:
-            return None
+def _task_violation(t: TaskReport) -> GateViolation | None:
+    """A confirmed regression: both re-runs are in and the candidate is significantly worse."""
+    if t.escalation != "confirmed":
+        return None
+    return GateViolation(
+        check="task regression",
+        baseline=f"{t.baseline_rerun_successes}/{t.baseline_rerun_trials}",
+        current=f"{t.escalation_successes}/{t.escalation_trials}",
+        delta=f"{t.delta:+.3f}",
+        detail=(
+            f"{t.name} went {t.baseline_successes}/{t.baseline_trials} -> "
+            f"{t.candidate_successes}/{t.candidate_trials} (Fisher p {t.fisher_p:.3f}); re-run "
+            f"{t.escalation_successes}/{t.escalation_trials} against baseline "
+            f"{t.baseline_rerun_successes}/{t.baseline_rerun_trials} (Fisher p "
+            f"{t.escalation_p:.3f}, P(candidate worse) {t.escalation_posterior:.3f}): a "
+            "confirmed regression"
+        ),
+    )
+
+
+def rerun_commands(t: TaskReport, candidate_config: str, baseline_config: str) -> list[str]:
+    cand_last = ESCALATION_FIRST_TRIAL + ESCALATION_TRIALS - 1
+    base_last = BASELINE_RERUN_FIRST_TRIAL + ESCALATION_TRIALS - 1
+    return [
+        (
+            f"tripwire run --config {candidate_config} --tasks {t.name} "
+            f"--trials {ESCALATION_FIRST_TRIAL}-{cand_last} --mode record"
+        ),
+        (
+            f"tripwire run --config {baseline_config} --tasks {t.name} "
+            f"--trials {BASELINE_RERUN_FIRST_TRIAL}-{base_last} --mode record"
+        ),
+        "tripwire metrics",
+    ]
+
+
+def _task_warning(
+    t: TaskReport, candidate_config: str, baseline_config: str
+) -> GateViolation | None:
+    """Flagged, but the re-runs that would settle it are not recorded yet."""
+    if t.escalation != "required":
+        return None
+    return GateViolation(
+        check="escalation required",
+        baseline=f"{t.baseline_successes}/{t.baseline_trials}",
+        current=f"{t.candidate_successes}/{t.candidate_trials}",
+        delta=f"{t.delta:+.3f}",
+        detail=(
+            f"{t.name} went {t.baseline_successes}/{t.baseline_trials} -> "
+            f"{t.candidate_successes}/{t.candidate_trials} (Fisher p {t.fisher_p:.3f}). Confirm "
+            f"with {ESCALATION_TRIALS} fresh trials on each side: "
+            + "; ".join(rerun_commands(t, candidate_config, baseline_config))
+        ),
+    )
 
 
 def evaluate_tau_gate(
@@ -325,32 +390,40 @@ def evaluate_tau_gate(
 ) -> TauGateResult:
     base = _tasks_for(baseline, baseline_config, "baseline")
     cand = _tasks_for(candidate, candidate_config, "candidate")
-    reruns = {
+    cand_reruns = {
         (e.domain, e.task_id): e for e in candidate.escalations if e.config == candidate_config
+    }
+    # Baseline re-runs are recorded while a pull request is gated, so they arrive with the
+    # candidate's report; the baseline file may carry some too.
+    base_reruns = {
+        (e.domain, e.task_id): e
+        for e in [*baseline.baseline_reruns, *candidate.baseline_reruns]
+        if e.config == baseline_config
     }
     gated = sorted(
         (k for k in base if k in cand and min(base[k].trials, cand[k].trials) >= GATE_K),
         key=lambda k: (k[0], int(k[1]) if k[1].isdigit() else 0, k[1]),
     )
-    reports = [_task_report(base[k], cand[k], reruns.get(k)) for k in gated]
+    reports = [
+        _task_report(base[k], cand[k], cand_reruns.get(k), base_reruns.get(k)) for k in gated
+    ]
 
     base_members = [base[k] for k in gated]
-    base_pass4 = _mean_pass(base_members, GATE_K)
-    # A re-run supersedes the first sample of its task: 20 fresh trials say more than 4.
-    superseded = {
-        (r.domain, r.task_id) for r in reports if r.escalation in ("confirmed", "reverted")
-    }
-    cand_pass4 = _mean_pass(
-        [
-            cand[k].model_copy(
-                update={"trials": reruns[k].trials, "successes": reruns[k].successes}
-            )
-            if k in superseded
-            else cand[k]
-            for k in gated
-        ],
-        GATE_K,
-    )
+    # Re-run trials are pooled with the first sample, on both sides, never substituted for it.
+    resolved = {(r.domain, r.task_id) for r in reports if r.escalation in ("confirmed", "reverted")}
+
+    def pooled(task: TaskMetrics, rerun: EscalationMetrics | None, key: TaskKey) -> TaskMetrics:
+        if key not in resolved or rerun is None:
+            return task
+        return task.model_copy(
+            update={
+                "trials": task.trials + rerun.trials,
+                "successes": task.successes + rerun.successes,
+            }
+        )
+
+    base_pass4 = _mean_pass([pooled(base[k], base_reruns.get(k), k) for k in gated], GATE_K)
+    cand_pass4 = _mean_pass([pooled(cand[k], cand_reruns.get(k), k) for k in gated], GATE_K)
     sigma = bootstrap_sigma(base_members) if base_members else 0.0
     tolerance = max(MIN_TOLERANCE, TOLERANCE_SIGMAS * sigma)
 
@@ -359,7 +432,7 @@ def evaluate_tau_gate(
         v
         for v in [
             _coverage(base, cand),
-            *(_task_violation(t, candidate_config) for t in reports),
+            *(_task_violation(t) for t in reports),
             _token_rise(
                 base_summary.mean_agent_tokens_per_task,
                 cand_summary.mean_agent_tokens_per_task,
@@ -385,16 +458,32 @@ def evaluate_tau_gate(
                 ),
             ),
         )
+    warnings = [
+        w for t in reports if (w := _task_warning(t, candidate_config, baseline_config)) is not None
+    ]
+    used = [
+        r
+        for t in reports
+        if t.escalation in ("confirmed", "reverted")
+        for r in (cand_reruns[(t.domain, t.task_id)], base_reruns[(t.domain, t.task_id)])
+    ]
     return TauGateResult(
         passed=not violations,
+        status="fail" if violations else "warn" if warnings else "pass",
         baseline=base_summary,
         candidate=cand_summary,
         tolerance=tolerance,
         sigma=sigma,
+        aggregate_baseline_pass_4=base_pass4,
+        aggregate_candidate_pass_4=cand_pass4,
+        margin=None
+        if base_pass4 is None or cand_pass4 is None
+        else cand_pass4 - base_pass4 + tolerance,
         tasks=reports,
         escalations_required=[t.name for t in reports if t.escalation == "required"],
-        recorded_trials=cand_summary.trials + sum(r.trials for r in reruns.values()),
+        recorded_trials=cand_summary.trials + sum(r.trials for r in used),
         violations=violations,
+        warnings=warnings,
     )
 
 
@@ -405,11 +494,11 @@ def _fmt(value: float | None) -> str:
 def _outcome(t: TaskReport) -> str:
     match t.escalation:
         case "confirmed":
-            return "REGRESSION (confirmed by re-run)"
+            return "REGRESSION (confirmed by re-runs)"
         case "reverted":
-            return "flake (re-run matched the baseline)"
+            return "flake (re-runs did not confirm)"
         case "required":
-            return "ESCALATION REQUIRED"
+            return "ESCALATION REQUIRED (warn)"
         case "none":
             return "flagged, not escalated" if t.flagged else "ok"
 
@@ -417,7 +506,7 @@ def _outcome(t: TaskReport) -> str:
 def format_tau_gate(result: TauGateResult) -> str:
     b, c = result.baseline, result.candidate
     lines = [
-        f"τ²-bench gate: {'PASS' if result.passed else 'FAIL'}",
+        f"τ²-bench gate: {result.status.upper()}",
         (
             f"  baseline  {b.config} ({b.agent_model}): {b.tasks} tasks, {b.trials} trials, "
             f"pass^1 {_fmt(b.pass_1)}, pass^4 {_fmt(b.pass_4)}, agent tokens/task "
@@ -429,8 +518,12 @@ def format_tau_gate(result: TauGateResult) -> str:
             f"{c.mean_agent_tokens_per_task:.0f}, ${c.mean_agent_dollars_per_task:.4f}/task"
         ),
         (
-            f"  tolerance {result.tolerance:.3f} (bootstrap sigma {result.sigma:.3f}); "
-            f"trials recorded for this gate: {result.recorded_trials}; cost delta "
+            f"  aggregate pass^4 {_fmt(result.aggregate_baseline_pass_4)} -> "
+            f"{_fmt(result.aggregate_candidate_pass_4)}, tolerance {result.tolerance:.3f} "
+            f"(bootstrap sigma {result.sigma:.3f}), margin {_fmt(result.margin)}"
+        ),
+        (
+            f"  trials recorded for this gate: {result.recorded_trials}; cost delta "
             f"{c.mean_agent_dollars_per_task - b.mean_agent_dollars_per_task:+.4f} $/task "
             f"({c.mean_agent_tokens_per_task / b.mean_agent_tokens_per_task - 1:+.0%} tokens)"
         ),
@@ -443,17 +536,26 @@ def format_tau_gate(result: TauGateResult) -> str:
             f"{t.baseline_pass_k:.2f} -> {t.candidate_pass_k:.2f}  {t.delta:+.2f}   "
             f"{t.fisher_p:.3f}     {_outcome(t)}"
         )
-        if t.escalation_trials is not None:
-            row += (
-                f" [re-run {t.escalation_successes}/{t.escalation_trials}, pass^4 "
-                f"{_fmt(t.escalated_pass_k)}, p {t.escalation_p:.3f}]"
-            )
         lines.append(row)
+        if t.escalation_trials is not None and t.escalation_p is not None:
+            lines.append(
+                f"      re-run: candidate {t.escalation_successes}/{t.escalation_trials} "
+                f"(pass^4 {_fmt(t.escalated_pass_k)}) vs baseline "
+                f"{t.baseline_rerun_successes}/{t.baseline_rerun_trials} "
+                f"(pass^4 {_fmt(t.baseline_rerun_pass_k)}): Fisher p {t.escalation_p:.3f}, "
+                f"P(candidate worse) {t.escalation_posterior:.3f}; pooled pass^4 "
+                f"{_fmt(t.pooled_baseline_pass_k)} -> {_fmt(t.pooled_candidate_pass_k)}"
+            )
         lines += [f"      {e}" for e in t.evidence]
     lines += [
         f"  VIOLATION {v.check}: baseline {v.baseline}, current {v.current}, delta {v.delta}. "
         f"{v.detail}"
         for v in result.violations
+    ]
+    lines += [
+        f"  WARNING {w.check}: baseline {w.baseline}, current {w.current}, delta {w.delta}. "
+        f"{w.detail}"
+        for w in result.warnings
     ]
     return "\n".join(lines)
 

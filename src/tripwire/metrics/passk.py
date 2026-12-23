@@ -18,9 +18,11 @@ from tripwire.core.store import load_trace
 
 KS = (1, 2, 3, 4)
 ALL_DOMAINS = "all"
-# Trials numbered from here on are the gate's escalation re-runs of one flagged task. They are
-# fresh samples of the candidate, kept out of every pass^k and token figure.
+# Trials numbered from 101 are the gate's re-runs of one flagged task: 101-200 are fresh samples
+# of the candidate, 201 and up fresh samples of the baseline. They are kept out of every regular
+# pass^k and token figure; the gate pools them in on purpose (docs/gate_rules.md).
 ESCALATION_FIRST_TRIAL = 101
+BASELINE_RERUN_FIRST_TRIAL = 201
 
 
 class MetricsInputError(Exception):
@@ -83,6 +85,7 @@ class MetricsReport(BaseModel):
     groups: list[GroupMetrics]
     tasks: list[TaskMetrics]
     escalations: list[EscalationMetrics] = []
+    baseline_reruns: list[EscalationMetrics] = []
 
 
 class Episode(BaseModel):
@@ -145,6 +148,7 @@ def build_report(runs_dir: Path) -> MetricsReport:
         groups=groups,
         tasks=tasks,
         escalations=escalation_metrics(everything),
+        baseline_reruns=escalation_metrics(everything, baseline=True),
     )
 
 
@@ -155,11 +159,19 @@ def _by_task(episodes: list[Episode]) -> dict[tuple[str, str, str, str], list[Ep
     return by_task
 
 
-def escalation_metrics(episodes: list[Episode]) -> list[EscalationMetrics]:
-    """One row per config, model and task that has escalation trials."""
+def escalation_metrics(
+    episodes: list[Episode], *, baseline: bool = False
+) -> list[EscalationMetrics]:
+    """One row per config, model and task that has re-run trials: the candidate's (101-200), or
+    with `baseline=True` the baseline's (201 and up)."""
+    low, high = (
+        (BASELINE_RERUN_FIRST_TRIAL, 10**9)
+        if baseline
+        else (ESCALATION_FIRST_TRIAL, BASELINE_RERUN_FIRST_TRIAL)
+    )
     rows = []
     for (config, agent_model, domain, task_id), trials in _by_task(
-        [e for e in episodes if e.trial >= ESCALATION_FIRST_TRIAL]
+        [e for e in episodes if low <= e.trial < high]
     ).items():
         rows.append(
             EscalationMetrics(

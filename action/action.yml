@@ -24,8 +24,11 @@ inputs:
 
 outputs:
   passed:
-    description: "\"true\" when the gate passed."
+    description: "\"true\" unless the gate failed. A warning (a re-run is needed) is still \"true\"."
     value: ${{ steps.gate.outputs.passed }}
+  status:
+    description: "\"pass\", \"warn\" (confirm by recording the re-runs the summary names) or \"fail\"."
+    value: ${{ steps.gate.outputs.status }}
 
 runs:
   using: composite
@@ -51,7 +54,9 @@ runs:
           --baseline-config "$BASELINE_CONFIG" \
           --candidate-config "$CANDIDATE_CONFIG" \
           --max-token-rise "$MAX_TOKEN_RISE" \
-          --summary "$GITHUB_STEP_SUMMARY"
-        rc=$?
+          --summary "$GITHUB_STEP_SUMMARY" | tee "$RUNNER_TEMP/tripwire-gate.txt"
+        rc=${PIPESTATUS[0]}
+        status=$(head -n1 "$RUNNER_TEMP/tripwire-gate.txt" | sed 's/.*: //' | tr 'A-Z' 'a-z')
+        echo "status=$status" >> "$GITHUB_OUTPUT"
         if [ "$rc" -eq 0 ]; then echo "passed=true" >> "$GITHUB_OUTPUT"; else echo "passed=false" >> "$GITHUB_OUTPUT"; fi
         exit "$rc"

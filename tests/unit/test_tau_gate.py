@@ -13,6 +13,7 @@ from tripwire.report.tau_gate import (
     evaluate_tau_gate,
     fisher_two_sided,
     format_tau_gate,
+    prob_candidate_worse,
 )
 
 
@@ -39,9 +40,23 @@ def _task(
 
 
 def _report(
-    tasks: list[TaskMetrics], escalations: list[EscalationMetrics] | None = None
+    tasks: list[TaskMetrics],
+    escalations: list[EscalationMetrics] | None = None,
+    baseline_reruns: list[EscalationMetrics] | None = None,
 ) -> MetricsReport:
-    return MetricsReport(runs_dir="x", groups=[], tasks=tasks, escalations=escalations or [])
+    return MetricsReport(
+        runs_dir="x",
+        groups=[],
+        tasks=tasks,
+        escalations=escalations or [],
+        baseline_reruns=baseline_reruns or [],
+    )
+
+
+def _many(first: int, rest: int = 4, *, n: int = 30, **kwargs: object) -> list[TaskMetrics]:
+    """`n` tasks: task 0 has `first` successes of 4, the others `rest`. Thirty tasks, so that one
+    collapsed task (a 0.033 pass^4 drop) stays inside the 0.05 tolerance floor."""
+    return [_task(str(i), first if i == 0 else rest, **kwargs) for i in range(n)]  # type: ignore[arg-type]
 
 
 def _ten(successes: list[int], **kwargs: object) -> MetricsReport:
@@ -87,46 +102,90 @@ def test_fisher_two_sided_matches_known_values(
 
 def test_clean_baseline_has_no_flags_and_no_escalations() -> None:
     result = evaluate_tau_gate(_BASE, _BASE)
-    assert result.passed and result.violations == []
-    assert result.escalations_required == []
+    assert result.passed and result.status == "pass" and result.violations == []
+    assert result.escalations_required == [] and result.warnings == []
     assert not any(t.flagged for t in result.tasks)
     assert result.tolerance == 0.05  # all-stable baseline: sigma is 0, the floor applies
+    assert result.margin == pytest.approx(0.05)
 
 
-def test_stable_task_collapsing_is_flagged_and_needs_a_rerun() -> None:
-    result = evaluate_tau_gate(_BASE, _ten([0] + [4] * 9))
-    assert not result.passed
+def test_stable_task_collapsing_warns_with_the_commands_to_confirm_it() -> None:
+    result = evaluate_tau_gate(_report(_many(4)), _report(_many(0)))
+    assert result.status == "warn" and result.passed  # a merge state a person must confirm
     assert result.escalations_required == ["retail/0"]
     task = result.tasks[0]
     assert (task.stability, task.flagged, task.escalation) == ("stable", True, "required")
     assert task.fisher_p == pytest.approx(2 / 70)
-    checks = {v.check for v in result.violations}
-    assert "escalation required" in checks
-    required = next(v for v in result.violations if v.check == "escalation required")
-    assert "--tasks retail/0 --trials 101-120 --mode record" in required.detail
+    (warning,) = result.warnings
+    assert warning.check == "escalation required"
+    assert "--config baseline --tasks retail/0 --trials 101-120 --mode record" in warning.detail
+    assert "--config baseline --tasks retail/0 --trials 201-220 --mode record" in warning.detail
+    assert "WARN" in format_tau_gate(result).splitlines()[0]
 
 
-def test_confirmed_rerun_fails_and_names_the_task() -> None:
-    cand = _report([_task("0", 0)] + [_task(str(i), 4) for i in range(1, 10)], [_rerun("0", 3)])
-    result = evaluate_tau_gate(_BASE, cand)
-    assert not result.passed
-    assert result.escalations_required == []
+def test_one_side_rerun_alone_is_still_a_warning() -> None:
+    cand = _report(_many(0), [_rerun("0", 3)])
+    assert evaluate_tau_gate(_report(_many(4)), cand).status == "warn"
+    base = _report(_many(4), baseline_reruns=[_rerun("0", 20)])
+    assert evaluate_tau_gate(base, _report(_many(0))).status == "warn"
+
+
+def test_two_sided_rerun_that_confirms_fails_and_names_the_task() -> None:
+    base = _report(_many(4), baseline_reruns=[_rerun("0", 19)])
+    cand = _report(_many(0), [_rerun("0", 4)])
+    result = evaluate_tau_gate(base, cand)
+    assert result.status == "fail" and not result.passed
     task = result.tasks[0]
     assert task.escalation == "confirmed"
-    assert (task.escalation_successes, task.escalation_trials) == (3, 20)
-    assert task.escalated_pass_k == pytest.approx(pass_hat_k(20, 3, 4))
+    assert (task.escalation_successes, task.baseline_rerun_successes) == (4, 19)
+    assert task.escalation_p is not None and task.escalation_p < 0.05
+    assert task.escalation_posterior is not None and task.escalation_posterior > 0.95
     violation = next(v for v in result.violations if v.check == "task regression")
     assert "retail/0" in violation.detail and "confirmed regression" in violation.detail
 
 
-def test_rerun_that_reverts_to_baseline_is_a_flake_and_passes() -> None:
-    cand = _report([_task("0", 0)] + [_task(str(i), 4) for i in range(1, 10)], [_rerun("0", 20)])
-    result = evaluate_tau_gate(_BASE, cand)
-    assert result.passed and result.violations == []
+def test_two_sided_rerun_that_matches_is_a_flake_and_passes() -> None:
+    # The baseline task, re-run too, is no longer a perfect 4/4: 18/20 against 20/20 is noise.
+    base = _report(_many(4), baseline_reruns=[_rerun("0", 20)])
+    cand = _report(_many(0), [_rerun("0", 18)])
+    result = evaluate_tau_gate(base, cand)
+    assert result.status == "pass" and result.violations == [] and result.warnings == []
     task = result.tasks[0]
-    assert (task.flagged, task.escalation, task.escalated_pass_k) == (True, "reverted", 1.0)
-    assert "flake (re-run matched the baseline)" in format_tau_gate(result)
-    assert result.recorded_trials == 40 + 20
+    assert (task.flagged, task.escalation) == (True, "reverted")
+    assert task.escalation_p == pytest.approx(0.4872, abs=1e-3)
+    assert "flake (re-runs did not confirm)" in format_tau_gate(result)
+    assert result.recorded_trials == 120 + 40
+
+
+def test_rerun_trials_are_pooled_with_the_first_sample_never_substituted() -> None:
+    base = _report(_many(4), baseline_reruns=[_rerun("0", 20)])
+    cand = _report(_many(0), [_rerun("0", 18)])
+    result = evaluate_tau_gate(base, cand)
+    task = result.tasks[0]
+    # Candidate task 0: first sample 0/4 plus re-run 18/20 = 18/24. Baseline: 4/4 + 20/20 = 24/24.
+    assert task.pooled_candidate_pass_k == pytest.approx(pass_hat_k(24, 18, 4))
+    assert task.pooled_baseline_pass_k == pytest.approx(1.0)
+    expected = (29 + pass_hat_k(24, 18, 4)) / 30
+    assert result.aggregate_candidate_pass_4 == pytest.approx(expected)
+    assert result.aggregate_baseline_pass_4 == pytest.approx(1.0)
+    # The first-sample figures stay visible beside the pooled ones.
+    assert (task.candidate_successes, task.candidate_trials) == (0, 4)
+
+
+def test_a_reverted_flake_can_still_fail_the_aggregate_because_nothing_is_discarded() -> None:
+    # Ten tasks: 0/4 pooled with 18/20 is 18/24, still 0.29 pass^4 on a task that had 1.0.
+    base = _report([_task(str(i), 4) for i in range(10)], baseline_reruns=[_rerun("0", 20)])
+    cand = _report([_task("0", 0)] + [_task(str(i), 4) for i in range(1, 10)], [_rerun("0", 18)])
+    result = evaluate_tau_gate(base, cand)
+    assert result.tasks[0].escalation == "reverted"
+    assert [v.check for v in result.violations] == ["pass^4"] and result.status == "fail"
+
+
+def test_beta_posterior_is_seeded_and_orders_samples() -> None:
+    assert prob_candidate_worse(4, 20, 19, 20) > 0.99
+    assert prob_candidate_worse(18, 20, 20, 20) < 0.95
+    assert prob_candidate_worse(18, 20, 20, 20) == prob_candidate_worse(18, 20, 20, 20)
+    assert prob_candidate_worse(20, 20, 4, 20) < 0.01
 
 
 def test_one_lost_trial_on_a_stable_task_is_not_flagged_at_four_trials() -> None:
@@ -292,7 +351,20 @@ def test_cli_skips_without_baseline_fails_on_regression_and_updates(tmp_path: Pa
     assert gate("--candidate", str(good), "--update").exit_code == 0
     assert gate("--candidate", str(good)).exit_code == 0
     failed = gate("--candidate", str(bad))
-    assert failed.exit_code == 1 and "VIOLATION escalation required" in failed.output
+    assert failed.exit_code == 1 and "VIOLATION pass^4" in failed.output
+
+
+def test_cli_exits_zero_on_a_warning_and_prints_it(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from tripwire.cli import app
+
+    base, cand = tmp_path / "base.json", tmp_path / "cand.json"
+    base.write_text(_report(_many(4)).model_dump_json(), encoding="utf-8")
+    cand.write_text(_report(_many(0)).model_dump_json(), encoding="utf-8")
+    result = CliRunner().invoke(app, ["gate", "--baseline", str(base), "--candidate", str(cand)])
+    assert result.exit_code == 0
+    assert "gate: WARN" in result.output and "WARNING escalation required" in result.output
 
 
 def test_action_inputs_map_to_real_gate_flags() -> None:

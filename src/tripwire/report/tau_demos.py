@@ -66,6 +66,7 @@ class InjectedResult(BaseModel):
 
     @property
     def caught(self) -> bool | None:
+        """A hard fail. A warn (re-run needed) is flagged but not yet caught."""
         return None if self.gate is None else not self.gate.passed
 
 
@@ -113,8 +114,7 @@ def estimate_false_failures(
         result = evaluate_tau_gate(
             report_from_trials(first, config=BASELINE), report_from_trials(second, config=BASELINE)
         )
-        checks = {v.check for v in result.violations}
-        failures += bool(checks - {"escalation required"})
+        failures += not result.passed
         escalations += bool(result.escalations_required)
     return FalseFailureEstimate(
         splits=splits, seed=seed, failures=failures, escalations=escalations
@@ -177,19 +177,27 @@ def render_demos(report: DemoReport) -> str:
             lines.append(f"| {r.config} | {r.change} | — | — | — | {status} | — |")
             continue
         g = r.gate
-        violations = "; ".join(f"{v.check} {v.delta}" for v in g.violations) or "none"
+        violations = (
+            "; ".join(f"{v.check} {v.delta}" for v in [*g.violations, *g.warnings]) or "none"
+        )
         lines.append(
             f"| {r.config} | {r.change} | {_f(g.baseline.pass_4)} | {_f(g.candidate.pass_4)} | "
             f"{g.baseline.mean_agent_tokens_per_task:,.0f} → "
             f"{g.candidate.mean_agent_tokens_per_task:,.0f} | {violations} | "
-            f"{'yes' if r.caught else '**no**'} |"
+            f"{'yes' if r.caught else 'warn' if g.status == 'warn' else '**no**'} |"
         )
     lines += ["", "## Clean run (baseline trials 5-8 against 1-4)", ""]
     if report.clean_run is None:
         lines.append("Not available yet: needs baseline trials 1-8.")
     else:
         c = report.clean_run
-        verdict = "passed (no false failure)" if c.passed else "**failed (a false failure)**"
+        verdict = (
+            "passed (no false failure)"
+            if c.status == "pass"
+            else "warned (a re-run is needed)"
+            if c.status == "warn"
+            else "**failed (a false failure)**"
+        )
         lines.append(
             f"Gate {verdict}: pass^4 {_f(c.baseline.pass_4)} → {_f(c.candidate.pass_4)} "
             f"(tolerance {c.tolerance:.3f}), {len(c.escalations_required)} task(s) needing a "
