@@ -93,7 +93,7 @@ Must fail:
 Measured on one macOS arm64 machine, Python 3.12: **0 false failures in 11 behaviour-preserving
 cases** (exact Clopper-Pearson 95% interval 0% to 28.5%), and 9 of 9 changes caught. The cases
 were chosen by hand, not sampled, so the interval only shows how little 11 cases can say about
-refactors in general. On Ubuntu these tests run in the `checks` job: **PENDING**.
+refactors in general. These tests also pass on Ubuntu in the `checks` job.
 
 ## Unchanged code: repeated replays
 
@@ -105,12 +105,14 @@ Per-trial results, OS, architecture, Python version and a hash of the code are i
 
 | Environment | Trials | False failures | 95% CI |
 |---|---|---|---|
-| macOS arm64, Python 3.12.12, one developer machine | 120 | 0 | 0% to 3.03% |
-| `ubuntu-latest` (GitHub Actions) | PENDING | PENDING | PENDING |
-| `macos-latest` (GitHub Actions) | PENDING | PENDING | PENDING |
+| `ubuntu-latest`, x86_64, Python 3.12.16 (GitHub Actions) | 120 | 0 | 0% to 3.03% |
+| `macos-latest`, arm64, Python 3.12.10 (GitHub Actions) | 60 | 0 | 0% to 5.96% |
+| **Both, same code** | **180** | **0** | **0% to 2.03%** |
 
-**The single-machine row is not sufficient evidence.** The cross-OS claim is PENDING until the
-`replay-stability` workflow has run.
+Run [51397109718](https://github.com/zahyaah/tripwire/actions/runs/51397109718). One of the two
+macOS shards never got a hosted runner and was cancelled, so macOS has 60 trials, not 120. An
+earlier 120 local macOS trials also had no false failure; they ran different code and are not
+counted.
 
 What the interval means: if each trial on that machine failed independently with a fixed
 probability, that probability is below the upper bound. What it does not mean: these are repeats
@@ -135,5 +137,5 @@ PYTHONPATH=. uv run --group tau python scripts/measure_replay_stability.py \
 
 The merge refuses shards that ran different code. If the committed code differs from what the
 local trials ran, leave `data/tau/replay_stability.json` out of `--merge` or run the local trials
-again. The local trials ran on a copy of the working tree taken while other changes were in progress, not on a commit.
-Then commit the file and replace the PENDING rows with the per-environment counts.
+again.
+Then commit the file and update the rows above.

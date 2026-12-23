@@ -56,7 +56,7 @@ key or edit the cap, so use a small prepaid balance. Threat model:
 | Question | Answer |
 |---|---|
 | Injected changes caught by the canary | **1 of 6.** Caught: domain policy removed (Holm p 0.0001). Missed: 3. Never finished, stopped at the cap: 2 |
-| Unchanged replay failed by the replay lane | 0 of 120 runs (95% CI 0% to 3.0%), one macOS machine only; Ubuntu and macOS CI runs **PENDING** ([replay lane](docs/replay_lane.md)) |
+| Unchanged replay failed by the replay lane | 0 of 180 runs on Ubuntu (120) and macOS (60) in CI (95% CI 0% to 2.0%) ([replay lane](docs/replay_lane.md)) |
 | Unchanged agent failed by the canary | 2 of 14 runs (95% CI 1.8% to 42.8%) |
 | Router, 55 synthetic edits (rules tuned on them) | 0 of 28 needed-live changes missed, 14 of 27 others sent live needlessly (8 before the fix) |
 | Router, 8 untuned adversarial edits | **2 of 6 needed-live changes missed** (obfuscated SDK patches; the request-hash guard misses them too) |
