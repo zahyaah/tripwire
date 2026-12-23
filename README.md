@@ -63,6 +63,9 @@ correction, power analysis, trace format, CLI, workflow, results site.
 base system prompt follows its agent prompt. Also the OpenAI SDK, Pydantic, Typer, Jinja, and React
 with Astryx for the site. The statistical methods are textbook: Fisher, Holm, stratified permutation.
 
+**Blocked pull request:** [#2](https://github.com/zahyaah/tripwire/pull/2), a staged regression in the
+pass^k estimator: red on the first commit, green after the fix. No unstaged change has been blocked yet.
+
 **Outside use:** none yet. No external user, no external issue.
 
 ## Quick start
