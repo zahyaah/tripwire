@@ -25,6 +25,8 @@ import openai
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field
 
+from tripwire.cost.budget import BudgetExhausted
+
 ProviderName = Literal["gemini", "openrouter", "deepseek"]
 
 
@@ -91,7 +93,9 @@ TRANSIENT_ERRORS: tuple[type[Exception], ...] = (
     openai.APIConnectionError,
     openai.InternalServerError,
 )
-EPISODE_STOPS: tuple[type[Exception], ...] = (DailyQuotaReached, *TRANSIENT_ERRORS)
+# Stops the whole suite, not one episode: nothing after it could run either.
+HARD_STOPS: tuple[type[Exception], ...] = (DailyQuotaReached, BudgetExhausted)
+EPISODE_STOPS: tuple[type[Exception], ...] = (*HARD_STOPS, *TRANSIENT_ERRORS)
 
 
 class MissingApiKeyError(Exception):
