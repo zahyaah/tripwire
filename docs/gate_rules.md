@@ -7,9 +7,13 @@ regression, and changing one is a deliberate edit of this file.
 
 1. **Per task.** Two-sided Fisher exact test on trial-level pass/fail, baseline against
    candidate. A task is flagged when p < 0.05 and its pass rate moved by more than 0.25.
-2. **Aggregate.** The candidate's mean pass^4 may not fall below the baseline's by more than
-   `max(0.05, 2 x sigma)`, where sigma is the bootstrap standard deviation of the baseline's own
-   mean pass^4 (at least 1,000 resamples of tasks and trials, fixed seed). It is applied once.
+2. **Aggregate (paired).** Per task, `delta = candidate - baseline`, with re-run trials pooled
+   (Rule 1). Two paired sign-flip permutation tests over those per-task deltas:
+   **primary** on pass^4, **secondary** on pass^1. The aggregate fails when either test has
+   two-sided p < 0.05 and a negative mean delta. The test is exact: it enumerates every
+   assignment of signs to the non-zero deltas (2^10 = 1,024 for ten tasks), so no random draw is
+   involved. Above 20 non-zero deltas it falls back to 100,000 seeded sign flips (seed 20261226).
+   There is no independent tolerance any more; see "Why paired" below.
 3. **Cost.** Agent tokens per task may not rise by more than 25%. Reported in dollars as well.
 
 A baseline task is **stable** when it has the same result on every baseline trial (all passed or
@@ -50,3 +54,34 @@ tripwire metrics
 
 Warn does not hide a regression that the other checks find: if the aggregate or the cost check
 fails, the gate fails whatever the escalation state is.
+
+## Why paired, and what it cannot do
+
+The first aggregate check compared the two mean pass^4 values against `max(0.05, 2 x sigma)`,
+sigma being the bootstrap spread of the baseline alone. That treats the two sides as independent.
+They are not: both run the same ten tasks, and most of the spread is task difficulty, which
+cancels in a per-task difference. On the 8-trial baseline sigma was 0.150 and the tolerance 0.300,
+wide enough to hide a drop of 0.229. The paired test removes the between-task variance and
+keeps only whether tasks moved the same way.
+
+The old tolerance is **removed, not kept as a secondary guard.** Failing on either check only
+adds false failures. In principle the tolerance could still catch one large concentrated drop
+(one task collapsing); that case is the per-task Fisher test's job, and the paired test
+deliberately ignores it, because one task moving is exactly what a sign-flip test cannot
+distinguish from noise.
+
+**Limits, stated before any result was scored:**
+
+- Zero deltas carry no information. With `m` non-zero deltas all of one sign, the smallest
+  possible two-sided p is `2 / 2^m`, so p < 0.05 needs `m >= 6`. On a suite where most tasks are
+  stable (4/4 against 8/8), pass^4 deltas are mostly zero and the pass^4 test has little power.
+  pass^1 moves on every lost trial, so it usually has more non-zero deltas.
+- Tasks are the unit of analysis. Trials within a task are correlated, so they are collapsed to
+  one delta per task rather than treated as independent.
+- Two tests at 0.05 each allow a family-wise false-failure rate up to about 0.10 if they were
+  independent. They are strongly correlated (pass^1 and pass^4 move together), so the real rate
+  is lower; it is measured, not assumed, by the 1,000 random 4-vs-8 splits of baseline trials
+  1-12 in `docs/regressions.md`. If that estimate comes out above 0.05, the fix is to lower the
+  per-test alpha in this file, before looking at any injected regression.
+- The rule, the alpha, the seed and the enumeration threshold were written here before the
+  paired test was run on any injected config.
