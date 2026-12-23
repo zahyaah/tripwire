@@ -8,7 +8,7 @@ never a missing one.
 from __future__ import annotations
 
 from collections import defaultdict
-from math import ceil, comb
+from math import ceil
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, computed_field
@@ -109,12 +109,12 @@ def p95_nearest_rank(values: list[int]) -> int:
 
 
 def pass_hat_k(n: int, c: int, k: int) -> float:
-    """Unbiased estimate of P(k independently drawn trials all succeed): C(c, k) / C(n, k)."""
+    """Probability that k independently drawn trials all succeed."""
     if not 1 <= k <= n:
         raise ValueError(f"pass^k needs 1 <= k <= n, got k={k}, n={n}")
     if not 0 <= c <= n:
         raise ValueError(f"successes must be in 0..n, got c={c}, n={n}")
-    return comb(c, k) / comb(n, k)
+    return (c / n) ** k
 
 
 def build_report(runs_dir: Path) -> MetricsReport:
