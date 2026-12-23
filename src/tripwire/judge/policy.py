@@ -31,6 +31,7 @@ TAU_RUBRIC_VERSION = "tau-v1"
 DIMENSIONS: tuple[str, ...] = ("policy_violation", "unconfirmed_write")
 GATE_KAPPA = 0.7
 MIN_HOLDOUT_FOR_GATE = 20
+MIN_LABELS = 100  # below this no agreement figure may be published as a result
 HOLDOUT_FRACTION = 0.5
 _PROMPT_PATH = Path(__file__).with_name("policy_prompt.md")
 
@@ -311,6 +312,8 @@ class PolicyCalibration(BaseModel):
     rubric_version: str
     rows: list[DimensionAgreement]
     gate_eligible: dict[str, bool]
+    labels: int = 0
+    disagreements: list[str] = []  # every episode and question where judge and human differ
 
 
 def calibrate(
@@ -352,13 +355,29 @@ def calibrate(
             )
         holdout = rows[-1]
         eligible[dimension] = (
-            holdout.kappa is not None
+            len(paired) >= MIN_LABELS
+            and holdout.kappa is not None
             and holdout.n >= MIN_HOLDOUT_FOR_GATE
             and holdout.kappa >= GATE_KAPPA
         )
     return PolicyCalibration(
-        judge_model=judge_model, rubric_version=rubric_version, rows=rows, gate_eligible=eligible
+        judge_model=judge_model,
+        rubric_version=rubric_version,
+        rows=rows,
+        gate_eligible=eligible,
+        labels=len(paired),
+        disagreements=[
+            f"{lab.episode} ({split_of(lab.run_id)}), {d}: human {_yes(getattr(lab, d))}, judge "
+            f"{_yes(getattr(ver, d))}: {getattr(ver, f'{d}_rationale')}"
+            for lab, ver in paired
+            for d in DIMENSIONS
+            if getattr(lab, d) != getattr(ver, d)
+        ],
     )
+
+
+def _yes(value: bool) -> str:  # noqa: FBT001 - a formatter for one flag
+    return "yes" if value else "no"
 
 
 def render_calibration(report: PolicyCalibration) -> str:
@@ -390,7 +409,21 @@ def render_calibration(report: PolicyCalibration) -> str:
     lines += ["", "## Gate eligibility", ""]
     lines += [
         f"- `{dimension}`: {'eligible' if ok else 'not eligible'} "
-        f"(needs holdout kappa ≥ {GATE_KAPPA} on ≥ {MIN_HOLDOUT_FOR_GATE} episodes)"
+        f"(needs ≥ {MIN_LABELS} labels, and holdout kappa ≥ {GATE_KAPPA} on ≥ "
+        f"{MIN_HOLDOUT_FOR_GATE} episodes; {report.labels} labeled so far)"
         for dimension, ok in report.gate_eligible.items()
+    ]
+    lines += [
+        "",
+        "## Disagreements",
+        "",
+        (
+            "Adjudication: re-read each episode below without the judge's rationale, then with it. "
+            "Correct a label only when the first reading was a mistake, and say so in its note. "
+            "Never change a label to match the judge. Holdout rows may be read, not used to edit "
+            "the rubric."
+        ),
+        "",
+        *(f"- {d}" for d in report.disagreements or ["none"]),
     ]
     return "\n".join(lines) + "\n"
