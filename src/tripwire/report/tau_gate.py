@@ -9,9 +9,10 @@ Compares one config's tasks in a candidate metrics report against a committed ba
    two samples are compared with the same Fisher test. Confirmed only if that test is significant
    *and* a Beta-posterior check says the candidate is worse with probability above 0.95.
    Until both re-runs are recorded the gate warns ("escalation required") and does not fail.
-2. **Aggregate.** Mean pass^4 may not fall below the baseline's by more than max(0.05, 2 x sigma),
-   sigma being the bootstrap standard deviation of the baseline's own mean pass^4. Re-run trials
-   are pooled with the first sample on both sides, never substituted for it.
+2. **Aggregate (paired).** Per task, delta = candidate - baseline with re-run trials pooled.
+   An exact sign-flip permutation test over the per-task deltas, primary on pass^4 and secondary
+   on pass^1, fails the gate when two-sided p < 0.05 and the mean delta is negative. There is no
+   independent tolerance (ADR-0006).
 3. **Cost.** Agent tokens per task may not rise by more than `max_token_rise`; also in dollars.
 
 The constants below are fixed by design and were not tuned on any injected regression. Updating
@@ -21,7 +22,8 @@ the baseline is a separate, explicit action.
 from __future__ import annotations
 
 import random
-import statistics
+from collections import Counter
+from collections.abc import Sequence
 from math import comb
 from pathlib import Path
 from typing import Literal
@@ -42,10 +44,12 @@ FISHER_ALPHA = 0.05
 MIN_RATE_DELTA = 0.25
 ESCALATION_TRIALS = 20
 _EVIDENCE_CHARS = 300  # per failed trial in the report; the trace has the rest
-MIN_TOLERANCE = 0.05
-TOLERANCE_SIGMAS = 2
-BOOTSTRAP_RESAMPLES = 1000
-BOOTSTRAP_SEED = 20261224
+PAIRED_ALPHA = 0.05
+PAIRED_EXACT_MAX = 20  # non-zero deltas; above this, seeded sign flips instead of enumeration
+PAIRED_FLIPS = 100_000
+PAIRED_SEED = 20261226
+_EPS = 1e-12
+_HALF = 0.5
 POSTERIOR_THRESHOLD = 0.95
 POSTERIOR_DRAWS = 20_000
 POSTERIOR_SEED = 20261225
@@ -109,11 +113,31 @@ class TaskReport(BaseModel):
     escalation_posterior: float | None = None  # P(candidate rate < baseline rate)
     pooled_baseline_pass_k: float | None = None
     pooled_candidate_pass_k: float | None = None
+    paired_delta_pass_4: float = 0.0  # candidate - baseline, re-run trials pooled
+    paired_delta_pass_1: float = 0.0
     evidence: list[str] = []
 
     @property
     def name(self) -> str:
         return f"{self.domain}/{self.task_id}"
+
+
+class PairedTest(BaseModel):
+    """A sign-flip permutation test over the per-task deltas of one metric. `nonzero` is the
+    number of tasks that moved: only they carry information."""
+
+    model_config = ConfigDict(frozen=True)
+
+    metric: Literal["pass^4", "pass^1"]
+    tasks: int
+    nonzero: int
+    mean_delta: float
+    p_value: float
+
+    @property
+    def significant(self) -> bool:
+        """Significantly worse. A significant improvement is reported, never a failure."""
+        return self.p_value < PAIRED_ALPHA and self.mean_delta < 0
 
 
 class SideSummary(BaseModel):
@@ -136,11 +160,9 @@ class TauGateResult(BaseModel):
     status: Literal["pass", "warn", "fail"]
     baseline: SideSummary
     candidate: SideSummary
-    tolerance: float
-    sigma: float
+    paired: list[PairedTest]  # primary (pass^4) first
     aggregate_baseline_pass_4: float | None  # pooled with any re-run trials
     aggregate_candidate_pass_4: float | None
-    margin: float | None  # candidate - (baseline - tolerance): negative fails
     tasks: list[TaskReport]
     escalations_required: list[str]
     recorded_trials: int  # candidate trials gated, plus every re-run trial used
@@ -213,19 +235,41 @@ def _summary(config: str, tasks: dict[TaskKey, TaskMetrics]) -> SideSummary:
     )
 
 
-def bootstrap_sigma(baseline: list[TaskMetrics]) -> float:
-    """Standard deviation of the baseline's mean pass^4 under resampling: tasks with replacement,
-    then each task's trials with replacement (a task's resampled successes are binomial)."""
-    rng = random.Random(BOOTSTRAP_SEED)
-    means = []
-    for _ in range(BOOTSTRAP_RESAMPLES):
-        total = 0.0
-        for t in rng.choices(baseline, k=len(baseline)):
-            rate = t.successes / t.trials
-            c = sum(rng.random() < rate for _ in range(t.trials))
-            total += pass_hat_k(t.trials, c, GATE_K)
-        means.append(total / len(baseline))
-    return statistics.pstdev(means)
+def paired_sign_flip_p(deltas: Sequence[float]) -> float:
+    """Two-sided sign-flip permutation p-value for the sum of per-task deltas: the share of sign
+    assignments whose |sum| is at least the observed |sum|. Zero deltas never change a sum, so only
+    the non-zero ones are enumerated (exactly, up to PAIRED_EXACT_MAX of them; beyond that by
+    PAIRED_FLIPS seeded random flips)."""
+    moved = [d for d in deltas if abs(d) > _EPS]
+    if not moved:
+        return 1.0
+    observed = abs(sum(moved)) - 1e-9
+    if len(moved) <= PAIRED_EXACT_MAX:
+        sums = Counter({0.0: 1})
+        for d in moved:
+            step: Counter[float] = Counter()
+            for total, count in sums.items():
+                step[round(total + d, 9)] += count
+                step[round(total - d, 9)] += count
+            sums = step
+        hits_exact = sum(c for total, c in sums.items() if abs(total) >= observed)
+        return hits_exact / (1 << len(moved))
+    rng = random.Random(PAIRED_SEED)
+    hits = sum(
+        abs(sum(d if rng.random() < _HALF else -d for d in moved)) >= observed
+        for _ in range(PAIRED_FLIPS)
+    )
+    return (hits + 1) / (PAIRED_FLIPS + 1)
+
+
+def _paired_test(metric: Literal["pass^4", "pass^1"], deltas: list[float]) -> PairedTest:
+    return PairedTest(
+        metric=metric,
+        tasks=len(deltas),
+        nonzero=sum(abs(d) > _EPS for d in deltas),
+        mean_delta=sum(deltas) / len(deltas) if deltas else 0.0,
+        p_value=paired_sign_flip_p(deltas),
+    )
 
 
 def _coverage(
@@ -408,7 +452,6 @@ def evaluate_tau_gate(
         _task_report(base[k], cand[k], cand_reruns.get(k), base_reruns.get(k)) for k in gated
     ]
 
-    base_members = [base[k] for k in gated]
     # Re-run trials are pooled with the first sample, on both sides, never substituted for it.
     resolved = {(r.domain, r.task_id) for r in reports if r.escalation in ("confirmed", "reverted")}
 
@@ -422,10 +465,24 @@ def evaluate_tau_gate(
             }
         )
 
-    base_pass4 = _mean_pass([pooled(base[k], base_reruns.get(k), k) for k in gated], GATE_K)
-    cand_pass4 = _mean_pass([pooled(cand[k], cand_reruns.get(k), k) for k in gated], GATE_K)
-    sigma = bootstrap_sigma(base_members) if base_members else 0.0
-    tolerance = max(MIN_TOLERANCE, TOLERANCE_SIGMAS * sigma)
+    base_pooled = [pooled(base[k], base_reruns.get(k), k) for k in gated]
+    cand_pooled = [pooled(cand[k], cand_reruns.get(k), k) for k in gated]
+    base_pass4, cand_pass4 = _mean_pass(base_pooled, GATE_K), _mean_pass(cand_pooled, GATE_K)
+    deltas = {
+        4: [
+            pass_hat_k(c.trials, c.successes, 4) - pass_hat_k(b.trials, b.successes, 4)
+            for b, c in zip(base_pooled, cand_pooled, strict=True)
+        ],
+        1: [
+            c.successes / c.trials - b.successes / b.trials
+            for b, c in zip(base_pooled, cand_pooled, strict=True)
+        ],
+    }
+    reports = [
+        r.model_copy(update={"paired_delta_pass_4": d4, "paired_delta_pass_1": d1})
+        for r, d4, d1 in zip(reports, deltas[4], deltas[1], strict=True)
+    ]
+    paired = [_paired_test("pass^4", deltas[4]), _paired_test("pass^1", deltas[1])]
 
     base_summary, cand_summary = _summary(baseline_config, base), _summary(candidate_config, cand)
     violations = [
@@ -441,23 +498,22 @@ def evaluate_tau_gate(
         ]
         if v is not None
     ]
-    if base_pass4 is not None and cand_pass4 is not None and cand_pass4 < base_pass4 - tolerance:
-        violations.insert(
-            0,
-            GateViolation(
-                check="pass^4",
-                baseline=f"{base_pass4:.3f}",
-                current=f"{cand_pass4:.3f}",
-                delta=f"-{base_pass4 - cand_pass4:.3f}",
-                detail=(
-                    f"pass^4 dropped by {base_pass4 - cand_pass4:.3f} (tolerance {tolerance:.3f} "
-                    f"= max({MIN_TOLERANCE}, {TOLERANCE_SIGMAS} x bootstrap sigma {sigma:.3f})). "
-                    "If the agent changed on purpose, re-record with `tripwire run --mode "
-                    "record`, commit the cassettes, and update the baseline with "
-                    "`tripwire gate --update`."
-                ),
+    violations[:0] = [
+        GateViolation(
+            check=f"{t.metric} (paired)",
+            baseline="baseline",
+            current="candidate",
+            delta=f"{t.mean_delta:+.3f}",
+            detail=(
+                f"mean per-task {t.metric} delta {t.mean_delta:+.3f}; paired sign-flip p "
+                f"{t.p_value:.4f} over {t.nonzero} of {t.tasks} tasks that moved. If the agent "
+                "changed on purpose, re-record with `tripwire run --mode record`, commit the "
+                "cassettes, and update the baseline with `tripwire gate --update`."
             ),
         )
+        for t in paired
+        if t.significant
+    ]
     warnings = [
         w for t in reports if (w := _task_warning(t, candidate_config, baseline_config)) is not None
     ]
@@ -472,13 +528,9 @@ def evaluate_tau_gate(
         status="fail" if violations else "warn" if warnings else "pass",
         baseline=base_summary,
         candidate=cand_summary,
-        tolerance=tolerance,
-        sigma=sigma,
+        paired=paired,
         aggregate_baseline_pass_4=base_pass4,
         aggregate_candidate_pass_4=cand_pass4,
-        margin=None
-        if base_pass4 is None or cand_pass4 is None
-        else cand_pass4 - base_pass4 + tolerance,
         tasks=reports,
         escalations_required=[t.name for t in reports if t.escalation == "required"],
         recorded_trials=cand_summary.trials + sum(r.trials for r in used),
@@ -519,21 +571,27 @@ def format_tau_gate(result: TauGateResult) -> str:
         ),
         (
             f"  aggregate pass^4 {_fmt(result.aggregate_baseline_pass_4)} -> "
-            f"{_fmt(result.aggregate_candidate_pass_4)}, tolerance {result.tolerance:.3f} "
-            f"(bootstrap sigma {result.sigma:.3f}), margin {_fmt(result.margin)}"
+            f"{_fmt(result.aggregate_candidate_pass_4)} (pooled)"
+        ),
+        *(
+            f"  paired {t.metric}: mean delta {t.mean_delta:+.3f}, {t.nonzero}/{t.tasks} tasks "
+            f"moved, sign-flip p {t.p_value:.4f} "
+            f"{'SIGNIFICANTLY WORSE' if t.significant else 'not significant'}"
+            for t in result.paired
         ),
         (
             f"  trials recorded for this gate: {result.recorded_trials}; cost delta "
             f"{c.mean_agent_dollars_per_task - b.mean_agent_dollars_per_task:+.4f} $/task "
             f"({c.mean_agent_tokens_per_task / b.mean_agent_tokens_per_task - 1:+.0%} tokens)"
         ),
-        "  task            stability  base  cand  pass^4 b -> c  delta   Fisher p  outcome",
+        "  task            stability  base  cand  pass^4 b -> c  d4      d1      Fisher p  outcome",
     ]
     for t in result.tasks:
         row = (
             f"  {t.name:<15} {t.stability:<10} {t.baseline_successes}/{t.baseline_trials:<3} "
             f"{t.candidate_successes}/{t.candidate_trials:<3} "
-            f"{t.baseline_pass_k:.2f} -> {t.candidate_pass_k:.2f}  {t.delta:+.2f}   "
+            f"{t.baseline_pass_k:.2f} -> {t.candidate_pass_k:.2f}  "
+            f"{t.paired_delta_pass_4:+.2f}  {t.paired_delta_pass_1:+.2f}   "
             f"{t.fisher_p:.3f}     {_outcome(t)}"
         )
         lines.append(row)

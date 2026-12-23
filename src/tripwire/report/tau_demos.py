@@ -164,8 +164,8 @@ def render_demos(report: DemoReport) -> str:
             "Written by `tripwire demos` from recorded episodes. Each "
             "injected config is gated against baseline trials 1-8 with the default thresholds "
             "(a stable task flagged by Fisher exact test p < 0.05 and a rate change above 0.25 is "
-            "re-run for 20 trials; mean pass^4 below baseline by more than max(0.05, 2 x bootstrap "
-            "sigma); or agent tokens per task up more than 25%)."
+            "re-run for 20 trials; a paired sign-flip test on per-task pass^4 or pass^1 deltas "
+            "with p < 0.05 and a negative mean; or agent tokens per task up more than 25%)."
         ),
         "",
         "## Injected regressions",
@@ -205,8 +205,8 @@ def render_demos(report: DemoReport) -> str:
         )
         lines.append(
             f"Gate {verdict}: pass^4 {_f(c.baseline.pass_4)} → {_f(c.candidate.pass_4)} "
-            f"(tolerance {c.tolerance:.3f}), {len(c.escalations_required)} task(s) needing a "
-            "re-run."
+            f"(paired p {c.paired[0].p_value:.3f} / {c.paired[1].p_value:.3f}), "
+            f"{len(c.escalations_required)} task(s) needing a re-run."
         )
         lines += [f"- {v.check}: {v.detail}" for v in c.violations]
     lines += ["", "## Estimated false-failure rate", ""]

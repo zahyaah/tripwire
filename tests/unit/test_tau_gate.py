@@ -9,10 +9,10 @@ import pytest
 from tripwire.metrics.passk import EscalationMetrics, MetricsReport, TaskMetrics, pass_hat_k
 from tripwire.report.tau_gate import (
     TauGateInputError,
-    bootstrap_sigma,
     evaluate_tau_gate,
     fisher_two_sided,
     format_tau_gate,
+    paired_sign_flip_p,
     prob_candidate_worse,
 )
 
@@ -55,7 +55,7 @@ def _report(
 
 def _many(first: int, rest: int = 4, *, n: int = 30, **kwargs: object) -> list[TaskMetrics]:
     """`n` tasks: task 0 has `first` successes of 4, the others `rest`. Thirty tasks, so that one
-    collapsed task (a 0.033 pass^4 drop) stays inside the 0.05 tolerance floor."""
+    collapsed task stays one non-zero paired delta of thirty, which no sign-flip test can flag."""
     return [_task(str(i), first if i == 0 else rest, **kwargs) for i in range(n)]  # type: ignore[arg-type]
 
 
@@ -105,8 +105,10 @@ def test_clean_baseline_has_no_flags_and_no_escalations() -> None:
     assert result.passed and result.status == "pass" and result.violations == []
     assert result.escalations_required == [] and result.warnings == []
     assert not any(t.flagged for t in result.tasks)
-    assert result.tolerance == 0.05  # all-stable baseline: sigma is 0, the floor applies
-    assert result.margin == pytest.approx(0.05)
+    assert [(t.metric, t.p_value, t.significant) for t in result.paired] == [
+        ("pass^4", 1.0, False),
+        ("pass^1", 1.0, False),
+    ]
 
 
 def test_stable_task_collapsing_warns_with_the_commands_to_confirm_it() -> None:
@@ -172,13 +174,15 @@ def test_rerun_trials_are_pooled_with_the_first_sample_never_substituted() -> No
     assert (task.candidate_successes, task.candidate_trials) == (0, 4)
 
 
-def test_a_reverted_flake_can_still_fail_the_aggregate_because_nothing_is_discarded() -> None:
-    # Ten tasks: 0/4 pooled with 18/20 is 18/24, still 0.29 pass^4 on a task that had 1.0.
+def test_a_reverted_flake_keeps_its_pooled_loss_but_one_task_cannot_fail_the_aggregate() -> None:
+    # 0/4 pooled with 18/20 is 18/24: pass^4 0.29 on a task that had 1.0. That is one non-zero
+    # paired delta of ten, which no sign-flip test can call significant.
     base = _report([_task(str(i), 4) for i in range(10)], baseline_reruns=[_rerun("0", 20)])
     cand = _report([_task("0", 0)] + [_task(str(i), 4) for i in range(1, 10)], [_rerun("0", 18)])
     result = evaluate_tau_gate(base, cand)
     assert result.tasks[0].escalation == "reverted"
-    assert [v.check for v in result.violations] == ["pass^4"] and result.status == "fail"
+    assert result.tasks[0].paired_delta_pass_4 == pytest.approx(pass_hat_k(24, 18, 4) - 1.0)
+    assert result.status == "pass" and result.violations == []
 
 
 def test_beta_posterior_is_seeded_and_orders_samples() -> None:
@@ -193,7 +197,7 @@ def test_one_lost_trial_on_a_stable_task_is_not_flagged_at_four_trials() -> None
     # escalates. It still counts in the aggregate (pass^4 1.0 -> 0.9 is past the 0.05 floor).
     result = evaluate_tau_gate(_BASE, _ten([3] + [4] * 9))
     assert not any(t.flagged for t in result.tasks) and result.escalations_required == []
-    assert [v.check for v in result.violations] == ["pass^4"]
+    assert result.status == "pass"  # one task of ten moved: nothing for a paired test to see
 
 
 def test_two_lost_trials_on_a_stable_task_are_not_flagged_either() -> None:
@@ -228,40 +232,107 @@ def test_an_improvement_is_flagged_but_never_escalated() -> None:
     assert result.passed
 
 
-# --- Aggregate tolerance -------------------------------------------------------------------------
+# --- Paired aggregate test -----------------------------------------------------------------------
 
 
-def test_bootstrap_sigma_is_deterministic_and_zero_for_an_all_stable_baseline() -> None:
-    assert bootstrap_sigma(list(_BASE.tasks)) == 0.0
-    mixed = _ten([4, 4, 2, 3, 1, 4, 0, 4, 2, 4])
-    assert bootstrap_sigma(list(mixed.tasks)) == bootstrap_sigma(list(mixed.tasks)) > 0.1
+@pytest.mark.parametrize(
+    ("deltas", "p"),
+    [
+        ([], 1.0),
+        ([0.0, 0.0, 0.0], 1.0),
+        ([-1.0] * 6, 2 / 64),
+        ([-1.0] * 5, 2 / 32),
+        ([-1.0, -1.0, -1.0, 1.0], 10 / 16),  # sums -4,-2,0,2,4 occur 1,4,6,4,1 times
+        ([-1.0] * 6 + [0.0] * 4, 2 / 64),  # zeros change nothing
+        ([-0.5, -0.25, 0.25], 6 / 8),  # sums 1,.5,.5,0,0,-.5,-.5,-1: six reach |0.5|
+    ],
+)
+def test_paired_sign_flip_p_matches_hand_counts(deltas: list[float], p: float) -> None:
+    assert paired_sign_flip_p(deltas) == pytest.approx(p)
 
 
-def test_aggregate_tolerance_is_two_sigma_when_that_exceeds_the_floor() -> None:
-    base = _ten([4, 4, 2, 3, 1, 4, 0, 4, 2, 4])
-    result = evaluate_tau_gate(base, base)
-    assert result.tolerance == pytest.approx(2 * result.sigma) and result.tolerance > 0.05
+def test_more_than_twenty_nonzero_deltas_use_a_seeded_fallback() -> None:
+    deltas = [-1.0] * 25
+    first = paired_sign_flip_p(deltas)
+    assert first == paired_sign_flip_p(deltas) and first < 0.001
+    assert paired_sign_flip_p([-1.0] * 12 + [1.0] * 13) > 0.5
 
 
-def test_aggregate_drop_within_tolerance_passes_and_beyond_fails() -> None:
-    base = _ten([4, 4, 2, 3, 1, 4, 0, 4, 2, 4])  # six tasks can still lose trials
-    tolerance = evaluate_tau_gate(base, base).tolerance
-    assert tolerance > 0.25
-    # pass^4 of base: 5 of 10 tasks at 4/4 -> 0.5. One 4/4 task to 3/4 drops it by 0.1.
-    within = evaluate_tau_gate(base, _ten([3, 4, 2, 3, 1, 4, 0, 4, 2, 4]))
-    assert within.passed
-    # All five 4/4 tasks dropping to 3/4 take 0.5 off: beyond this tolerance, no task flagged.
-    beyond = evaluate_tau_gate(base, _ten([3, 3, 2, 3, 1, 3, 0, 3, 2, 3]))
-    assert beyond.tolerance < 0.5
-    assert [v.check for v in beyond.violations] == ["pass^4"]
-    assert not any(t.flagged for t in beyond.tasks)
+def _paired(
+    losers: int, *, base: tuple[int, int] = (8, 8), cand: tuple[int, int] = (3, 4), n: int = 10
+) -> tuple[MetricsReport, MetricsReport]:
+    """`n` tasks; the first `losers` go from `base` (successes, trials) to `cand`, the rest from
+    8/8 to 4/4."""
+
+    def side(moved: tuple[int, int], rest: tuple[int, int]) -> MetricsReport:
+        return _report(
+            [
+                _task(
+                    str(i),
+                    (moved if i < losers else rest)[0],
+                    trials=(moved if i < losers else rest)[1],
+                )
+                for i in range(n)
+            ]
+        )
+
+    return side(base, (8, 8)), side(cand, (4, 4))
 
 
-def test_no_forgiveness_stacks_on_the_aggregate() -> None:
-    # Ten stable tasks each losing one trial: the old rule forgave one of them. Now all count.
+def test_six_tasks_losing_pass4_fail_the_primary_paired_test() -> None:
+    result = evaluate_tau_gate(*_paired(6))
+    primary, secondary = result.paired
+    assert (primary.metric, primary.nonzero) == ("pass^4", 6)
+    assert primary.p_value == pytest.approx(2 / 64)
+    assert primary.mean_delta == pytest.approx(-0.6) and primary.significant
+    assert secondary.significant  # 8/8 -> 3/4 also lost pass^1 on the same six tasks
+    assert result.status == "fail"
+    assert [v.check for v in result.violations] == ["pass^4 (paired)", "pass^1 (paired)"]
+    assert all(t.paired_delta_pass_4 == -1.0 for t in result.tasks[:6])
+
+
+def test_five_tasks_are_not_enough_the_smallest_p_is_two_over_two_to_the_five() -> None:
+    result = evaluate_tau_gate(*_paired(5))
+    assert [t.p_value for t in result.paired] == [pytest.approx(2 / 32)] * 2
+    assert result.status == "pass" and not any(t.significant for t in result.paired)
+
+
+def test_secondary_pass1_test_catches_what_pass4_cannot_see() -> None:
+    # 1/8 -> 0/4 loses pass^1 but pass^4 is 0 on both sides, so every pass^4 delta is zero.
+    result = evaluate_tau_gate(*_paired(6, base=(1, 8), cand=(0, 4)))
+    primary, secondary = result.paired
+    assert (primary.nonzero, primary.significant) == (0, False)
+    assert (secondary.nonzero, secondary.significant) == (6, True)
+    assert [v.check for v in result.violations] == ["pass^1 (paired)"]
+    assert result.tasks[0].paired_delta_pass_1 == pytest.approx(-0.125)
+
+
+def test_an_improvement_is_significant_but_never_a_paired_failure() -> None:
+    result = evaluate_tau_gate(*_paired(6, base=(1, 8), cand=(4, 4)))
+    assert result.paired[1].p_value < 0.05 and result.paired[1].mean_delta > 0
+    assert not any(t.significant for t in result.paired)
+    assert result.violations == []
+
+
+def test_one_collapsing_task_is_the_per_task_tests_job_not_the_aggregates() -> None:
+    result = evaluate_tau_gate(*_paired(1, cand=(0, 4)))
+    assert [t.p_value for t in result.paired] == [1.0, 1.0]
+    assert result.status == "warn" and result.escalations_required == ["retail/0"]
+
+
+def test_every_stable_task_losing_one_trial_fails_with_no_forgiveness() -> None:
     result = evaluate_tau_gate(_BASE, _ten([3] * 10))
-    assert [v.check for v in result.violations] == ["pass^4"]
+    assert [v.check for v in result.violations] == ["pass^4 (paired)", "pass^1 (paired)"]
     assert result.candidate.pass_4 == 0.0
+    assert result.paired[0].p_value == pytest.approx(2 / 1024)
+
+
+def test_paired_deltas_use_the_pooled_trials() -> None:
+    base = _report(_many(4), baseline_reruns=[_rerun("0", 20)])
+    cand = _report(_many(0), [_rerun("0", 18)])
+    task = evaluate_tau_gate(base, cand).tasks[0]
+    assert task.paired_delta_pass_4 == pytest.approx(pass_hat_k(24, 18, 4) - 1.0)
+    assert task.paired_delta_pass_1 == pytest.approx(18 / 24 - 1.0)
 
 
 # --- Cost ----------------------------------------------------------------------------------------
@@ -341,7 +412,7 @@ def test_cli_skips_without_baseline_fails_on_regression_and_updates(tmp_path: Pa
     baseline = tmp_path / "tau.json"
     good, bad = tmp_path / "good.json", tmp_path / "bad.json"
     good.write_text(_BASE.model_dump_json(), encoding="utf-8")
-    bad.write_text(_ten([0, 0] + [4] * 8).model_dump_json(), encoding="utf-8")
+    bad.write_text(_ten([2] * 10).model_dump_json(), encoding="utf-8")
 
     def gate(*args: str) -> object:
         return runner.invoke(app, ["gate", "--baseline", str(baseline), *args])
@@ -351,7 +422,7 @@ def test_cli_skips_without_baseline_fails_on_regression_and_updates(tmp_path: Pa
     assert gate("--candidate", str(good), "--update").exit_code == 0
     assert gate("--candidate", str(good)).exit_code == 0
     failed = gate("--candidate", str(bad))
-    assert failed.exit_code == 1 and "VIOLATION pass^4" in failed.output
+    assert failed.exit_code == 1 and "VIOLATION pass^4 (paired)" in failed.output
 
 
 def test_cli_exits_zero_on_a_warning_and_prints_it(tmp_path: Path) -> None:
