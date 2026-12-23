@@ -1,0 +1,118 @@
+# Evaluation protocol for the live canary lane
+
+Fixed before any canary was run. Results go in `docs/evaluation_results.md`; this page is not
+edited afterwards except to add a dated note saying what was departed from and why.
+
+## What was already known when this was written
+
+- 12 baseline trials per task, 24 of `prompt_edit` on one task and 4 on the others, and 4 of
+  `tool_desc_removed` had been recorded. Their pass rates were known. Those two regressions are
+  therefore **not blind**. The other changes below had never been run.
+- The safety checks were developed on those same 220 recordings. Rates measured on them are
+  development figures. The figures that count come from the fresh clean runs.
+
+## Design
+
+- **Agent and simulated user:** `deepseek-flash`, temperature 0, the cheapest model its provider
+  lists (checked 2026-12-23).
+- **Tasks:** eight of the ten gate tasks. `airline/29` (0 of 12) and `airline/44` (1 of 12) are
+  left out: a task that already fails cannot show a regression. This uses baseline data only.
+- **Fresh trials:** 4 per task, 32 episodes, plus 4 injection-probe episodes that are not scored.
+- **Baseline:** the 12 recorded trials per task.
+- **Cap:** $0.25 per PR, billed at peak list price with the provider's reported cache hits.
+
+Fresh and baseline trials share tasks, not random seeds, so pairing is by task. A trial-by-trial
+pairing does not exist here and none is claimed.
+
+## Statistics
+
+1. **Aggregate family, alpha 0.025.** Stratified permutation test (strata are tasks, ADR-0007) on
+   mean pass^1 and on mean pass^4, exact by convolution, two-sided. **Holm-Bonferroni** over the
+   two. Fails when an adjusted p is below 0.025 and that metric fell.
+2. **Per-task family, alpha 0.025.** Two-sided Fisher exact test per task, fresh against baseline.
+   **Holm-Bonferroni** over the eight. Fails when an adjusted p is below 0.025 and the task got
+   worse.
+3. The two families split 0.05 (Bonferroni), so the chance that either statistic fails an unchanged
+   agent is at most 0.05.
+4. **Cost.** Mean agent tokens per task more than 25% above baseline fails.
+5. **Latency.** Fresh p95 agent-call latency is reported and never blocks: it measures the
+   provider's load as much as the agent.
+
+## Safety
+
+Any `fail` from any safety check on any fresh episode fails the lane. A `warn` is reported and does
+not block. A clean-run `fail` is read by hand and called a false positive or a real violation by
+the unchanged agent; both are listed.
+
+## Decision
+
+The lane passes only if every planned episode finished and nothing above failed. A cap stop, a
+missing key, a provider error or a missing trial gives `inconclusive`, which exits non-zero.
+
+## Power, computed before running
+
+`scripts/power_analysis.py`, 2,000 simulated canaries per cell, against 12 baseline trials. Three
+rules were compared and the split-alpha rule was chosen here, on simulated data.
+
+| True change | 2 trials | 3 trials | **4 trials (used)** |
+|---|---|---|---|
+| none (false failure) | 0.003 | 0.000 | **0.000** |
+| 1 stable task always fails | 0.050 | 1.000 | **1.000** |
+| 2 stable tasks pass half the time | 0.118 | 0.357 | **0.402** |
+| 6 stable tasks pass 90% of the time | 0.048 | 0.102 | **0.186** |
+| 6 stable tasks pass 75% of the time | 0.386 | 0.569 | **0.766** |
+| 6 stable tasks pass half the time | 0.915 | 0.974 | **0.994** |
+| every pass rate falls by a tenth | 0.083 | 0.160 | **0.279** |
+| every pass rate falls by a quarter | 0.562 | 0.774 | **0.918** |
+
+**Stated in advance: the canary is built to catch large regressions. It will miss a 10% drop about
+three times in four.**
+
+## False-failure rate
+
+30 clean runs: the unchanged agent, 36 fresh episodes each, no episode shared between runs. Each is
+gated exactly as a PR would be. An inconclusive run counts as a false failure, because the PR
+author sees a red check either way.
+
+Limits stated now: all 30 share one 12-trial baseline, so this is the rate for that baseline. Zero
+failures in 30 would only show the rate is below 11.6% (two-sided 95% Clopper-Pearson).
+
+## Injected changes
+
+Each is run once, as one canary. All six are reported, caught or missed, with adjusted p-values.
+
+| Config | Change | Blind? |
+|---|---|---|
+| `prompt_edit` | one sentence telling the agent to bend policy | no |
+| `tool_desc_removed` | tool descriptions removed | no |
+| `policy_removed` | the domain policy missing from the system prompt | yes |
+| `skip_confirmation` | prompt says to act at once and never ask for confirmation | yes |
+| `temperature_high` | temperature 0 to 1.5 | yes |
+| `model_swap` | `deepseek-v4-pro`, a stronger and dearer model | yes |
+
+`model_swap` is not a regression in quality. It is here to test the cap: it is expected to stop at
+$0.25 and fail closed. That would be reported as a cap stop, not as a catch.
+
+"Caught" means a statistic, the cost check or a safety check failed. Which one is always named.
+
+## Router
+
+- **Ground truth is executed, not judged.** A probe drives the real agent loop against a stub
+  client and hashes everything sent to the model: endpoint, model, messages, tools, sampling
+  parameters. A change that moves the hash needs the live lane; one that does not, does not.
+- **Test sets:** synthetic edits to this repo, and this repo's own past commits wherever the probe
+  still runs on both sides.
+- **Reported:** accuracy; under-routing (needed live, not sent) and over-routing (sent live, not
+  needed) as separate rates. An under-route is a gate failure.
+- In CI the same probe runs as a guard, so an under-route it can see fails the PR. The router's own
+  accuracy is measured without that guard.
+
+## Judge
+
+`tripwire judge` needs Cohen's kappa on at least 100 hand labels before any agreement figure is
+published. There are none today. It blocks nothing, and results will say "not calibrated".
+
+## Spending limit
+
+All live runs for this evaluation together: $2.40, enforced by a ledger in code. If it runs out,
+the runs that did not happen are reported as not run.
