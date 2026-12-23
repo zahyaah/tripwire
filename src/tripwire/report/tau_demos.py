@@ -125,7 +125,7 @@ def estimate_false_failures(
     )
 
 
-def run_demos(trials: list[Episode]) -> DemoReport:
+def run_demos(trials: list[Episode], *, splits: int = 1000) -> DemoReport:
     baseline_trials = [t for t in trials if t.config == BASELINE]
     first = [t for t in baseline_trials if t.trial in BASELINE_TRIALS]
     clean = [t for t in baseline_trials if t.trial in CLEAN_RUN]
@@ -148,7 +148,9 @@ def run_demos(trials: list[Episode]) -> DemoReport:
     if baseline_report is not None and clean:
         clean_run = evaluate_tau_gate(baseline_report, report_from_trials(clean, config=BASELINE))
     return DemoReport(
-        injected=injected, clean_run=clean_run, estimate=estimate_false_failures(baseline_trials)
+        injected=injected,
+        clean_run=clean_run,
+        estimate=estimate_false_failures(baseline_trials, splits=splits),
     )
 
 
@@ -164,8 +166,8 @@ def render_demos(report: DemoReport) -> str:
             "Written by `tripwire demos` from recorded episodes. Each "
             "injected config is gated against baseline trials 1-8 with the default thresholds "
             "(a stable task flagged by Fisher exact test p < 0.05 and a rate change above 0.25 is "
-            "re-run for 20 trials; a paired sign-flip test on per-task pass^4 or pass^1 deltas "
-            "with p < 0.05 and a negative mean; or agent tokens per task up more than 25%)."
+            "re-run for 20 trials; a stratified permutation test on per-task pass^4 or pass^1 "
+            "deltas with p < 0.05 and a negative mean; or agent tokens per task up more than 25%)."
         ),
         "",
         "## Injected regressions",

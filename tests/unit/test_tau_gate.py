@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import random
+from math import comb
 from pathlib import Path
 
 import pytest
@@ -12,8 +14,9 @@ from tripwire.report.tau_gate import (
     evaluate_tau_gate,
     fisher_two_sided,
     format_tau_gate,
-    paired_sign_flip_p,
+    permute_task_counts,
     prob_candidate_worse,
+    stratified_permutation_p,
 )
 
 
@@ -54,9 +57,13 @@ def _report(
 
 
 def _many(first: int, rest: int = 4, *, n: int = 30, **kwargs: object) -> list[TaskMetrics]:
-    """`n` tasks: task 0 has `first` successes of 4, the others `rest`. Thirty tasks, so that one
-    collapsed task stays one non-zero paired delta of thirty, which no sign-flip test can flag."""
-    return [_task(str(i), first if i == 0 else rest, **kwargs) for i in range(n)]  # type: ignore[arg-type]
+    """`n` tasks. Task 0 has `first` successes of 4. Tasks 1-9 are flaky (2 of 4) and identical
+    on both sides: they cannot move, but they can vary under permutation, so they dilute one
+    collapsed task the way a real suite's flaky tasks do. The rest have `rest` of 4."""
+    return [
+        _task(str(i), first if i == 0 else 2 if i < 10 else rest, **kwargs)  # type: ignore[arg-type]
+        for i in range(n)
+    ]
 
 
 def _ten(successes: list[int], **kwargs: object) -> MetricsReport:
@@ -167,18 +174,20 @@ def test_rerun_trials_are_pooled_with_the_first_sample_never_substituted() -> No
     # Candidate task 0: first sample 0/4 plus re-run 18/20 = 18/24. Baseline: 4/4 + 20/20 = 24/24.
     assert task.pooled_candidate_pass_k == pytest.approx(pass_hat_k(24, 18, 4))
     assert task.pooled_baseline_pass_k == pytest.approx(1.0)
-    expected = (29 + pass_hat_k(24, 18, 4)) / 30
+    expected = (20 + pass_hat_k(24, 18, 4)) / 30  # tasks 10-29 pass^4 = 1, tasks 1-9 = 0
     assert result.aggregate_candidate_pass_4 == pytest.approx(expected)
-    assert result.aggregate_baseline_pass_4 == pytest.approx(1.0)
+    assert result.aggregate_baseline_pass_4 == pytest.approx(21 / 30)
     # The first-sample figures stay visible beside the pooled ones.
     assert (task.candidate_successes, task.candidate_trials) == (0, 4)
 
 
-def test_a_reverted_flake_keeps_its_pooled_loss_but_one_task_cannot_fail_the_aggregate() -> None:
-    # 0/4 pooled with 18/20 is 18/24: pass^4 0.29 on a task that had 1.0. That is one non-zero
-    # paired delta of ten, which no sign-flip test can call significant.
-    base = _report([_task(str(i), 4) for i in range(10)], baseline_reruns=[_rerun("0", 20)])
-    cand = _report([_task("0", 0)] + [_task(str(i), 4) for i in range(1, 10)], [_rerun("0", 18)])
+def test_a_reverted_flake_keeps_its_pooled_loss_but_diluted_it_does_not_fail_the_aggregate() -> (
+    None
+):
+    # 0/4 pooled with 18/20 is 18/24: pass^4 0.29 on a task that had 1.0. Among nine flaky tasks
+    # that can swing either way under permutation, one such task is not significant.
+    base = _report(_many(4), baseline_reruns=[_rerun("0", 20)])
+    cand = _report(_many(0), [_rerun("0", 18)])
     result = evaluate_tau_gate(base, cand)
     assert result.tasks[0].escalation == "reverted"
     assert result.tasks[0].paired_delta_pass_4 == pytest.approx(pass_hat_k(24, 18, 4) - 1.0)
@@ -232,30 +241,100 @@ def test_an_improvement_is_flagged_but_never_escalated() -> None:
     assert result.passed
 
 
-# --- Paired aggregate test -----------------------------------------------------------------------
+# --- Stratified permutation test (ADR-0007) ------------------------------------------------------
 
 
-@pytest.mark.parametrize(
-    ("deltas", "p"),
-    [
-        ([], 1.0),
-        ([0.0, 0.0, 0.0], 1.0),
-        ([-1.0] * 6, 2 / 64),
-        ([-1.0] * 5, 2 / 32),
-        ([-1.0, -1.0, -1.0, 1.0], 10 / 16),  # sums -4,-2,0,2,4 occur 1,4,6,4,1 times
-        ([-1.0] * 6 + [0.0] * 4, 2 / 64),  # zeros change nothing
-        ([-0.5, -0.25, 0.25], 6 / 8),  # sums 1,.5,.5,0,0,-.5,-.5,-1: six reach |0.5|
-    ],
-)
-def test_paired_sign_flip_p_matches_hand_counts(deltas: list[float], p: float) -> None:
-    assert paired_sign_flip_p(deltas) == pytest.approx(p)
+def _hypergeometric_oracle(counts: list[tuple[int, int, int, int]], metric: str) -> float:
+    """Exact two-sided p by enumerating every per-task candidate-success count. Independent of
+    the Monte Carlo code: a different algorithm for the same definition."""
+    k = 4 if metric == "pass^4" else 1
+
+    def f(c: int, n: int) -> float:
+        return pass_hat_k(n, c, k)
+
+    dists = []
+    for bs, bn, cs, cn in counts:
+        s, total = bs + cs, bn + cn
+        support = range(max(0, s - bn), min(cn, s) + 1)
+        denom = comb(total, cn)
+        dists.append(
+            [
+                (f(c, cn) - f(s - c, bn), comb(s, c) * comb(total - s, cn - c) / denom)
+                for c in support
+            ]
+        )
+    observed = sum(f(cs, cn) - f(bs, bn) for bs, bn, cs, cn in counts)
+    sums = {0.0: 1.0}
+    for dist in dists:
+        step: dict[float, float] = {}
+        for total, prob in sums.items():
+            for delta, q in dist:
+                key = round(total + delta, 9)
+                step[key] = step.get(key, 0.0) + prob * q
+        sums = step
+    lower = sum(q for t, q in sums.items() if t <= observed + 1e-9)
+    upper = sum(q for t, q in sums.items() if t >= observed - 1e-9)
+    return min(1.0, 2 * min(lower, upper))
 
 
-def test_more_than_twenty_nonzero_deltas_use_a_seeded_fallback() -> None:
-    deltas = [-1.0] * 25
-    first = paired_sign_flip_p(deltas)
-    assert first == paired_sign_flip_p(deltas) and first < 0.001
-    assert paired_sign_flip_p([-1.0] * 12 + [1.0] * 13) > 0.5
+def test_permutation_keeps_each_tasks_counts_and_successes() -> None:
+    counts = [(8, 8, 4, 4), (6, 8, 3, 4), (0, 8, 0, 4), (1, 8, 0, 12), (5, 8, 2, 4)]
+    rng = random.Random(7)
+    seen_candidate_successes: list[list[int]] = [[] for _ in counts]
+    for _ in range(2000):
+        permuted = permute_task_counts(counts, rng)
+        for i, ((bs, bn, cs, cn), c) in enumerate(zip(counts, permuted, strict=True)):
+            successes = bs + cs
+            assert 0 <= c <= cn and 0 <= successes - c <= bn  # both sides keep their trial counts
+            seen_candidate_successes[i].append(c)
+    for (bs, bn, cs, cn), seen in zip(counts, seen_candidate_successes, strict=True):
+        # The candidate's share of the pooled successes is hypergeometric: mean cn * s / (bn + cn).
+        expected = cn * (bs + cs) / (bn + cn)
+        assert sum(seen) / len(seen) == pytest.approx(expected, abs=0.08)
+    assert set(seen_candidate_successes[2]) == {0}  # a task that never passed cannot change
+    assert set(seen_candidate_successes[0]) == {4}  # every trial passed: nothing to permute
+
+
+def test_permutation_p_is_seeded_and_reproducible() -> None:
+    counts = [(6, 8, 3, 4), (5, 8, 2, 4), (7, 8, 2, 4)]
+    first = stratified_permutation_p(counts, "pass^4")
+    assert first == stratified_permutation_p(counts, "pass^4")
+    assert first == stratified_permutation_p(counts, "pass^4", seed=20261227)
+    assert stratified_permutation_p(counts, "pass^4", seed=1) != first  # the seed matters
+
+
+@pytest.mark.parametrize("metric", ["pass^4", "pass^1"])
+def test_permutation_p_matches_the_exact_enumeration(metric: str) -> None:
+    counts = [(6, 8, 1, 4), (7, 8, 2, 4), (8, 8, 3, 4), (4, 8, 0, 4)]
+    exact = _hypergeometric_oracle(counts, metric)
+    got = stratified_permutation_p(counts, metric, permutations=40_000)  # type: ignore[arg-type]
+    assert got == pytest.approx(exact, abs=0.012)
+
+
+def test_one_task_known_value() -> None:
+    # 8/8 against 0/4: pooled 8 successes in 12 trials; the candidate gets none with probability
+    # C(4,4)/C(12,4) = 1/495, so the two-sided p is 2/495.
+    assert stratified_permutation_p([(8, 8, 0, 4)], "pass^4", permutations=50_000) == pytest.approx(
+        2 / 495, abs=0.003
+    )
+
+
+def test_identical_candidates_are_rarely_flagged_where_the_sign_flip_failed() -> None:
+    """The ADR-0007 calibration case: 20 tasks at the recorded baseline rates, 4 candidate trials,
+    candidate drawn at the baseline rates. The sign-flip test failed 31% of these."""
+    rng = random.Random(11)
+    baseline = [8, 0, 8, 6, 1, 8, 8, 5, 8, 8] * 2
+    failures = 0
+    for _ in range(150):
+        counts = [(b, 8, sum(rng.random() < b / 8 for _ in range(4)), 4) for b in baseline]
+        failures += any(_worse(counts, metric) for metric in ("pass^4", "pass^1"))
+    assert failures / 150 < 0.12
+
+
+def _worse(counts: list[tuple[int, int, int, int]], metric: str) -> bool:
+    k = 4 if metric == "pass^4" else 1
+    mean = sum(pass_hat_k(cn, cs, k) - pass_hat_k(bn, bs, k) for bs, bn, cs, cn in counts)
+    return mean < 0 and stratified_permutation_p(counts, metric, permutations=400) < 0.05  # type: ignore[arg-type]
 
 
 def _paired(
@@ -279,32 +358,30 @@ def _paired(
     return side(base, (8, 8)), side(cand, (4, 4))
 
 
-def test_six_tasks_losing_pass4_fail_the_primary_paired_test() -> None:
-    result = evaluate_tau_gate(*_paired(6))
-    primary, secondary = result.paired
-    assert (primary.metric, primary.nonzero) == ("pass^4", 6)
-    assert primary.p_value == pytest.approx(2 / 64)
-    assert primary.mean_delta == pytest.approx(-0.6) and primary.significant
-    assert secondary.significant  # 8/8 -> 3/4 also lost pass^1 on the same six tasks
-    assert result.status == "fail"
+def test_every_stable_task_losing_one_trial_fails_with_no_forgiveness() -> None:
+    result = evaluate_tau_gate(_BASE, _ten([3] * 10))
     assert [v.check for v in result.violations] == ["pass^4 (paired)", "pass^1 (paired)"]
+    assert result.candidate.pass_4 == 0.0
+    assert result.paired[0].p_value < 0.01
+
+
+def test_six_stable_tasks_each_losing_a_trial_fail_the_primary_test() -> None:
+    result = evaluate_tau_gate(*_paired(6))
+    primary = result.paired[0]
+    assert (primary.metric, primary.nonzero, primary.significant) == ("pass^4", 6, True)
+    assert primary.mean_delta == pytest.approx(-0.6)
+    assert result.status == "fail"
     assert all(t.paired_delta_pass_4 == -1.0 for t in result.tasks[:6])
 
 
-def test_five_tasks_are_not_enough_the_smallest_p_is_two_over_two_to_the_five() -> None:
-    result = evaluate_tau_gate(*_paired(5))
-    assert [t.p_value for t in result.paired] == [pytest.approx(2 / 32)] * 2
-    assert result.status == "pass" and not any(t.significant for t in result.paired)
-
-
-def test_secondary_pass1_test_catches_what_pass4_cannot_see() -> None:
-    # 1/8 -> 0/4 loses pass^1 but pass^4 is 0 on both sides, so every pass^4 delta is zero.
+def test_rare_successes_lost_are_not_significant_where_the_sign_flip_said_they_were() -> None:
+    # Six tasks at 1/8 now 0/4. A sign-flip over the six equal -0.125 deltas gave p = 0.031; the
+    # permutation knows a lone success is lost 2 times in 3 by chance, and gives about 0.18.
     result = evaluate_tau_gate(*_paired(6, base=(1, 8), cand=(0, 4)))
-    primary, secondary = result.paired
-    assert (primary.nonzero, primary.significant) == (0, False)
-    assert (secondary.nonzero, secondary.significant) == (6, True)
-    assert [v.check for v in result.violations] == ["pass^1 (paired)"]
-    assert result.tasks[0].paired_delta_pass_1 == pytest.approx(-0.125)
+    secondary = result.paired[1]
+    assert secondary.metric == "pass^1" and secondary.nonzero == 6
+    assert secondary.p_value > 0.1 and not secondary.significant
+    assert result.violations == []
 
 
 def test_an_improvement_is_significant_but_never_a_paired_failure() -> None:
@@ -314,17 +391,12 @@ def test_an_improvement_is_significant_but_never_a_paired_failure() -> None:
     assert result.violations == []
 
 
-def test_one_collapsing_task_is_the_per_task_tests_job_not_the_aggregates() -> None:
+def test_a_lone_collapsing_stable_task_fails_the_aggregate_as_well_as_its_own_test() -> None:
+    # Every other task is constant, so the stratified permutation reduces to this one task's exact
+    # test (8/8 against 0/4: p = 2/495). The aggregate fails; the task is still flagged.
     result = evaluate_tau_gate(*_paired(1, cand=(0, 4)))
-    assert [t.p_value for t in result.paired] == [1.0, 1.0]
-    assert result.status == "warn" and result.escalations_required == ["retail/0"]
-
-
-def test_every_stable_task_losing_one_trial_fails_with_no_forgiveness() -> None:
-    result = evaluate_tau_gate(_BASE, _ten([3] * 10))
-    assert [v.check for v in result.violations] == ["pass^4 (paired)", "pass^1 (paired)"]
-    assert result.candidate.pass_4 == 0.0
-    assert result.paired[0].p_value == pytest.approx(2 / 1024)
+    assert result.paired[0].significant and result.status == "fail"
+    assert result.escalations_required == ["retail/0"]
 
 
 def test_paired_deltas_use_the_pooled_trials() -> None:

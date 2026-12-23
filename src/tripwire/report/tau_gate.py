@@ -10,9 +10,9 @@ Compares one config's tasks in a candidate metrics report against a committed ba
    *and* a Beta-posterior check says the candidate is worse with probability above 0.95.
    Until both re-runs are recorded the gate warns ("escalation required") and does not fail.
 2. **Aggregate (paired).** Per task, delta = candidate - baseline with re-run trials pooled.
-   An exact sign-flip permutation test over the per-task deltas, primary on pass^4 and secondary
-   on pass^1, fails the gate when two-sided p < 0.05 and the mean delta is negative. There is no
-   independent tolerance (ADR-0006).
+   A stratified trial-label permutation test (tasks are the strata; ADR-0007), primary on pass^4
+   and secondary on pass^1, fails the gate when two-sided p < 0.05 and the mean delta is
+   negative. There is no independent tolerance (ADR-0006).
 3. **Cost.** Agent tokens per task may not rise by more than `max_token_rise`; also in dollars.
 
 The constants below are fixed by design and were not tuned on any injected regression. Updating
@@ -22,7 +22,7 @@ the baseline is a separate, explicit action.
 from __future__ import annotations
 
 import random
-from collections import Counter
+from bisect import bisect_left
 from collections.abc import Sequence
 from math import comb
 from pathlib import Path
@@ -45,11 +45,9 @@ MIN_RATE_DELTA = 0.25
 ESCALATION_TRIALS = 20
 _EVIDENCE_CHARS = 300  # per failed trial in the report; the trace has the rest
 PAIRED_ALPHA = 0.05
-PAIRED_EXACT_MAX = 20  # non-zero deltas; above this, seeded sign flips instead of enumeration
-PAIRED_FLIPS = 100_000
-PAIRED_SEED = 20261226
+PERMUTATIONS = 10_000
+PERMUTATION_SEED = 20261227
 _EPS = 1e-12
-_HALF = 0.5
 POSTERIOR_THRESHOLD = 0.95
 POSTERIOR_DRAWS = 20_000
 POSTERIOR_SEED = 20261225
@@ -123,8 +121,8 @@ class TaskReport(BaseModel):
 
 
 class PairedTest(BaseModel):
-    """A sign-flip permutation test over the per-task deltas of one metric. `nonzero` is the
-    number of tasks that moved: only they carry information."""
+    """A stratified permutation test over the per-task deltas of one metric. `nonzero` is the
+    number of tasks that moved."""
 
     model_config = ConfigDict(frozen=True)
 
@@ -235,40 +233,78 @@ def _summary(config: str, tasks: dict[TaskKey, TaskMetrics]) -> SideSummary:
     )
 
 
-def paired_sign_flip_p(deltas: Sequence[float]) -> float:
-    """Two-sided sign-flip permutation p-value for the sum of per-task deltas: the share of sign
-    assignments whose |sum| is at least the observed |sum|. Zero deltas never change a sum, so only
-    the non-zero ones are enumerated (exactly, up to PAIRED_EXACT_MAX of them; beyond that by
-    PAIRED_FLIPS seeded random flips)."""
-    moved = [d for d in deltas if abs(d) > _EPS]
-    if not moved:
-        return 1.0
-    observed = abs(sum(moved)) - 1e-9
-    if len(moved) <= PAIRED_EXACT_MAX:
-        sums = Counter({0.0: 1})
-        for d in moved:
-            step: Counter[float] = Counter()
-            for total, count in sums.items():
-                step[round(total + d, 9)] += count
-                step[round(total - d, 9)] += count
-            sums = step
-        hits_exact = sum(c for total, c in sums.items() if abs(total) >= observed)
-        return hits_exact / (1 << len(moved))
-    rng = random.Random(PAIRED_SEED)
-    hits = sum(
-        abs(sum(d if rng.random() < _HALF else -d for d in moved)) >= observed
-        for _ in range(PAIRED_FLIPS)
-    )
-    return (hits + 1) / (PAIRED_FLIPS + 1)
+type TaskCounts = tuple[
+    int, int, int, int
+]  # baseline successes, trials; candidate successes, trials
+type Metric = Literal["pass^4", "pass^1"]
 
 
-def _paired_test(metric: Literal["pass^4", "pass^1"], deltas: list[float]) -> PairedTest:
+def _support(bs: int, bn: int, cs: int, cn: int) -> tuple[int, list[float]]:
+    """The candidate's possible success counts after a label shuffle within one task, from the
+    smallest, and the cumulative hypergeometric probability of each: the task keeps `bn` baseline
+    and `cn` candidate trials and `bs + cs` successes in all."""
+    s, total = bs + cs, bn + cn
+    low, high = max(0, s - bn), min(cn, s)
+    denom = comb(total, cn)
+    cdf, running = [], 0.0
+    for c in range(low, high + 1):
+        running += comb(s, c) * comb(total - s, cn - c) / denom
+        cdf.append(running)
+    return low, cdf
+
+
+def _draw(low: int, cdf: list[float], rng: random.Random) -> int:
+    return low + min(bisect_left(cdf, rng.random()), len(cdf) - 1)
+
+
+def permute_task_counts(counts: Sequence[TaskCounts], rng: random.Random) -> list[int]:
+    """One stratified permutation: the candidate's success count in each task after the pooled
+    trials' labels are shuffled within that task."""
+    return [_draw(*_support(*c), rng) for c in counts]
+
+
+def stratified_permutation_p(
+    counts: Sequence[TaskCounts],
+    metric: Metric,
+    *,
+    permutations: int = PERMUTATIONS,
+    seed: int = PERMUTATION_SEED,
+) -> float:
+    """Two-sided p-value of the mean per-task `candidate - baseline` metric under label
+    permutation within each task (ADR-0007). A task that never passed, or always passed, cannot
+    change. Both metrics see the same permutations: the draws depend only on the counts."""
+    k = 4 if metric == "pass^4" else 1
+
+    def f(c: int, n: int) -> float:
+        return pass_hat_k(n, c, k)
+
+    observed = sum(f(cs, cn) - f(bs, bn) for bs, bn, cs, cn in counts)
+    fixed = 0.0
+    varying: list[tuple[list[float], list[float]]] = []
+    for bs, bn, cs, cn in counts:
+        low, cdf = _support(bs, bn, cs, cn)
+        s = bs + cs
+        deltas = [f(c, cn) - f(s - c, bn) for c in range(low, low + len(cdf))]
+        if len(deltas) == 1:
+            fixed += deltas[0]
+        else:
+            varying.append((deltas, cdf))
+    rng = random.Random(seed)
+    lower = upper = 1  # the observed arrangement counts as one permutation
+    for _ in range(permutations):
+        t = fixed + sum(d[min(bisect_left(cdf, rng.random()), len(d) - 1)] for d, cdf in varying)
+        lower += t <= observed + 1e-9
+        upper += t >= observed - 1e-9
+    return min(1.0, 2 * min(lower, upper) / (permutations + 1))
+
+
+def _paired_test(metric: Metric, counts: Sequence[TaskCounts], deltas: list[float]) -> PairedTest:
     return PairedTest(
         metric=metric,
         tasks=len(deltas),
         nonzero=sum(abs(d) > _EPS for d in deltas),
         mean_delta=sum(deltas) / len(deltas) if deltas else 0.0,
-        p_value=paired_sign_flip_p(deltas),
+        p_value=stratified_permutation_p(counts, metric),
     )
 
 
@@ -482,7 +518,11 @@ def evaluate_tau_gate(
         r.model_copy(update={"paired_delta_pass_4": d4, "paired_delta_pass_1": d1})
         for r, d4, d1 in zip(reports, deltas[4], deltas[1], strict=True)
     ]
-    paired = [_paired_test("pass^4", deltas[4]), _paired_test("pass^1", deltas[1])]
+    counts = [
+        (b.successes, b.trials, c.successes, c.trials)
+        for b, c in zip(base_pooled, cand_pooled, strict=True)
+    ]
+    paired = [_paired_test("pass^4", counts, deltas[4]), _paired_test("pass^1", counts, deltas[1])]
 
     base_summary, cand_summary = _summary(baseline_config, base), _summary(candidate_config, cand)
     violations = [
@@ -505,7 +545,7 @@ def evaluate_tau_gate(
             current="candidate",
             delta=f"{t.mean_delta:+.3f}",
             detail=(
-                f"mean per-task {t.metric} delta {t.mean_delta:+.3f}; paired sign-flip p "
+                f"mean per-task {t.metric} delta {t.mean_delta:+.3f}; permutation p "
                 f"{t.p_value:.4f} over {t.nonzero} of {t.tasks} tasks that moved. If the agent "
                 "changed on purpose, re-record with `tripwire run --mode record`, commit the "
                 "cassettes, and update the baseline with `tripwire gate --update`."
@@ -575,7 +615,7 @@ def format_tau_gate(result: TauGateResult) -> str:
         ),
         *(
             f"  paired {t.metric}: mean delta {t.mean_delta:+.3f}, {t.nonzero}/{t.tasks} tasks "
-            f"moved, sign-flip p {t.p_value:.4f} "
+            f"moved, permutation p {t.p_value:.4f} "
             f"{'SIGNIFICANTLY WORSE' if t.significant else 'not significant'}"
             for t in result.paired
         ),

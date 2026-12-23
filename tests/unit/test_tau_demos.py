@@ -62,8 +62,8 @@ def test_model_swap_compares_against_another_model() -> None:
 
 
 def test_clean_run_passes_when_trials_match_and_fails_when_they_collapse() -> None:
-    assert run_demos(_BASE + _trials("baseline", range(9, 13))).clean_run.passed  # type: ignore[union-attr]
-    collapsed = run_demos(_BASE + _trials("baseline", range(9, 13), success=False))
+    assert run_demos(_BASE + _trials("baseline", range(9, 13)), splits=20).clean_run.passed  # type: ignore[union-attr]
+    collapsed = run_demos(_BASE + _trials("baseline", range(9, 13), success=False), splits=20)
     assert not collapsed.clean_run.passed  # type: ignore[union-attr]
     assert run_demos(_BASE).clean_run is None
 
@@ -88,7 +88,8 @@ def test_report_lists_every_row_and_labels_the_estimate() -> None:
         run_demos(
             _BASE
             + _trials("baseline", range(9, 13))
-            + _trials("prompt_edit", range(1, 5), success=False)
+            + _trials("prompt_edit", range(1, 5), success=False),
+            splits=20,
         )
     )
     assert "| prompt_edit |" in text and "| yes |" in text

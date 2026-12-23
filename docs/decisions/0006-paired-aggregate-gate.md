@@ -5,7 +5,7 @@ Accepted; the sign-flip test is superseded by ADR-0007 (its null is invalid for 
 deltas). Removing the independent tolerance stands.
 
 ## Date
-2026-12-26
+2026-12-23
 
 ## Context
 The aggregate check failed a candidate when mean pass^4 fell below the baseline's by more than
