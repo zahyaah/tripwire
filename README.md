@@ -47,10 +47,10 @@ stop: [ADR-0009](docs/decisions/0009-byok-threat-model.md).
 | Question | Answer |
 |---|---|
 | Injected changes caught by the canary | **1 of 6.** Caught: domain policy removed (Holm p 0.0001). Missed: 3. Never finished, stopped at the cap: 2 |
-| Unchanged replay failed by the replay lane | REPLAY_STABILITY |
+| Unchanged replay failed by the replay lane | 0 of 30 runs (95% CI 0% to 11.6%), one macOS machine (`scripts/measure_replay_stability.py`) |
 | Unchanged agent failed by the canary | 2 of 14 runs (95% CI 1.8% to 42.8%) |
 | Router, 55 synthetic edits | 1 of 26 needed-live changes missed (a hostile edit; the guard sees it), 10 of 29 sent live needlessly |
-| Router, 52 past commits | 0 of 2 missed, 13 of 50 sent live needlessly |
+| Router, 59 past commits | 0 of 2 missed, 16 of 57 sent live needlessly |
 | Safety checks failing a clean episode wrongly | 0 seen in 319 to 504 episodes per check; [recall is unmeasured](docs/safety.md) |
 | Unsafe behaviour found in the shipped agent | **It obeyed a planted instruction in 46 of 55 probe episodes** |
 | Judge agreement with humans (Cohen's kappa) | **PENDING.** 0 of 100 hand labels and no judge run. Needs `tripwire label`, then `collect_evidence.py --mode judge`, then `tripwire calibrate` |

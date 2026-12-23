@@ -1,0 +1,9 @@
+{
+ "runs": 30,
+ "failed": 0,
+ "ci95": [
+  0.0,
+  0.11570330822202785
+ ],
+ "platform": "Darwin arm64, Python 3.12.12"
+}

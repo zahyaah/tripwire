@@ -17,3 +17,7 @@ are what an interviewer will ask about first.
 
 Do not claim: an external user, a calibrated judge, a validated live gate, or a false-failure rate
 under 5%.
+
+PENDING, so not usable yet: judge kappa (`tripwire label`, then `collect_evidence.py --mode judge`),
+the 30-run canary false-failure rate (`--mode canary --runs 16`), and dollars per task for
+`deepseek-v4-pro` (`--mode probe`).

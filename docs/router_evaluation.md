@@ -62,3 +62,9 @@ Measured on the same changes that prompted the fix, plus one new commit, so it i
 
 The under-routed edit is deliberately hostile: a file the rules call harmless patches the SDK at
 import. `tripwire route --verify` fails it, because the request hash moves.
+
+## Re-measured after the security and evidence work (2026-12-23)
+
+Same router rules. Synthetic edits: unchanged, 44 of 55. Past commits, now including this work:
+43 of 59 correct, 0 of 2 under-routed, 16 of 57 over-routed. Two commits are left out because the
+probe cannot run on one side.

@@ -179,7 +179,11 @@ def probe(tree: Path) -> str | None:
     if not upstream.exists():
         upstream.symlink_to(UPSTREAM)
     script = tree / "probe_main.py"
-    script.write_text(PROBE.read_text("utf-8") + MAIN, "utf-8")
+    source = PROBE.read_text("utf-8")
+    if "spend:" not in (tree / "src" / "tripwire" / "bench" / "suite.py").read_text("utf-8"):
+        # Trees from before the spend cap: their run_suite takes no guard and needs none.
+        source = "\n".join(line for line in source.splitlines() if "spend=_NoSpend()" not in line)
+    script.write_text(source + MAIN, "utf-8")
     done = subprocess.run(  # noqa: S603 - this interpreter, a script written above
         [sys.executable, str(script)],
         cwd=tree,
