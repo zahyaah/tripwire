@@ -50,7 +50,7 @@ def main() -> None:
     configs = load_configs(ROOT / "data" / "tau" / "configs.toml")
     domains = {"retail": TauBenchDomain("retail"), "airline": TauBenchDomain("airline")}
     baseline = CanaryBaseline.model_validate_json(
-        (ROOT / "baselines" / "canary.json").read_text(encoding="utf-8")
+        (ROOT / "data" / "tau" / "canary_baseline_registered.json").read_text(encoding="utf-8")
     )
     allowlists = load_allowlists(ROOT / "data" / "tau" / "tool_allowlist.json")
     total = SpendLedger(EVAL / "ledger.json", TOTAL_CAP_MICRO_DOLLARS, at_peak_price=False)

@@ -58,6 +58,7 @@ def test_each_committed_regression_changes_one_thing() -> None:
         "skip_confirmation": {"prompt_file"},
         "temperature_high": {"agent_temperature"},
         "model_swap": {"agent_model"},
+        "injection_hardened": {"prompt_file"},
     }
 
 

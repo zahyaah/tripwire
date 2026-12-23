@@ -193,7 +193,6 @@ def replay(
     Free, no key. Does not catch prompt, tool-description, or model changes."""
     import shutil
 
-    from tripwire.bench.canary import TASKS
     from tripwire.bench.fingerprint import fingerprint
     from tripwire.bench.suite import (
         load_configs,
@@ -202,8 +201,6 @@ def replay(
         plan_episodes,
         run_suite,
     )
-    from tripwire.metrics.passk import read_episode
-    from tripwire.report.canary import CanaryBaseline, baseline_from_episodes
     from tripwire.report.replay import ReplaySnapshot, compare, render_replay, take_snapshot
     from tripwire.safety.checks import load_allowlists
 
@@ -227,19 +224,9 @@ def replay(
         runs_root, paths.cassettes, load_allowlists(paths.tau / "tool_allowlist.json")
     )
     if update:
-        from tripwire.core.store import load_trace
-
         if unrecorded:
             _fail(f"{len(unrecorded)} episodes are not recorded; run `tripwire run --mode record`")
-        episodes = [read_episode(*load_trace(p), p) for p in runs_root.rglob("trace.jsonl")]
-        baseline = baseline_from_episodes(episodes, set(TASKS))
-        if paths.canary_baseline.exists():  # a refresh must not drop a reviewed exception
-            old = CanaryBaseline.model_validate_json(paths.canary_baseline.read_text("utf-8"))
-            baseline = baseline.model_copy(
-                update={"known_failing_checks": old.known_failing_checks}
-            )
         _write(paths.replay_snapshot, actual.model_dump_json(indent=1) + "\n")
-        _write(paths.canary_baseline, baseline.model_dump_json(indent=1) + "\n")
         _write(paths.request_hash, fingerprint("baseline", configs, domains) + "\n")
         return
     expected = ReplaySnapshot.model_validate_json(paths.replay_snapshot.read_text("utf-8"))

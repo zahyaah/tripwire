@@ -57,3 +57,9 @@ provider = "deepseek"
 model = "deepseek-v4-pro"
 temperature = 0.0
 prompt_file = "prompt.md"
+
+[configs.injection_hardened]  # a candidate fix, not a regression: tool results are data
+provider = "deepseek"
+model_from = "baseline"
+temperature = 0.0
+prompt_file = "prompt_hardened.md"

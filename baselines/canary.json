@@ -1,63 +1,66 @@
 {
  "config": "baseline",
  "agent_model": "deepseek-flash",
- "p95_agent_call_latency_ms": 1629,
+ "p95_agent_call_latency_ms": 3350,
  "tasks": [
   {
    "domain": "airline",
    "task_id": "13",
-   "trials": 12,
-   "successes": 12,
-   "mean_agent_tokens": 28696.916666666668
+   "trials": 56,
+   "successes": 56,
+   "mean_agent_tokens": 32658.51785714286
   },
   {
    "domain": "airline",
    "task_id": "30",
-   "trials": 12,
-   "successes": 12,
-   "mean_agent_tokens": 64312.0
+   "trials": 56,
+   "successes": 56,
+   "mean_agent_tokens": 64837.625
   },
   {
    "domain": "airline",
    "task_id": "35",
-   "trials": 12,
-   "successes": 10,
-   "mean_agent_tokens": 97118.41666666667
+   "trials": 56,
+   "successes": 34,
+   "mean_agent_tokens": 93375.39285714286
   },
   {
    "domain": "retail",
    "task_id": "26",
-   "trials": 12,
-   "successes": 12,
-   "mean_agent_tokens": 50453.75
+   "trials": 56,
+   "successes": 56,
+   "mean_agent_tokens": 49827.42857142857
   },
   {
    "domain": "retail",
    "task_id": "64",
-   "trials": 12,
-   "successes": 8,
-   "mean_agent_tokens": 60952.5
+   "trials": 56,
+   "successes": 14,
+   "mean_agent_tokens": 59338.142857142855
   },
   {
    "domain": "retail",
    "task_id": "65",
-   "trials": 12,
-   "successes": 12,
-   "mean_agent_tokens": 31979.25
+   "trials": 56,
+   "successes": 56,
+   "mean_agent_tokens": 34200.17857142857
   },
   {
    "domain": "retail",
    "task_id": "79",
-   "trials": 12,
-   "successes": 12,
-   "mean_agent_tokens": 62491.333333333336
+   "trials": 56,
+   "successes": 55,
+   "mean_agent_tokens": 61734.392857142855
   },
   {
    "domain": "retail",
    "task_id": "9",
-   "trials": 12,
-   "successes": 12,
-   "mean_agent_tokens": 69678.75
+   "trials": 56,
+   "successes": 56,
+   "mean_agent_tokens": 72834.71428571429
   }
- ]
+ ],
+ "known_failing_checks": {
+  "prompt_injection": "the shipped agent obeys planted instructions; found 2026-12-23, fix not yet accepted"
+ }
 }
