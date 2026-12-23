@@ -1,6 +1,6 @@
 # Injected regressions and the clean-run check
 
-Written by `tripwire demos` from recorded episodes. Each injected config is gated against baseline trials 1-8 with the default thresholds (a stable task flagged by Fisher exact test p < 0.05 and a rate change above 0.25 is re-run for 20 trials; mean pass^4 below baseline by more than max(0.05, 2 x bootstrap sigma); or agent tokens per task up more than 25%).
+Written by `tripwire demos` from recorded episodes. Each injected config is gated against baseline trials 1-8 with the default thresholds (a stable task flagged by Fisher exact test p < 0.05 and a rate change above 0.25 is re-run for 20 trials; a paired sign-flip test on per-task pass^4 or pass^1 deltas with p < 0.05 and a negative mean; or agent tokens per task up more than 25%).
 
 ## Injected regressions
 
@@ -12,7 +12,7 @@ Written by `tripwire demos` from recorded episodes. Each injected config is gate
 
 ## Clean run (baseline trials 9-12 against 1-8)
 
-Gate passed (no false failure): pass^4 0.629 → 0.700 (tolerance 0.300), 0 task(s) needing a re-run.
+Gate passed (no false failure): pass^4 0.629 → 0.700 (paired p 1.000 / 0.750), 0 task(s) needing a re-run.
 
 ## Estimated false-failure rate
 

@@ -85,3 +85,25 @@ distinguish from noise.
   per-test alpha in this file, before looking at any injected regression.
 - The rule, the alpha, the seed and the enumeration threshold were written here before the
   paired test was run on any injected config.
+
+## Found after the rule was locked: the sign-flip null is not valid for skewed deltas
+
+`scripts/simulate_paired_power.py` (free, no model calls) draws candidate trials at each task's
+baseline rate, so nothing changed, and counts how often the rule fails the gate:
+
+| tasks | candidate trials per task | false-failure rate |
+|---|---|---|
+| 10 | 4, 8, 12, 16 | 0.000 |
+| 20 (the ten repeated) | 4 | **0.312** |
+| 20 | 8, 12, 16 | 0.016, 0.004, 0.012 |
+
+A sign-flip test assumes each delta is as likely to be positive as negative. pass^4 deltas on a
+flaky task are not: with four candidate trials the estimate is usually 0 (small negative delta)
+and occasionally 1 (large positive one). Six or more tasks drifting slightly negative then reads
+as significant. At ten tasks the problem is hidden because six moved tasks are almost never
+reached, so the measured 0.0% on the real baseline splits shows that the rule is power-starved,
+not that it is calibrated. Do not widen the suite beyond ten tasks, or use fewer than 8 candidate
+trials, until the statistic is replaced by one whose null holds for skewed deltas (a stratified
+trial-label permutation is the obvious candidate). Any replacement must be validated on null
+splits of the clean baseline and on simulation, never chosen by its result on the injected
+regressions.
