@@ -31,7 +31,7 @@ def _run(tmp_path: Path, *, network_fails: int = 0, outputs: list[str]) -> tuple
     stubs = {
         "curl": f"""
 case "$*" in
-  *openrouter.ai*)
+  *api.deepseek.com*)
     echo net >> {calls}
     [ "$(grep -c '^net$' {calls})" -gt {network_fails} ] ;;
   */api/ps*) echo '{{"context_length":8192}}' ;;

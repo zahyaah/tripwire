@@ -25,7 +25,7 @@ import openai
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field
 
-ProviderName = Literal["gemini", "openrouter", "ollama"]
+ProviderName = Literal["gemini", "openrouter", "deepseek"]
 
 
 class ProviderConfig(BaseModel):
@@ -36,7 +36,7 @@ class ProviderConfig(BaseModel):
 
     name: ProviderName
     base_url: str
-    api_key_env: str | None  # None: no key needed (local Ollama)
+    api_key_env: str
     requests_per_day: int | None = Field(default=None, ge=1)  # per model; None = no daily cap
     requests_per_minute: int | None = Field(default=None, ge=1)  # None = no pacing
     quota_timezone: str = "UTC"  # the daily counter resets at midnight in this zone
@@ -62,10 +62,12 @@ DEFAULT_PROVIDERS: Mapping[str, ProviderConfig] = MappingProxyType(
             requests_per_day=50,
             requests_per_minute=20,
         ),
-        "ollama": ProviderConfig(
-            name="ollama",
-            base_url="http://localhost:11434/v1",
-            api_key_env=None,
+        # Paid, pay-as-you-go: no daily cap, no pacing (2,500 concurrent requests, no RPM limit).
+        # Base URL and prices read from api-docs.deepseek.com on 2026-12-23.
+        "deepseek": ProviderConfig(
+            name="deepseek",
+            base_url="https://api.deepseek.com",
+            api_key_env="DEEPSEEK_API_KEY",
         ),
     }
 )
@@ -98,9 +100,6 @@ class MissingApiKeyError(Exception):
 
 def make_client(provider: ProviderConfig) -> OpenAI:
     """An `openai` client for the provider's OpenAI-compatible endpoint."""
-    if provider.api_key_env is None:
-        # The SDK refuses an empty key; Ollama ignores whatever is sent.
-        return OpenAI(api_key="ollama", base_url=provider.base_url, max_retries=0)
     key = os.environ.get(provider.api_key_env)
     if not key:
         raise MissingApiKeyError(

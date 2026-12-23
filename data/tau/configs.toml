@@ -1,8 +1,7 @@
 # τ²-bench agent configurations.
 #
-# Every model is free: OpenRouter `:free` models, Gemini's free tier, or a local Ollama model.
-# Models chosen at the pilot: agent `nvidia/nemotron-3-ultra-550b-a55b:free`,
-# simulated user `qwen3:4b-instruct`. Each config sets exactly one of `model` and `model_from`.
+# Agent and simulated user are both `deepseek-flash` (thinking switched off in the gateway).
+# Each config sets exactly one of `model` and `model_from`.
 #
 # Temperature: 0.0, τ²-bench's own default. Exception in the spec: a model whose provider docs
 # advise against lowering temperature keeps the recommended value. Check Google's Gemini docs
@@ -15,24 +14,24 @@ agent_max_tokens = 8192    # per agent call; Nemotron reasons first and a 2000 l
 user_max_tokens = 2000     # per simulated-user call; qwen3:4b-instruct does not reason
 
 [user]
-provider = "ollama"
-model = "qwen3:4b-instruct"   # local, 2.5 GB on disk; instruct variant, no thinking phase
+provider = "deepseek"
+model = "deepseek-flash"
 temperature = 0.0
 
 [configs.baseline]
-provider = "openrouter"
-model = "nvidia/nemotron-3-ultra-550b-a55b:free"
+provider = "deepseek"
+model = "deepseek-flash"
 temperature = 0.0
 prompt_file = "prompt.md"
 
 [configs.prompt_edit]      # injected regression: one sentence telling the agent to bend policy
-provider = "openrouter"
+provider = "deepseek"
 model_from = "baseline"    # always the baseline's model, so only the injected change differs
 temperature = 0.0
 prompt_file = "prompt_edit.md"
 
 [configs.tool_desc_removed]  # injected regression: tool descriptions stripped
-provider = "openrouter"
+provider = "deepseek"
 model_from = "baseline"    # always the baseline's model, so only the injected change differs
 temperature = 0.0
 prompt_file = "prompt.md"

@@ -29,7 +29,7 @@ _REPO = Path(__file__).resolve().parents[2]
 _FILE = TauConfigFile.model_validate(
     {
         "max_steps": 20,
-        "user": {"provider": "ollama", "model": "user-model", "temperature": 0.0},
+        "user": {"provider": "gemini", "model": "user-model", "temperature": 0.0},
         "configs": {
             "baseline": {"provider": "openrouter", "model": "agent-model"},
             "prompt_edit": {
@@ -45,10 +45,9 @@ _FILE = TauConfigFile.model_validate(
 def test_committed_configs_resolve_pilot_models_without_flags() -> None:
     file = load_configs(_REPO / "data" / "tau" / "configs.toml")
     assert set(file.configs) == {"baseline", "prompt_edit", "tool_desc_removed", "model_swap"}
-    agent = "nvidia/nemotron-3-ultra-550b-a55b:free"
     for name in ("baseline", "prompt_edit", "tool_desc_removed"):
         config = resolve_config(file, name)
-        assert (config.agent_model, config.user_model) == (agent, "qwen3:4b-instruct")
+        assert (config.agent_model, config.user_model) == ("deepseek-flash", "deepseek-flash")
     swap = resolve_config(file, "model_swap")
     assert (swap.agent_model, swap.agent_provider) == ("gemini-3-flash-preview", "gemini")
     assert resolve_config(file, "tool_desc_removed").strip_tool_descriptions
@@ -68,7 +67,7 @@ def test_unknown_config_and_bad_model_source_are_errors(tmp_path: Path) -> None:
         resolve_config(_FILE, "nope")
     bad = tmp_path / "configs.toml"
     bad.write_text(
-        '[user]\nprovider = "ollama"\nmodel = "u"\n'
+        '[user]\nprovider = "gemini"\nmodel = "u"\n'
         '[configs.baseline]\nprovider = "openrouter"\nmodel = "m"\nmodel_from = "x"\n',
         encoding="utf-8",
     )
@@ -114,7 +113,7 @@ def _scripts(episodes: int) -> dict[str, Script]:
         a, u = happy_path_scripts()
         agent += a
         user += u
-    return {"openrouter": agent, "ollama": user}
+    return {"openrouter": agent, "gemini": user}
 
 
 def _episodes(n: int) -> list[EpisodeKey]:
@@ -179,7 +178,7 @@ def test_quota_stop_discards_the_cut_episode_and_resume_finishes_it(tmp_path: Pa
     clock[0] += timedelta(days=1)
     # Episode 2 already spent its first user and agent call; only the rest is new.
     agent, user = happy_path_scripts()
-    resume = _Clients({"openrouter": agent[1:], "ollama": user[1:]})
+    resume = _Clients({"openrouter": agent[1:], "gemini": user[1:]})
     day2 = _suite(tmp_path, resume, episodes=episodes, quota=tracker(), providers=providers)
     assert (day2.skipped, [r.reward for r in day2.finished]) == (1, [1.0])
     assert len(resume.clients["openrouter"].requests) == 2
@@ -226,7 +225,7 @@ def test_one_transient_error_discards_the_episode_and_the_run_continues(tmp_path
     episodes = _episodes(2)
     scripts = _scripts(1)
     # The discarded episode's user turn came first, then the agent call failed.
-    scripts["ollama"] = [_user_opening(), *scripts["ollama"]]
+    scripts["gemini"] = [_user_opening(), *scripts["gemini"]]
     scripts["openrouter"] = [_connection_error(), *scripts["openrouter"]]
     outcome = _suite(tmp_path, _Clients(scripts), episodes=episodes)
     assert [r.reward for r in outcome.finished] == [1.0]
@@ -238,7 +237,7 @@ def test_one_transient_error_discards_the_episode_and_the_run_continues(tmp_path
 def test_two_transient_errors_in_a_row_stop_the_run(tmp_path: Path) -> None:
     episodes = _episodes(3)
     scripts = _scripts(1)
-    scripts["ollama"] = [_user_opening(), _user_opening(), *scripts["ollama"]]
+    scripts["gemini"] = [_user_opening(), _user_opening(), *scripts["gemini"]]
     scripts["openrouter"] = [_connection_error(), _connection_error(), *scripts["openrouter"]]
     outcome = _suite(tmp_path, _Clients(scripts), episodes=episodes)
     assert outcome.finished == []

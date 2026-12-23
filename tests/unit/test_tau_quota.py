@@ -51,7 +51,7 @@ _PROVIDERS = {
         requests_per_day=1,
         quota_timezone="America/Los_Angeles",
     ),
-    "local": ProviderConfig(name="ollama", base_url="http://x", api_key_env=None),
+    "local": ProviderConfig(name="deepseek", base_url="http://x", api_key_env="K"),
 }
 
 
@@ -166,11 +166,10 @@ def test_429_then_success_returns_the_result() -> None:
     assert call_with_rate_limit_retry(flaky, provider="p", model="m", sleep=lambda _: None) == "ok"
 
 
-def test_make_client_needs_the_key_but_not_for_ollama(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_make_client_needs_the_key(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     with pytest.raises(MissingApiKeyError, match="OPENROUTER_API_KEY"):
         make_client(DEFAULT_PROVIDERS["openrouter"])
-    assert make_client(DEFAULT_PROVIDERS["ollama"]).base_url.host == "localhost"
 
 
 def test_committed_free_tier_limits(tmp_path: Path) -> None:
@@ -194,4 +193,3 @@ def test_clients_never_retry_behind_the_quota_counter(monkeypatch: pytest.Monkey
     # not, so the count would drift low. 429 retry is ours, and counted.
     monkeypatch.setenv("OPENROUTER_API_KEY", "k")
     assert make_client(DEFAULT_PROVIDERS["openrouter"]).max_retries == 0
-    assert make_client(DEFAULT_PROVIDERS["ollama"]).max_retries == 0

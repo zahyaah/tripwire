@@ -15,7 +15,6 @@ from tripwire.core.records import ModelCallSpan, RunRecord, Span
 from tripwire.core.store import TraceWriter, load_trace
 from tripwire.cost.prices import PriceEntry, UnknownModelError
 from tripwire.llm.gateway import (
-    STREAMING_MAX_TOKENS_THRESHOLD,
     CassetteRecord,
     CassetteStore,
     GatewayError,
@@ -26,7 +25,6 @@ from tripwire.llm.gateway import (
     Record,
     Replay,
     compute_cassette_key,
-    normalize_streamed_completion,
     usage_from_completion,
 )
 
@@ -63,22 +61,8 @@ def _completion(prompt: int = 10, completion: int = 5, total: int | None = None)
     )
 
 
-class _Stream:
-    def __init__(self, response: ChatCompletion) -> None:
-        self._response = response
-
-    def __enter__(self) -> _Stream:
-        return self
-
-    def __exit__(self, *exc_info: object) -> None:
-        return None
-
-    def get_final_completion(self) -> ChatCompletion:
-        return self._response
-
-
 class _Client:
-    """Duck-types `OpenAI` far enough for the gateway: `client.chat.completions.create/stream`."""
+    """Duck-types `OpenAI` far enough for the gateway: `client.chat.completions.create`."""
 
     def __init__(self, response: ChatCompletion | None = None, error: Exception | None = None):
         self.chat = self
@@ -86,7 +70,6 @@ class _Client:
         self._response = response
         self._error = error
         self.calls: list[dict[str, Any]] = []
-        self.streams: list[dict[str, Any]] = []
 
     def create(self, **kwargs: Any) -> ChatCompletion:
         self.calls.append(kwargs)
@@ -94,11 +77,6 @@ class _Client:
             raise self._error
         assert self._response is not None
         return self._response
-
-    def stream(self, **kwargs: Any) -> _Stream:
-        self.streams.append(kwargs)
-        assert self._response is not None
-        return _Stream(self._response)
 
 
 def _request(**overrides: Any) -> ModelRequest:
@@ -207,17 +185,6 @@ def test_rubric_version_makes_a_judge_span(tmp_path: Path) -> None:
     assert isinstance(span, ModelCallSpan) and (span.role, span.rubric_version) == ("judge", "v1")
 
 
-def test_large_max_tokens_streams_and_requests_usage(tmp_path: Path) -> None:
-    # Without include_usage the SDK leaves usage empty on a stream: the largest calls would price
-    # at zero.
-    client = _Client(_completion(prompt=50))
-    _, (span,) = _call(
-        tmp_path, Live(client), _request(max_tokens=STREAMING_MAX_TOKENS_THRESHOLD + 1)
-    )  # type: ignore[arg-type]
-    assert client.streams[0]["stream_options"] == {"include_usage": True}
-    assert isinstance(span, ModelCallSpan) and span.usage.prompt_tokens == 50
-
-
 def test_only_set_parameters_are_sent(tmp_path: Path) -> None:
     client = _Client(_completion())
     _call(tmp_path, Live(client), _request(max_tokens=10))  # type: ignore[arg-type]
@@ -303,39 +270,25 @@ def test_role_is_stamped_and_before_call_can_stop_a_call(tmp_path: Path) -> None
     assert client.calls == []
 
 
-def test_streamed_completion_is_normalized_before_recording() -> None:
-    raw = ChatCompletion.model_construct(
-        **{
-            **_completion().model_dump(),
-            "choices": [
-                {
-                    "index": 0,
-                    "finish_reason": "tool_calls",
-                    "message": {
-                        "role": "assistant" * 3,
-                        "content": "",
-                        "parsed": None,
-                        "tool_calls": [
-                            {
-                                "id": "c1",
-                                "type": "function",
-                                "index": 0,
-                                "function": {
-                                    "name": "f",
-                                    "arguments": "{}",
-                                    "parsed_arguments": None,
-                                },
-                            }
-                        ],
-                    },
-                }
-            ],
-        }
-    )
-    message = normalize_streamed_completion(raw).model_dump(mode="json")["choices"][0]["message"]
-    assert message["role"] == "assistant" and "parsed" not in message
-    assert message["tool_calls"][0] == {
-        "id": "c1",
-        "type": "function",
-        "function": {"name": "f", "arguments": "{}"},
-    }
+def test_deepseek_requests_switch_thinking_off() -> None:
+    # Thinking is on by default and then ignores temperature; other providers get no extra field.
+    from types import SimpleNamespace
+
+    from tripwire.llm.gateway import _call_api
+
+    seen: list[dict[str, Any]] = []
+
+    def create(**kwargs: Any) -> str:
+        seen.append(kwargs)
+        return "completion"
+
+    def fake(base_url: str) -> Any:
+        return SimpleNamespace(
+            base_url=base_url, chat=SimpleNamespace(completions=SimpleNamespace(create=create))
+        )
+
+    request = ModelRequest(model="deepseek-flash", messages=[], max_tokens=100)
+    _call_api(fake("https://api.deepseek.com/"), request)
+    _call_api(fake("https://openrouter.ai/api/v1/"), request)
+    assert seen[0]["extra_body"] == {"thinking": {"type": "disabled"}}
+    assert "extra_body" not in seen[1]

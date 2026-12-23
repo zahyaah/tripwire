@@ -34,9 +34,6 @@ from tripwire.core.records import ModelCallSpan, TokenUsage
 from tripwire.core.store import TraceWriter
 from tripwire.cost.prices import PRICE_TABLE, PriceEntry, UnknownModelError, price_call
 
-# Above this, a call streams: a long generation can outlast a plain request's HTTP timeout.
-STREAMING_MAX_TOKENS_THRESHOLD = 4096
-
 
 class GatewayError(Exception):
     """A replay request has no cassette, or a cassette file is corrupt."""
@@ -252,25 +249,11 @@ class ModelGateway:
 
 def _call_api(client: OpenAI, request: ModelRequest) -> ChatCompletion:
     kwargs = request.model_dump(exclude_none=True)
-    if (request.max_tokens or 0) <= STREAMING_MAX_TOKENS_THRESHOLD:
-        return cast("ChatCompletion", client.chat.completions.create(**kwargs))
-    with client.chat.completions.stream(stream_options={"include_usage": True}, **kwargs) as stream:
-        return normalize_streamed_completion(cast("ChatCompletion", stream.get_final_completion()))
-
-
-def normalize_streamed_completion(completion: ChatCompletion) -> ChatCompletion:
-    """Give a streamed completion the shape a plain call returns. The SDK's stream helper
-    concatenates OpenRouter's repeated `"role": "assistant"` into "assistantassistant..." (which
-    fails the next request with HTTP 400) and adds `parsed`, `index` and `parsed_arguments`."""
-    data = completion.model_dump(mode="json")
-    for choice in data.get("choices", []):
-        message = choice.get("message") or {}
-        message["role"] = "assistant"
-        message.pop("parsed", None)
-        for tool_call in message.get("tool_calls") or []:
-            tool_call.pop("index", None)
-            (tool_call.get("function") or {}).pop("parsed_arguments", None)
-    return ChatCompletion.model_validate(data)
+    if "api.deepseek.com" in str(getattr(client, "base_url", "")):
+        # Thinking is on by default and then ignores `temperature`: turn it off so the
+        # temperature-0 setting holds and no reasoning_content must be echoed back.
+        kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
+    return cast("ChatCompletion", client.chat.completions.create(**kwargs))
 
 
 def usage_from_completion(completion: ChatCompletion) -> TokenUsage:
