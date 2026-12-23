@@ -1,8 +1,10 @@
 # TripWire τ²-bench gate (GitHub Action)
 
-Fails a pull request when an agent gets measurably worse on τ²-bench: pass^4 drops by more than a
-set amount, or agent tokens per task rise by more than a set fraction. One task that lost a single
-trial is forgiven as flaky.
+Fails a pull request when an agent gets measurably worse on τ²-bench: a task that always passed in
+the baseline drops significantly (Fisher exact test, then a 20-trial re-run to confirm), mean pass^4
+falls by more than a bootstrap tolerance, or agent tokens per task rise by more than a set
+fraction. A task with mixed baseline results is flaky and is never escalated. When a re-run is
+needed the gate fails and prints the `tripwire run` command that records it.
 
 The action compares two metrics reports written by `tripwire metrics`. It never calls a
 model and needs no API key: recording happens elsewhere, and this only compares numbers.
@@ -22,9 +24,7 @@ model and needs no API key: recording happens elsewhere, and this only compares 
 | `candidate` | required | Metrics report to check |
 | `baseline-config` | `baseline` | Config in the baseline report |
 | `candidate-config` | `baseline` | Config in the candidate report |
-| `max-pass4-drop` | `0.10` | Largest allowed pass^4 drop after the flake rule |
 | `max-token-rise` | `0.25` | Largest allowed rise in agent tokens per task (fraction) |
-| `max-flaky-tasks` | `1` | Tasks with one lost trial that are forgiven |
 
 Output `passed` is `"true"` or `"false"`. The result is also written to the job summary. The
 step fails when the gate fails.

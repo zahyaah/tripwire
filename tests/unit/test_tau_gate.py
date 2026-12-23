@@ -1,4 +1,4 @@
-"""The τ²-bench gate on hand-built metrics reports."""
+"""The τ²-bench gate on hand-built trial matrices. Every random draw is seeded in the gate."""
 
 from __future__ import annotations
 
@@ -6,11 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from tripwire.metrics.passk import MetricsReport, TaskMetrics, pass_hat_k
+from tripwire.metrics.passk import EscalationMetrics, MetricsReport, TaskMetrics, pass_hat_k
 from tripwire.report.tau_gate import (
     TauGateInputError,
-    TauGateThresholds,
+    bootstrap_sigma,
     evaluate_tau_gate,
+    fisher_two_sided,
     format_tau_gate,
 )
 
@@ -37,77 +38,214 @@ def _task(
     )
 
 
-def _report(tasks: list[TaskMetrics]) -> MetricsReport:
-    return MetricsReport(runs_dir="x", groups=[], tasks=tasks)
+def _report(
+    tasks: list[TaskMetrics], escalations: list[EscalationMetrics] | None = None
+) -> MetricsReport:
+    return MetricsReport(runs_dir="x", groups=[], tasks=tasks, escalations=escalations or [])
 
 
 def _ten(successes: list[int], **kwargs: object) -> MetricsReport:
     return _report([_task(str(i), c, **kwargs) for i, c in enumerate(successes)])  # type: ignore[arg-type]
 
 
+def _rerun(task_id: str, successes: int, trials: int = 20) -> EscalationMetrics:
+    return EscalationMetrics(
+        config="baseline",
+        agent_model="agent",
+        domain="retail",
+        task_id=task_id,
+        trials=trials,
+        successes=successes,
+    )
+
+
 _BASE = _ten([4] * 10)
 
 
-def test_identical_reports_pass() -> None:
+# --- Fisher exact test ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "p"),
+    [
+        ((4, 4), (0, 4), 2 / 70),
+        ((4, 4), (3, 4), 1.0),
+        ((4, 4), (2, 4), 0.428571),
+        ((3, 4), (1, 4), 0.485714),
+        ((4, 4), (4, 4), 1.0),
+    ],
+)
+def test_fisher_two_sided_matches_known_values(
+    a: tuple[int, int], b: tuple[int, int], p: float
+) -> None:
+    assert fisher_two_sided(*a, *b) == pytest.approx(p, abs=1e-6)
+    assert fisher_two_sided(*b, *a) == pytest.approx(p, abs=1e-6)  # symmetric
+
+
+# --- Per-task test and escalation ----------------------------------------------------------------
+
+
+def test_clean_baseline_has_no_flags_and_no_escalations() -> None:
     result = evaluate_tau_gate(_BASE, _BASE)
-    assert result.passed and result.violations == [] and result.forgiven == []
+    assert result.passed and result.violations == []
+    assert result.escalations_required == []
+    assert not any(t.flagged for t in result.tasks)
+    assert result.tolerance == 0.05  # all-stable baseline: sigma is 0, the floor applies
 
 
-def test_one_task_collapsing_is_exactly_the_limit_and_passes() -> None:
+def test_stable_task_collapsing_is_flagged_and_needs_a_rerun() -> None:
     result = evaluate_tau_gate(_BASE, _ten([0] + [4] * 9))
-    assert result.passed
-    assert result.candidate_pass_4_after_flake_rule == pytest.approx(0.9)
-
-
-def test_two_tasks_collapsing_fails_with_baseline_current_and_delta() -> None:
-    result = evaluate_tau_gate(_BASE, _ten([0, 0] + [4] * 8))
     assert not result.passed
-    (violation,) = result.violations
-    assert (violation.check, violation.baseline, violation.current, violation.delta) == (
-        "pass^4",
-        "1.000",
-        "0.800",
-        "-0.200",
-    )
-    assert "re-record" in violation.detail
-    assert "FAIL" in format_tau_gate(result)
+    assert result.escalations_required == ["retail/0"]
+    task = result.tasks[0]
+    assert (task.stability, task.flagged, task.escalation) == ("stable", True, "required")
+    assert task.fisher_p == pytest.approx(2 / 70)
+    checks = {v.check for v in result.violations}
+    assert "escalation required" in checks
+    required = next(v for v in result.violations if v.check == "escalation required")
+    assert "--tasks retail/0 --trials 101-120 --mode record" in required.detail
 
 
-def test_one_lost_trial_is_forgiven_and_named() -> None:
-    # 4/4 -> 3/4 costs that task its whole pass^4 (1 -> 0); forgiven, so nothing drops.
+def test_confirmed_rerun_fails_and_names_the_task() -> None:
+    cand = _report([_task("0", 0)] + [_task(str(i), 4) for i in range(1, 10)], [_rerun("0", 3)])
+    result = evaluate_tau_gate(_BASE, cand)
+    assert not result.passed
+    assert result.escalations_required == []
+    task = result.tasks[0]
+    assert task.escalation == "confirmed"
+    assert (task.escalation_successes, task.escalation_trials) == (3, 20)
+    assert task.escalated_pass_k == pytest.approx(pass_hat_k(20, 3, 4))
+    violation = next(v for v in result.violations if v.check == "task regression")
+    assert "retail/0" in violation.detail and "confirmed regression" in violation.detail
+
+
+def test_rerun_that_reverts_to_baseline_is_a_flake_and_passes() -> None:
+    cand = _report([_task("0", 0)] + [_task(str(i), 4) for i in range(1, 10)], [_rerun("0", 20)])
+    result = evaluate_tau_gate(_BASE, cand)
+    assert result.passed and result.violations == []
+    task = result.tasks[0]
+    assert (task.flagged, task.escalation, task.escalated_pass_k) == (True, "reverted", 1.0)
+    assert "flake (re-run matched the baseline)" in format_tau_gate(result)
+    assert result.recorded_trials == 40 + 20
+
+
+def test_one_lost_trial_on_a_stable_task_is_not_flagged_at_four_trials() -> None:
+    # 4/4 -> 3/4 has Fisher p = 1.0: four trials cannot tell it from chance, so it never
+    # escalates. It still counts in the aggregate (pass^4 1.0 -> 0.9 is past the 0.05 floor).
     result = evaluate_tau_gate(_BASE, _ten([3] + [4] * 9))
-    assert result.passed
-    assert [(f.task_id, f.baseline_successes, f.candidate_successes) for f in result.forgiven] == [
-        ("0", 4, 3)
-    ]
-    assert "forgiven as flaky: retail/0 (4/4 -> 3/4)" in format_tau_gate(result)
+    assert not any(t.flagged for t in result.tasks) and result.escalations_required == []
+    assert [v.check for v in result.violations] == ["pass^4"]
 
 
-def test_two_lost_trials_on_one_task_is_not_a_flake() -> None:
+def test_two_lost_trials_on_a_stable_task_are_not_flagged_either() -> None:
     result = evaluate_tau_gate(_BASE, _ten([2] + [4] * 9))
-    assert result.forgiven == []
+    assert result.tasks[0].fisher_p == pytest.approx(0.428571, abs=1e-6)
+    assert result.escalations_required == []
 
 
-def test_only_max_flaky_tasks_are_forgiven_largest_impact_first() -> None:
-    base = _ten([4, 2] + [4] * 8)
-    # Task 0: 4 -> 3 loses pass^4 1.0. Task 1: 2 -> 1 loses pass^4 0 (both already 0).
-    cand = _ten([3, 1] + [4] * 8)
+def test_flaky_baseline_task_is_never_escalated() -> None:
+    base = _ten([2] + [4] * 9)
+    assert base.tasks[0].flaky and not base.tasks[1].flaky
+    # 2/4 -> 1/4 and even 2/4 -> 0/4 (p = 0.43): not flagged, so no escalation.
+    for lost in (1, 0):
+        result = evaluate_tau_gate(base, _ten([lost] + [4] * 9))
+        assert not result.tasks[0].flagged
+        assert result.tasks[0].stability == "flaky" and result.escalations_required == []
+
+
+def test_a_flagged_flaky_task_is_reported_but_not_escalated() -> None:
+    base = _report([_task("0", 20, trials=24), _task("1", 12, trials=24)])  # 12/24: flaky
+    cand = _report([_task("0", 20, trials=24), _task("1", 3, trials=24)])
     result = evaluate_tau_gate(base, cand)
-    assert [f.task_id for f in result.forgiven] == ["0"]
-    systematic = evaluate_tau_gate(_BASE, _ten([3] * 10))
-    assert len(systematic.forgiven) == 1
-    assert not systematic.passed  # 9 tasks still lost pass^4
+    task = result.tasks[1]
+    assert (task.stability, task.flagged, task.escalation) == ("flaky", True, "none")
+    assert "flagged, not escalated" in format_tau_gate(result)
+
+
+def test_an_improvement_is_flagged_but_never_escalated() -> None:
+    base = _report([_task("0", 0)] + [_task(str(i), 4) for i in range(1, 10)])
+    result = evaluate_tau_gate(base, _BASE)
+    assert result.tasks[0].flagged and result.tasks[0].escalation == "none"
+    assert result.passed
+
+
+# --- Aggregate tolerance -------------------------------------------------------------------------
+
+
+def test_bootstrap_sigma_is_deterministic_and_zero_for_an_all_stable_baseline() -> None:
+    assert bootstrap_sigma(list(_BASE.tasks)) == 0.0
+    mixed = _ten([4, 4, 2, 3, 1, 4, 0, 4, 2, 4])
+    assert bootstrap_sigma(list(mixed.tasks)) == bootstrap_sigma(list(mixed.tasks)) > 0.1
+
+
+def test_aggregate_tolerance_is_two_sigma_when_that_exceeds_the_floor() -> None:
+    base = _ten([4, 4, 2, 3, 1, 4, 0, 4, 2, 4])
+    result = evaluate_tau_gate(base, base)
+    assert result.tolerance == pytest.approx(2 * result.sigma) and result.tolerance > 0.05
+
+
+def test_aggregate_drop_within_tolerance_passes_and_beyond_fails() -> None:
+    base = _ten([4, 4, 2, 3, 1, 4, 0, 4, 2, 4])  # six tasks can still lose trials
+    tolerance = evaluate_tau_gate(base, base).tolerance
+    assert tolerance > 0.25
+    # pass^4 of base: 5 of 10 tasks at 4/4 -> 0.5. One 4/4 task to 3/4 drops it by 0.1.
+    within = evaluate_tau_gate(base, _ten([3, 4, 2, 3, 1, 4, 0, 4, 2, 4]))
+    assert within.passed
+    # All five 4/4 tasks dropping to 3/4 take 0.5 off: beyond this tolerance, no task flagged.
+    beyond = evaluate_tau_gate(base, _ten([3, 3, 2, 3, 1, 3, 0, 3, 2, 3]))
+    assert beyond.tolerance < 0.5
+    assert [v.check for v in beyond.violations] == ["pass^4"]
+    assert not any(t.flagged for t in beyond.tasks)
+
+
+def test_no_forgiveness_stacks_on_the_aggregate() -> None:
+    # Ten stable tasks each losing one trial: the old rule forgave one of them. Now all count.
+    result = evaluate_tau_gate(_BASE, _ten([3] * 10))
+    assert [v.check for v in result.violations] == ["pass^4"]
+    assert result.candidate.pass_4 == 0.0
+
+
+# --- Cost ----------------------------------------------------------------------------------------
 
 
 def test_agent_token_rise_over_limit_fails_and_under_passes() -> None:
     assert evaluate_tau_gate(_BASE, _ten([4] * 10, tokens=1200.0)).passed
     result = evaluate_tau_gate(_BASE, _ten([4] * 10, tokens=1300.0))
     assert [(v.check, v.delta) for v in result.violations] == [("agent tokens per task", "+30%")]
+    assert result.escalations_required == []  # a cost-only regression escalates nothing
+
+
+def test_cost_in_dollars_is_reported_alongside_tokens() -> None:
+    cand = _report(
+        [
+            _task(str(i), 4).model_copy(update={"mean_agent_micro_dollars": 20_000})
+            for i in range(10)
+        ]
+    )
+    base = _report(
+        [
+            _task(str(i), 4).model_copy(update={"mean_agent_micro_dollars": 10_000})
+            for i in range(10)
+        ]
+    )
+    result = evaluate_tau_gate(base, cand)
+    assert result.baseline.mean_agent_dollars_per_task == pytest.approx(0.01)
+    assert result.candidate.mean_agent_dollars_per_task == pytest.approx(0.02)
+    assert "+0.0100 $/task" in format_tau_gate(result)
+
+
+# --- Baseline artifact and inputs ----------------------------------------------------------------
+
+
+def test_stability_is_saved_in_the_baseline_artifact() -> None:
+    saved = _ten([4, 2, 0]).model_dump(mode="json")
+    assert [t["flaky"] for t in saved["tasks"]] == [False, True, False]
+    assert MetricsReport.model_validate(saved).tasks[1].flaky
 
 
 def test_missing_task_and_short_trials_fail_coverage() -> None:
     result = evaluate_tau_gate(_BASE, _ten([4] * 9))
-    assert [v.check for v in result.violations] == ["coverage"]
+    assert "coverage" in [v.check for v in result.violations]
     assert "missing retail/9" in result.violations[0].detail
     short = _report([_task(str(i), 3, trials=3) for i in range(10)])
     result = evaluate_tau_gate(_BASE, short)
@@ -132,9 +270,7 @@ def test_unknown_config_and_ambiguous_model_are_input_errors() -> None:
         evaluate_tau_gate(mixed, mixed)
 
 
-def test_thresholds_are_configurable() -> None:
-    strict = TauGateThresholds(max_pass4_drop=0.0, max_flaky_tasks=0)
-    assert not evaluate_tau_gate(_BASE, _ten([3] + [4] * 9), thresholds=strict).passed
+# --- CLI and action ------------------------------------------------------------------------------
 
 
 def test_cli_skips_without_baseline_fails_on_regression_and_updates(tmp_path: Path) -> None:
@@ -156,7 +292,7 @@ def test_cli_skips_without_baseline_fails_on_regression_and_updates(tmp_path: Pa
     assert gate("--candidate", str(good), "--update").exit_code == 0
     assert gate("--candidate", str(good)).exit_code == 0
     failed = gate("--candidate", str(bad))
-    assert failed.exit_code == 1 and "VIOLATION pass^4" in failed.output
+    assert failed.exit_code == 1 and "VIOLATION escalation required" in failed.output
 
 
 def test_action_inputs_map_to_real_gate_flags() -> None:
@@ -178,18 +314,18 @@ def test_action_inputs_map_to_real_gate_flags() -> None:
     assert {f"--{name}" for name in action["inputs"]} <= flags | {"--baseline-config"}
 
 
-def test_threshold_flags_change_the_verdict(tmp_path: Path) -> None:
+def test_token_flag_changes_the_verdict_and_summary_is_written(tmp_path: Path) -> None:
     from typer.testing import CliRunner
 
     from tripwire.cli import app
 
     base, cand = tmp_path / "base.json", tmp_path / "cand.json"
     base.write_text(_BASE.model_dump_json(), encoding="utf-8")
-    cand.write_text(_ten([0, 0] + [4] * 8).model_dump_json(), encoding="utf-8")
+    cand.write_text(_ten([4] * 10, tokens=1300.0).model_dump_json(), encoding="utf-8")
     args = ["gate", "--baseline", str(base), "--candidate", str(cand)]
     runner = CliRunner()
     assert runner.invoke(app, args).exit_code == 1
-    assert runner.invoke(app, [*args, "--max-pass4-drop", "0.2"]).exit_code == 0
+    assert runner.invoke(app, [*args, "--max-token-rise", "0.5"]).exit_code == 0
     summary = tmp_path / "summary.md"
     runner.invoke(app, [*args, "--summary", str(summary)])
     assert "TripWire τ²-bench gate" in summary.read_text(encoding="utf-8")

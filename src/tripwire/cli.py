@@ -216,23 +216,25 @@ def assertions(
 
 
 @app.command()
-def gate(  # noqa: PLR0913 - one option per gate setting
+def gate(  # noqa: PLR0913, C901 - one option per gate setting
     baseline: Path | None = typer.Option(None, "--baseline", help="Default: baselines/tau.json"),
     candidate: Path | None = typer.Option(None, "--candidate", help="Default: metrics.json"),
     baseline_config: str = typer.Option("baseline", "--baseline-config"),
     candidate_config: str = typer.Option("baseline", "--candidate-config"),
     update: bool = typer.Option(False, "--update", help="Overwrite the baseline"),
-    max_pass4_drop: float | None = typer.Option(None, "--max-pass4-drop", min=0),
     max_token_rise: float | None = typer.Option(None, "--max-token-rise", min=0),
-    max_flaky_tasks: int | None = typer.Option(None, "--max-flaky-tasks", min=0),
+    runs: Path | None = typer.Option(
+        None, "--runs", help="Recorded traces: adds each failed task's tool-call diff and judge"
+    ),
     summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
 ) -> None:
-    """Fail when pass^4 drops or agent tokens per task rise against the baseline, forgiving
-    flaky tasks. Exits 1 on failure."""
+    """Fail when a task's pass rate drops significantly (a stable task is re-run to confirm), when
+    pass^4 falls past the bootstrap tolerance, or when agent tokens per task rise. Exits 1."""
     from tripwire.metrics.passk import MetricsReport
     from tripwire.report.tau_gate import (
         DEFAULT_TAU_THRESHOLDS,
         TauGateInputError,
+        attach_evidence,
         evaluate_tau_gate,
         format_tau_gate,
     )
@@ -248,14 +250,9 @@ def gate(  # noqa: PLR0913 - one option per gate setting
     if not baseline_path.exists():
         typer.echo(f"no baseline at {baseline_path} yet; nothing to compare, gate skipped")
         return
-    overrides = {
-        "max_pass4_drop": max_pass4_drop,
-        "max_token_rise": max_token_rise,
-        "max_flaky_tasks": max_flaky_tasks,
-    }
-    thresholds = DEFAULT_TAU_THRESHOLDS.model_copy(
-        update={k: v for k, v in overrides.items() if v is not None}
-    )
+    thresholds = DEFAULT_TAU_THRESHOLDS
+    if max_token_rise is not None:
+        thresholds = thresholds.model_copy(update={"max_token_rise": max_token_rise})
     try:
         result = evaluate_tau_gate(
             MetricsReport.model_validate_json(baseline_path.read_text(encoding="utf-8")),
@@ -266,6 +263,15 @@ def gate(  # noqa: PLR0913 - one option per gate setting
         )
     except TauGateInputError as exc:
         _fail(str(exc))
+    if runs is not None:
+        paths = _paths()
+        result = attach_evidence(
+            result,
+            config=candidate_config,
+            runs_dir=runs,
+            expectations_path=paths.tau / "expectations.json",
+            scores_path=paths.labels / "judge.jsonl",
+        )
     text = format_tau_gate(result)
     typer.echo(text)
     if summary is not None:

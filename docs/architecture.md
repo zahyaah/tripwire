@@ -23,7 +23,7 @@ fixtures/tau/cassettes/      the recorded answers, committed
         +--> judge/policy.py        policy questions, calibrated against hand labels
         |
         v
-report/tau_gate.py           pass^4 drop and token rise vs baselines/tau.json, flake rule
+report/tau_gate.py           per-task Fisher test with escalation, bootstrap pass^4 tolerance, token rise vs baselines/tau.json
 report/tau_site.py           static results site (site-app/ bundle) and README table
 .github/workflows/eval.yml   replays the baseline and gates every PR, with no API key
 ```

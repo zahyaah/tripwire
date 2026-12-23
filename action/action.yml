@@ -1,5 +1,5 @@
 name: TripWire τ²-bench gate
-description: Fail a pull request when an agent's pass^4 drops or its tokens per task rise against a committed baseline.
+description: Fail a pull request when a task's pass rate drops significantly, pass^4 falls past a bootstrap tolerance, or tokens per task rise against a committed baseline.
 author: zahyaah
 branding:
   icon: shield
@@ -18,15 +18,9 @@ inputs:
   candidate-config:
     description: Config in the candidate report to check.
     default: baseline
-  max-pass4-drop:
-    description: Largest allowed pass^4 drop, after forgiving flaky tasks.
-    default: "0.10"
   max-token-rise:
     description: Largest allowed rise in agent tokens per task, as a fraction (0.25 = 25%).
     default: "0.25"
-  max-flaky-tasks:
-    description: How many tasks that lost a single trial are forgiven as flaky.
-    default: "1"
 
 outputs:
   passed:
@@ -47,9 +41,7 @@ runs:
         CANDIDATE: ${{ inputs.candidate }}
         BASELINE_CONFIG: ${{ inputs.baseline-config }}
         CANDIDATE_CONFIG: ${{ inputs.candidate-config }}
-        MAX_PASS4_DROP: ${{ inputs.max-pass4-drop }}
         MAX_TOKEN_RISE: ${{ inputs.max-token-rise }}
-        MAX_FLAKY_TASKS: ${{ inputs.max-flaky-tasks }}
         TRIPWIRE_SOURCE: ${{ github.action_path }}/..
       run: |
         set +e
@@ -58,9 +50,7 @@ runs:
           --candidate "$CANDIDATE" \
           --baseline-config "$BASELINE_CONFIG" \
           --candidate-config "$CANDIDATE_CONFIG" \
-          --max-pass4-drop "$MAX_PASS4_DROP" \
           --max-token-rise "$MAX_TOKEN_RISE" \
-          --max-flaky-tasks "$MAX_FLAKY_TASKS" \
           --summary "$GITHUB_STEP_SUMMARY"
         rc=$?
         if [ "$rc" -eq 0 ]; then echo "passed=true" >> "$GITHUB_OUTPUT"; else echo "passed=false" >> "$GITHUB_OUTPUT"; fi

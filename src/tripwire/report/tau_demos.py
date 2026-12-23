@@ -13,7 +13,13 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict
 
 from tripwire.core.store import load_trace
-from tripwire.metrics.passk import Episode, MetricsReport, read_episode, task_metrics
+from tripwire.metrics.passk import (
+    Episode,
+    MetricsReport,
+    escalation_metrics,
+    read_episode,
+    task_metrics,
+)
 from tripwire.report.tau_gate import TauGateResult, evaluate_tau_gate
 
 INJECTED: dict[str, str] = {
@@ -42,7 +48,12 @@ def report_from_trials(trials: list[Episode], *, config: str | None = None) -> M
     subsets of one config can be gated against each other."""
     if config is not None:
         trials = [t.model_copy(update={"config": config}) for t in trials]
-    return MetricsReport(runs_dir="(trials)", groups=[], tasks=task_metrics(trials))
+    return MetricsReport(
+        runs_dir="(trials)",
+        groups=[],
+        tasks=task_metrics(trials),
+        escalations=escalation_metrics(trials),
+    )
 
 
 class InjectedResult(BaseModel):
@@ -63,7 +74,8 @@ class FalseFailureEstimate(BaseModel):
 
     splits: int
     seed: int
-    failures: int
+    failures: int  # splits the gate failed outright, with no re-run that could clear them
+    escalations: int  # splits in which at least one task would have been re-run
 
     @property
     def rate(self) -> float:
@@ -89,7 +101,7 @@ def estimate_false_failures(
     if not by_task or any(len(members) < 2 * GATE_TRIALS for members in by_task.values()):
         return None
     rng = random.Random(seed)
-    failures = 0
+    failures = escalations = 0
     for _ in range(splits):
         first: list[Episode] = []
         second: list[Episode] = []
@@ -101,8 +113,12 @@ def estimate_false_failures(
         result = evaluate_tau_gate(
             report_from_trials(first, config=BASELINE), report_from_trials(second, config=BASELINE)
         )
-        failures += not result.passed
-    return FalseFailureEstimate(splits=splits, seed=seed, failures=failures)
+        checks = {v.check for v in result.violations}
+        failures += bool(checks - {"escalation required"})
+        escalations += bool(result.escalations_required)
+    return FalseFailureEstimate(
+        splits=splits, seed=seed, failures=failures, escalations=escalations
+    )
 
 
 def run_demos(trials: list[Episode]) -> DemoReport:
@@ -142,8 +158,9 @@ def render_demos(report: DemoReport) -> str:
         (
             "Written by `tripwire demos` from recorded episodes. Each "
             "injected config is gated against baseline trials 1-4 with the default thresholds "
-            "(pass^4 drop above 0.10 after forgiving one flaky task, or agent tokens per task up "
-            "more than 25%)."
+            "(a stable task flagged by Fisher exact test p < 0.05 and a rate change above 0.25 is "
+            "re-run for 20 trials; mean pass^4 below baseline by more than max(0.05, 2 x bootstrap "
+            "sigma); or agent tokens per task up more than 25%)."
         ),
         "",
         "## Injected regressions",
@@ -174,8 +191,9 @@ def render_demos(report: DemoReport) -> str:
         c = report.clean_run
         verdict = "passed (no false failure)" if c.passed else "**failed (a false failure)**"
         lines.append(
-            f"Gate {verdict}: pass^4 {_f(c.baseline.pass_4)} → {_f(c.candidate.pass_4)}, "
-            f"{len(c.forgiven)} task(s) forgiven as flaky."
+            f"Gate {verdict}: pass^4 {_f(c.baseline.pass_4)} → {_f(c.candidate.pass_4)} "
+            f"(tolerance {c.tolerance:.3f}), {len(c.escalations_required)} task(s) needing a "
+            "re-run."
         )
         lines += [f"- {v.check}: {v.detail}" for v in c.violations]
     lines += ["", "## Estimated false-failure rate", ""]
@@ -185,8 +203,9 @@ def render_demos(report: DemoReport) -> str:
         e = report.estimate
         lines.append(
             f"**Estimate:** the gate failed {e.failures} of {e.splits} random 4-vs-4 splits of the "
-            f"8 baseline trials (seed {e.seed}), an estimated false-failure rate of {e.rate:.1%}. "
-            "The splits overlap, so this is an estimate; the clean run above is the one direct "
-            "measurement."
+            f"8 baseline trials (seed {e.seed}), an estimated false-failure rate of {e.rate:.1%}; "
+            f"{e.escalations} of {e.splits} splits would have triggered at least one 20-trial "
+            "re-run. The splits overlap, so this is an estimate; the clean run above is the one "
+            "direct measurement."
         )
     return "\n".join(lines) + "\n"

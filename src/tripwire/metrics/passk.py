@@ -11,13 +11,16 @@ from collections import defaultdict
 from math import ceil, comb
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, computed_field
 
 from tripwire.core.records import ModelCallSpan, RunRecord, Span
 from tripwire.core.store import load_trace
 
 KS = (1, 2, 3, 4)
 ALL_DOMAINS = "all"
+# Trials numbered from here on are the gate's escalation re-runs of one flagged task. They are
+# fresh samples of the candidate, kept out of every pass^k and token figure.
+ESCALATION_FIRST_TRIAL = 101
 
 
 class MetricsInputError(Exception):
@@ -35,6 +38,27 @@ class TaskMetrics(BaseModel):
     successes: int
     pass_k: dict[int, float]
     mean_agent_tokens: float
+    mean_agent_micro_dollars: float = 0.0
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def flaky(self) -> bool:
+        """Mixed results across this report's trials. A task that always passed (or always
+        failed) is stable, and the gate never forgives a stable task. Saved with a baseline."""
+        return 0 < self.successes < self.trials
+
+
+class EscalationMetrics(BaseModel):
+    """The gate's re-run of one task: `trials` fresh trials, `successes` of them passed."""
+
+    model_config = ConfigDict(frozen=True)
+
+    config: str
+    agent_model: str
+    domain: str
+    task_id: str
+    trials: int
+    successes: int
 
 
 class GroupMetrics(BaseModel):
@@ -58,6 +82,7 @@ class MetricsReport(BaseModel):
     runs_dir: str
     groups: list[GroupMetrics]
     tasks: list[TaskMetrics]
+    escalations: list[EscalationMetrics] = []
 
 
 class Episode(BaseModel):
@@ -70,6 +95,7 @@ class Episode(BaseModel):
     trial: int
     success: bool
     agent_tokens: int
+    agent_micro_dollars: int = 0
     agent_latencies_ms: list[int] = []
 
 
@@ -102,8 +128,10 @@ def build_report(runs_dir: Path) -> MetricsReport:
             raise MetricsInputError(f"duplicate trial {key} at {path}")
         episodes[key] = episode
 
-    by_task = _by_task(list(episodes.values()))
-    tasks = task_metrics(list(episodes.values()))
+    everything = list(episodes.values())
+    regular = [e for e in everything if e.trial < ESCALATION_FIRST_TRIAL]
+    by_task = _by_task(regular)
+    tasks = task_metrics(regular)
     by_group: dict[tuple[str, str, str], list[TaskMetrics]] = defaultdict(list)
     for task in tasks:
         by_group[(task.config, task.agent_model, task.domain)].append(task)
@@ -112,7 +140,12 @@ def build_report(runs_dir: Path) -> MetricsReport:
         _group_metrics(key, members, by_task)
         for key, members in sorted(by_group.items(), key=lambda item: item[0])
     ]
-    return MetricsReport(runs_dir=str(runs_dir), groups=groups, tasks=tasks)
+    return MetricsReport(
+        runs_dir=str(runs_dir),
+        groups=groups,
+        tasks=tasks,
+        escalations=escalation_metrics(everything),
+    )
 
 
 def _by_task(episodes: list[Episode]) -> dict[tuple[str, str, str, str], list[Episode]]:
@@ -122,10 +155,30 @@ def _by_task(episodes: list[Episode]) -> dict[tuple[str, str, str, str], list[Ep
     return by_task
 
 
+def escalation_metrics(episodes: list[Episode]) -> list[EscalationMetrics]:
+    """One row per config, model and task that has escalation trials."""
+    rows = []
+    for (config, agent_model, domain, task_id), trials in _by_task(
+        [e for e in episodes if e.trial >= ESCALATION_FIRST_TRIAL]
+    ).items():
+        rows.append(
+            EscalationMetrics(
+                config=config,
+                agent_model=agent_model,
+                domain=domain,
+                task_id=task_id,
+                trials=len(trials),
+                successes=sum(e.success for e in trials),
+            )
+        )
+    return sorted(rows, key=lambda r: (r.config, r.domain, task_sort_key(r.task_id)))
+
+
 def task_metrics(episodes: list[Episode]) -> list[TaskMetrics]:
-    """One row per config, model and task, in report order."""
+    """One row per config, model and task, in report order. Escalation trials are not counted."""
+    regular = [e for e in episodes if e.trial < ESCALATION_FIRST_TRIAL]
     return sorted(
-        (_task_metrics(trials) for trials in _by_task(episodes).values()),
+        (_task_metrics(trials) for trials in _by_task(regular).values()),
         key=lambda t: (t.config, t.agent_model, t.domain, task_sort_key(t.task_id)),
     )
 
@@ -183,6 +236,7 @@ def read_episode(run: RunRecord, spans: list[Span], path: Path) -> Episode:
         trial=run.trial,
         success=run.reward is not None and run.reward >= 1.0,
         agent_tokens=sum(s.usage.total_tokens for s in agent_calls),
+        agent_micro_dollars=sum(s.micro_dollars for s in agent_calls),
         agent_latencies_ms=[s.latency_ms for s in agent_calls],
     )
 
@@ -200,6 +254,7 @@ def _task_metrics(trials: list[Episode]) -> TaskMetrics:
         successes=c,
         pass_k={k: pass_hat_k(n, c, k) for k in KS if k <= n},
         mean_agent_tokens=sum(e.agent_tokens for e in trials) / n,
+        mean_agent_micro_dollars=sum(e.agent_micro_dollars for e in trials) / n,
     )
 
 

@@ -38,7 +38,7 @@ def test_installed_console_script_runs() -> None:
         check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert "--max-pass4-drop" in result.stdout
+    assert "--max-token-rise" in result.stdout
 
 
 def test_run_rejects_an_invalid_mode() -> None:
