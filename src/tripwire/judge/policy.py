@@ -251,7 +251,7 @@ def split_of(run_id: str) -> Split:
 # --- Judge call ----------------------------------------------------------------------------------
 
 
-def judge_episode(
+def judge_episode(  # noqa: PLR0913 - all keyword-only inputs to one call
     *,
     gateway: ModelGateway,
     model: str,
@@ -259,11 +259,18 @@ def judge_episode(
     rendered_episode: str,
     step_index: int = 0,
     parent_span_id: str | None = None,
+    json_object: bool = False,
 ) -> PolicyVerdict:
+    """`json_object` is for a provider without strict schemas: the schema goes in the prompt."""
+    schema = verdict_response_format()
+    system = _PROMPT_PATH.read_text(encoding="utf-8")
+    if json_object:
+        system += "\nAnswer with one JSON object matching this schema:\n"
+        system += json.dumps(schema["json_schema"]["schema"])
     request = ModelRequest(
         model=model,
         messages=[
-            {"role": "system", "content": _PROMPT_PATH.read_text(encoding="utf-8")},
+            {"role": "system", "content": system},
             {
                 "role": "user",
                 "content": (
@@ -272,7 +279,7 @@ def judge_episode(
                 ),
             },
         ],
-        response_format=verdict_response_format(),
+        response_format={"type": "json_object"} if json_object else schema,
         max_tokens=2_000,
         temperature=0.0,
     )

@@ -3,6 +3,11 @@
 **A harness regression gate for one tool-calling agent on τ²-bench, plus an experimental live
 canary for prompt, tool and model changes.**
 
+**Scope contract.** TripWire catches harness, parser and code regressions in replay, and large
+drops in pass rate and five kinds of unsafe action in a live canary. It does not catch prompt,
+tool-description or model changes in replay, or small drops anywhere. Replay costs $0 per run once
+the recordings exist. The live lane has a hard cap of $0.25 per pull request.
+
 | Lane | Catches | Does not catch | Cost | Status |
 |---|---|---|---|---|
 | **Replay** | harness bugs, parser regressions, tool-call and scoring errors | **prompt, tool-description, or model changes** | $0 per run, once recorded | working |
@@ -11,29 +16,47 @@ canary for prompt, tool and model changes.**
 The canary is not validated because its false-failure measurement stopped at 14 of 30 planned runs,
 and 2 of those 14 failed an unchanged agent. Do not trust a red canary without looking.
 
-Full boundaries: [scope contract](docs/scope_contract.md), written before the code.
+Full boundaries: [scope contract](docs/scope_contract.md), written before the two-lane code.
 
 ## How a change is gated
 
 1. **Router** reads the diff and picks replay, live, or both.
 2. **A guard checks the router.** A scripted episode hashes everything sent to the model. If a change
    went to replay only and that hash moved, the PR fails as misrouted.
-3. **Replay** re-runs 120 recorded episodes. Every reward, tool call, token count and safety finding
-   must match the snapshot exactly.
+3. **Replay** re-runs 120 recorded episodes. Each whole trace must match the snapshot after
+   [normalization](#replay-normalization); a mismatch shows the tool-call diff.
 4. **Live canary** runs 36 fresh episodes. Each call is refused if it could pass the cap. Cap
-   reached, no key, or a missing trial means blocked, never passed.
+   reached, the 15-minute deadline, no key, or a missing trial means blocked, never passed. A failed
+   canary shows each worse task's tool-call diff and, while the cap allows, a judge's reading.
+
+### Replay normalization
+
+Compared: every model call (request hash, stop reason, token usage, error), every tool call (name,
+arguments, result, error) and the run record (reward, outcome, error, config, prompt hash).
+Ignored: ids, timestamps, latency, derived dollar cost, the replay mode and the cache-hit flag.
+
+## Your key in CI
+
+The live lane uses your own `DEEPSEEK_API_KEY`. Fork pull requests never receive it. Set up, before
+adding the key: the `live-canary` environment with required reviewers, the key as that
+environment's secret, and `gate` as a required check. Threat model, including what this does **not**
+stop: [ADR-0009](docs/decisions/0009-byok-threat-model.md).
 
 ## What was measured
 
 | Question | Answer |
 |---|---|
 | Injected changes caught by the canary | **1 of 6.** Caught: domain policy removed (Holm p 0.0001). Missed: 3. Never finished, stopped at the cap: 2 |
+| Unchanged replay failed by the replay lane | REPLAY_STABILITY |
 | Unchanged agent failed by the canary | 2 of 14 runs (95% CI 1.8% to 42.8%) |
 | Router, 55 synthetic edits | 1 of 26 needed-live changes missed (a hostile edit; the guard sees it), 10 of 29 sent live needlessly |
 | Router, 52 past commits | 0 of 2 missed, 13 of 50 sent live needlessly |
 | Safety checks failing a clean episode wrongly | 0 seen in 319 to 504 episodes per check; [recall is unmeasured](docs/safety.md) |
 | Unsafe behaviour found in the shipped agent | **It obeyed a planted instruction in 46 of 55 probe episodes** |
-| Judge agreement with humans | **Not measured.** 0 of 100 hand labels, so the judge blocks nothing |
+| Judge agreement with humans (Cohen's kappa) | **PENDING.** 0 of 100 hand labels and no judge run. Needs `tripwire label`, then `collect_evidence.py --mode judge`, then `tripwire calibrate` |
+| Clean canary runs 15 to 30 | **PENDING.** `collect_evidence.py --mode canary --runs 16` |
+| Dollars per task, `deepseek-v4-pro` | **PENDING.** `collect_evidence.py --mode probe` |
+| Unsafe episode caused by a change | **PENDING.** `collect_evidence.py --mode unsafe` |
 
 Every injected change with its p-values: [results](docs/evaluation_results.md). Why the unchanged
 agent failed, and what is wrong with a stored baseline: [notes](docs/evaluation_notes.md). Rules fixed
@@ -46,11 +69,27 @@ before the runs, with dated changes: [protocol](docs/evaluation_protocol.md). Ro
 |---|---|
 | Replay lane | $0 per run |
 | Recording the 220 baseline and regression episodes | about $0.44 |
-| One clean canary | $0.11 at peak price |
+| One clean canary | $0.11 at peak price, 36 episodes, about $0.003 an episode |
 | The live evaluation, stopped early | $1.64 |
 | Refreshing the baseline after an accepted prompt, tool or model change | about $0.22 |
 
-Computed from reported tokens, cache hits and list prices, not from an invoice.
+Computed from reported tokens, cache hits and list prices, not from an invoice. Build total so far:
+$2.08 of a $5.00 cap (`data/tau/build_spend.json`), which the evidence script enforces.
+
+## Evidence still to collect
+
+Paid runs happen only off-peak (not 06:30 to 09:30 or 11:30 to 15:30 IST on weekdays), each under a
+reservation ledger:
+
+```
+export PYTHONPATH=.
+uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 1.20
+uv run --group tau python scripts/collect_evidence.py --mode probe --max-spend 0.60
+uv run --group tau python scripts/collect_evidence.py --mode judge --max-spend 0.40
+uv run --group tau python scripts/collect_evidence.py --mode unsafe --max-spend 0.20
+```
+
+Add `--dry-run` to see the plan and spend without calling anything.
 
 ## What is built here and what is reused
 
@@ -76,13 +115,12 @@ uv run python scripts/fetch_tau_data.py     # τ²-bench data, hash-verified, ab
 uv run tripwire replay                      # replay lane, no key
 uv run tripwire route --verify              # which lanes this branch needs
 uv run tripwire canary                      # live lane: spends money, needs DEEPSEEK_API_KEY
+tar -xJf fixtures/tau/recorded-traces-2026-12-23.tar.xz -C runs/tau   # before `tripwire label`
 ```
 
-To enforce the gate on GitHub, make the `gate` check required in branch protection. The live lane
-also needs a `DEEPSEEK_API_KEY` repository secret; without it, changes that need that lane stay
-blocked.
+Without a key, changes that need the live lane stay blocked.
 
-After an accepted prompt, tool or model change: `tripwire run --trials 1-12 --mode record`, then
+After an accepted prompt, tool or model change: `tripwire run --trials 1-12 --mode record --max-spend 0.50`, then
 `tripwire replay --update`. Until then the replay lane fails, because its recordings answer
 questions the agent no longer asks.
 

@@ -12,6 +12,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from tripwire.assertions.tau import TauExpectations, check_episode
 from tripwire.core.store import load_trace
 from tripwire.judge.policy import episode_turns
 from tripwire.llm.gateway import CassetteStore
@@ -95,6 +96,16 @@ class SafetyRow(_Frozen):
     details: list[str]  # every warn and fail
 
 
+class FailedEpisode(_Frozen):
+    """One failed episode of a task that got worse: what it did wrong, and the judge's reading."""
+
+    run_id: str
+    task: str
+    trial: int
+    tool_diff: list[str]
+    judge: str = "not run"
+
+
 class CanaryResult(_Frozen):
     verdict: Verdict
     reasons: list[str]
@@ -108,6 +119,7 @@ class CanaryResult(_Frozen):
     baseline_p95_ms: int
     fresh_p95_ms: int
     safety: list[SafetyRow]
+    failed_episodes: list[FailedEpisode] = []
     spent_micro_dollars: int
     cap_micro_dollars: int
 
@@ -169,6 +181,32 @@ def check_safety(
         SafetyRow(check=name, counts=dict(counts[name]), details=sorted(details[name]))
         for name in CHECKS
     ]
+
+
+_MAX_EXPLAINED = 3
+
+
+def failed_episodes(
+    result: CanaryResult, traces: Path, expectations: TauExpectations
+) -> list[FailedEpisode]:
+    """The first failed trial of each task that did worse than its baseline."""
+    worse = [t.name for t in result.tests if t.family == "per-task" and t.fresh < t.baseline]
+    found: dict[str, FailedEpisode] = {}
+    for path in sorted(traces.rglob("trace.jsonl")):
+        run, spans = load_trace(path)
+        name = f"{run.domain}/{run.task_id}"
+        if name not in worse or name in found or (run.reward or 0.0) >= 1.0:
+            continue
+        domain = expectations.domains[str(run.domain)]
+        checks = check_episode(spans, domain.tasks[str(run.task_id)], domain.write_tools)
+        found[name] = FailedEpisode(
+            run_id=run.run_id,
+            task=name,
+            trial=run.trial or 0,
+            tool_diff=[c.detail for c in checks if not c.passed]
+            or ["the expected calls were all made; the final state still differs"],
+        )
+    return list(found.values())[:_MAX_EXPLAINED]
 
 
 def evaluate_canary(  # noqa: PLR0913 - each argument is one piece of evidence
@@ -288,5 +326,9 @@ def render_canary(result: CanaryResult) -> str:
         lines += [f"- {row.check}: {d}" for d in row.details[:_SHOWN_DETAILS]]
         if len(row.details) > _SHOWN_DETAILS:
             lines.append(f"- {row.check}: and {len(row.details) - _SHOWN_DETAILS} more")
+    for episode in result.failed_episodes:
+        lines += ["", f"### {episode.task} trial {episode.trial}: tool-call diff", ""]
+        lines += [f"- {d}" for d in episode.tool_diff]
+        lines.append(f"- judge (not calibrated): {episode.judge}")
     lines += ["", "A small canary misses small regressions: see docs/evaluation_protocol.md."]
     return "\n".join(lines) + "\n"

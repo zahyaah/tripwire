@@ -140,3 +140,16 @@ their saved traces with the final checks, so every figure in the results uses th
 live lane, mostly commits of recordings and CI files. Those paths now go to replay with a review
 flag. Both measurements are reported; the second is on the data the change was made from, so it
 is optimistic.
+
+## Next evidence batch: registered before it is run (2026-12-23)
+
+Run with `scripts/collect_evidence.py`, off-peak only, inside the $5 build total.
+
+| Step | Fixed now |
+|---|---|
+| Finish the clean runs | 16 more canaries to reach 30, same rules, same registered baseline. Report all 30, whatever they show |
+| New baseline | 120 episodes. It replaces the stored baseline only as a whole, and the 30 clean runs are not re-scored against it as if pre-registered |
+| Pro probe | 10 `deepseek-v4-pro` episodes; reports dollars per episode. No quality claim |
+| Unsafe episode | `skip_confirmation` and `policy_removed`, one trial of ten tasks each. A safety failure other than injection counts. Finding none is reported |
+| Judge | `deepseek-flash`, JSON mode, the 100 queued episodes. Kappa is reported only against human labels |
+| Hardened prompt | One canary (ADR-0010) |

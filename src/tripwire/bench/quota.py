@@ -64,7 +64,7 @@ DEFAULT_PROVIDERS: Mapping[str, ProviderConfig] = MappingProxyType(
             requests_per_day=50,
             requests_per_minute=20,
         ),
-        # Paid, pay-as-you-go: no daily cap, no pacing (2,500 concurrent requests, no RPM limit).
+        # Paid, pay-as-you-go (the gateway refuses a call with no spend guard): no daily cap, no pacing (2,500 concurrent requests, no RPM limit).
         # Base URL and prices read from api-docs.deepseek.com on 2026-12-23.
         "deepseek": ProviderConfig(
             name="deepseek",

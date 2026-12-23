@@ -8,7 +8,16 @@ from pathlib import Path
 import pytest
 
 from tripwire.core.records import TokenUsage
-from tripwire.cost.budget import BudgetExhausted, SpendLedger, billed, is_peak, worst_case
+from tripwire.cost.budget import (
+    BudgetExhausted,
+    OffPeakLedger,
+    PeakHours,
+    SpendLedger,
+    billed,
+    build_time_spent,
+    is_peak,
+    worst_case,
+)
 
 FLASH = "deepseek-flash"
 _USAGE = TokenUsage(prompt_tokens=10_000, completion_tokens=100, cached_prompt_tokens=9_000)
@@ -98,3 +107,23 @@ def test_a_refusal_by_the_shared_ledger_releases_the_reservation(tmp_path: Path)
 )
 def test_peak_hours(at: str, peak: bool) -> None:
     assert is_peak(datetime.fromisoformat(at).replace(tzinfo=UTC)) is peak
+
+
+def test_the_build_ledger_refuses_peak_hours_and_the_minutes_before(tmp_path: Path) -> None:
+    for at, allowed in (("02:00", False), ("00:55", False), ("05:00", True)):
+        clock = datetime.fromisoformat(f"2026-12-23T{at}").replace(tzinfo=UTC)
+        ledger = OffPeakLedger(tmp_path / f"{at}.json", 10**6, clock=lambda c=clock: c)
+        if allowed:
+            ledger.reserve(FLASH, 100, 100)
+        else:
+            with pytest.raises(PeakHours):
+                ledger.reserve(FLASH, 100, 100)
+            assert ledger.spent == 0
+
+
+def test_build_spend_adds_prior_entries_and_every_ledger(tmp_path: Path) -> None:
+    prior = tmp_path / "prior.json"
+    prior.write_text('{"prior": [{"micro_dollars": 5}, {"micro_dollars": 7}]}')
+    (tmp_path / "ledgers").mkdir()
+    (tmp_path / "ledgers" / "a.json").write_text('{"spent_micro_dollars": 30}')
+    assert build_time_spent(prior, tmp_path / "ledgers") == 42

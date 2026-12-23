@@ -15,7 +15,7 @@ import json
 import os
 import threading
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
@@ -170,3 +170,30 @@ class SpendLedger:
         }
         tmp.write_text(json.dumps(state) + "\n", encoding="utf-8")
         tmp.replace(self._path)
+
+
+_MARGIN = timedelta(minutes=10)  # a call sent just before peak must not finish inside it
+
+
+class PeakHours(BudgetExhausted):
+    """A build-time run may not call the model now."""
+
+
+class OffPeakLedger(SpendLedger):
+    """The ledger for build-time evidence runs: refuses every call in or just before peak hours."""
+
+    def reserve(self, model: str, request_bytes: int, max_tokens: int) -> int:
+        now = self._clock()
+        if is_peak(now) or is_peak(now + _MARGIN):
+            raise PeakHours(f"peak hours at {now.astimezone(UTC):%a %H:%M} UTC; run off-peak")
+        return super().reserve(model, request_bytes, max_tokens)
+
+
+def build_time_spent(prior: Path, ledgers: Path) -> int:
+    """Micro-dollars spent building this project: the recorded prior spend plus every evidence
+    ledger, finished or not."""
+    entries = json.loads(prior.read_text(encoding="utf-8"))["prior"]
+    return sum(int(e["micro_dollars"]) for e in entries) + sum(
+        int(json.loads(p.read_text(encoding="utf-8"))["spent_micro_dollars"])
+        for p in sorted(ledgers.glob("*.json"))
+    )

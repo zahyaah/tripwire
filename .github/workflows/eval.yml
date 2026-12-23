@@ -8,31 +8,45 @@ name: gate
 #   canary  fresh model calls, capped at $0.25 per PR, fails closed
 #   gate    the one check to require in branch protection
 #
-# The API key reaches only the canary step. Fork PRs get no secrets, so a fork PR that needs the
-# live lane fails closed until a maintainer runs it from a branch.
+# Security (docs/decisions/0009-byok-threat-model.md): the trigger is pull_request, never
+# pull_request_target, so fork code gets no secret. The key reaches one step, in a job bound to the
+# `live-canary` environment, where the maintainer sets required reviewers. For an external PR, a
+# maintainer reads the code and starts this workflow by hand with the reviewed commit.
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: The reviewed commit to run the live lane on
+        required: true
+      pr:
+        description: The pull request number, for its spend ledger
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
   # One canary at a time per PR: two would each read the ledger before the other wrote it.
-  group: gate-${{ github.event.pull_request.number || github.sha }}
+  group: gate-${{ github.event.pull_request.number || inputs.pr || github.sha }}
   cancel-in-progress: false
 
 env:
-  BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+  BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+  PR: ${{ github.event.pull_request.number || inputs.pr }}
 
 jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.sha }}
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
           enable-cache: true
       - run: uv sync --locked --group tau
@@ -47,11 +61,14 @@ jobs:
     outputs:
       replay: ${{ steps.route.outputs.replay }}
       live: ${{ steps.route.outputs.live }}
+      review: ${{ steps.route.outputs.review }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v5
+          persist-credentials: false
+          ref: ${{ inputs.sha }}
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
           enable-cache: true
       - run: uv sync --locked --group tau
@@ -66,8 +83,11 @@ jobs:
     if: needs.route.outputs.replay == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.sha }}
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
           enable-cache: true
       - run: uv sync --locked --group tau
@@ -76,36 +96,43 @@ jobs:
 
   canary:
     needs: route
-    # Pull requests only: a push to main has no PR whose cap it could count against.
-    if: needs.route.outputs.live == 'true' && github.event_name == 'pull_request'
+    # Not on a push to main: there is no PR whose cap it could count against.
+    if: needs.route.outputs.live == 'true' && github.event_name != 'push'
+    environment: live-canary
+    outputs:
+      status: ${{ steps.canary.outputs.status }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.sha }}
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
           enable-cache: true
       - run: uv sync --locked --group tau
       - run: uv run python scripts/fetch_tau_data.py
       # The PR's spend so far, so the cap covers every push together. GitHub drops a cache after 7
       # days without use, and the count restarts then.
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ledger.json
-          key: canary-ledger-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: canary-ledger-${{ github.event.pull_request.number }}-
+          key: canary-ledger-${{ env.PR }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: canary-ledger-${{ env.PR }}-
       - name: Live canary, hard cap $0.25 per PR
+        id: canary
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: >-
           uv run --group tau tripwire canary --cap 0.25 --ledger ledger.json
-          --out runs/tau/canary/ci --summary "$GITHUB_STEP_SUMMARY"
-      - uses: actions/cache/save@v4
+          --out runs/tau/canary/ci --summary "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT"
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: always() && hashFiles('ledger.json') != ''
         with:
           path: ledger.json
-          key: canary-ledger-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
-      - uses: actions/upload-artifact@v4
+          key: canary-ledger-${{ env.PR }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: canary
@@ -117,19 +144,33 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Every lane the router asked for must have passed
+      - name: Report pass, warn or fail, and the command that reproduces a failure
         env:
           CHECKS: ${{ needs.checks.result }}
           ROUTE: ${{ needs.route.result }}
           WANT_REPLAY: ${{ needs.route.outputs.replay }}
           REPLAY: ${{ needs.replay.result }}
-          WANT_LIVE: ${{ needs.route.outputs.live == 'true' && github.event_name == 'pull_request' }}
+          WANT_LIVE: ${{ needs.route.outputs.live == 'true' && github.event_name != 'push' }}
           CANARY: ${{ needs.canary.result }}
+          CANARY_STATUS: ${{ needs.canary.outputs.status }}
+          REVIEW: ${{ needs.route.outputs.review }}
         run: |
           fail=0
-          need() { echo "$1: $2"; [ "$2" = success ] || fail=1; }
-          need checks "$CHECKS"
-          need route "$ROUTE"
-          [ "$WANT_REPLAY" = true ] && need replay "$REPLAY"
-          [ "$WANT_LIVE" = true ] && need canary "$CANARY"
+          need() {
+            echo "$1: $2"
+            if [ "$2" != success ]; then
+              fail=1
+              echo "::error::$1 failed. Reproduce with: $3" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          }
+          need checks "$CHECKS" "uv run ruff check . && uv run mypy && uv run pytest -q"
+          need route "$ROUTE" "uv run tripwire route --verify --base $BASE"
+          [ "$WANT_REPLAY" = true ] && need replay "$REPLAY" "uv run tripwire replay"
+          [ "$WANT_LIVE" = true ] && need canary "$CANARY" "uv run tripwire canary --cap 0.25"
+          status=PASS
+          if [ "$REVIEW" = true ] || [ "$CANARY_STATUS" = warn ]; then status=WARN; fi
+          [ "$fail" = 0 ] || status=FAIL
+          echo "## TripWire gate: $status" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$REVIEW" = true ] && echo "The change edits the gate itself: review by hand."
+          [ "$CANARY_STATUS" = warn ] && echo "A known safety failure is still open."
           exit $fail

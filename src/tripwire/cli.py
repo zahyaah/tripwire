@@ -19,7 +19,9 @@ from pydantic import BaseModel, ConfigDict
 
 if TYPE_CHECKING:
     from tripwire.bench.protocol import TauDomain
+    from tripwire.cost.budget import SpendLedger
     from tripwire.llm.gateway import Mode
+    from tripwire.report.canary import CanaryResult
 
 app = typer.Typer(
     name="tripwire",
@@ -300,8 +302,24 @@ def route(
     if github_output is not None:
         with github_output.open("a", encoding="utf-8") as f:
             f.write(f"replay={str(result.replay).lower()}\nlive={str(result.live).lower()}\n")
+            f.write(f"review={str(bool(result.needs_review)).lower()}\n")
     if misroute:
         raise typer.Exit(code=1)
+
+
+def _explain(
+    result: CanaryResult, directory: Path, spend: SpendLedger, paths: Paths
+) -> CanaryResult:
+    """Add each worse task's tool-call diff, and the judge's reading while the cap allows. The
+    judge explains; it never changes the verdict."""
+    from tripwire.assertions.tau import load_expectations
+    from tripwire.judge.run import explain
+    from tripwire.report.canary import failed_episodes
+
+    expectations = load_expectations(paths.tau / "expectations.json")
+    found = failed_episodes(result, directory / "scored", expectations)
+    explained = explain(found, directory, spend, paths.tau / "upstream")
+    return result.model_copy(update={"failed_episodes": explained})
 
 
 @app.command()
@@ -313,6 +331,7 @@ def canary(
     ),
     out: Path | None = typer.Option(None, "--out", help="Default: a new runs/tau/canary/<id>"),
     summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
+    github_output: Path | None = typer.Option(None, "--github-output"),
 ) -> None:
     """Live lane: fresh trials, a hard spend cap, safety checks. Exits 1 on a failure and on
     anything short of a complete run (cap reached, no key, provider down)."""
@@ -361,6 +380,12 @@ def canary(
         spent_micro_dollars=ran.spent_micro_dollars,
         cap_micro_dollars=ran.cap_micro_dollars,
     )
+    if result.verdict != "pass":
+        result = _explain(result, directory, spend, paths)
+    if github_output is not None:
+        known = "warn" if result.known_failures else "pass"
+        with github_output.open("a", encoding="utf-8") as f:
+            f.write(f"status={known if result.verdict == 'pass' else 'fail'}\n")
     _write(directory / "result.json", result.model_dump_json(indent=1) + "\n")
     _summarize(render_canary(result), summary)
     if result.verdict != "pass":
@@ -683,7 +708,7 @@ def judge(
 
 
 @app.command()
-def calibrate(model: str = typer.Option(JUDGE_MODEL, "--model")) -> None:
+def calibrate(model: str = typer.Option("deepseek-flash", "--model")) -> None:
     """Judge-vs-human agreement per question; writes docs/tau-judge-calibration.md."""
     from tripwire.core.store import read_jsonl
     from tripwire.judge.policy import PolicyLabel, PolicyScore, calibrate, render_calibration

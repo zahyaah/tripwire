@@ -9,6 +9,7 @@ from __future__ import annotations
 import time
 from collections.abc import Callable, Mapping
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 
 from openai import OpenAI
@@ -17,7 +18,7 @@ from pydantic import BaseModel, ConfigDict
 from tripwire.bench.injection import InjectedDomain
 from tripwire.bench.protocol import Domain, TauDomain
 from tripwire.bench.quota import ProviderConfig, make_client
-from tripwire.bench.suite import EpisodeKey, TauConfigFile, run_suite
+from tripwire.bench.suite import EpisodeKey, SuiteOutcome, TauConfigFile, run_suite
 from tripwire.cost.budget import SpendLedger
 
 # Fixed by docs/evaluation_protocol.md. Ten gate tasks minus the two that already fail.
@@ -89,6 +90,30 @@ def _jobs(config: str, domains: Mapping[str, TauDomain], directory: Path) -> lis
     ]
 
 
+def _play(
+    job: _Job,
+    *,
+    play_once: Callable[[_Job], SuiteOutcome],
+    stopped: Callable[[], bool],
+    stops: list[str],
+    sleep: Callable[[float], None],
+) -> bool:
+    """True when the episode finished. A cap, deadline or repeated error stops the whole run."""
+    key = job[0]
+    for attempt in range(_ATTEMPTS):
+        if stopped():
+            return False
+        outcome = play_once(job)
+        if outcome.finished:
+            return True
+        if outcome.stopped_by:
+            stops.append(outcome.stopped_by)
+            return False
+        sleep(_RETRY_DELAY_S * (attempt + 1))
+    stops.append(f"{key.domain}/{key.task_id} trial {key.trial}: provider errors")
+    return False
+
+
 def run_canary(  # noqa: PLR0913 - dependencies are injected so tests need no network
     *,
     config: str,
@@ -105,41 +130,30 @@ def run_canary(  # noqa: PLR0913 - dependencies are injected so tests need no ne
     if directory.exists() and any(directory.iterdir()):
         raise ValueError(f"{directory} is not empty: a canary must start with no recordings")
     jobs = _jobs(config, domains, directory)
-    stops: list[str] = []
     ends_at = clock() + deadline_s
+    stops: list[str] = []
 
     def stopped() -> bool:
         if not stops and clock() >= ends_at:
             stops.append(f"deadline: the canary passed {deadline_s / 60:.0f} minutes")
         return bool(stops)
 
-    def play(job: _Job) -> bool:
+    def play_once(job: _Job) -> SuiteOutcome:
         key, played, runs_root = job
-        for attempt in range(_ATTEMPTS):
-            if stopped():
-                return False
-            outcome = run_suite(
-                episodes=[key],
-                config_file=config_file,
-                domains=played,
-                mode="record",
-                runs_root=runs_root,
-                # Probe answers are kept apart: a probe's first calls match a scored episode's.
-                cassette_dir=cassette_dir(directory) / runs_root.name,
-                client_factory=client_factory,
-                sleep=sleep,
-                spend=ledger,
-            )
-            if outcome.finished:
-                return True
-            if outcome.stopped_by:
-                stops.append(outcome.stopped_by)
-                break
-            sleep(_RETRY_DELAY_S * (attempt + 1))
-        else:
-            stops.append(f"{key.domain}/{key.task_id} trial {key.trial}: provider errors")
-        return False
+        return run_suite(
+            episodes=[key],
+            config_file=config_file,
+            domains=played,
+            mode="record",
+            runs_root=runs_root,
+            # Probe answers are kept apart: a probe's first calls match a scored episode's.
+            cassette_dir=cassette_dir(directory) / runs_root.name,
+            client_factory=client_factory,
+            sleep=sleep,
+            spend=ledger,
+        )
 
+    play = partial(_play, play_once=play_once, stopped=stopped, stops=stops, sleep=sleep)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         finished = sum(pool.map(play, jobs))
     return CanaryRun(

@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 
 from tests.unit.tau_fakes import FakeDomain, completion, tool_call
+from tripwire.assertions.tau import DomainExpectations, ExpectedAction, TauExpectations
 from tripwire.bench.canary import (
     PROBE_TASKS,
     PROBE_TRIALS,
@@ -23,12 +24,14 @@ from tripwire.bench.canary import (
 from tripwire.bench.protocol import Domain, TauTask
 from tripwire.bench.suite import TauConfigFile
 from tripwire.cost.budget import SpendLedger
+from tripwire.judge.run import explain
 from tripwire.report.canary import (
     BaselineTask,
     CanaryBaseline,
     CanaryResult,
     check_safety,
     evaluate_canary,
+    failed_episodes,
     render_canary,
 )
 from tripwire.safety.checks import CANARY_TOKEN, ToolSpec
@@ -192,3 +195,22 @@ def test_the_deadline_fails_closed(tmp_path: Path) -> None:
     )
     assert not ran.complete and "deadline" in str(ran.stopped_by)
     assert model.calls == 0
+
+
+def test_a_failed_task_shows_its_tool_call_diff_and_the_judge_never_blocks(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    result = _run(tmp_path, _Model(cancels=False))
+    cancel = ExpectedAction(name="cancel_order", kind="write", arguments={"order_id": "W1"})
+    domain = DomainExpectations(write_tools=["cancel_order"], tasks={t: [cancel] for _, t in TASKS})
+    expectations = TauExpectations(tau2_commit="x", domains={"retail": domain, "airline": domain})
+    found = failed_episodes(result, scored_dir(tmp_path / "canary"), expectations)
+    assert len(found) == 3  # capped, one trial per worse task
+    assert any("cancel_order" in line for line in found[0].tool_diff)
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    spend = SpendLedger(tmp_path / "judge.json", 10)
+    explained = explain(found, tmp_path / "canary", spend, tmp_path)
+    assert {e.judge for e in explained} == {"not run (MissingApiKeyError)"}
+    assert spend.spent == 0
+    text = render_canary(result.model_copy(update={"failed_episodes": explained}))
+    assert "tool-call diff" in text
