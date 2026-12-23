@@ -1,7 +1,8 @@
 # ADR-0006: Paired sign-flip test for the aggregate gate check
 
 ## Status
-Accepted
+Accepted; the sign-flip test is superseded by ADR-0007 (its null is invalid for skewed
+deltas). Removing the independent tolerance stands.
 
 ## Date
 2026-12-26
