@@ -28,6 +28,7 @@ app = typer.Typer(
 )
 
 JUDGE_MODEL = "gemini-3.1-flash-lite"
+NO_KEY = "Live canary required. Provide BYOK secret or maintainer approval."
 
 
 class Paths(BaseModel):
@@ -115,6 +116,9 @@ def run(
     tasks: str = typer.Option("subset:gate", "--tasks", help="subset:gate, or retail/9,airline/13"),
     trials: str = typer.Option("1-4", "--trials", help="e.g. 1-4 or 5-8"),
     mode: str = typer.Option("replay", "--mode", help="live | record | replay"),
+    max_spend: float | None = typer.Option(
+        None, "--max-spend", min=0, help="Dollars. Required for a paid model in live or record"
+    ),
 ) -> None:
     """Run one config. Stops cleanly at a free tier's daily quota; run it again to continue."""
     from tripwire.bench.protocol import Domain
@@ -128,6 +132,8 @@ def run(
         run_suite,
     )
     from tripwire.bench.tau_binding import TauBenchDomain, TauDataMissingError
+    from tripwire.cost.budget import SpendLedger
+    from tripwire.llm.gateway import GatewayError
 
     if mode not in ("live", "record", "replay"):
         _fail(f"--mode must be live, record or replay, got {mode!r}")
@@ -151,12 +157,15 @@ def run(
             runs_root=paths.runs / ("replay" if mode == "replay" else "recorded"),
             cassette_dir=paths.cassettes,
             quota=None if mode == "replay" else QuotaTracker(paths.runs / "quota.json"),
+            spend=None
+            if max_spend is None
+            else SpendLedger(paths.runs / "run-ledger.json", round(max_spend * 1_000_000)),
             on_episode=lambda key, r: typer.echo(
                 f"{key.config} {key.domain}/{key.task_id} trial {key.trial}: {r.outcome}, "
                 f"reward={r.reward}, agent calls={r.agent_calls}, user calls={r.user_calls}"
             ),
         )
-    except (ConfigError, MissingApiKeyError, TauDataMissingError) as exc:
+    except (ConfigError, GatewayError, MissingApiKeyError, TauDataMissingError) as exc:
         _fail(str(exc))
     typer.echo(
         f"finished {len(outcome.finished)}, skipped {outcome.skipped} already finished, "
@@ -177,6 +186,9 @@ def _domains() -> dict[str, TauDomain]:
 
 
 def _summarize(text: str, summary: Path | None) -> None:
+    from tripwire.core.redact import redact
+
+    text = redact(text)
     typer.echo(text)
     if summary is not None:
         with summary.open("a", encoding="utf-8") as f:
@@ -188,6 +200,7 @@ def replay(
     trials: str = typer.Option("1-12", "--trials"),
     update: bool = typer.Option(False, "--update", help="Accept the replay as the new snapshot"),
     summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
+    runs: Path | None = typer.Option(None, "--runs", help="Scratch directory for the replay"),
 ) -> None:
     """Replay lane: re-run the recorded baseline and compare every episode with the snapshot.
     Free, no key. Does not catch prompt, tool-description, or model changes."""
@@ -206,7 +219,7 @@ def replay(
 
     paths = _paths()
     configs, domains = load_configs(paths.tau / "configs.toml"), _domains()
-    runs_root = paths.runs / "replay-lane"
+    runs_root = (runs or paths.runs) / "replay-lane"  # deleted below, so never the given dir
     shutil.rmtree(runs_root, ignore_errors=True)
     run_suite(
         episodes=plan_episodes(
@@ -327,7 +340,10 @@ def canary(
             directory=directory,
             ledger=spend,
         )
-    except (ConfigError, MissingApiKeyError) as exc:
+    except MissingApiKeyError as exc:
+        _summarize(f"## TripWire live canary: INCONCLUSIVE\n\n- {NO_KEY}\n- {exc}\n", summary)
+        raise typer.Exit(code=1) from None
+    except ConfigError as exc:
         _summarize(f"## TripWire live canary: INCONCLUSIVE\n\n- {exc}\n", summary)
         raise typer.Exit(code=1) from None
     result = evaluate_canary(

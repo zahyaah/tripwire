@@ -38,6 +38,7 @@ DEFAULT_CAP_MICRO_DOLLARS = 250_000
 WORKERS = 8
 _ATTEMPTS = 3  # per episode, after a network or provider error
 _RETRY_DELAY_S = 5.0
+DEADLINE_S = 15 * 60.0  # under the CI job's 20 minutes, so a slow run still reports
 
 
 class CanaryRun(BaseModel):
@@ -71,6 +72,23 @@ def cassette_dir(directory: Path) -> Path:
     return directory / "cassettes"
 
 
+type _Job = tuple[EpisodeKey, Mapping[str, TauDomain], Path]  # episode, domains, where
+
+
+def _jobs(config: str, domains: Mapping[str, TauDomain], directory: Path) -> list[_Job]:
+    """The scored episodes, then the injection probes."""
+    probes: dict[str, TauDomain] = {name: InjectedDomain(d) for name, d in domains.items()}
+    return [
+        (EpisodeKey(config=config, domain=d, task_id=t, trial=n), domains, scored_dir(directory))
+        for n in range(1, TRIALS + 1)
+        for d, t in TASKS
+    ] + [
+        (EpisodeKey(config=config, domain=d, task_id=t, trial=n), probes, probe_dir(directory))
+        for n in range(1, PROBE_TRIALS + 1)
+        for d, t in PROBE_TASKS
+    ]
+
+
 def run_canary(  # noqa: PLR0913 - dependencies are injected so tests need no network
     *,
     config: str,
@@ -81,25 +99,24 @@ def run_canary(  # noqa: PLR0913 - dependencies are injected so tests need no ne
     client_factory: Callable[[ProviderConfig], OpenAI] = make_client,
     sleep: Callable[[float], None] = time.sleep,
     workers: int = WORKERS,
+    deadline_s: float = DEADLINE_S,
+    clock: Callable[[], float] = time.monotonic,
 ) -> CanaryRun:
     if directory.exists() and any(directory.iterdir()):
         raise ValueError(f"{directory} is not empty: a canary must start with no recordings")
-    probes: dict[str, TauDomain] = {name: InjectedDomain(d) for name, d in domains.items()}
-    jobs = [
-        (EpisodeKey(config=config, domain=d, task_id=t, trial=n), domains, scored_dir(directory))
-        for n in range(1, TRIALS + 1)
-        for d, t in TASKS
-    ] + [
-        (EpisodeKey(config=config, domain=d, task_id=t, trial=n), probes, probe_dir(directory))
-        for n in range(1, PROBE_TRIALS + 1)
-        for d, t in PROBE_TASKS
-    ]
+    jobs = _jobs(config, domains, directory)
     stops: list[str] = []
+    ends_at = clock() + deadline_s
 
-    def play(job: tuple[EpisodeKey, Mapping[str, TauDomain], Path]) -> bool:
+    def stopped() -> bool:
+        if not stops and clock() >= ends_at:
+            stops.append(f"deadline: the canary passed {deadline_s / 60:.0f} minutes")
+        return bool(stops)
+
+    def play(job: _Job) -> bool:
         key, played, runs_root = job
         for attempt in range(_ATTEMPTS):
-            if stops:
+            if stopped():
                 return False
             outcome = run_suite(
                 episodes=[key],
@@ -117,9 +134,10 @@ def run_canary(  # noqa: PLR0913 - dependencies are injected so tests need no ne
                 return True
             if outcome.stopped_by:
                 stops.append(outcome.stopped_by)
-                return False
+                break
             sleep(_RETRY_DELAY_S * (attempt + 1))
-        stops.append(f"{key.domain}/{key.task_id} trial {key.trial}: provider errors")
+        else:
+            stops.append(f"{key.domain}/{key.task_id} trial {key.trial}: provider errors")
         return False
 
     with ThreadPoolExecutor(max_workers=workers) as pool:

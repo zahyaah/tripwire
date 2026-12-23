@@ -31,12 +31,17 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue, ValidationError
 
 from tripwire.core.ids import new_span_id
 from tripwire.core.records import ModelCallSpan, TokenUsage
+from tripwire.core.redact import redact
 from tripwire.core.store import TraceWriter
 from tripwire.cost.prices import PRICE_TABLE, PriceEntry, UnknownModelError, price_call
 
 
 class GatewayError(Exception):
     """A replay request has no cassette, or a cassette file is corrupt."""
+
+
+# A call to one of these costs money, so it is never sent without a spend guard.
+PAID_HOSTS = ("api.deepseek.com",)
 
 
 class SpendGuard(Protocol):
@@ -134,7 +139,7 @@ class CassetteStore:
         path.parent.mkdir(parents=True, exist_ok=True)
         # Write a temp file and rename: a crash mid-write never leaves a half-written cassette.
         tmp = path.with_suffix(f".json.tmp-{os.getpid()}")
-        tmp.write_text(record.model_dump_json(indent=2), encoding="utf-8")
+        tmp.write_text(redact(record.model_dump_json(indent=2)), encoding="utf-8")
         tmp.replace(path)
 
 
@@ -259,6 +264,10 @@ class ModelGateway:
 
 def _call_api(client: OpenAI, request: ModelRequest, spend: SpendGuard | None) -> ChatCompletion:
     if spend is None:
+        if any(host in str(getattr(client, "base_url", "")) for host in PAID_HOSTS):
+            raise GatewayError(
+                "refusing a paid call with no spend reservation; pass a SpendLedger (--max-spend)"
+            )
         return _send(client, request)
     if request.max_tokens is None:
         raise GatewayError("a capped call needs max_tokens: without it the cost has no bound")

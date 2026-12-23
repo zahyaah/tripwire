@@ -102,6 +102,9 @@ class MissingApiKeyError(Exception):
     """A provider needs an API key and its environment variable is unset."""
 
 
+CALL_TIMEOUT_S = 120.0  # the SDK default is 600: one hung call would outlast a CI job
+
+
 def make_client(provider: ProviderConfig) -> OpenAI:
     """An `openai` client for the provider's OpenAI-compatible endpoint."""
     key = os.environ.get(provider.api_key_env)
@@ -112,7 +115,7 @@ def make_client(provider: ProviderConfig) -> OpenAI:
         )
     # No hidden SDK retries: the provider counts them and quota.json would not. 429 retry is
     # call_with_rate_limit_retry's, and every attempt passes the quota hook.
-    return OpenAI(api_key=key, base_url=provider.base_url, max_retries=0)
+    return OpenAI(api_key=key, base_url=provider.base_url, max_retries=0, timeout=CALL_TIMEOUT_S)
 
 
 class _Counter(BaseModel):

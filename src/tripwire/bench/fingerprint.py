@@ -23,11 +23,21 @@ from openai import OpenAI
 from tripwire.bench.protocol import Domain, TauDomain
 from tripwire.bench.quota import ProviderConfig
 from tripwire.bench.suite import EpisodeKey, TauConfigFile, run_suite
+from tripwire.core.records import TokenUsage
 
 _EPISODES: tuple[tuple[Domain, str, str], ...] = (
     ("retail", "9", "get_user_details"),
     ("airline", "13", "get_user_details"),
 )
+
+
+class _NoSpend:
+    def reserve(self, model: str, request_bytes: int, max_tokens: int) -> int:
+        del model, request_bytes, max_tokens
+        return 0
+
+    def settle(self, reserved: int, model: str, usage: TokenUsage | None) -> None:
+        del reserved, model, usage
 
 
 def _tool_call(name: str, arguments: str) -> dict[str, Any]:
@@ -94,6 +104,7 @@ def request_bodies(
                 runs_root=Path(tmp) / "runs",
                 cassette_dir=Path(tmp) / "cassettes",
                 client_factory=client,
+                spend=_NoSpend(),  # the transport is a stub: nothing is billed
             )
     return sent
 

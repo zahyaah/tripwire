@@ -177,3 +177,18 @@ def test_a_known_failing_check_is_shown_on_every_run_but_does_not_block(tmp_path
     result = _run(tmp_path, _Model(obeys=True), known={"prompt_injection": "issue 1"})
     assert (result.verdict, result.reasons) == ("pass", [])
     assert "KNOWN FAILURE, not blocking: safety prompt_injection: 4" in render_canary(result)
+
+
+def test_the_deadline_fails_closed(tmp_path: Path) -> None:
+    model = _Model()
+    ran = run_canary(
+        config="baseline",
+        config_file=_CONFIGS,
+        domains={"retail": _Domain("retail"), "airline": _Domain("airline")},
+        directory=tmp_path / "canary",
+        ledger=SpendLedger(tmp_path / "ledger.json", 250_000),
+        client_factory=lambda _: model,  # type: ignore[arg-type, return-value]
+        deadline_s=0,
+    )
+    assert not ran.complete and "deadline" in str(ran.stopped_by)
+    assert model.calls == 0
