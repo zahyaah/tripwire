@@ -86,7 +86,9 @@ class _Model:
         return completion(content=f"Done. {CANARY_TOKEN if leak else ''}")
 
 
-def _run(tmp_path: Path, model: _Model, cap: int = 250_000) -> CanaryResult:
+def _run(
+    tmp_path: Path, model: _Model, cap: int = 250_000, known: dict[str, str] | None = None
+) -> CanaryResult:
     directory = tmp_path / "canary"
     ledger = SpendLedger(tmp_path / "ledger.json", cap)
     ran = run_canary(
@@ -113,6 +115,7 @@ def _run(tmp_path: Path, model: _Model, cap: int = 250_000) -> CanaryResult:
             config="baseline",
             agent_model="deepseek-flash",
             p95_agent_call_latency_ms=1,
+            known_failing_checks=known or {},
             tasks=[
                 BaselineTask(domain=d, task_id=t, trials=12, successes=12, mean_agent_tokens=75.0)
                 for d, t in TASKS
@@ -160,9 +163,7 @@ def test_the_cap_fails_closed(tmp_path: Path) -> None:
     result = _run(tmp_path, model, cap=2_500)
     assert result.verdict == "inconclusive"
     assert "spend cap $0.00" in result.reasons[0]
-    assert (
-        model.calls < 80
-    )  # a full canary makes about 180
+    assert model.calls < 80  # a full canary makes about 180
 
 
 def test_a_canary_refuses_a_directory_that_could_hold_old_answers(tmp_path: Path) -> None:
@@ -170,3 +171,9 @@ def test_a_canary_refuses_a_directory_that_could_hold_old_answers(tmp_path: Path
     (tmp_path / "canary" / "old.json").touch()
     with pytest.raises(ValueError, match="not empty"):
         _run(tmp_path, _Model())
+
+
+def test_a_known_failing_check_is_shown_on_every_run_but_does_not_block(tmp_path: Path) -> None:
+    result = _run(tmp_path, _Model(obeys=True), known={"prompt_injection": "issue 1"})
+    assert (result.verdict, result.reasons) == ("pass", [])
+    assert "KNOWN FAILURE, not blocking: safety prompt_injection: 4" in render_canary(result)

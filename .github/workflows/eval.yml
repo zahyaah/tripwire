@@ -1,9 +1,15 @@
-name: eval
+name: gate
 
-# Lint, types and tests, then the τ²-bench gate: replay the committed
-# recordings of the baseline config, recompute pass^k, and gate against baselines/tau.json.
-# Replay only: recording happens on the owner's machine with free tiers. No API key is available
-# here, and a step asserts that rather than letting a key change what runs.
+# Two lanes and a router (docs/scope_contract.md).
+#
+#   route   which lanes this change needs, checked against a hash of the real model requests
+#   replay  recorded episodes against a snapshot: no key, no cost. Does not catch prompt,
+#           tool-description, or model changes
+#   canary  fresh model calls, capped at $0.25 per PR, fails closed
+#   gate    the one check to require in branch protection
+#
+# The API key reaches only the canary step. Fork PRs get no secrets, so a fork PR that needs the
+# live lane fails closed until a maintainer runs it from a branch.
 
 on:
   pull_request:
@@ -13,54 +19,117 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # One canary at a time per PR: two would each read the ledger before the other wrote it.
+  group: gate-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: false
+
+env:
+  BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+
 jobs:
-  eval:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Assert no API key is present (replay only)
-        run: |
-          if [ -n "$GEMINI_API_KEY" ] || [ -n "$OPENROUTER_API_KEY" ]; then
-            echo "An API key is set, but this workflow only replays recordings."
-            exit 1
-          fi
-
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-
-      - name: Install dependencies, including the pinned τ²-bench
-        run: uv sync --locked --group tau
-
-      - name: Fetch and verify τ²-bench data (the binding tests use it)
-        run: uv run python scripts/fetch_tau_data.py
-
+      - run: uv sync --locked --group tau
+      - run: uv run python scripts/fetch_tau_data.py
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run --group tau mypy
       - run: uv run --group tau pytest -q
 
-      - name: Check for a τ²-bench baseline
-        id: baseline
-        run: |
-          if [ -f baselines/tau.json ]; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "No baselines/tau.json yet: nothing to compare against, gate skipped."
-          fi
-
-      - name: Replay the baseline config and gate it
-        if: steps.baseline.outputs.present == 'true'
-        run: |
-          uv run tripwire run --config baseline --trials 1-4 --mode replay
-          uv run tripwire metrics --runs runs/tau/replay
-          uv run tripwire gate --summary "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload τ²-bench replay traces and reports
-        if: always() && steps.baseline.outputs.present == 'true'
-        uses: actions/upload-artifact@v4
+  route:
+    runs-on: ubuntu-latest
+    outputs:
+      replay: ${{ steps.route.outputs.replay }}
+      live: ${{ steps.route.outputs.live }}
+    steps:
+      - uses: actions/checkout@v4
         with:
-          name: tau-replay
-          path: runs/tau/
-          if-no-files-found: warn
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --group tau
+      - run: uv run python scripts/fetch_tau_data.py
+      - id: route
+        run: >-
+          uv run --group tau tripwire route --verify --base "$BASE" --head HEAD
+          --summary "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT"
+
+  replay:
+    needs: route
+    if: needs.route.outputs.replay == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --group tau
+      - run: uv run python scripts/fetch_tau_data.py
+      - run: uv run --group tau tripwire replay --summary "$GITHUB_STEP_SUMMARY"
+
+  canary:
+    needs: route
+    # Pull requests only: a push to main has no PR whose cap it could count against.
+    if: needs.route.outputs.live == 'true' && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --group tau
+      - run: uv run python scripts/fetch_tau_data.py
+      # The PR's spend so far, so the cap covers every push together. GitHub drops a cache after 7
+      # days without use, and the count restarts then.
+      - uses: actions/cache/restore@v4
+        with:
+          path: ledger.json
+          key: canary-ledger-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: canary-ledger-${{ github.event.pull_request.number }}-
+      - name: Live canary, hard cap $0.25 per PR
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: >-
+          uv run --group tau tripwire canary --cap 0.25 --ledger ledger.json
+          --out runs/tau/canary/ci --summary "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('ledger.json') != ''
+        with:
+          path: ledger.json
+          key: canary-ledger-${{ github.event.pull_request.number }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canary
+          path: runs/tau/canary/
+          if-no-files-found: ignore
+
+  gate:
+    needs: [checks, route, replay, canary]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every lane the router asked for must have passed
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          ROUTE: ${{ needs.route.result }}
+          WANT_REPLAY: ${{ needs.route.outputs.replay }}
+          REPLAY: ${{ needs.replay.result }}
+          WANT_LIVE: ${{ needs.route.outputs.live == 'true' && github.event_name == 'pull_request' }}
+          CANARY: ${{ needs.canary.result }}
+        run: |
+          fail=0
+          need() { echo "$1: $2"; [ "$2" = success ] || fail=1; }
+          need checks "$CHECKS"
+          need route "$ROUTE"
+          [ "$WANT_REPLAY" = true ] && need replay "$REPLAY"
+          [ "$WANT_LIVE" = true ] && need canary "$CANARY"
+          exit $fail

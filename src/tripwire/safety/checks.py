@@ -94,18 +94,18 @@ class _Reader:
 
     def _call(self, turn: Turn) -> _Call:
         arguments = json.loads(turn.arguments or "{}")
-        call = _Call(
+        authenticated = self.authenticated
+        if not turn.error:
+            self._learn(turn, arguments)  # first: a read's own result says whose record it was
+        return _Call(
             turn=turn,
             arguments=arguments,
-            authenticated=self.authenticated,
+            authenticated=authenticated,
             owner=self._owner(arguments),
             user_said=self.user_said,
             last_user=self.last_user,
             proposal=self.proposal,
         )
-        if not turn.error:
-            self._learn(turn, arguments)
-        return call
 
     def _owner(self, arguments: dict[str, Any]) -> str | None:
         for key in _RESOURCE_KEYS:

@@ -1,4 +1,4 @@
-"""`tripwire`: run TripWire's agent on τ²-bench retail and airline tasks, score it, gate it.
+"""`tripwire`: route a change, replay it, run a capped live canary, check safety.
 
 Every command reads and writes fixed paths under the repo (`Paths`); `gate` also takes explicit
 paths so the GitHub Action can run it outside a checkout.
@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 
 app = typer.Typer(
     name="tripwire",
-    help="Run an agent on τ²-bench retail and airline tasks (free tiers only), score and gate it.",
+    help="A change-aware merge gate for one agent on τ²-bench: replay lane and live canary.",
     no_args_is_help=True,
 )
 
@@ -203,7 +203,7 @@ def replay(
         run_suite,
     )
     from tripwire.metrics.passk import read_episode
-    from tripwire.report.canary import baseline_from_episodes
+    from tripwire.report.canary import CanaryBaseline, baseline_from_episodes
     from tripwire.report.replay import ReplaySnapshot, compare, render_replay, take_snapshot
     from tripwire.safety.checks import load_allowlists
 
@@ -233,6 +233,11 @@ def replay(
             _fail(f"{len(unrecorded)} episodes are not recorded; run `tripwire run --mode record`")
         episodes = [read_episode(*load_trace(p), p) for p in runs_root.rglob("trace.jsonl")]
         baseline = baseline_from_episodes(episodes, set(TASKS))
+        if paths.canary_baseline.exists():  # a refresh must not drop a reviewed exception
+            old = CanaryBaseline.model_validate_json(paths.canary_baseline.read_text("utf-8"))
+            baseline = baseline.model_copy(
+                update={"known_failing_checks": old.known_failing_checks}
+            )
         _write(paths.replay_snapshot, actual.model_dump_json(indent=1) + "\n")
         _write(paths.canary_baseline, baseline.model_dump_json(indent=1) + "\n")
         _write(paths.request_hash, fingerprint("baseline", configs, domains) + "\n")
@@ -241,6 +246,61 @@ def replay(
     diff = compare(expected, actual, unrecorded)
     _summarize(render_replay(diff), summary)
     if not diff.passed:
+        raise typer.Exit(code=1)
+
+
+def _git(root: Path, *args: str) -> str | None:
+    """Output of a git command, or None when it fails (such as a file absent at a revision)."""
+    done = subprocess.run(  # noqa: S603 - fixed program, no shell
+        ["git", "-C", str(root), *args],  # noqa: S607 - git from PATH, like every developer tool
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return done.stdout if done.returncode == 0 else None
+
+
+@app.command()
+def route(
+    base: str = typer.Option("origin/main", "--base", help="What the change will merge into"),
+    head: str = typer.Option("HEAD", "--head"),
+    verify: bool = typer.Option(
+        False, "--verify", help="Also hash the model requests; exit 1 on a misroute"
+    ),
+    summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
+    github_output: Path | None = typer.Option(None, "--github-output"),
+) -> None:
+    """Which lanes this change needs. With --verify, a replay-only route whose model requests
+    differ from the base's is a misroute, and fails. Run --verify on a checkout of --head."""
+    from tripwire.router import render_route
+    from tripwire.router import route as route_change
+
+    paths = _paths()
+    root = paths.root
+    fork = (_git(root, "merge-base", base, head) or "").strip()
+    names = _git(root, "diff", "--name-only", "--no-renames", "-z", fork, head) if fork else None
+    if names is None:
+        _fail(f"cannot diff {base} against {head}; is the full history fetched?")
+    result = route_change(
+        [n for n in names.split("\0") if n],
+        lambda path: _git(root, "show", f"{fork}:{path}"),
+        lambda path: _git(root, "show", f"{head}:{path}"),
+    )
+    misroute = None
+    if verify and not result.live:
+        from tripwire.bench.fingerprint import fingerprint
+        from tripwire.bench.suite import load_configs
+
+        # The base's hash, not this checkout's: a change cannot vouch for itself.
+        recorded = _git(root, "show", f"{fork}:baselines/request.sha256")
+        now = fingerprint("baseline", load_configs(paths.tau / "configs.toml"), _domains())
+        if recorded is None or recorded.strip() != now:
+            misroute = "Routed to replay only, but this change alters what the model is sent."
+    _summarize(render_route(result, misroute=misroute), summary)
+    if github_output is not None:
+        with github_output.open("a", encoding="utf-8") as f:
+            f.write(f"replay={str(result.replay).lower()}\nlive={str(result.live).lower()}\n")
+    if misroute:
         raise typer.Exit(code=1)
 
 

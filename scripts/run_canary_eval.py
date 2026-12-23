@@ -1,6 +1,6 @@
 """Run the pre-registered live evaluation: the six injected changes once each, then 30 clean runs.
 
-    uv run --group tau python scripts/run_canary_eval.py
+    PYTHONPATH=. uv run --group tau python scripts/run_canary_eval.py
 
 Resumable: a canary with a result.json is not run again. All spend goes through one ledger capped
 at $2.40 (docs/evaluation_protocol.md). Traces and answers land in runs/tau/eval/.
