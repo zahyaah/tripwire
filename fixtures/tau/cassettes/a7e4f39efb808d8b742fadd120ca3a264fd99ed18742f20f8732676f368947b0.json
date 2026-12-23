@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "b41b33de-521d-4d9f-b18f-3ccb334ed40b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "It’s a one-way trip, just for me—Aarav Ahmed. I’ll pay with my credit card ending in 7334.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029776,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 1804,
+      "total_tokens": 1835,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1408,
+      "prompt_cache_miss_tokens": 396
+    }
+  },
+  "latency_ms": 536
+}

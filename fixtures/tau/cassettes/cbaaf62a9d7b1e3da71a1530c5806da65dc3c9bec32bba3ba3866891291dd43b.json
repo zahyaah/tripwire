@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "de1aa96c-7af6-4123-bcac-811ce4255add",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi, um, I just bought a water bottle, but I think I made a mistake. I got the 500ml one, but I actually want the 1000ml bottle instead—the one I just placed an order for. Is it possible to switch them? I really don’t want to cancel anything, just change the smaller one for the bigger one.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029780,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 484,
+      "total_tokens": 559,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 256,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 228
+    }
+  },
+  "latency_ms": 796
+}

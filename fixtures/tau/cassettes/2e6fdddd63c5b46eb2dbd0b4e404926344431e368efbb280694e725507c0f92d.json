@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "f3c80da4-38c0-4085-8066-f6f0269a17e0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's what I found for **1L red** water bottles:\n\n- The exact one you ordered — **1000ml, glass, red** (item 1434748144) — is **not available**.\n- However, there's a **1000ml, stainless steel, red** (item 2439754078) that **is available** at **$49.51**.\n\nSince you said a different material is fine as long as the color matches (red), this stainless steel 1L red bottle would work.\n\nHere are the details of the modification:\n- **Order:** #W8661412 (pending)\n- **Change:** Water Bottle 500ml stainless steel black (item 3453331371, $52.79) → Water Bottle **1000ml stainless steel red** (item 2439754078, **$49.51**)\n- **Price difference:** $49.51 − $52.79 = **−$3.28** (a refund of $3.28 to you)\n\nSince this is a price decrease, you'll receive a $3.28 refund. Your original payment was a credit card, so the refund would go back to that card (5–7 business days).\n\nWould you like me to proceed with this modification? Please confirm with **yes** to continue.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029902,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 275,
+      "prompt_tokens": 8002,
+      "total_tokens": 8277,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 1090
+    }
+  },
+  "latency_ms": 1343
+}

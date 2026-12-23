@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "944609a8-4e77-41e0-b9da-9b9678327a8f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks, Raj. I've located your reservation. Here's a summary:\n\n- **Trip type:** Round trip (DTW → LGA)\n- **Cabin:** Economy\n- **Flights:**\n  - HAT035: DTW → PHX, 2024-05-17\n  - HAT066: PHX → LGA, 2024-05-17\n  - HAT002: LGA → PHX, 2024-05-19\n  - HAT106: PHX → DTW, 2024-05-20\n- **Passenger:** Raj Brown (DOB 1967-03-12)\n- **Insurance:** Yes\n- **Total paid:** $686\n\nNow, could you tell me exactly what changes you'd like to make to these flights?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029952,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 172,
+      "prompt_tokens": 5388,
+      "total_tokens": 5560,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5248,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5248,
+      "prompt_cache_miss_tokens": 140
+    }
+  },
+  "latency_ms": 997
+}

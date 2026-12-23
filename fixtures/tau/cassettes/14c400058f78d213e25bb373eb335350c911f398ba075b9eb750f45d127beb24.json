@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "97e020be-d0a3-4dd4-b1e4-2a7c3da2d454",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_emqayKYPTke5a34qZ2AB6088",
+              "function": {
+                "arguments": "{\"order_id\": \"#W6390527\", \"item_ids\": [\"8384507844\"], \"new_item_ids\": [\"7624783998\"], \"payment_method_id\": \"paypal_7644869\"}",
+                "name": "exchange_delivered_order_items"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798029930,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 114,
+      "prompt_tokens": 9334,
+      "total_tokens": 9448,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9088,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9088,
+      "prompt_cache_miss_tokens": 246
+    }
+  },
+  "latency_ms": 714
+}

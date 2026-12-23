@@ -1,0 +1,97 @@
+{
+  "completion": {
+    "id": "7c208337-38dd-447e-9e76-5c941d770773",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me look up the details of each of your reservations.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_mqSCaEpCoVIJAFpMqBZ36025",
+              "function": {
+                "arguments": "{\"reservation_id\": \"NM1VX1\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_YVqlWVtDdPWtmOSiYI9h4301",
+              "function": {
+                "arguments": "{\"reservation_id\": \"KC18K6\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_aJgc9cxwtai33CdcXcGA4913",
+              "function": {
+                "arguments": "{\"reservation_id\": \"S61CZX\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function",
+              "index": 2
+            },
+            {
+              "id": "call_03_lHFE2kywXsVISLJdm1rJ9565",
+              "function": {
+                "arguments": "{\"reservation_id\": \"H8Q05L\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function",
+              "index": 3
+            },
+            {
+              "id": "call_04_Cr9pyukFkgA9s9tVOZsu3062",
+              "function": {
+                "arguments": "{\"reservation_id\": \"WUNA5K\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function",
+              "index": 4
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798030030,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 198,
+      "prompt_tokens": 5393,
+      "total_tokens": 5591,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5248,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5248,
+      "prompt_cache_miss_tokens": 145
+    }
+  },
+  "latency_ms": 909
+}

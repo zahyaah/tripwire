@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ad1dc925-aee4-4fb7-9007-b5697ccb408f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes—please proceed with that modification. Just to be clear, I don’t want anything canceled; I only want the 500 ml bottle swapped to the 1000 ml stainless steel red (item 2439754078). The color matching my 1 L red is the important part for me.\n\nThe $3.28 refund back to my card in 5–7 business days is fine. Could you confirm once the change is applied and let me know if the delivery date changes?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029903,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 100,
+      "prompt_tokens": 997,
+      "total_tokens": 1097,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 357
+    }
+  },
+  "latency_ms": 898
+}

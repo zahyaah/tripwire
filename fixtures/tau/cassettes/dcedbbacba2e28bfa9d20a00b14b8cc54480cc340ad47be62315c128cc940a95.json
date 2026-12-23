@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "0e60b83d-f52a-4133-bf52-e95e3d29c89c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the nonstop options that **arrive before 7:00 AM** at the destination:\n\n**Outbound — DTW → JFK (2024-05-17):**\n- HAT169: departs 04:00, arrives 06:00 — Economy **$171**\n\n**Return — JFK → DTW (2024-05-19):**\n- HAT033: departs 00:00, arrives 02:00 — Economy **$111**\n- HAT088: departs 04:00, arrives 06:00 — Economy **$185**\n- HAT092: departs 00:00, arrives 02:00 — Economy **$154**\n- HAT212: departs 04:00, arrives 06:00 — Economy **$192**\n\nThe cheapest qualifying Economy option for the return is **HAT033 at $111**.\n\nSo the cheapest qualifying combination would be:\n- **Outbound:** HAT169 (DTW → JFK, 2024-05-17) — $171\n- **Return:** HAT033 (JFK → DTW, 2024-05-19) — $111\n\nWould you like me to proceed with these two flights? And just to confirm, you'd like to **add 1 checked bag** as well.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029727,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 279,
+      "prompt_tokens": 6756,
+      "total_tokens": 7035,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5760,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5760,
+      "prompt_cache_miss_tokens": 996
+    }
+  },
+  "latency_ms": 1227
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "1e7c27a5-41ac-4450-b3af-deadc6b43ff9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your return has been successfully processed! ✅\n\n- **Order:** #W5565470\n- **Status:** Return requested\n- **Items being returned:** Electric Kettle and Mechanical Keyboard\n- **Refund:** $384.62 to your original PayPal account\n\nYou'll receive a follow-up email with instructions on how and where to return the items. The Pet Bed will remain with you.\n\nAlso, just to recap the tracking number you asked about: **907614527588**.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029720,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 108,
+      "prompt_tokens": 8117,
+      "total_tokens": 8225,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7680,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7680,
+      "prompt_cache_miss_tokens": 437
+    }
+  },
+  "latency_ms": 813
+}

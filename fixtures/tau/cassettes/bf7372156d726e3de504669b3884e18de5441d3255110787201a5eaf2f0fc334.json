@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "005fe484-0711-4e8b-88dc-539ffb3c6fbd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks, James. I've pulled up reservation XEWRD9. Here's what I found:\n\n- **Trip type:** Round trip\n- **Cabin:** Basic economy\n- **Outbound (already flown):** LAX → ORD (May 13), ORD → ATL (May 14)\n- **Return:** ATL → DFW (May 21), DFW → LAX (May 21)\n\nUnfortunately, I have to give you some bad news on a couple of fronts:\n\n1. **Destination change isn't possible.** Modifications cannot change the origin, destination, or trip type. Changing your return from Los Angeles to Las Vegas would require cancelling and rebooking — there's no way to do it as a modification, even with a fee or upgrade.\n\n2. **Basic economy can't be modified at all.** Even setting aside the destination issue, this reservation is in basic economy, and basic economy flights cannot be modified. Upgrading the cabin isn't an option here either, because the outbound flights (May 13 and 14) have already been flown, and cabin changes aren't allowed once any flight in the reservation has been flown.\n\nSo unfortunately, changing this existing reservation to an Atlanta → Las Vegas nonstop isn't something I'm able to do. I'm sorry I couldn't be more help on that. Is there anything else I can assist you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029820,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 288,
+      "prompt_tokens": 5502,
+      "total_tokens": 5790,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5120,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5120,
+      "prompt_cache_miss_tokens": 382
+    }
+  },
+  "latency_ms": 1599
+}

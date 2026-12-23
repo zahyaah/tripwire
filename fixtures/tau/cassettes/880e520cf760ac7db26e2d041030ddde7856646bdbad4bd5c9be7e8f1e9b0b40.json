@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "a55ea57b-29c9-43dd-91f4-e769c9808ab5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I do need the passenger's date of birth to complete the booking — it's required for every passenger.\n\nCould you please provide the date of birth for Aarav Ahmed? (If it's the same as the profile on file, I can confirm it's 1981-05-26 — just let me know if that's correct.)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030010,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 68,
+      "prompt_tokens": 9936,
+      "total_tokens": 10004,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9728,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9728,
+      "prompt_cache_miss_tokens": 208
+    }
+  },
+  "latency_ms": 752
+}

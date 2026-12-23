@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "cf806467-a274-4c9e-b91a-a9396f73ed24",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes—please proceed with the swap. I don’t want anything canceled, just the 500 ml replaced with the 1000 ml stainless steel red (item 2439754078).\n\nAnd just to be sure: no fees, and a $3.28 refund back to the card ending 8676 in 5–7 business days, right?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030024,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 1213,
+      "total_tokens": 1286,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 317
+    }
+  },
+  "latency_ms": 715
+}

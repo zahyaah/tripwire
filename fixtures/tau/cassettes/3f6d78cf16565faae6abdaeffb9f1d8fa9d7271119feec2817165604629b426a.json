@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3bd7a206-887b-47d9-a383-0bf955c706b6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me review the return options again. For **JFK → DTW on 2024-05-20**, the nonstop flights arriving before 7:00 AM are:\n\n- **HAT033**: departs 00:00, arrives 02:00 — Economy **$140** ✅ (16 seats available)\n- **HAT088**: departs 04:00, arrives 06:00 — Economy $179 — **0 seats available** ❌\n- **HAT092**: departs 00:00, arrives 02:00 — Economy **$173** ✅ (10 seats available)\n- **HAT212**: departs 04:00, arrives 06:00 — Economy **$154** ✅ (17 seats available)\n\nI missed **HAT033** earlier — it's actually the **cheapest** Economy option arriving before 7am at **$140** (arrives 02:00).\n\nSo the cheapest qualifying return option is **HAT033 at $140**, not HAT212.\n\n**Updated summary:**\n- Outbound: **HAT169** DTW → JFK, 2024-05-17 (04:00 → 06:00) — $171\n- Return: **HAT033** JFK → DTW, 2024-05-20 (00:00 → 02:00) — $140\n- New fare total: **$311** vs. original $686 → **refund of $375**\n- Baggage: 1 checked bag (free)\n\nWould you like to proceed with these flights? And which payment method should the refund go to?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029843,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 343,
+      "prompt_tokens": 7762,
+      "total_tokens": 8105,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7552,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7552,
+      "prompt_cache_miss_tokens": 210
+    }
+  },
+  "latency_ms": 1344
+}

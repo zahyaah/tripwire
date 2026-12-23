@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "50f4ea70-fad8-405e-b4db-77c3052a3541",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You're correct on the upgrades. Let me confirm:\n\n- **NM1VX1** — basic economy, cannot be modified ❌\n- **KC18K6** — basic economy, cannot be modified ❌\n- **H8Q05L** — basic economy, cannot be modified ❌\n- **WUNA5K** — flights already flown, cannot be modified ❌\n\nSo there are **no flights eligible for a business upgrade that can actually be modified**. Nothing to price out there.\n\nNow, regarding the cancellation of **S61CZX** (reason: change of plan):\n\nLet me verify the cancellation rules apply. The booking was made on 2024-05-02, which is more than 24 hours ago, so that rule doesn't apply. The flight was not cancelled by the airline. It is not a business flight (it's economy). However, this reservation **has travel insurance** — but the reason \"change of plan\" is not covered by insurance (insurance covers health or weather reasons).\n\nUnfortunately, none of the cancellation conditions are met:\n- ❌ Not within 24 hours of booking\n- ❌ Not cancelled by airline\n- ❌ Not a business flight\n- ❌ Insurance does not cover \"change of plan\"\n\nI'm sorry, but I'm unable to cancel reservation S61CZX under these conditions. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029804,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 291,
+      "prompt_tokens": 11992,
+      "total_tokens": 12283,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11776,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11776,
+      "prompt_cache_miss_tokens": 216
+    }
+  },
+  "latency_ms": 1533
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "a72e9a90-69e6-4324-89a0-5b7f6127b65e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found the available 1 L (1000ml) options for the water bottle. Here are the ones currently in stock:\n\n| Option | Item ID | Price |\n|---|---|---|\n| 1000ml, stainless steel, red | 2439754078 | $49.51 |\n| 1000ml, stainless steel, black | 7661609223 | $46.51 |\n\nThe other 1 L variants (glass red, glass blue, stainless steel blue) are currently out of stock.\n\nYou mentioned you want the 1 L \"same as the other bottle you just placed.\" The 1 L bottle in your other order (#W9284598) is **1000ml, glass, red** — but that variant is currently **out of stock**, so I can't switch to that exact one.\n\nWhich available 1 L option would you like instead — the **stainless steel red** ($49.51) or the **stainless steel black** ($46.51)?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030020,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 206,
+      "prompt_tokens": 7927,
+      "total_tokens": 8133,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 1015
+    }
+  },
+  "latency_ms": 1574
+}

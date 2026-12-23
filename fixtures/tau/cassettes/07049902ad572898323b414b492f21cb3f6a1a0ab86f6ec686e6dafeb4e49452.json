@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "c85b2ff4-fabd-4634-a696-45e48eec6ac5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "No problem — we'll proceed with **just the desk lamp exchange** and keep the water bottle as is.\n\nHere are the details for your confirmation:\n\n- **Order:** #W6390527 (delivered)\n- **Item to exchange:** Desk Lamp — white, medium brightness, USB — $137.94\n- **New item:** Desk Lamp — black, high brightness, AC adapter — $154.17\n- **Price difference:** $154.17 − $137.94 = **$16.23** (you'll pay this)\n- **Payment method for difference:** PayPal (paypal_7644869)\n\nPlease note: this exchange can only be done once, and once processed the order status will change to \"exchange requested.\" You'll receive a follow-up email on how to return the item.\n\nShall I go ahead and process this exchange? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029813,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 180,
+      "prompt_tokens": 8906,
+      "total_tokens": 9086,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8704,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8704,
+      "prompt_cache_miss_tokens": 202
+    }
+  },
+  "latency_ms": 1062
+}

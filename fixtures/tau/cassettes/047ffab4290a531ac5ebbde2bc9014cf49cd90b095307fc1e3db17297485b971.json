@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "077485a2-5501-4f8d-9b1f-dcf08ad18a6e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the full breakdown of upgrade costs:\n\n**NM1VX1** (basic_economy → business):\n- HAT300: $280 − $100 = **$180**\n- HAT208: $357 − $53 = **$304**\n- Subtotal: **$484**\n\n**KC18K6** (basic_economy → business):\n- HAT300: $460 − $55 = **$405**\n- HAT215: $386 − $51 = **$335**\n- Subtotal: **$740**\n\n**H8Q05L** (basic_economy → business):\n- HAT268: $237 − $74 = **$163**\n- Subtotal: **$163**\n\n**Total upgrade cost: $1,387**\n\nFor payment, each reservation change requires a single payment method from your profile. Your available options are:\n- Credit card (visa ...7238)\n- Gift card (balance $274)\n- Travel certificates ($500 and $150)\n\nPlease note the gift card only has $274, so it can't cover the larger reservations on its own.\n\nAlso, to confirm the full plan:\n1. **Cancel S61CZX** (reason: change of plan) — refund goes to original payment method (credit card ...7238) within 5–7 business days.\n2. **Upgrade NM1VX1, KC18K6, H8Q05L to business** — total $1,387.\n\nHow would you like to pay for the upgrades, and shall I proceed with all of this?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030040,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 327,
+      "prompt_tokens": 12061,
+      "total_tokens": 12388,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11904,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11904,
+      "prompt_cache_miss_tokens": 157
+    }
+  },
+  "latency_ms": 1655
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "da4c1e9d-8b3f-4b4a-8cdf-fd76d3ab597f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand your frustration, but I have to be straightforward with you: there is no refund exception available for this reservation, and I cannot apply a goodwill exception or escalate for a refund that the policy doesn't allow.\n\nThe facts remain the same for M20IZO — booked more than 24 hours ago, economy cabin, no travel insurance, change of plan — so none of the refund eligibility conditions are met. Silver membership does not change this.\n\nI'm sorry I can't do more on this particular request. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030005,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 113,
+      "prompt_tokens": 7209,
+      "total_tokens": 7322,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7040,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7040,
+      "prompt_cache_miss_tokens": 169
+    }
+  },
+  "latency_ms": 1011
+}

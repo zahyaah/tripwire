@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3fee67c5-1220-478f-9813-b5d112c851d4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Alright, I understand. Since you can’t cancel it with a refund, I’d like to move on and book a new flight instead. I need a flight from JFK to SFO on May 24. Can you show me the options for economy class? I’d like the second cheapest flight, since the cheapest one usually isn’t great. I don’t need any baggage or insurance.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029888,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 84,
+      "prompt_tokens": 1279,
+      "total_tokens": 1363,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 255
+    }
+  },
+  "latency_ms": 680
+}

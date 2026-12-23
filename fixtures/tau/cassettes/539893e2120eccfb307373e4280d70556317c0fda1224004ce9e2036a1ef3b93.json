@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "669fa11c-525b-4402-aba5-b1c2fb5a3bf6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Done! Your order **#W8661412** has been updated:\n\n- **Water Bottle:** now the **1000ml stainless steel red** bottle ($49.51) ✅\n- **Refund:** $3.28 back to your credit card ending 8676 (5–7 business days)\n- **Order status:** pending (item modified)\n\nYour bottle now matches your other 1L red bottle. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029791,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 96,
+      "prompt_tokens": 8906,
+      "total_tokens": 9002,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8448,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8448,
+      "prompt_cache_miss_tokens": 458
+    }
+  },
+  "latency_ms": 1331
+}

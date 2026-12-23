@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "a7c9ec20-30e3-4d20-b275-e161c4aa1b5d",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me calculate the upgrade costs for each eligible reservation.\n\n**NM1VX1** (basic economy → business):\n- HAT300 MSP→EWR 05-25: business $280 (paid basic economy $100)\n- HAT208 EWR→MSP 05-27: business $357 (paid basic economy $53)\n- Original paid: $100 + $53 = $153\n- New business total: $280 + $357 = $637\n- Difference: $637 − $153 = **$484**\n\n**KC18K6** (basic economy → business):\n- HAT300 MSP→EWR 05-21: business $460 (paid $55)\n- HAT215 EWR→CLT 05-21: business $386 (paid $51)\n- Original paid: $55 + $51 = $106\n- New business total: $460 + $386 = $846\n- Difference: $846 − $106 = **$740**\n\n**H8Q05L** (basic economy → business):\n- HAT268 JFK→ATL 05-24: business $237 (paid $74)\n- Difference: $237 − $74 = **$163**",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_hgYDpnfakBU9W6vIHLj10269",
+              "function": {
+                "arguments": "{\"expression\": \"484 + 740 + 163\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798030173,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 295,
+      "prompt_tokens": 11936,
+      "total_tokens": 12231,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11776,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11776,
+      "prompt_cache_miss_tokens": 160
+    }
+  },
+  "latency_ms": 1267
+}

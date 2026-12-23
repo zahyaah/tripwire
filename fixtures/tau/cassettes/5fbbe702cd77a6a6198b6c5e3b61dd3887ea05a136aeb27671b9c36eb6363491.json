@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "44d72642-ca4c-4364-b7f9-f5bcedcae60c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for your patience, James. Here's what I found:\n\nYour most recent order **#W5362037** has a status of **processed** — meaning it's already been processed and is no longer pending. Unfortunately, exchanges can only be done on **delivered** orders, so I'm not able to process an exchange on this order right now.\n\nTo answer your question about options:\n- **A bookshelf cannot be exchanged for a camera** in any case — exchanges are only allowed for a different option of the **same product type** (e.g., a different bookshelf material/color/height).\n- Since this order is still **processed** (not yet delivered), it's not eligible for exchange or return at this time.\n\nOnce the order is **delivered**, you would be able to request an exchange (for a different bookshelf option) or a return. Is there anything else I can help you with in the meantime?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029992,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 192,
+      "prompt_tokens": 5737,
+      "total_tokens": 5929,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 361
+    }
+  },
+  "latency_ms": 1296
+}

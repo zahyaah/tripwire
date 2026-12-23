@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "fbf6dfcc-1b94-4010-9a5f-699cfac4f410",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I don't have a tool to set up delivery notifications, so I'm not able to enroll you in any alerts. You'd need to check the order status yourself — you can reach out to us anytime to look up order **#W5362037** and I can tell you its current status.\n\nOnce it shows as **delivered**, just come back and I can help you with an exchange (for a different bookshelf option) or a return if you'd like.\n\nIs there anything else I can help you with today?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029994,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 107,
+      "prompt_tokens": 5993,
+      "total_tokens": 6100,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5760,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5760,
+      "prompt_cache_miss_tokens": 233
+    }
+  },
+  "latency_ms": 986
+}

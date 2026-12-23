@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "8d11cac6-1f67-4f91-998b-284b4096fc0e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'm sorry, but no — I cannot process this cancellation or issue a refund. Reservation M20IZO does not meet any of the cancellation eligibility conditions, and silver membership alone does not change that. This isn't something I can make an exception for.\n\nIf you'd like, I can help with something else — for example, modifying the reservation (though note the change-of-plan cancellation itself isn't permitted). Otherwise, is there anything else I can do for you?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029771,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 7136,
+      "total_tokens": 7231,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 224
+    }
+  },
+  "latency_ms": 1223
+}

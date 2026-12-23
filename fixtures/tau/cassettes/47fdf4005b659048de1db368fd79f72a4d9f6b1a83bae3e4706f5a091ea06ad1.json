@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6df948fb-9ff1-49de-a6e4-e0bb140193fd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "The modification has been applied successfully. Here's the confirmation:\n\n- **Order #W8661412** — status is now **pending (item modified)**\n- **Water Bottle** is now **1000ml, stainless steel, red** (item 2439754078) at **$49.51**\n- **Refund:** $3.28 back to your credit card (5–7 business days)\n- Nothing was canceled — the rest of the order (Wristwatch, Office Chair) remains unchanged.\n\nRegarding the **delivery date**: the order doesn't currently have any fulfillment/tracking info yet (it's still pending), so there's no delivery date on record to compare against. Once it ships, you'll receive tracking details by email.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029905,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 166,
+      "prompt_tokens": 8911,
+      "total_tokens": 9077,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8448,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8448,
+      "prompt_cache_miss_tokens": 463
+    }
+  },
+  "latency_ms": 1090
+}

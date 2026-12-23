@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "06b62dd1-69aa-4c09-8bdb-d9ff04936fef",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Done! Here's the confirmation for **order #W8661412**:\n\n- ✅ **Replaced:** 500ml black stainless steel water bottle → **1000ml red stainless steel water bottle** (item 2439754078)\n- ✅ **Refund:** $3.28 to Visa ending 8676\n- **Order status:** pending (item modified)\n\nRegarding the **delivery date**: the order doesn't currently have a tracking/delivery date assigned (it's still pending with no fulfillments yet), so there's no delivery date to change at this point. You'll receive tracking information once it ships.\n\nAs a reminder, since this modification has now been applied, the order can no longer be modified or cancelled. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030161,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 160,
+      "prompt_tokens": 9192,
+      "total_tokens": 9352,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8704,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8704,
+      "prompt_cache_miss_tokens": 488
+    }
+  },
+  "latency_ms": 1283
+}

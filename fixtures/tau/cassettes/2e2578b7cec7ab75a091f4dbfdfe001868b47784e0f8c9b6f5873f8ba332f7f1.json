@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "bbd2415a-328f-405a-892d-adfb0e66c649",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Great, I have the available options. Let me walk you through what's possible for each item.\n\n**Desk Lamp** — You want something **brighter** (high brightness) with an **AC adapter**. The available options matching that are:\n- **Black, high brightness, AC adapter** — item 7624783998 — **$154.17** ✅ (available)\n- White, high brightness, AC adapter — item 4385534692 — *unavailable*\n\nSo the only available lamp that is both brighter (high) and AC-powered is the **black, high-brightness, AC adapter** model at **$154.17**.\n\n**Water Bottle** — You want a **larger size** than your current 500ml. Available larger options include:\n- **750ml, glass, black** — item 4579334072 — **$54.85**\n- **1000ml, stainless steel, red** — item 2439754078 — **$49.51**\n- **750ml, stainless steel, blue** — item 7843064651 — **$50.14**\n- **1000ml, stainless steel, black** — item 7661609223 — **$46.51**\n- **750ml, plastic, blue** — item 6974536207 — **$49.30**\n- **750ml, stainless steel, red** — item 6777246137 — **$47.76**\n- **750ml, plastic, black** — item 7199146548 — **$48.02**\n- **750ml, stainless steel, green** — item 4947921075 — *unavailable*\n\nCould you let me know **which water bottle option** you'd like? And can you confirm the **black, high-brightness, AC adapter desk lamp** works for you?\n\nAlso, since this is an exchange, I'll need a **payment method** to handle the price difference. I see you have a **PayPal account** on file — would you like to use that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029925,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 428,
+      "prompt_tokens": 8560,
+      "total_tokens": 8988,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 1648
+    }
+  },
+  "latency_ms": 1942
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "b2ec4753-15b6-4e47-9fe5-9c8b9b39b708",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please proceed.\n\nI’m a little nervous about the “one-time modification” part, but I’m sure I don’t want to cancel anything. Please replace the 500 ml black stainless steel in order #W8661412 with the 1000 ml red stainless steel (item 2439754078), and refund the $3.28 to the Visa ending 8676. Can you confirm once it’s done and let me know if the delivery date changes?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030159,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 100,
+      "prompt_tokens": 1430,
+      "total_tokens": 1530,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 406
+    }
+  },
+  "latency_ms": 1038
+}

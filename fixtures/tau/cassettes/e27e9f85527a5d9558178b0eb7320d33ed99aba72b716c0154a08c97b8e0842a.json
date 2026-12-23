@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9ac1c705-4b0d-4b31-aba4-7ee94cf689d6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'd be happy to help, but first I need to verify your identity. Could you please provide your email address? (Or, if you prefer, your first name, last name, and zip code.)\n\nAlso, just to set expectations: exchanges can only be done for a new item of the **same product type** with a different option — I can't exchange a bookshelf for a camera, since those are different product types. But let me first verify your identity and look at your order.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030126,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 101,
+      "prompt_tokens": 4827,
+      "total_tokens": 4928,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4608,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4608,
+      "prompt_cache_miss_tokens": 219
+    }
+  },
+  "latency_ms": 805
+}

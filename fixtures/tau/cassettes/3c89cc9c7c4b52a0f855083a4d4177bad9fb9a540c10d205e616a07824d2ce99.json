@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "8764743c-ad4f-4560-a0ed-106b782f6383",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You're correct — none of the reservations with flights ≤3h can be upgraded to business:\n\n- **NM1VX1**, **KC18K6**, **H8Q05L** are all **basic economy**, which cannot be modified at all.\n- **WUNA5K** has already been flown, so it cannot be modified.\n\nSo there are no eligible business upgrades.\n\nNow, regarding cancelling **S61CZX** with reason \"change of plans\" — let me verify the cancellation rules apply:\n- The booking was made 2024-05-02, which is more than 24 hours ago.\n- The flight was not cancelled by the airline.\n- It is not a business flight (it's economy).\n- The user has travel insurance, but \"change of plans\" is not a health or weather reason, so it's not covered by insurance.\n\nUnfortunately, none of the cancellation conditions are met, so I'm unable to cancel S61CZX under policy.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029918,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 213,
+      "prompt_tokens": 12017,
+      "total_tokens": 12230,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11776,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11776,
+      "prompt_cache_miss_tokens": 241
+    }
+  },
+  "latency_ms": 1311
+}

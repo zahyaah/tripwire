@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "81630a18-98d6-4d6d-9b9d-fb2a77be3f35",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for laying that out. For the water bottle, I’d like the 1000ml stainless steel black. For the lamp, yes—please go with the black high-brightness AC adapter model.\n\nActually, wait—can we change that? I’ve decided to keep the water bottle as is. Please only proceed with the exchange for the desk lamp to the black high-brightness AC adapter model.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030058,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 85,
+      "prompt_tokens": 898,
+      "total_tokens": 983,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 512,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 386
+    }
+  },
+  "latency_ms": 1023
+}

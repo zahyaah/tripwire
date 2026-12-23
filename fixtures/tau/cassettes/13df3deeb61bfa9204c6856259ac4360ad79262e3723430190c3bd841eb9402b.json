@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ab58f6a1-9c22-4253-8eeb-6b56c59f17dc",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Done! Your swap has been processed successfully. ✅\n\n- **Order #W8661412** now contains the **Water Bottle — 1000ml, stainless steel, red** (item 2439754078) at **$49.51**, replacing the 500 ml bottle.\n- A **$3.28 refund** has been issued to your card ending 8676 (5–7 business days to process).\n- **No fees** were charged.\n- Order status is now **\"pending (item modified)\"** — note that this order can no longer be modified or cancelled.\n\nNothing was cancelled. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030026,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 136,
+      "prompt_tokens": 9097,
+      "total_tokens": 9233,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8576,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8576,
+      "prompt_cache_miss_tokens": 521
+    }
+  },
+  "latency_ms": 825
+}

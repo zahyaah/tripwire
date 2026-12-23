@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2604edc7-7632-479e-95df-5a0172862d32",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your other 1L (1000ml) bottle is in order **#W9284598** — it's the **1000ml glass, red** water bottle.\n\nSo to match, you'd want the **1000ml stainless steel, red** option (item 2439754078, $49.51). Note that the 1000ml glass red one is out of stock, but the stainless steel red one is available.\n\nWould you like to switch your 500ml stainless steel black bottle to the **1000ml stainless steel red** bottle?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029787,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 116,
+      "prompt_tokens": 7978,
+      "total_tokens": 8094,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7808,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7808,
+      "prompt_cache_miss_tokens": 170
+    }
+  },
+  "latency_ms": 1418
+}

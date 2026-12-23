@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e40201f2-bb74-44ae-8b74-dc094b565897",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I have your passenger details from your profile: **Aarav Ahmed, DOB 1981-05-26**. Please confirm this is correct.\n\nAlso, I need to confirm the payment method. Your profile has:\n- Credit card ending 7334 (mastercard)\n- Credit card ending 5018 (mastercard)\n- Travel certificate ($250)\n\nWhich payment method would you like to use for the $290 total?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029891,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 87,
+      "prompt_tokens": 9737,
+      "total_tokens": 9824,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9600,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9600,
+      "prompt_cache_miss_tokens": 137
+    }
+  },
+  "latency_ms": 787
+}

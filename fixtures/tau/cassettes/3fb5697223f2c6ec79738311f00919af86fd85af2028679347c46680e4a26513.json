@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "4e761da1-11e1-4c6e-8827-520ff3670544",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for the detailed breakdown. Please go ahead and cancel S61CZX for change of plan.\n\nFor the upgrades, I’d like to use the travel certificates ($500 and $150) and the gift card ($274) first, then pay the remaining balance with my credit card ending in 7238. Please confirm how the payments will be applied and then proceed with the upgrades.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030041,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 78,
+      "prompt_tokens": 1583,
+      "total_tokens": 1661,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 431
+    }
+  },
+  "latency_ms": 713
+}

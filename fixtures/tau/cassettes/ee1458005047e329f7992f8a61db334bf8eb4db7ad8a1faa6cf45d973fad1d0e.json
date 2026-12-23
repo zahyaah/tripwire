@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2e95d76a-b6ca-4c87-a7e0-aa96a6802d13",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me calculate the price difference for the flight change.\n\nYour current outbound (HAT284 + HAT152) was $161 + $192 = $353 per passenger. The new nonstop HAT266 is $146 per passenger. That's a decrease of $207 per passenger, so you'd be refunded the difference.\n\nLet me confirm the details before proceeding:\n\n- **Reservation:** 1N99U6\n- **New outbound:** HAT266 LAS→IAH on 2024-05-19, economy\n- **Return (unchanged):** HAT112 IAH→LAS on 2024-05-27\n- **Cabin:** Economy (unchanged)\n- **Passengers:** James Taylor, Ivan Taylor (unchanged)\n- **Refund method:** gift_card_5634230\n\nThe price difference is a refund of $207 × 2 passengers = $414 back to your gift card.\n\nShall I proceed with this change?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029984,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 203,
+      "prompt_tokens": 6621,
+      "total_tokens": 6824,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6400,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6400,
+      "prompt_cache_miss_tokens": 221
+    }
+  },
+  "latency_ms": 1216
+}

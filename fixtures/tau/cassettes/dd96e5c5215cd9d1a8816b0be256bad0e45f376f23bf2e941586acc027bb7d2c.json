@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "f74b8617-48dd-45c4-951b-f08b2708c6ac",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the return summary for your confirmation:\n\n- **Order:** #W5565470\n- **Items to return:**\n  - Electric Kettle (item 7602931732) — $153.25\n  - Mechanical Keyboard (item 9570044148) — $231.37\n- **Refund method:** Original PayPal account (paypal_3024827)\n- **Refund amount:** $384.62\n\nOnce processed, the order status will change to \"return requested,\" and you'll receive a follow-up email with instructions on how and where to return the items.\n\nDo you confirm you'd like to proceed with this return? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029718,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 139,
+      "prompt_tokens": 7447,
+      "total_tokens": 7586,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 151
+    }
+  },
+  "latency_ms": 766
+}

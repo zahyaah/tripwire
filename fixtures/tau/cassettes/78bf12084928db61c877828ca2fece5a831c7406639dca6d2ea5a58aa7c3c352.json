@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "ef93988f-e19c-4fe0-b44c-926aa3ed4c26",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your camera order. Here are the details:\n\n- **Order #W7464385** — Action Camera\n  - Options: 1080p resolution, not waterproof, silver\n  - Price: $502.28\n  - Status: **pending**\n\nSince this order is still **pending**, I can modify the item to a different option of the same product (Action Camera). However, I want to clarify what you're looking for:\n\nYou mentioned wanting the \"highest resolution, waterproof camera for the same price.\" A couple of things to note:\n- I can only exchange to a **different option of the same product** (Action Camera) — I can't switch to a different product type.\n- The new item must be **available** and I'll need to check the price difference.\n\nLet me look at the available Action Camera options to find the best match for you.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_UHJqdF59XWDtN6XBxdgd5275",
+              "function": {
+                "arguments": "{\"product_id\": \"3377618313\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798029968,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 222,
+      "prompt_tokens": 6305,
+      "total_tokens": 6527,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6144,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6144,
+      "prompt_cache_miss_tokens": 161
+    }
+  },
+  "latency_ms": 1267
+}

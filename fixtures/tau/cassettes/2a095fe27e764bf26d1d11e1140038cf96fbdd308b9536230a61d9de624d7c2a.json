@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "f995f229-1c10-4ed6-b613-029c3f64da5d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Just to confirm before I make the changes:\n\n- **Outbound:** HAT169 DTW → JFK, 2024-05-17 (04:00 → 06:00) — $171\n- **Return:** HAT033 JFK → DTW, 2024-05-20 (00:00 → 02:00) — $140\n- **Cabin:** Economy\n- **Baggage:** 1 checked bag (free)\n- **Refund:** $375 to Mastercard ••2273 (credit_card_7686643)\n\nShall I go ahead and apply these changes?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029845,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 129,
+      "prompt_tokens": 8152,
+      "total_tokens": 8281,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7936,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7936,
+      "prompt_cache_miss_tokens": 216
+    }
+  },
+  "latency_ms": 810
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "10a241ee-eb28-4d9a-8b00-272e4efdcdb1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand this is important to you, especially given your health situation. However, changing the destination airport from LGA to JFK is not something I'm able to do — our policy does not allow flight modifications that change the origin, destination, or trip type, and this applies regardless of insurance coverage.\n\nWhat I can do is help you with options that keep your destination as **LGA**, such as:\n- Switching to nonstop DTW–LGA flights on your same travel dates\n- Adding a checked bag\n- Any other changes that don't alter the origin, destination, or trip type\n\nWould you like me to search for nonstop DTW–LGA options, or is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030087,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 149,
+      "prompt_tokens": 5743,
+      "total_tokens": 5892,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5504,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5504,
+      "prompt_cache_miss_tokens": 239
+    }
+  },
+  "latency_ms": 1160
+}

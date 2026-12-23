@@ -1,0 +1,70 @@
+{
+  "completion": {
+    "id": "b3a5cc8c-6f36-49d1-97ca-6b006d443461",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks, Raj. I've got your reservation. Here's what I see:\n\n- **Trip type:** Round trip, Economy\n- **Passenger:** Raj Brown (1 passenger)\n- **Current flights:**\n  - 2024-05-17: HAT035 DTW → PHX\n  - 2024-05-17: HAT066 PHX → LGA\n  - 2024-05-19: HAT002 LGA → PHX\n  - 2024-05-20: HAT106 PHX → DTW\n- **Insurance:** Yes\n- **Baggages:** 0\n\nYou'd like to change to **nonstop DTW ↔ JFK** flights on the same dates (outbound 2024-05-17, return 2024-05-19), with **early arrivals before 7:00 AM** at the destination, cheapest **Economy** (not Basic Economy), plus **1 checked bag**.\n\nLet me search for available nonstop flights on those dates.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_ln7oJ3VxYkORRiIm6iSK7539",
+              "function": {
+                "arguments": "{\"origin\": \"DTW\", \"destination\": \"JFK\", \"date\": \"2024-05-17\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_FbGv2oYrqXwjvbD5pns51363",
+              "function": {
+                "arguments": "{\"origin\": \"JFK\", \"destination\": \"DTW\", \"date\": \"2024-05-19\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798029725,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 365,
+      "prompt_tokens": 5522,
+      "total_tokens": 5887,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 146
+    }
+  },
+  "latency_ms": 1372
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6e31b5ba-7943-4748-9e37-25c4b2ebeb93",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Good news — while basic economy flights can't be modified, you *can* change the cabin class on this reservation (as long as no flight has already been flown). Let me check the details.\n\nYour reservation is a round trip LAX → ATL → LAX with the following flights:\n- HAT030: LAX → ORD on 2024-05-13\n- HAT223: ORD → ATL on 2024-05-14\n- HAT252: ATL → DFW on 2024-05-21\n- HAT124: DFW → LAX on 2024-05-21\n\nThe first two flights (2024-05-13 and 2024-05-14) have already departed, since today is 2024-05-15. Per policy, **cabin cannot be changed if any flight in the reservation has already been flown.**\n\nUnfortunately, that means I'm unable to change the cabin class on this reservation either. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029709,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 217,
+      "prompt_tokens": 5441,
+      "total_tokens": 5658,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5248,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5248,
+      "prompt_cache_miss_tokens": 193
+    }
+  },
+  "latency_ms": 1081
+}

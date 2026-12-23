@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "b33ab003-7803-4d24-9383-6e22945582e3",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me address the insurance question first, since I want to be accurate with you.\n\n**On the insurance/change fees:** Travel insurance provides a full refund if you need to **cancel** the flight for health or weather reasons. It does not waive change fees for a **modification**. For a flight change, the standard rule applies: if the new price is higher than the original, you pay the difference; if lower, you're refunded the difference. So there isn't a separate \"change fee\" being waived here — the cost is simply the price difference between your old and new flights.\n\nLet me calculate the price difference for your new flights.\n\n**Original reservation total:** $686 (all 4 segments, Economy)\n\n**New flights (Economy):**\n- HAT169: $171\n- HAT033: $140\n- New flight total: $311\n\n**Price difference:** $311 − $686 = **−$375** (you'd be refunded $375)\n\n**Checked bag:** You're a regular member (based on your profile), and Economy includes 1 free checked bag per passenger. So adding 1 checked bag costs **$0** — it's already included.\n\nLet me verify your membership level to be sure about the baggage allowance.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_KYmu9i4eB9myALzCVyfT9348",
+              "function": {
+                "arguments": "{\"user_id\": \"raj_brown_5782\"}",
+                "name": "get_user_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798029957,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 304,
+      "prompt_tokens": 7107,
+      "total_tokens": 7411,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 195
+    }
+  },
+  "latency_ms": 1720
+}

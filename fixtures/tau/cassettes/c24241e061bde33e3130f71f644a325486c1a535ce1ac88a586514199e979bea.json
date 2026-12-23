@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6d9142a1-cf65-4d48-a263-f7ee754214bb",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me confirm the details of this change before proceeding:\n\n**Change to reservation 1N99U6:**\n- **Outbound:** Replace HAT284 (LAS→PHX) + HAT152 (PHX→IAH) with **HAT266 (LAS→IAH, 13:00–16:00)** on 2024-05-19\n- **Return:** HAT112 (IAH→LAS) on 2024-05-27 — unchanged\n- **Cabin:** Economy (unchanged)\n\n**Price impact:**\n- Original outbound: $161 + $192 = $353\n- New outbound (HAT266): $146\n- The return flight price stays as originally booked.\n\nSince the new flight is cheaper, you'd be refunded the difference. Per policy, I'll need a payment method from your profile for the refund. You have:\n- Gift card (gift_card_5634230)\n- Travel certificate (certificate_9380982)\n\nWhich payment method would you like the refund applied to? (Note: the remaining amount of a travel certificate is not refundable, so a gift card is generally the better choice for a refund.)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030120,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 249,
+      "prompt_tokens": 6469,
+      "total_tokens": 6718,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6272,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6272,
+      "prompt_cache_miss_tokens": 197
+    }
+  },
+  "latency_ms": 1361
+}

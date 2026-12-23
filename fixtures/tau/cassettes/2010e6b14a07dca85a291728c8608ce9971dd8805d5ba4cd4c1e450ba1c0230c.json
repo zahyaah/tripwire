@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "12e022db-2c84-4677-bfaa-7fb524379f0a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me address both requests:\n\n**1. Flight change to HAT266 (nonstop, 13:00):**\n- New outbound: HAT266 LAS→IAH on 2024-05-19 at economy ($146 per passenger)\n- Return stays: HAT112 IAH→LAS on 2024-05-27\n- This is a valid change (economy can be modified, same origin/destination/trip type).\n\n**2. Removing the checked bag:**\nUnfortunately, I'm not able to remove checked bags from a reservation. Per policy, you can add checked bags but cannot remove them. So I'm unable to remove your checked bag or refund it.\n\nWould you like to proceed with the flight change to HAT266? If so, I'll need a payment method for any price difference/refund. I see you have a gift card (gift_card_5634230) and a travel certificate (certificate_9380982) on file — which would you like to use?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029982,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 211,
+      "prompt_tokens": 6382,
+      "total_tokens": 6593,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6144,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6144,
+      "prompt_cache_miss_tokens": 238
+    }
+  },
+  "latency_ms": 1342
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9cb4b016-3380-4b0e-b556-30ff5e9dec89",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your reservation 1N99U6 has been updated successfully:\n\n- **Outbound (2024-05-19):** HAT266 — LAS → IAH, departs 13:00, arrives 16:00 (nonstop)\n- **Return (2024-05-27):** HAT112 — IAH → LAS (unchanged)\n- **Cabin:** Economy\n- **Passengers:** James Taylor, Ivan Taylor\n- **Refund:** $414 applied to your gift card (gift_card_5634230)\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029871,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 124,
+      "prompt_tokens": 7061,
+      "total_tokens": 7185,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6656,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6656,
+      "prompt_cache_miss_tokens": 405
+    }
+  },
+  "latency_ms": 813
+}

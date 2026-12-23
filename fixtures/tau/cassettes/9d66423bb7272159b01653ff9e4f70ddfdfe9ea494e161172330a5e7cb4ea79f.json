@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9e074333-95c0-4fd0-8ec6-faae7b7ee77d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for laying that out. Actually, I’ve changed my mind—I’d like to only exchange the desk lamp and skip the water bottle for now.\n\nPlease proceed with the black, high-brightness, AC adapter desk lamp (item 7624783998). Using the PayPal on file for any price difference is fine.\n\nWhat are the next steps—do you need anything else from me to start the lamp exchange?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029927,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 87,
+      "prompt_tokens": 1088,
+      "total_tokens": 1175,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 448
+    }
+  },
+  "latency_ms": 916
+}

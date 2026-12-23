@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "dcf2da17-3572-4e25-880e-10a473e3d55a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your most recent order (#W5362037), but I'm unable to process an exchange on it. The order status is **processed**, and exchanges can only be done on **delivered** orders.\n\nOnce the order is delivered, I'd be glad to help you exchange the bookshelf. Is there anything else I can help you with in the meantime?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029760,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 5636,
+      "total_tokens": 5710,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5502,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5502,
+      "prompt_cache_miss_tokens": 134
+    }
+  },
+  "latency_ms": 712
+}

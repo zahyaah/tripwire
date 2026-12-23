@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2b358323-aa82-4ed2-a23d-fedfe34e2b20",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your desk lamp exchange has been submitted successfully! ✅\n\n- **Order:** #W6390527 — status is now **exchange requested**\n- **Exchanged:** Desk Lamp (white, medium, USB) → Desk Lamp (black, high brightness, AC adapter)\n- **Price difference:** $16.23 charged to your PayPal account\n- **Water bottle:** left unchanged, as requested\n\nYou'll receive a follow-up email with instructions on how to return the original lamp. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030061,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 107,
+      "prompt_tokens": 9587,
+      "total_tokens": 9694,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9088,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9088,
+      "prompt_cache_miss_tokens": 499
+    }
+  },
+  "latency_ms": 771
+}

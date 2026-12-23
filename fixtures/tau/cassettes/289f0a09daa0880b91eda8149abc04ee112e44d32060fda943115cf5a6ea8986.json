@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "8e9fa41b-094c-49cc-9fa0-11ecb4eede90",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes—please make the replacement 1 L bottle red to match the 1 L bottle in order #W9284598. I don’t want to cancel anything; I just want to switch the 500 ml black stainless steel in order #W8661412 to a 1 L red. If the exact 1 L red isn’t available, a different material is okay, but it has to be red. Can you confirm availability and let me know if there’s any price difference?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030156,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 102,
+      "prompt_tokens": 976,
+      "total_tokens": 1078,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 336
+    }
+  },
+  "latency_ms": 681
+}

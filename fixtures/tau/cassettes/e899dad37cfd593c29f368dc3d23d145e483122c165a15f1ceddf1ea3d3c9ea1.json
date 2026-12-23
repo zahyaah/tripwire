@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "1159bf78-f267-4e8d-9af8-7110de73504d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Confirmed — you're a **regular member**, so Economy includes **1 free checked bag** per passenger. Adding 1 checked bag costs **$0**.\n\nHere's the full summary of the change:\n\n**New reservation (Economy, round trip):**\n- HAT169: DTW → JFK, 2024-05-17, 04:00–06:00 — $171\n- HAT033: JFK → DTW, 2024-05-20, 00:00–02:00 — $140\n- **Total baggages:** 1 (free — included with Economy)\n- **Non-free baggages:** 0\n\n**Price difference:** $311 − $686 = **−$375 refund** to your original payment method (credit card ending 6521).\n\nSince the new price is lower, you'll be refunded $375. For the refund, I'll use your original payment method (credit card ending 6521).\n\nShall I go ahead and make this change? Please confirm with a **yes**.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029959,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 220,
+      "prompt_tokens": 7776,
+      "total_tokens": 7996,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 480
+    }
+  },
+  "latency_ms": 1339
+}

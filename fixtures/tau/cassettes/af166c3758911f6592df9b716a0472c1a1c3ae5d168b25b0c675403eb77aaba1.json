@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "4b88d6b7-5606-4667-9741-f3134ae15aad",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the modification I'll make to order **#W8661412**:\n\n- **Change:** 500ml stainless steel black bottle (item 3453331371, $52.79) → **1000ml stainless steel red bottle** (item 2439754078, $49.51)\n- **Price difference:** $49.51 − $52.79 = **−$3.28** (a refund of $3.28 to you)\n\nSince this is a price decrease, the $3.28 difference will be refunded to your original payment method (credit card ending 8676), which takes 5–7 business days.\n\n⚠️ Please note: this item modification can only be done **once**, and after it's applied the order status will change to \"pending (items modified)\" — meaning it can no longer be modified or cancelled afterward. Please make sure this is the only item you want to change.\n\nShall I proceed? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029789,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 202,
+      "prompt_tokens": 8152,
+      "total_tokens": 8354,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7936,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7936,
+      "prompt_cache_miss_tokens": 216
+    }
+  },
+  "latency_ms": 1184
+}

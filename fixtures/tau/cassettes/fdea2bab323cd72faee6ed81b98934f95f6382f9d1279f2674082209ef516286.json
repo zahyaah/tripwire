@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "48b2cba2-6f09-4c6b-a67b-27d03ad2d6be",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I searched for nonstop DTW–LGA flights on your travel dates (outbound 2024-05-17 and return 2024-05-20), but unfortunately there are **no nonstop DTW–LGA flights available** on either date.\n\nSince nonstop options aren't available for this route on your dates, here are a few possibilities:\n\n1. **Keep your current flights** (which have stops) and just add the checked bag.\n2. **Consider one-stop alternatives** on the same dates that arrive before 7am — though these would still involve a stop.\n3. **Change your travel dates** to find nonstop availability (this would change your dates, which you indicated you wanted to keep).\n\nHow would you like to proceed?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030090,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 157,
+      "prompt_tokens": 6149,
+      "total_tokens": 6306,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5888,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5888,
+      "prompt_cache_miss_tokens": 261
+    }
+  },
+  "latency_ms": 1032
+}

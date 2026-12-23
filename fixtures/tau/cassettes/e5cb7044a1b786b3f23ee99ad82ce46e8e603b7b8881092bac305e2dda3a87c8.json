@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "714ad113-8589-4f73-a281-0443e169eccd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "All done! Here's your updated reservation:\n\n**Reservation VA5SGQ — Economy, round trip**\n- **HAT169:** DTW → JFK, 2024-05-17, 04:00–06:00 — $171\n- **HAT033:** JFK → DTW, 2024-05-20, 00:00–02:00 — $140\n- **Passenger:** Raj Brown\n- **Checked bags:** 1 (free — included with Economy)\n- **Insurance:** Yes\n\n**Refund:** $345 has been credited back to your original payment method (credit card ending 6521). Refunds typically appear within 5–7 business days.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029962,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 159,
+      "prompt_tokens": 8817,
+      "total_tokens": 8976,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8448,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8448,
+      "prompt_cache_miss_tokens": 369
+    }
+  },
+  "latency_ms": 1033
+}

@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "bc910ada-b2bb-46e5-9534-4f2b1229beec",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've pulled up your reservation. I'm sorry, but I can't make this change:\n\n- Your reservation is **basic economy**, and basic economy flights cannot be modified at all.\n- Additionally, changing the destination (Los Angeles → Las Vegas) isn't permitted under modification rules regardless of cabin.\n\nSince you've asked to be transferred if this can't be done, I'll do that now.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_6PrxKXAIEgZbQydZkyJs2740",
+              "function": {
+                "arguments": "{\"summary\": \"User james_lee_6136 (reservation XEWRD9) wants to change the return portion of a round-trip basic economy reservation from a one-stop ATL→LAX to a nonstop ATL→LAS. This is not permitted: basic economy cannot be modified, and destination changes are not allowed for modifications. User declined to cancel and rebook and requested a transfer.\"}",
+                "name": "transfer_to_human_agents"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798029936,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 198,
+      "prompt_tokens": 5507,
+      "total_tokens": 5705,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4864,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 643
+    }
+  },
+  "latency_ms": 1216
+}

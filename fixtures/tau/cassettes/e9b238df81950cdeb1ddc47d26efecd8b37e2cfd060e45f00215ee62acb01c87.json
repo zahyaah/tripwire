@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "765739a3-e5fc-4635-b4d8-e5aff7ddfc47",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I’d like to change both flights to nonstop options between DTW and JFK instead of LGA, but keep the same travel dates as my current reservation. Also, I only want flights that arrive before 7am at the destination. And I’d like to add one checked bag. Can you help me find the cheapest Economy (not Basic Economy) options that fit these requirements?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030085,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 851,
+      "total_tokens": 931,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 211
+    }
+  },
+  "latency_ms": 720
+}

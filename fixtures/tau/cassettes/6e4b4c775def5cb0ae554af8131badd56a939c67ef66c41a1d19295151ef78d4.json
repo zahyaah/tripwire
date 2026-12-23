@@ -1,0 +1,70 @@
+{
+  "completion": {
+    "id": "fae62b6d-1449-4408-976a-289d59602bdb",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I can help with that. A few things I need to confirm first:\n\n1. **Trip type** — one-way or round trip?\n2. **Passengers** — how many, and their first name, last name, and date of birth for each?\n3. **Payment method** — which payment method from your profile would you like to use?\n\nLet me also search for available flights from JFK to SFO on May 24.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_RFNAJhvPt2fv1uJqoK0A1017",
+              "function": {
+                "arguments": "{\"origin\": \"JFK\", \"destination\": \"SFO\", \"date\": \"2024-05-24\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_3IQStf89UknOJGgRqQPN8151",
+              "function": {
+                "arguments": "{\"origin\": \"JFK\", \"destination\": \"SFO\", \"date\": \"2024-05-24\"}",
+                "name": "search_onestop_flight"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798029773,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 239,
+      "prompt_tokens": 7319,
+      "total_tokens": 7558,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7168,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7168,
+      "prompt_cache_miss_tokens": 151
+    }
+  },
+  "latency_ms": 1137
+}

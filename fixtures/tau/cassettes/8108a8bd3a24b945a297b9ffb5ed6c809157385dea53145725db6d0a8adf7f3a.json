@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "40a5cc0f-d647-494b-b3e2-f0cf0d9d9804",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Great choice! Here's the exchange summary:\n\n- **Order:** #W7464385\n- **Original item:** Action Camera — 1080p, not waterproof, silver — $502.28\n- **New item:** Action Camera — 4K, waterproof, black (item 6700049080) — $466.75\n- **Price difference:** $502.28 − $466.75 = **$35.53 refund** to you\n\nSince your original payment was via **PayPal**, the $35.53 refund will go back to your PayPal account (within 5–7 business days).\n\nPlease note: this modification can only be done **once**, and after it's applied the order status will change to \"pending (items modified)\" — meaning it can no longer be modified or cancelled afterward.\n\nDo you confirm you'd like to proceed with this exchange? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029971,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 185,
+      "prompt_tokens": 7476,
+      "total_tokens": 7661,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 180
+    }
+  },
+  "latency_ms": 1138
+}

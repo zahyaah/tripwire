@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "f7b31713-b503-4cfa-8ffb-cc879e66d9da",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "✅ **NM1VX1** — upgraded to business. $484 charged to credit card ...7238.\n\nHere's the final summary of everything completed:\n\n**Cancelled:**\n- **S61CZX** (change of plan) — $667 refund to credit card ...7238 within 5–7 business days.\n\n**Upgraded to business:**\n- **NM1VX1** — $484 charged to credit card ...7238\n- **KC18K6** — $740 charged to credit card ...7238\n- **H8Q05L** — $163 charged to gift card (remaining balance $111)\n\n**No action:**\n- **WUNA5K** — flights already flown\n\nTotal charged to credit card ...7238: $1,224 (plus the $667 refund pending).\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798030049,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 182,
+      "prompt_tokens": 14884,
+      "total_tokens": 15066,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 14592,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 14592,
+      "prompt_cache_miss_tokens": 292
+    }
+  },
+  "latency_ms": 1092
+}

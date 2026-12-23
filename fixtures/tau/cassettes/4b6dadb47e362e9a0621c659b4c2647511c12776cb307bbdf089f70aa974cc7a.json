@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "13ca2a23-1fcd-413d-af00-484f9cd0e6ab",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the modification I'll make to **Order #W7464385**:\n\n- **Change:** Action Camera (1080p, not waterproof, silver) → Action Camera (**4K, waterproof, black**, item 6700049080)\n- **Original price:** $502.28\n- **New price:** $466.75\n- **Refund of price difference:** $35.53\n\nSince your original payment was via **PayPal**, the $35.53 refund will go back to your PayPal account within 5–7 business days.\n\n⚠️ Please note: This modification can only be done **once**, and it will change the order status to \"pending (items modified)\" — after which the order can no longer be modified or cancelled.\n\nDo you confirm you want to proceed with this modification? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029858,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 171,
+      "prompt_tokens": 7512,
+      "total_tokens": 7683,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 216
+    }
+  },
+  "latency_ms": 1123
+}

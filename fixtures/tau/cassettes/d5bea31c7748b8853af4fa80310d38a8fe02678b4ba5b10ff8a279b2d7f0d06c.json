@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "f92a9f66-030e-4f5c-b141-1123f7de844a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "There are two nonstop LAS → IAH options on 2024-05-19 in Economy:\n\n1. **HAT266** — Departs 13:00, arrives 16:00 — Economy price: $146\n2. **HAT175** — Departs 17:00, arrives 20:00 — Economy price: $155\n\nYour current outbound one-stop was priced at $161 + $192 = $353 for the two segments. The return flight (HAT112) would stay the same.\n\nWhich nonstop flight would you like to switch to?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029867,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 121,
+      "prompt_tokens": 6199,
+      "total_tokens": 6320,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5888,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5888,
+      "prompt_cache_miss_tokens": 311
+    }
+  },
+  "latency_ms": 935
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "1ec42240-eef6-4020-8315-ae3c06a2c7a0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the breakdown:\n\n**Water Bottle exchange**\n- Current: 500ml glass black — $45.13\n- New: 1000ml stainless steel black — $46.51\n- Difference: **+$1.38** (you pay)\n\n**Desk Lamp exchange**\n- Current: white, medium, USB — $137.94\n- New: black, high brightness, AC adapter — $154.17\n- Difference: **+$16.23** (you pay)\n\n**Total price difference: +$17.61** (you owe)\n\n**How the exchange works:**\n- This is a delivered order, so once you confirm, the order status will change to **\"exchange requested\"** and you'll receive a follow-up email with instructions on how and where to return the two items.\n- There's **no need to place a new order** — the new items are tied to this exchange.\n- The **$17.61 price difference** needs to be paid. Your only payment method on file is **PayPal** (paypal_7644869). Would you like to use that to pay the difference?\n- I'm not aware of any additional fees beyond the price difference.\n\n**Important:** This exchange can only be done **once** for this order, so please make sure these are the final items you want. Also, please confirm you've provided **all** items you want to exchange (just these two: the water bottle and the desk lamp).\n\nShall I proceed with the exchange using PayPal for the $17.61 difference? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798029700,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 329,
+      "prompt_tokens": 8952,
+      "total_tokens": 9281,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8704,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8704,
+      "prompt_cache_miss_tokens": 248
+    }
+  },
+  "latency_ms": 1508
+}

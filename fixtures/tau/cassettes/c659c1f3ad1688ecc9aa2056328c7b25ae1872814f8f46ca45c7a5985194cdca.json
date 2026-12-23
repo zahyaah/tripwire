@@ -1,0 +1,88 @@
+{
+  "completion": {
+    "id": "f7184191-f9bb-4b50-9a8f-deec03cd4c71",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me check the details of your orders to find the one shipped to Texas.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_v8apamX4azxl727D9QxU0213",
+              "function": {
+                "arguments": "{\"order_id\": \"#W3792453\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_yBKltNZfJEcfQ8gZytXf8204",
+              "function": {
+                "arguments": "{\"order_id\": \"#W7181492\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_073Z67hP2kozq3OdEOMF6642",
+              "function": {
+                "arguments": "{\"order_id\": \"#W5565470\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 2
+            },
+            {
+              "id": "call_03_j4zPaCjvRIMLkn2hzrAH1204",
+              "function": {
+                "arguments": "{\"order_id\": \"#W2575533\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 3
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798029716,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 160,
+      "prompt_tokens": 5271,
+      "total_tokens": 5431,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4992,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4992,
+      "prompt_cache_miss_tokens": 279
+    }
+  },
+  "latency_ms": 656
+}

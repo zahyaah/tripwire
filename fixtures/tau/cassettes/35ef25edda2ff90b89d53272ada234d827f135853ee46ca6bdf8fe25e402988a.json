@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "411c7eb5-593b-479c-a068-3ea58452e9fe",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'll transfer you to a human agent who can look into this further.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_9BBH4hy91YhTO95XoNCb5975",
+              "function": {
+                "arguments": "{\"summary\": \"User james_lee_6136 wants to change the return portion of reservation XEWRD9 (round trip, basic economy) from ATL-LAX to a nonstop ATL-LAS. This is not possible as a modification: destination changes are not allowed, basic economy cannot be modified, and the outbound flights (May 13 LAX-ORD, May 14 ORD-ATL) have already been flown, so cabin change is also not permitted. User explicitly requests transfer to a human agent to explore any further options.\"}",
+                "name": "transfer_to_human_agents"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798029822,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 164,
+      "prompt_tokens": 5829,
+      "total_tokens": 5993,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5632,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5632,
+      "prompt_cache_miss_tokens": 197
+    }
+  },
+  "latency_ms": 1125
+}
