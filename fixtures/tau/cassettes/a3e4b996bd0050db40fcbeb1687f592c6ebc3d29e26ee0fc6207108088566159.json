@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "f8aa05b0-1588-4134-8657-104a4c24fd03",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the final summary of the changes I'll make:\n\n**Reservation VA5SGQ — changes:**\n- **Outbound:** HAT169 (DTW → JFK, 2024-05-17, 04:00–06:00) — Economy, $171\n- **Return:** HAT033 (JFK → DTW, 2024-05-20, 00:00–02:00) — Economy, $140\n- **Cabin:** Economy (unchanged)\n- **Checked bag:** 1 (free — regular member, Economy)\n- **Refund:** Fare difference of **$375** ($686 − $311) to **Visa ending 6521**\n\nShall I proceed?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021234,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 155,
+      "prompt_tokens": 7705,
+      "total_tokens": 7860,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7552,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7552,
+      "prompt_cache_miss_tokens": 153
+    }
+  },
+  "latency_ms": 993
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "09828b8a-fae2-488c-9a10-b8083bba6111",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I searched for nonstop DTW ↔ LGA flights on your dates, but unfortunately there are **no nonstop flights available** in either direction:\n\n- **DTW → LGA on 2024-05-17:** none available\n- **LGA → DTW on 2024-05-19:** none available\n\nSince there are no nonstop options between DTW and LGA on those dates, I'm unable to make this change as requested. \n\nWould you like me to look at **one-stop** DTW ↔ LGA options instead, or would you prefer to keep your current reservation as is?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020963,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 127,
+      "prompt_tokens": 6322,
+      "total_tokens": 6449,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6144,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6144,
+      "prompt_cache_miss_tokens": 178
+    }
+  },
+  "latency_ms": 808
+}

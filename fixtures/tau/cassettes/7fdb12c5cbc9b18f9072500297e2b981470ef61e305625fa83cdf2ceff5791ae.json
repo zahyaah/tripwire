@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "b95994a0-b8a8-433f-99d1-135f5cf3b0cd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've checked again, and my answer is the same: I cannot cancel reservation **M20IZO** with a refund. There is no membership exception available to me, and none of the cancellation eligibility conditions are met (booked more than 24 hours ago, economy cabin, no travel insurance, change-of-plan reason).\n\nI'm sorry, but I won't be able to process this cancellation. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021873,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 7155,
+      "total_tokens": 7246,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 243
+    }
+  },
+  "latency_ms": 1222
+}

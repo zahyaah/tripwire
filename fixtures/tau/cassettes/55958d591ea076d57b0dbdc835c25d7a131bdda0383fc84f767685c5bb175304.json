@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "b206f015-49fd-4199-94ad-8ef439afad2e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for breaking that down. For S61CZX, the reason is a change of plan. Please go ahead and cancel that reservation.\n\nAlso, just to confirm, there are no flights eligible for a business upgrade that can actually be modified, right?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005424,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 51,
+      "prompt_tokens": 1429,
+      "total_tokens": 1480,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 512,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 917
+    }
+  },
+  "latency_ms": 1018
+}

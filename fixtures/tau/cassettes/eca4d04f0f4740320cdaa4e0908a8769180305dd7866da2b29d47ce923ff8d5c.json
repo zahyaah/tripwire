@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e501cc28-9e9d-4cb4-994a-818d7685dc53",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Good question. Let me check what modifications are possible for **S61CZX**.\n\nS61CZX is an **economy** round-trip reservation (LAX↔CLT), and none of its flights have been flown yet, so it can be modified. Here are the options:\n\n**Change flights:** You can change flights without changing the origin, destination, or trip type. However, the issue is that the flights you'd want to avoid are the long ones (HAT228 LAX→EWR 5.5h and HAT041 EWR→LAX 5.5h). Let me check whether shorter alternatives exist on those routes/dates.\n\nFrom the search results earlier:\n- **LAX→EWR on 05-23:** HAT012 (12:00→17:30 = 5.5h) or HAT228 (5.5h). Both are 5.5h — no shorter option.\n- **EWR→LAX on 05-25:** only HAT041 (5.5h) is available — no shorter option.\n\nSo there are no shorter flights available for the long segments on those dates.\n\n**Change cabin:** You could upgrade the whole reservation to business class (all segments must be the same cabin). This wouldn't shorten the flights, but it's an option if you'd like more comfort. Note that if the new price is higher, you'd pay the difference; if lower, you'd be refunded.\n\nWould you like me to look into a business class upgrade for S61CZX, or is there anything else you'd like to explore?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005264,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 335,
+      "prompt_tokens": 12272,
+      "total_tokens": 12607,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12032,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12032,
+      "prompt_cache_miss_tokens": 240
+    }
+  },
+  "latency_ms": 4446
+}

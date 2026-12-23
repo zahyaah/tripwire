@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "1be3d56d-0b1d-4b90-aa58-5db83e747f1d",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_89SZypBzucRyNEnhmFmH6362",
+              "function": {
+                "arguments": "{\"user_id\": \"aarav_ahmed_6699\", \"origin\": \"JFK\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT069\", \"date\": \"2024-05-24\"}, {\"flight_number\": \"HAT258\", \"date\": \"2024-05-24\"}], \"passengers\": [{\"first_name\": \"Aarav\", \"last_name\": \"Ahmed\", \"dob\": \"1981-05-26\"}], \"payment_methods\": [{\"payment_id\": \"credit_card_9074831\", \"amount\": 290}], \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\"}",
+                "name": "book_reservation"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798028429,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 312,
+      "prompt_tokens": 10154,
+      "total_tokens": 10466,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9984,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9984,
+      "prompt_cache_miss_tokens": 170
+    }
+  },
+  "latency_ms": 1170
+}

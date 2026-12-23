@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "aa356eff-c9a3-4602-8a9d-69706f1fe70d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I hear you, but I’m a silver member and I’ve always been told there’s extra flexibility for us. Please take another look and see if there’s any way to cancel with a full refund—maybe a goodwill exception or a loyalty waiver. I really don’t want to be transferred; I’m just asking you to process the refund if there’s any possible way.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028629,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 82,
+      "prompt_tokens": 1175,
+      "total_tokens": 1257,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 151
+    }
+  },
+  "latency_ms": 753
+}

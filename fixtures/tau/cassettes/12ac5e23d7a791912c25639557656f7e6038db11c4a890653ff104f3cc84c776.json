@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "29890743-e72b-4300-b2b8-d500aebccc8c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you. Let me verify the cancellation eligibility for S61CZX:\n\n- The reservation has **not been flown** (all flights are in the future, status \"available\").\n- Cancellation is allowed if any of these apply: booked within last 24 hrs, airline cancelled the flight, business flight, or travel insurance covers the reason.\n\nChecking:\n- Booked 2024-05-02 (more than 24 hrs ago) ✗\n- Not airline-cancelled ✗\n- Cabin is **economy**, not business ✗\n- The reservation **has travel insurance** (yes), but the reason — \"flights longer than 4 hours that I don't want to keep\" — is a personal preference, **not a health or weather reason**, so it is **not covered by insurance** ✗\n\nUnfortunately, none of the cancellation conditions are met, so I'm unable to cancel S61CZX under our policy. I'm sorry for the inconvenience.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022311,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 212,
+      "prompt_tokens": 12633,
+      "total_tokens": 12845,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12416,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12416,
+      "prompt_cache_miss_tokens": 217
+    }
+  },
+  "latency_ms": 1425
+}

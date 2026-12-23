@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "3a0c50be-e237-4c61-a034-d1629907a29a",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me calculate the upgrade costs for each eligible reservation.\n\n**NM1VX1** (basic economy → business, 1 pax)\n- Original paid: $183 (gift card)\n- HAT300 business: $280\n- HAT208 business: $357\n- New total: $637\n- Difference: $637 − $183 = **$454**\n\n**KC18K6** (basic economy → business, 1 pax)\n- Original paid: $136 (credit card)\n- HAT300 business: $460\n- HAT215 business: $386\n- New total: $846\n- Difference: $846 − $136 = **$710**\n\n**H8Q05L** (basic economy → business, 1 pax)\n- Original paid: $104 (credit card)\n- HAT268 business: $237\n- New total: $237\n- Difference: $237 − $104 = **$133**",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_uGED8EIdrJAHbnxrXu4c2787",
+              "function": {
+                "arguments": "{\"expression\": \"(280 + 357 - 183) + (460 + 386 - 136) + (237 - 104)\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798022041,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 259,
+      "prompt_tokens": 12043,
+      "total_tokens": 12302,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11904,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11904,
+      "prompt_cache_miss_tokens": 139
+    }
+  },
+  "latency_ms": 1305
+}

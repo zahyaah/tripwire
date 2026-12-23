@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "070f9898-d040-4dc8-9254-cdba9bc24c05",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the details:\n\n**Price differences:**\n- Water Bottle: 1000ml stainless steel black ($46.51) vs. original 500ml glass black ($45.13) → **+$1.38**\n- Desk Lamp: black high-brightness AC adapter ($154.17) vs. original white medium USB ($137.94) → **+$16.23**\n- **Total difference owed: +$17.61**\n\n**Fees / return shipping:** I don't have any information about additional fees or return shipping charges, so I can't confirm any beyond the price difference above.\n\n**How the exchange works:** Once the exchange is confirmed, your order status changes to \"exchange requested,\" and you'll receive a follow-up email explaining how and where to return the items. There's no need to place a new order — the replacements are handled through this exchange process. I don't have details on whether replacements ship before or after we receive your returns; that will be covered in the follow-up email.\n\n**Payment for the difference:** You'll need to provide a payment method to cover the $17.61 difference. Your account currently has a **PayPal** method on file (`paypal_7644869`). Would you like to use that for the price difference?\n\nAlso, just to confirm before I proceed — you're exchanging:\n- **Water Bottle** (item `8538875209`) → **1000ml stainless steel black** (item `7661609223`)\n- **Desk Lamp** (item `8384507844`) → **black high-brightness AC adapter** (item `7624783998`)\n\nPlease confirm these are all the items you want to exchange, and confirm the payment method. Once you say **yes**, I'll process the exchange.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021920,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 374,
+      "prompt_tokens": 9068,
+      "total_tokens": 9442,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8832,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8832,
+      "prompt_cache_miss_tokens": 236
+    }
+  },
+  "latency_ms": 1814
+}

@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "391779d5-4bb6-4fe9-87f5-d964ae5130c2",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for confirming. I'll now update your flights and add the checked bag, with the refund going to credit_card_8003957.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_TEthYQwjwtu4vFaTBVym2013",
+              "function": {
+                "arguments": "{\"reservation_id\": \"VA5SGQ\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT275\", \"date\": \"2024-05-17\"}, {\"flight_number\": \"HAT226\", \"date\": \"2024-05-17\"}, {\"flight_number\": \"HAT002\", \"date\": \"2024-05-19\"}, {\"flight_number\": \"HAT106\", \"date\": \"2024-05-19\"}], \"payment_id\": \"credit_card_8003957\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021398,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 211,
+      "prompt_tokens": 14091,
+      "total_tokens": 14302,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 13952,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 13952,
+      "prompt_cache_miss_tokens": 139
+    }
+  },
+  "latency_ms": 1016
+}

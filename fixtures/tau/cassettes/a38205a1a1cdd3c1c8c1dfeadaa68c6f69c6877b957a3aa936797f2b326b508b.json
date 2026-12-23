@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2dc0fde8-0a48-4dc0-8b0b-077aa4b0eb4c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've double-checked, and unfortunately the policy doesn't allow me to cancel this reservation for a refund. The eligibility rules are:\n\n- Booking made within the last 24 hours — no (booked 2024-05-12)\n- Flight cancelled by the airline — no\n- Business flight — no (this is economy)\n- Travel insurance covering the reason — no (no insurance on this reservation)\n\nSilver membership alone does not qualify a reservation for cancellation, and I'm not able to make exceptions to this policy. Since this request falls outside what I'm permitted to do, I'm unable to process it.\n\nI'm sorry I couldn't help with this particular request. Is there anything else I can assist you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028385,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 147,
+      "prompt_tokens": 6992,
+      "total_tokens": 7139,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 208
+    }
+  },
+  "latency_ms": 1009
+}

@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "b93d68ed-13c3-4da9-8b14-a87c43dcacda",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found the 500ml water bottle in order **#W8661412**, which is currently **pending**. That order contains:\n- Wristwatch\n- Water Bottle (500ml, stainless steel, black) — $52.79\n- Office Chair\n\nYou'd like to change the 500ml water bottle to a 1000ml one. Let me check the available 1000ml options for this product.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_wcSD2MNrRX41g3cCF4CG4691",
+              "function": {
+                "arguments": "{\"product_id\": \"8310926033\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798022287,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 129,
+      "prompt_tokens": 6733,
+      "total_tokens": 6862,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 1357
+    }
+  },
+  "latency_ms": 1016
+}

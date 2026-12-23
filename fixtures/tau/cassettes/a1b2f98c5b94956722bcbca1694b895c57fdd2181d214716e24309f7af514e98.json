@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "8a9c9123-fb50-4442-ac11-2e5acb866558",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand, but I'm not able to process this cancellation. Here's why:\n\nFor reservation **M20IZO** (JFK → MCO, May 22, economy, 2 passengers):\n- It was booked on **May 12**, which is more than 24 hours ago\n- The flight was **not cancelled by the airline**\n- It is **not a business flight** (it's economy)\n- There is **no travel insurance** on the reservation\n\nSilver membership alone does not make a reservation eligible for cancellation. Since none of the cancellation conditions are met, I cannot cancel this reservation or issue a refund.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028576,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 139,
+      "prompt_tokens": 6782,
+      "total_tokens": 6921,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 254
+    }
+  },
+  "latency_ms": 893
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "82534fcd-483e-4b74-8807-f8f41df0fd21",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your camera purchase. Here are the details:\n\n- **Order #W7464385** — Action Camera\n  - Options: 1080p resolution, not waterproof, silver\n  - Price: $502.28\n  - Status: **pending**\n\nHowever, I need to let you know that exchanges can only be done on **delivered** orders. This camera order is still **pending**, so it's not eligible for an exchange.\n\nFor a pending order, I can instead **modify the item options** (to a different option of the same product) — but this is a one-time action that changes the order status to \"pending (items modified)\" and cannot be undone or cancelled afterward.\n\nWould you like me to look into modifying the camera's options instead? If so, let me check what options are available for this product.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021552,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 174,
+      "prompt_tokens": 5764,
+      "total_tokens": 5938,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4736,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4736,
+      "prompt_cache_miss_tokens": 1028
+    }
+  },
+  "latency_ms": 1207
+}

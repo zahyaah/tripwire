@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "80da203d-ca39-4a67-9efd-9e3c1bbdedc7",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found the 500 ml water bottle in order **#W8661412** (status: pending). It's the stainless steel, black, 500ml bottle (item id 3453331371).\n\nI also see your 1 L bottle in order #W9284598 — but note that one is a **glass, red, 1000ml** bottle, while your 500 ml one is **stainless steel, black**. Since a modification can only change the option of the *same product*, I need to check what 1 L options are available for the water bottle so we can pick the right one.\n\nLet me look up the available water bottle variants.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_2lVtuJzg3bGtS2yNcydh8621",
+              "function": {
+                "arguments": "{\"product_id\": \"8310926033\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798020763,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 180,
+      "prompt_tokens": 6809,
+      "total_tokens": 6989,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5504,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5504,
+      "prompt_cache_miss_tokens": 1305
+    }
+  },
+  "latency_ms": 1133
+}

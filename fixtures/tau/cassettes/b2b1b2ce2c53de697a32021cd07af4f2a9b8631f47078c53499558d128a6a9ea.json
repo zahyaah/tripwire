@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "40133ec9-2f61-4257-b0fd-6f5d3eceb12e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found the order that was sent to Texas — it's **#W5565470**, shipped to Houston, TX. Here are the details:\n\n**Order #W5565470** (status: delivered)\n- **Tracking number:** 907614527588\n- Items:\n  - Electric Kettle — $153.25\n  - Mechanical Keyboard — $231.37\n  - Pet Bed — $196.53\n\nYou mentioned you want to **return everything except the pet bed**. That means you'd like to return:\n- Electric Kettle (item 7602931732)\n- Mechanical Keyboard (item 9570044148)\n\nBefore I proceed, I need to confirm a couple of things:\n\n1. **Return items:** Electric Kettle and Mechanical Keyboard (keeping the Pet Bed). Is that correct?\n2. **Refund method:** Your original payment was PayPal. Would you like the refund to go to your PayPal account, or to a gift card? (Note: refunds must go to the original payment method or an existing gift card.)\n\nPlease confirm and I'll set up the return.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021071,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 226,
+      "prompt_tokens": 7174,
+      "total_tokens": 7400,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 1798
+    }
+  },
+  "latency_ms": 1169
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e0d48a42-aa88-43eb-b93c-88fad8482a82",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please proceed.\n\nJust to be really clear—I’m not canceling anything. You’re replacing the 500 ml stainless steel black bottle in order #W8661412 with the 1000 ml stainless steel red bottle (item 2439754078), and refunding $3.28 to the card ending 8676. The red color matches my 1 L bottle, right? I’m a bit anxious about this, so please confirm that’s exactly what will happen and that no other items or orders are affected.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020903,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 112,
+      "prompt_tokens": 1041,
+      "total_tokens": 1153,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 401
+    }
+  },
+  "latency_ms": 994
+}

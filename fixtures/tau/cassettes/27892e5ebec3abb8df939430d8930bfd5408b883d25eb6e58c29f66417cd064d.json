@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d1b9e9bb-0c24-4af5-b14c-4dde50838815",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've double-checked, and I'm sorry, but there is no flexibility or waiver available in this case. The policy is clear that a cancellation with refund is only allowed when one of these applies:\n\n- Booked within the last 24 hours\n- Flight cancelled by the airline\n- Business flight\n- Travel insurance covering the reason\n\nReservation M20IZO meets none of these, and silver membership does not create an exception. I cannot cancel it with a full refund, and I won't transfer you since you've asked me not to.\n\nIf you'd like, I can help you **modify** the reservation instead (for example, changing flights or cabin class), which may be an option. Would you like to explore that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028527,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 151,
+      "prompt_tokens": 7097,
+      "total_tokens": 7248,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 185
+    }
+  },
+  "latency_ms": 1055
+}

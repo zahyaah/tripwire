@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "11be4178-0727-41bd-b729-64407a6b8348",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Actually, I’ve changed my mind—please only exchange the desk lamp. I’ll keep the water bottle as is.\n\nSo just to confirm: swap the desk lamp to the black, high-brightness, AC adapter model ($154.17), and charge the $16.23 difference to my PayPal. Please don’t process any exchange for the water bottle.\n\nGo ahead and submit that, and send the return instructions to the email on file.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020801,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 93,
+      "prompt_tokens": 1393,
+      "total_tokens": 1486,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 369
+    }
+  },
+  "latency_ms": 866
+}

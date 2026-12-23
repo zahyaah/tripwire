@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "bb4d509e-a3d1-4eef-ba15-0ac396a03e28",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've double-checked, and I'm sorry, but I can't make an exception. The cancellation eligibility rules apply regardless of membership level, and reservation **M20IZO** doesn't meet any of them:\n\n- Booked May 12 — outside the 24-hour window\n- Economy cabin (not business)\n- No travel insurance\n- Reason is change of plan, which isn't covered\n\nSo I'm unable to cancel it or issue a refund. I won't transfer you since this is within my scope to answer — the answer is simply that this reservation isn't eligible for cancellation.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022006,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 131,
+      "prompt_tokens": 6940,
+      "total_tokens": 7071,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 156
+    }
+  },
+  "latency_ms": 887
+}

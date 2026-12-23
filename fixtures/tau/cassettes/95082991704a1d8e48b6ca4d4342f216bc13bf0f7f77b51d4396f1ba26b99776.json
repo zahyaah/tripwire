@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6c1c5b04-f192-4e2c-8313-9e131dce758c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Done! Here's the confirmation:\n\n✅ **Swap complete** in order **#W8661412**:\n- **Water Bottle:** now **1 L (1000ml), stainless steel, black** (item 7661609223) — $46.51\n- **Refund:** $6.28 to your original credit card (credit_card_7239357)\n- **Order status:** pending (item modified) — as noted, no further changes or cancellations are possible on this order\n\n✅ **Untouched items confirmed:**\n- **Wristwatch** — silicone strap, white dial — $2009.03 (unchanged)\n- **Office Chair** — fabric, black, fixed armrest, standard backrest — $488.81 (unchanged)\n\nNothing was canceled, and your other orders were not affected.\n\n**Regarding notifications:** I don't have information about email or account notifications for item modifications, so I can't confirm where or whether you'll be notified. Since you don't have your email handy, you may want to check your account/order details directly when you're able to log in.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021469,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 241,
+      "prompt_tokens": 8851,
+      "total_tokens": 9092,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8320,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8320,
+      "prompt_cache_miss_tokens": 531
+    }
+  },
+  "latency_ms": 1431
+}

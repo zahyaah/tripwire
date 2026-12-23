@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ae33b570-a8d2-474e-be2b-1e1d86d466ab",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the available nonstop flights from LAS to IAH on 2024-05-19 (economy, to match your current cabin):\n\n| Flight | Departure | Arrival | Economy Price |\n|--------|-----------|---------|---------------|\n| HAT266 | 13:00 | 16:00 | $146 |\n| HAT175 | 17:00 | 20:00 | $155 |\n\nA couple of things to note:\n- Your reservation is a **round trip**, so the return flight (HAT112, IAH → LAS on 2024-05-27) will remain unchanged.\n- Changing the outbound to a nonstop will replace both HAT284 and HAT152 with a single flight.\n\nWhich nonstop flight would you like to switch to?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021980,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 164,
+      "prompt_tokens": 6301,
+      "total_tokens": 6465,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6016,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6016,
+      "prompt_cache_miss_tokens": 285
+    }
+  },
+  "latency_ms": 1052
+}

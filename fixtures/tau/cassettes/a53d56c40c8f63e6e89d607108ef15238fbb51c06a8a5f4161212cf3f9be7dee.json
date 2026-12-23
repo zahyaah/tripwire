@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "dc80e855-a228-4a15-9766-da62f4884b40",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Um, yes, I want to keep the other 1000ml bottle just as it is, definitely don’t want to change or cancel that one. For the switch, I’d like the 1000ml bottle to be the same color as my other 1L bottle. So, if my other bottle is red, I want the red stainless steel one. If it’s black, then I want the black one. Can you check which color my other 1L bottle is? I’m a bit unsure and don’t want to mess this up.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021023,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 118,
+      "prompt_tokens": 887,
+      "total_tokens": 1005,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 247
+    }
+  },
+  "latency_ms": 1017
+}

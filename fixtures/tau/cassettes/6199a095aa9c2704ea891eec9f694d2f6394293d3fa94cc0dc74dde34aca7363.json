@@ -1,0 +1,70 @@
+{
+  "completion": {
+    "id": "b60525ce-72c4-4e46-84f1-37b32967521f",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I can help you book that. Let me search for available flights from JFK to SFO on May 24.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_U0nW2mIkLCqgYoRXpDvr9618",
+              "function": {
+                "arguments": "{\"origin\": \"JFK\", \"destination\": \"SFO\", \"date\": \"2024-05-24\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_VdkQif9J8PgENojMMyL52080",
+              "function": {
+                "arguments": "{\"origin\": \"JFK\", \"destination\": \"SFO\", \"date\": \"2024-05-24\"}",
+                "name": "search_onestop_flight"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021733,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 173,
+      "prompt_tokens": 7236,
+      "total_tokens": 7409,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7040,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7040,
+      "prompt_cache_miss_tokens": 196
+    }
+  },
+  "latency_ms": 1160
+}

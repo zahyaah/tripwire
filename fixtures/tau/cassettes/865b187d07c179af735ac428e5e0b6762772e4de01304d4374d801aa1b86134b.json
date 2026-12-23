@@ -1,0 +1,88 @@
+{
+  "completion": {
+    "id": "bd698b97-cd76-4831-8541-4f965bbb7bc4",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_aa3TRKqSQOsx5X3P8al91054",
+              "function": {
+                "arguments": "{\"reservation_id\": \"M20IZO\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_N9rkdF2EOaiN2hs0iCsp3291",
+              "function": {
+                "arguments": "{\"reservation_id\": \"N6F783\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_MWTFD59yOIe4ktLMiM3B1799",
+              "function": {
+                "arguments": "{\"reservation_id\": \"IFOYYZ\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function",
+              "index": 2
+            },
+            {
+              "id": "call_03_AsrzQhNWDb49WcCk7FEA4448",
+              "function": {
+                "arguments": "{\"reservation_id\": \"NQNU5R\"}",
+                "name": "get_reservation_details"
+              },
+              "type": "function",
+              "index": 3
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798028505,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 150,
+      "prompt_tokens": 5347,
+      "total_tokens": 5497,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5120,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5120,
+      "prompt_cache_miss_tokens": 227
+    }
+  },
+  "latency_ms": 916
+}

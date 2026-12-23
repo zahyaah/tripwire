@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "691a75da-719c-4cc0-a619-72557cd2065a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Great — let's proceed with just the desk lamp exchange. Here's the summary of what I'll do:\n\n**Exchange for order #W6390527:**\n- **Return:** Desk Lamp — white, medium brightness, USB — $137.94 (item 8384507844)\n- **Replace with:** Desk Lamp — black, high brightness, AC adapter — $154.17 (item 7624783998)\n- **Price difference:** $154.17 − $137.94 = **$16.23** (charged to your PayPal account on file)\n\nAfter I process this, the order status will change to **\"exchange requested\"**, and you'll receive a follow-up email with instructions on how and where to return the original lamp. There's no need to place a new order — the replacement is handled through this exchange.\n\nJust to confirm: you're providing **all** items you want to exchange (only the desk lamp), correct? Please reply **yes** to confirm and I'll process the exchange.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005286,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 209,
+      "prompt_tokens": 8937,
+      "total_tokens": 9146,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8704,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8704,
+      "prompt_cache_miss_tokens": 233
+    }
+  },
+  "latency_ms": 1569
+}

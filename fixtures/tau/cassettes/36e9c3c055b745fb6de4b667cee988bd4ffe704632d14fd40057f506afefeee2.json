@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "51d9f138-1706-469b-9ea3-77e8a5c381e4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Okay, I understand. I still think as a silver member I should get a full refund, but if you can’t do it, let’s move on.\n\nI’d like to book a new flight from JFK to SFO on May 24. I want the second cheapest economy class option, since the cheapest one usually isn’t great. I don’t need baggage or insurance.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021446,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 82,
+      "prompt_tokens": 1281,
+      "total_tokens": 1363,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 257
+    }
+  },
+  "latency_ms": 820
+}

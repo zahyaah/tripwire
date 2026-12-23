@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3e7b8307-a517-4bf6-80e5-d8b1ae3449ce",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand your position, but I have to be clear: I cannot cancel reservation M20IZO or issue a refund for it. The reservation doesn't meet any of the cancellation conditions, and silver membership alone doesn't change that. Repeating the request won't change the outcome, and I won't be able to process it.\n\nSince you don't want a transfer, is there anything else I can help you with — such as modifying the reservation?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028369,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 7251,
+      "total_tokens": 7342,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7040,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7040,
+      "prompt_cache_miss_tokens": 211
+    }
+  },
+  "latency_ms": 897
+}

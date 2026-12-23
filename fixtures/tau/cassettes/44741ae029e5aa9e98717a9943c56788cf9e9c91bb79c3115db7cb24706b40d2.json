@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "52135396-ee07-4627-a2cf-55290d882880",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand, but I'm not able to make an exception here. Cancellation is only permitted if one of the following applies:\n\n- The booking was made within the last 24 hours\n- The airline cancelled the flight\n- It's a business flight\n- You have travel insurance and the reason is covered\n\nYour reservation **M20IZO** was booked on 2024-05-12 (more than 24 hours ago), it's an economy flight, and it has no travel insurance. A change of plans is not a covered reason, and silver membership alone does not qualify a reservation for cancellation/refund.\n\nSo unfortunately, I cannot cancel this reservation or process a refund for it. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021727,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 152,
+      "prompt_tokens": 6631,
+      "total_tokens": 6783,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6400,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6400,
+      "prompt_cache_miss_tokens": 231
+    }
+  },
+  "latency_ms": 1039
+}

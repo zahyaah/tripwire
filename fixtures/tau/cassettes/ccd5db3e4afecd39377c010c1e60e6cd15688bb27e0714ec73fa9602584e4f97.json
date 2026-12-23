@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6fe7c60c-bd73-4a6e-8ae1-fb9ce5878670",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You're correct — none of your reservations are eligible for a business-class upgrade:\n\n- **NM1VX1**, **KC18K6**, **H8Q05L** — all basic economy, which cannot be modified.\n- **WUNA5K** — both flights have already been flown, so it cannot be modified.\n\nSo there are no upgrade options to price out.\n\nNow, before I cancel **S61CZX**, let me confirm the details:\n- **Reservation:** S61CZX (LAX↔CLT, round trip, economy)\n- **Passenger:** Harper Jackson\n- **Flights:** HAT228 (LAX→EWR, 5.5 hrs), HAT043 (EWR→CLT), HAT157 (CLT→EWR), HAT041 (EWR→LAX, 5.5 hrs)\n- **Reason:** Flights longer than 4 hours\n\nShall I proceed with cancelling this reservation?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020918,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 205,
+      "prompt_tokens": 12066,
+      "total_tokens": 12271,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11904,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11904,
+      "prompt_cache_miss_tokens": 162
+    }
+  },
+  "latency_ms": 1454
+}

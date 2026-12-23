@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "33249aec-10b8-424c-af09-1d99200bbb33",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'm sorry, but I'm not able to cancel this reservation with a refund. Silver membership alone doesn't qualify a reservation for cancellation — the cancellation rules require one of the following:\n\n- The booking was made within the last 24 hours (yours was made 2024-05-12, more than 24 hours ago)\n- The airline cancelled the flight\n- It's a business-class flight (yours is economy)\n- You have travel insurance and the reason is covered (you have no insurance)\n\nSince none of these apply, I can't process this cancellation. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028490,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 127,
+      "prompt_tokens": 6781,
+      "total_tokens": 6908,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 253
+    }
+  },
+  "latency_ms": 971
+}

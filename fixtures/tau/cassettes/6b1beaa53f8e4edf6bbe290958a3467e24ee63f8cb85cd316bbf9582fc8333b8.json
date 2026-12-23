@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "0c086372-8fe6-4348-a3d0-d08427ba3f15",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand what you’re saying, but I’m a silver member and I still believe I should get a full refund for this cancellation. Please check again or see if there’s any way to process it as a refund. I don’t want to be transferred to a human agent—can you handle this for me?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020881,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 988,
+      "total_tokens": 1055,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 768,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 220
+    }
+  },
+  "latency_ms": 682
+}

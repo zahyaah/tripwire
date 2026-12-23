@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "39739f9c-baa2-4c3b-9a17-72245f5ba8d8",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your Las Vegas to Houston reservation: **1N99U6** (round trip, economy class).\n\nHere are the details:\n- **Outbound (2024-05-19):** HAT284 LAS → PHX, then HAT152 PHX → IAH\n- **Return (2024-05-27):** HAT112 IAH → LAS\n- **Passengers:** James Taylor, Ivan Taylor\n- **Cabin:** Economy\n- **Insurance:** Yes\n\nWhat changes would you like to make to this reservation?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005355,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 114,
+      "prompt_tokens": 6440,
+      "total_tokens": 6554,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 1064
+    }
+  },
+  "latency_ms": 1017
+}

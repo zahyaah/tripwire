@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "c07c7f2b-01a5-4b92-9f56-a0ee62d467e9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I truly understand this is important to you, but I have to be clear: there is no way for me to process a refund for this reservation. The cancellation policy requires that at least one of these conditions be met — booking within 24 hours, airline cancellation, business class, or travel insurance covering the reason — and none apply to reservation **M20IZO**. Silver membership alone does not qualify for a refund, and I'm not able to make exceptions.\n\nI'm sorry I can't do more on the refund. Is there anything else I can help you with — such as modifying the reservation instead?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020615,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 122,
+      "prompt_tokens": 7121,
+      "total_tokens": 7243,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 209
+    }
+  },
+  "latency_ms": 936
+}

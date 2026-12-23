@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "78329465-0402-4746-bf5a-a03d862d51b1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please proceed with returning the Electric Kettle and the Mechanical Keyboard, and keep the Pet Bed. I’d prefer the refund to the original payment method (PayPal).\n\nSince the order was delivered to Texas by mistake, can you set up the return from that Houston address? I don’t have the package with me. Please send me the return labels and instructions—email is fine if you have it on file, otherwise let me know the best way to get them to me. Also, is there any deadline I should be aware of for sending these back?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021365,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 115,
+      "prompt_tokens": 736,
+      "total_tokens": 851,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 512,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 224
+    }
+  },
+  "latency_ms": 1222
+}

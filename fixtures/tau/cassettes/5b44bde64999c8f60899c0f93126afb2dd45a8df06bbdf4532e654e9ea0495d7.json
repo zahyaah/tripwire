@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "290f658d-a3c6-4a99-afd8-e62c99855a82",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'll modify your pending order now. This will change the item to the 4K waterproof silver camera (item 6117189161) at $481.50, resulting in a **$20.78 refund** to your original payment method (PayPal).",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_leFKzJSpKCoXjVszRX6Y3991",
+              "function": {
+                "arguments": "{\"order_id\": \"#W7464385\", \"item_ids\": [\"1810466394\"], \"new_item_ids\": [\"6117189161\"], \"payment_method_id\": \"paypal_1261484\"}",
+                "name": "modify_pending_order_items"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021835,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 167,
+      "prompt_tokens": 7535,
+      "total_tokens": 7702,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 239
+    }
+  },
+  "latency_ms": 1023
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "047e2f89-e6db-4a54-9592-dd9f4d5f1573",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please proceed with the return for the Electric Kettle and Mechanical Keyboard, and keep the Pet Bed. Refund to PayPal is perfect.\n\nThanks for confirming the email address—please send the return instructions and label there. Since this is urgent, can you let me know when the email is sent and whether there’s any way to expedite the return or get a notification if the email bounces?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021219,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 82,
+      "prompt_tokens": 1034,
+      "total_tokens": 1116,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 768,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 266
+    }
+  },
+  "latency_ms": 909
+}

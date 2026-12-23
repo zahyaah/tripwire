@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7a2b2c2f-21f2-447a-ac72-17914cfaea64",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Actually, I’ve changed my mind—I’d like to only exchange the desk lamp. Please cancel the water bottle exchange.\n\nFor the lamp, yes: black, high brightness, AC adapter (item 7624783998). The $16.23 difference is fine, and PayPal (paypal_7644869) works for payment.\n\nCould you confirm the updated total and that only the lamp will be in the exchange? Also, since I don’t have my email handy, could you share the return instructions here in the chat once it’s set up?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021346,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 117,
+      "prompt_tokens": 1543,
+      "total_tokens": 1660,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 391
+    }
+  },
+  "latency_ms": 824
+}

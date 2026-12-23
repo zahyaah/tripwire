@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7e92881e-72c9-4050-8ccc-2ced57dee24b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'm sorry, but the date of birth is a required field for every passenger on a reservation, and there's no alternative detail I can substitute for it. Without it, I'm unable to complete the booking.\n\nIf you're able to locate the date of birth, I'd be happy to proceed with the second cheapest economy option (HAT069 + HAT258, $290 per passenger, no baggage, no insurance). Is there anything else I can help you with in the meantime?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020758,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 10100,
+      "total_tokens": 10199,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9856,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9856,
+      "prompt_cache_miss_tokens": 244
+    }
+  },
+  "latency_ms": 858
+}

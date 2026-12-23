@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "1aa2f1eb-d06d-4f43-9bd3-b919e05bf5d3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please proceed with that change.\n\nTo be clear: only modify the 500 ml bottle in order #W8661412 to the 1000 ml stainless steel red (item 2439754078). Do not cancel any orders, and do not touch the other 1 L red bottle in order #W9284598.\n\nI understand this is a one-time modification and the order can’t be changed or canceled afterward. Please refund the $3.28 difference to the Visa ending 8676. Could you confirm once it’s done and let me know if the delivery date changes?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021311,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 122,
+      "prompt_tokens": 1337,
+      "total_tokens": 1459,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 441
+    }
+  },
+  "latency_ms": 860
+}

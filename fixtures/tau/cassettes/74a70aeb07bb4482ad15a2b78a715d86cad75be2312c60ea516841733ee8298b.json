@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "adc9e212-b15c-44e2-b4d4-bcc76655eec2",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I need to clarify a couple of things before I search, since your request changes the origin/destination airports:\n\n1. Your current reservation is **DTW → LGA**. You're asking for **DTW → JFK** (and back). Changing the destination airport from LGA to JFK would change the origin/destination of the reservation, which is **not allowed** under our modification policy — flights can only be modified without changing the origin, destination, and trip type.\n\nSo I can only search for **nonstop DTW → LGA** flights (not JFK) to keep your reservation modifiable.\n\n2. You mentioned keeping the same travel dates, but also said you'd like to leave on the 19th for the return. Your current return departs **2024-05-19** (LGA → PHX), so that matches. Just to confirm — the outbound would be **2024-05-17** and the return **2024-05-19**, correct?\n\nAlso, one important note: you want flights that **arrive before 7am at the destination**. For the outbound DTW → LGA, that's arriving at LGA before 7am. For the return LGA → DTW, that's arriving at DTW before 7am.\n\nWould you like me to proceed searching for **nonstop DTW ↔ LGA** flights on those dates with those arrival requirements?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020959,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 294,
+      "prompt_tokens": 5703,
+      "total_tokens": 5997,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5504,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5504,
+      "prompt_cache_miss_tokens": 199
+    }
+  },
+  "latency_ms": 1781
+}

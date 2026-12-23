@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7736ec8a-0bd6-4d53-af49-5708c976bd95",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I checked the options I searched, and neither **HAT169** nor **HAT033** appears in any of the available one-stop results for your dates. Those flight numbers aren't among the options returned for DTW ↔ LGA on 2024-05-17 or 2024-05-19.\n\nThe cheapest one-stop Economy options I found were:\n- **Outbound (2024-05-17):** HAT275 (DTW→PHX) + HAT226 (PHX→LGA) = **$279**\n- **Return (2024-05-19):** HAT002 (LGA→PHX) + HAT106 (PHX→DTW) = **$205**\n\nWould you like to proceed with these, or choose a different combination from the list I provided? Just let me know.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021390,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 176,
+      "prompt_tokens": 12921,
+      "total_tokens": 13097,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12672,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12672,
+      "prompt_cache_miss_tokens": 249
+    }
+  },
+  "latency_ms": 1224
+}

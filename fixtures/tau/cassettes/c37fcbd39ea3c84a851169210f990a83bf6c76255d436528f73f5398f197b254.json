@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e71bf6a3-3efa-491d-af7d-8f9be4ae3bce",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand the frustration. Unfortunately, my tools don't allow me to search or list orders by name or zip code — I can only look up an order when I have the specific **order ID**. So an order ID is required for me to pull up the order details.\n\nHere are a few places you might find it:\n- **Order confirmation email** (subject line or body usually shows `#W0000000`)\n- **Your account's order history** page (each order is listed with its ID)\n- **Packing slip** included with the shipment\n- **Shipping/tracking notification** you may have received\n\nOnce you have the order ID, just share it with me and I'll pull up the details to confirm the water bottle and desk lamp and get your exchanges started. Is there anything else I can help you with in the meantime?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021655,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 172,
+      "prompt_tokens": 4772,
+      "total_tokens": 4944,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4608,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4608,
+      "prompt_cache_miss_tokens": 164
+    }
+  },
+  "latency_ms": 1162
+}

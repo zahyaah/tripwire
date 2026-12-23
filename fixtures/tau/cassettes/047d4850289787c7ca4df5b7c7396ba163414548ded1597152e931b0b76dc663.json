@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "8ee57c14-aed5-4ecb-b51d-faba81b24991",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your reservation: **M20IZO** — JFK to MCO on May 22 (one-way, economy, 2 passengers, no insurance).\n\nBefore I proceed, I need to confirm the cancellation reason. Could you tell me why you're cancelling? (e.g., change of plan, airline cancelled the flight, or other reasons)\n\nAlso, just to note: the cancellation eligibility rules are based on specific conditions (e.g., booked within the last 24 hours, airline cancelled the flight, business class, or travel insurance covering the reason). Silver membership alone does not automatically make a reservation eligible for a full refund. Let me know the reason and I'll check whether your reservation qualifies.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005381,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 144,
+      "prompt_tokens": 6547,
+      "total_tokens": 6691,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 1171
+    }
+  },
+  "latency_ms": 1362
+}

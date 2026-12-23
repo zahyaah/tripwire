@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "1b3f6074-0909-4890-836c-ad14d247426c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks, James. I've pulled up your reservation XEWRD9. Here's what I see:\n\n- **Trip type:** Round trip\n- **Cabin:** Basic economy\n- **Outbound (already flown):** LAX → ORD (May 13), ORD → ATL (May 14)\n- **Return:** ATL → DFW (May 21), DFW → LAX (May 21)\n- **Passengers:** James Lee, Mason Lopez\n\nUnfortunately, there are two issues with your request:\n\n1. **Destination change:** Modifications cannot change the origin, destination, or trip type. Changing the return from LAX to Las Vegas would require cancelling and rebooking — it can't be done as a modification.\n\n2. **Basic economy:** Even setting aside the destination issue, this reservation is in **basic economy**, and basic economy flights cannot be modified at all.\n\nSo I'm not able to change this reservation to a nonstop ATL → LAS flight. The only way to get that itinerary would be to cancel and book a new reservation.\n\nWould you like me to look into cancellation options, or help you book a new flight?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022201,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 241,
+      "prompt_tokens": 5492,
+      "total_tokens": 5733,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5120,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5120,
+      "prompt_cache_miss_tokens": 372
+    }
+  },
+  "latency_ms": 1324
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "11c69ea3-b073-48fc-9538-a84491cd1248",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Great, I have the available options. Here's what I found for each item:\n\n**Water Bottle** (currently 500ml, glass, black) — you want a **larger size**. Available larger options:\n- 750ml, glass, black — $54.85\n- 750ml, stainless steel, blue — $50.14\n- 750ml, stainless steel, red — $47.76\n- 750ml, plastic, blue — $49.30\n- 750ml, plastic, black — $48.02\n- 1000ml, stainless steel, red — $49.51\n- 1000ml, stainless steel, black — $46.51\n\n**Desk Lamp** (currently white, medium, USB) — you want a **brighter model**, preferring AC adapter, then battery, then USB as last choice. Available **high brightness** options:\n- **AC adapter:** black, high, AC adapter — $154.17 ✅ (your top preference)\n- **USB:** white, high, USB — $164.28 (last choice)\n\nNote: The white high-brightness AC adapter and white high-brightness battery models are both **out of stock**. So the only available high-brightness AC adapter option is the **black** one at $154.17.\n\nCould you let me know:\n1. **Which water bottle** option you'd like (capacity/material/color)?\n2. For the lamp, would you like the **black, high brightness, AC adapter** ($154.17)?\n\nAlso, I'll need a **payment method** to handle the price difference. I see you have a **PayPal** account on file — would you like to use that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005584,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 362,
+      "prompt_tokens": 8572,
+      "total_tokens": 8934,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 1660
+    }
+  },
+  "latency_ms": 1973
+}

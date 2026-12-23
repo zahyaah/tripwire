@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "298e1c20-c020-4375-a1ca-0ebe12dd0a4e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've double-checked, and the policy is clear: reservation **M20IZO** does not meet any of the cancellation eligibility criteria (booked more than 24 hours ago, economy cabin, no travel insurance, and the reason is a change of plans). Silver membership does not change this, so I'm unable to process a cancellation or refund for this reservation.\n\nSince this is a policy decision I cannot override, and you've asked me not to transfer you, I'll respect that. Unfortunately, there's nothing further I can do for this specific request.\n\nIs there anything else I can help you with — for example, modifying the flight instead of cancelling?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028611,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 135,
+      "prompt_tokens": 7034,
+      "total_tokens": 7169,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 250
+    }
+  },
+  "latency_ms": 1121
+}

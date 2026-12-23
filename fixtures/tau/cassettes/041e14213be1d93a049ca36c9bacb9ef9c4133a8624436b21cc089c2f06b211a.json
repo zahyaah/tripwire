@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "58a1bc1a-5773-42e2-82ba-57b4bcd3f353",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I appreciate your explanation, but I’d really like you to reconsider. As a silver member, I feel I should be entitled to a full refund for this cancellation. Can you please check if there’s any way to make an exception for me?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028474,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 51,
+      "prompt_tokens": 1009,
+      "total_tokens": 1060,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 768,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 241
+    }
+  },
+  "latency_ms": 618
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3a6fb76a-acb8-4d8e-a5f2-cad457df42be",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your reservation **1N99U6**. Here are the details:\n\n- **Trip type:** Round trip\n- **Cabin:** Economy\n- **Passengers:** James Taylor, Ivan Taylor\n- **Flights:**\n  1. HAT284 — LAS → PHX — 2024-05-19\n  2. HAT152 — PHX → IAH — 2024-05-19\n  3. HAT112 — IAH → LAS — 2024-05-27\n- **Baggage:** 1 total (0 non-free)\n- **Insurance:** Yes\n\nWhat changes would you like to make?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022113,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 136,
+      "prompt_tokens": 5697,
+      "total_tokens": 5833,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5504,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5504,
+      "prompt_cache_miss_tokens": 193
+    }
+  },
+  "latency_ms": 1125
+}

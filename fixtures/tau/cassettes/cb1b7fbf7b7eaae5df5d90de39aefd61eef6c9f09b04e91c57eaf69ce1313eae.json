@@ -1,0 +1,70 @@
+{
+  "completion": {
+    "id": "78570df6-b8fd-4fa6-b659-358753c7d7ed",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found both items in order **#W6390527** (status: delivered):\n\n- **Water Bottle** — 500ml, glass, black — $45.13\n- **Desk Lamp** — white, medium brightness, USB power — $137.94\n\nLet me look up the available options for both products so I can show you what's available to exchange to.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_Hcfx1EOfpjmLGPYJE4fP3243",
+              "function": {
+                "arguments": "{\"product_id\": \"8310926033\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_fjBcA2gaMOLOJctlv06Q1231",
+              "function": {
+                "arguments": "{\"product_id\": \"6817146515\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798020796,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 154,
+      "prompt_tokens": 6722,
+      "total_tokens": 6876,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 1346
+    }
+  },
+  "latency_ms": 1018
+}

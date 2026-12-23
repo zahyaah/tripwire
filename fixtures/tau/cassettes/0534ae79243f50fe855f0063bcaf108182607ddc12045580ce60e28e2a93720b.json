@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "d825d1b3-2dba-45dc-b670-eea8b07e23a5",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your water bottle orders. Here's what I see:\n\n- **Order #W8661412** (pending): Water Bottle — **500ml**, stainless steel, black — $52.79\n- **Order #W9284598** (pending): Water Bottle — **1000ml**, glass, red — $49.72\n\nYou want to change the 500ml bottle in order **#W8661412** to the 1000ml version. Let me check what 1000ml options are available for that product.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_mN5oZYfKuqd79r5Dh17i8988",
+              "function": {
+                "arguments": "{\"product_id\": \"8310926033\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021021,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 155,
+      "prompt_tokens": 6738,
+      "total_tokens": 6893,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 1362
+    }
+  },
+  "latency_ms": 991
+}

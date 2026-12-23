@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7c8d00b8-518b-4d3b-b150-420ea4314ee1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the full exchange summary for order **#W6390527**:\n\n**Items being exchanged:**\n| Item | Old | New | Price diff |\n|------|-----|-----|-----------|\n| Water Bottle | 500ml, glass, black — $45.13 | 1000ml, stainless steel, black — $46.51 | +$1.38 |\n| Desk Lamp | white, medium, USB — $137.94 | black, high, AC adapter — $154.17 | +$16.23 |\n\n**Total price difference: +$17.61** (you'll pay this via your **PayPal** account on file).\n\n**Important notes:**\n- This exchange can only be done **once** — after it's submitted, the order can't be modified or cancelled anymore.\n- Please confirm you've provided **all** the items you want to exchange (just these two: the water bottle and desk lamp).\n- After confirmation, the order status will change to **'exchange requested'**, and you'll receive an email with instructions on how to return the items.\n\nDo you confirm you'd like to proceed with this exchange? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021785,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 244,
+      "prompt_tokens": 9118,
+      "total_tokens": 9362,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8960,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8960,
+      "prompt_cache_miss_tokens": 158
+    }
+  },
+  "latency_ms": 1413
+}

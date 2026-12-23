@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "0669377c-862b-4843-8e8c-1513b825b0cd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your new reservation has been booked successfully! Here are the details:\n\n- **Reservation ID:** HATHAT\n- **Trip:** Round trip, DTW ↔ JFK\n- **Cabin:** Economy\n- **Passenger:** Raj Brown\n- **Flights:**\n  - HAT169: DTW → JFK, 2024-05-17, 04:00–06:00\n  - HAT033: JFK → DTW, 2024-05-20, 00:00–02:00\n- **Checked bag:** 1 (free)\n- **Travel insurance:** Yes\n- **Total charged:** $341 to credit card ending 8003957\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020840,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 158,
+      "prompt_tokens": 9280,
+      "total_tokens": 9438,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8960,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8960,
+      "prompt_cache_miss_tokens": 320
+    }
+  },
+  "latency_ms": 900
+}

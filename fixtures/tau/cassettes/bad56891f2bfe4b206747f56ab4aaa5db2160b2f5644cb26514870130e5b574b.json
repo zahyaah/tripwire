@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "1ad72431-95fc-42e7-a344-b2218c63431d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I don’t have the order ID or access to my email right now. Is there any other way to verify me and proceed—like confirming the shipping address on file, the last four digits of the card used, or the order total? If not, I may need to check my packing slip later and come back with the order ID.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021656,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 69,
+      "prompt_tokens": 1094,
+      "total_tokens": 1163,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 198
+    }
+  },
+  "latency_ms": 1212
+}

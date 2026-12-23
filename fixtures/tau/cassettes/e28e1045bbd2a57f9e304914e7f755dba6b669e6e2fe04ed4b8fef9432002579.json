@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "da674252-cbea-4cb6-81bf-0573e9719e07",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You have three credit cards on file. The original booking was paid with **credit_card_8003957 (Visa ending 6521)**. Could you confirm you'd like the $202 refund to go to that card, or would you prefer one of the others?\n\n- credit_card_8003957 (Visa ••••6521) — the original payment card\n- credit_card_7686643 (Mastercard ••••2273)\n- credit_card_8782472 (Mastercard ••••1949)\n\nPlease confirm which one, and I'll proceed.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021396,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 119,
+      "prompt_tokens": 13940,
+      "total_tokens": 14059,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 13568,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 13568,
+      "prompt_cache_miss_tokens": 372
+    }
+  },
+  "latency_ms": 1632
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "b5346cbe-68ba-4a3d-9013-5c8f415bfc39",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please book HAT069 + HAT258 for $290 in economy. No baggage and no insurance.\n\nPassenger details: first name Aarav, last name Ahmed. I don’t have the date of birth available to provide right now—can you proceed without it, or let me know if it’s required? For payment, I’ll use my credit card ending in 7334.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021877,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 1788,
+      "total_tokens": 1871,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1408,
+      "prompt_cache_miss_tokens": 380
+    }
+  },
+  "latency_ms": 749
+}

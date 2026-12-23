@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "c4c40e3a-4972-4975-a775-b618d5f8a191",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I searched for nonstop flights on both dates, but unfortunately there are **no nonstop DTW ↔ LGA flights available** on 2024-05-17 (outbound) or 2024-05-19 (return).\n\nSince nonstop options aren't available on those dates, here are your options:\n\n1. **Keep your current connecting itinerary** (DTW → PHX → LGA outbound, LGA → PHX → DTW return) and just add the checked bag.\n2. **Search for one-stop flights** on those dates that arrive before 7am in Economy.\n3. **Consider different dates** for nonstop availability (though that would change your travel dates).\n\nHow would you like to proceed?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021533,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 151,
+      "prompt_tokens": 6196,
+      "total_tokens": 6347,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6016,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6016,
+      "prompt_cache_miss_tokens": 180
+    }
+  },
+  "latency_ms": 1039
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "07d9e3e5-07a9-4053-8c96-f8ef232ae135",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Just to confirm before I make the change:\n\n**Change to reservation 1N99U6:**\n- **New outbound (2024-05-19):** HAT266 (LAS → IAH, 13:00–16:00) — replacing HAT284 and HAT152\n- **Return (unchanged):** HAT112 (IAH → LAS, 2024-05-27)\n- **Cabin:** Economy\n- **Refund method:** Gift card (gift_card_5634230)\n\nShall I proceed?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021118,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 117,
+      "prompt_tokens": 6723,
+      "total_tokens": 6840,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 195
+    }
+  },
+  "latency_ms": 844
+}

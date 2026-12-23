@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "87817f0d-7958-4171-bce1-39cb87d8b6e2",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I appreciate the confirmation. Before I proceed, let me clarify a couple of important points so we're on the same page:\n\n**On the change fees / insurance:**\nTravel insurance enables a **full refund if you cancel** the flight for health or weather reasons. It does **not** waive change fees for modifying flights. So for a *change* (not a cancellation), the standard pricing applies — if the new flights cost more than what you originally paid, you'd owe the difference; if less, you'd be refunded the difference.\n\n**Let me calculate the price difference for your requested change:**\n\n- Original total paid: **$686**\n- New flights: HAT169 ($171) + HAT033 ($111) = **$282**\n\nThat's **$404 less** than what you originally paid, so you'd be **refunded the difference** (not charged a fee).\n\n**On the checked bag:**\nYou're an Economy passenger. Let me confirm your membership level to determine your free bag allowance before adding a bag.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_Jfiz6IMQXtDjhzD5Mg4l5357",
+              "function": {
+                "arguments": "{\"user_id\": \"raj_brown_5782\"}",
+                "name": "get_user_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021684,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 257,
+      "prompt_tokens": 6985,
+      "total_tokens": 7242,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 201
+    }
+  },
+  "latency_ms": 1530
+}

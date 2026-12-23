@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "c2a4d732-71e1-4434-91e3-0b5124ddcd38",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for laying that out. For the water bottle, I’ll go with the 1000ml stainless steel in black (item 7661609223). For the lamp, yes—the black, high brightness, AC adapter at $154.17 (item 7624783998) works for me.\n\nCan you confirm if there are any price differences or fees for these exchanges, and how the return/shipping process would work?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021343,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 1132,
+      "total_tokens": 1222,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 492
+    }
+  },
+  "latency_ms": 755
+}

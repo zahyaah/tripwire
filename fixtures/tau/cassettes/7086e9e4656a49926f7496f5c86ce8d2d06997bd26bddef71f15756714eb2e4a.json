@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2c776ee8-034f-4f99-b7bc-a64063e62f42",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for laying that out. Actually, I’ve changed my mind—I’d like to only exchange the desk lamp and keep the water bottle as is.\n\nPlease go ahead with the desk lamp exchange to the black, high-brightness, AC adapter model at $154.17. Can you confirm if there’s any price difference to pay and how the return/exchange process will work (return label, timing, etc.)?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020675,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 927,
+      "total_tokens": 1016,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 512,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 415
+    }
+  },
+  "latency_ms": 803
+}

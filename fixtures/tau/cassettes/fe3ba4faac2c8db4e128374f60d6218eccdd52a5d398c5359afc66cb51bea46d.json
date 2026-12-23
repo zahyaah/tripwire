@@ -1,0 +1,70 @@
+{
+  "completion": {
+    "id": "2e0de9a1-f747-44c0-8d1d-467fdbba53cc",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me search for one-stop DTW → LGA flights on 2024-05-17 and LGA → DTW flights on 2024-05-19.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_RYMkoIaLSxErNeqIwuzs3145",
+              "function": {
+                "arguments": "{\"origin\": \"DTW\", \"destination\": \"LGA\", \"date\": \"2024-05-17\"}",
+                "name": "search_onestop_flight"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_vAakyIxNfOPWwg2qHbbq0110",
+              "function": {
+                "arguments": "{\"origin\": \"LGA\", \"destination\": \"DTW\", \"date\": \"2024-05-19\"}",
+                "name": "search_onestop_flight"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021383,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 186,
+      "prompt_tokens": 6502,
+      "total_tokens": 6688,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6272,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6272,
+      "prompt_cache_miss_tokens": 230
+    }
+  },
+  "latency_ms": 786
+}

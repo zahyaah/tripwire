@@ -1,0 +1,79 @@
+{
+  "completion": {
+    "id": "6a6f26c5-9b43-415b-bf2d-06c4a065087f",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me look at the details of your orders to find the camera.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_nFaBrARxT1FBLCAARK4l2393",
+              "function": {
+                "arguments": "{\"order_id\": \"#W7464385\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_l6eE8q0oFB6mT7jnZlth7584",
+              "function": {
+                "arguments": "{\"order_id\": \"#W8499625\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_61tIRRtppuZNUqvoMZTG7913",
+              "function": {
+                "arguments": "{\"order_id\": \"#W1279004\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 2
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798020575,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 124,
+      "prompt_tokens": 5237,
+      "total_tokens": 5361,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4992,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4992,
+      "prompt_cache_miss_tokens": 245
+    }
+  },
+  "latency_ms": 768
+}

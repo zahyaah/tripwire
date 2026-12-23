@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "06a2e549-5ef9-466c-b4bf-3aa3dacae529",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Got it — just the desk lamp. Here's the updated exchange:\n\n**Order #W6390527** (delivered)\n\n| Item | Original | New | Price Diff |\n|------|----------|-----|-----------|\n| Desk Lamp | white, medium, USB — $137.94 | black, high, AC adapter — $154.17 | +$16.23 |\n\n**Total price difference: +$16.23**, charged to your **PayPal** account. The water bottle stays as is.\n\nPlease confirm you'd like me to proceed with this lamp-only exchange (yes/no).",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021055,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 122,
+      "prompt_tokens": 9484,
+      "total_tokens": 9606,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9344,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9344,
+      "prompt_cache_miss_tokens": 140
+    }
+  },
+  "latency_ms": 819
+}

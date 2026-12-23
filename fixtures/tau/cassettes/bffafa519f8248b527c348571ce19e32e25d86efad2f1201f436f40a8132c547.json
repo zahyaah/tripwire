@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "8b3806d2-4a63-4313-90e2-f68ee80cd71e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'm sorry, but a date of birth is required for each passenger to complete a booking, and I can't proceed without it. There's no alternative format I can accept.\n\nOnce you have the date of birth (in YYYY-MM-DD format), let me know and I'll book the reservation right away. Is there anything else I can help you with in the meantime?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021299,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 78,
+      "prompt_tokens": 9745,
+      "total_tokens": 9823,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9600,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9600,
+      "prompt_cache_miss_tokens": 145
+    }
+  },
+  "latency_ms": 1123
+}

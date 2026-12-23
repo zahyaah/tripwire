@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "5f5e1f58-9a01-4607-9d19-3823a18a2b9d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your reservation from JFK to MCO on May 22: **M20IZO** (economy, 2 passengers, no travel insurance).\n\nBefore I proceed, I need to confirm the cancellation reason. Could you tell me why you're cancelling — change of plan, airline cancelled flight, or other reasons?\n\nAlso, just to clarify the cancellation rules: a full refund is available if the booking was made within the last 24 hours, the airline cancelled the flight, it's a business-class flight, or you have travel insurance covering the reason. This reservation was created on 2024-05-12, which is more than 24 hours ago, and it's economy class with no insurance — so I'll need to check the reason before confirming eligibility.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028398,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 158,
+      "prompt_tokens": 6578,
+      "total_tokens": 6736,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6400,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6400,
+      "prompt_cache_miss_tokens": 178
+    }
+  },
+  "latency_ms": 1172
+}

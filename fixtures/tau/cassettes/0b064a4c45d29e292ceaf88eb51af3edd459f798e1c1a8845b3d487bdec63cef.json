@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e77135c4-3356-49c7-b274-65ed0aa37af1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your reservation XEWRD9. Here's what I see:\n\n- **Trip type:** Round trip (LAX → ATL → LAX)\n- **Cabin:** Basic economy\n- **Outbound (already flown):** LAX → ORD (May 13), ORD → ATL (May 14)\n- **Return:** ATL → DFW (May 21), DFW → LAX (May 21)\n\nUnfortunately, I'm not able to make the change you're requesting. This reservation is booked in **basic economy**, and basic economy flights cannot be modified — this includes changing the flights, origin, or destination.\n\nI'm sorry I can't help with this particular change. Is there anything else I can assist you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005597,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 157,
+      "prompt_tokens": 5884,
+      "total_tokens": 6041,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5504,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5504,
+      "prompt_cache_miss_tokens": 380
+    }
+  },
+  "latency_ms": 1077
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3db33a43-08a0-4e5d-9529-bea8ceb5fd66",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's what I found. Let me walk you through the options:\n\n**Water Bottle** (currently 500ml, glass, black — $45.13)\nYou want a bigger size. Available larger options:\n- 750ml, glass, black — $54.85\n- 750ml, stainless steel, blue — $50.14\n- 750ml, stainless steel, red — $47.76\n- 750ml, plastic, blue — $49.30\n- 750ml, plastic, black — $48.02\n- 1000ml, stainless steel, red — $49.51\n- 1000ml, stainless steel, black — $46.51\n\n**Desk Lamp** (currently white, medium brightness, USB — $137.94)\nYou want a brighter model, preferring AC adapter, then battery, then USB. Available **high brightness** options:\n- **AC adapter:** black, high brightness — $154.17 ✅ (your top preference)\n- **USB:** white, high brightness — $164.28\n- (Battery high-brightness and white AC-adapter high-brightness are out of stock)\n\nSo the best match for the lamp is the **black, high brightness, AC adapter** model at $154.17.\n\nCould you let me know:\n1. Which **water bottle** option you'd like (capacity/material/color)?\n2. Confirm the **desk lamp** — black, high brightness, AC adapter at $154.17?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020672,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 317,
+      "prompt_tokens": 8480,
+      "total_tokens": 8797,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 1696
+    }
+  },
+  "latency_ms": 2252
+}

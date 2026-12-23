@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "bce21841-6dea-4ce5-bf7c-b67b93aa2dbd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Good news — there is a **1000ml stainless steel red** bottle available (item 2439754078) at **$49.51**. The glass/red one isn't available, but this stainless steel/red one is, and it's red as you need.\n\nHere are the details of the modification:\n- **Order:** #W8661412 (pending) — this is the only order affected; your other orders are untouched.\n- **Change:** 500ml stainless steel black ($52.79) → **1000ml stainless steel red ($49.51)**\n- **Price difference:** You'd receive a **$3.28 refund** to your original payment method (Visa credit card ending 8676)\n\n⚠️ Reminder: this modification can only be done **once**, and after it's applied, order #W8661412 can no longer be modified or cancelled. Please make sure this is the item you want.\n\nWould you like me to proceed with switching to the **1000ml stainless steel red** bottle (item 2439754078)? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020769,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 226,
+      "prompt_tokens": 8755,
+      "total_tokens": 8981,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8576,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8576,
+      "prompt_cache_miss_tokens": 179
+    }
+  },
+  "latency_ms": 1126
+}

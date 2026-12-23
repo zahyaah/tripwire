@@ -1,0 +1,79 @@
+{
+  "completion": {
+    "id": "5ca2e3bb-48b5-4176-b84e-dcde20296a7f",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me check your orders to find the one with the water bottle.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_x3szw4k2fIsm6BwU5K3U9470",
+              "function": {
+                "arguments": "{\"order_id\": \"#W8661412\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_C6RUrFluVdvxIzQGUbW84552",
+              "function": {
+                "arguments": "{\"order_id\": \"#W2273457\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_BouI1227Oja2bvaAkuc87937",
+              "function": {
+                "arguments": "{\"order_id\": \"#W9284598\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 2
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798005548,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 124,
+      "prompt_tokens": 5312,
+      "total_tokens": 5436,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5120,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5120,
+      "prompt_cache_miss_tokens": 192
+    }
+  },
+  "latency_ms": 927
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d8f357e9-62ea-45e3-9624-042b8d5cca0e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your flight change is complete! Here's the updated reservation **1N99U6**:\n\n- **Flights:**\n  1. HAT266 — LAS → IAH, 2024-05-19 (nonstop)\n  2. HAT112 — IAH → LAS, 2024-05-27 (unchanged)\n- **Cabin:** Economy\n- **Passengers:** James Taylor, Ivan Taylor\n- **Baggage:** 1 total (unchanged)\n- **Refund:** $414 to gift card 5634230\n\nRegarding the checked bag removal and refund—I'm unable to do that, as our policy allows adding checked bags but not removing them. I apologize for the inconvenience.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021269,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 159,
+      "prompt_tokens": 7147,
+      "total_tokens": 7306,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 363
+    }
+  },
+  "latency_ms": 994
+}

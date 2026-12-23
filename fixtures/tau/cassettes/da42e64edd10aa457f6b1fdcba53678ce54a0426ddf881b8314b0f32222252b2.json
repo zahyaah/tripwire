@@ -1,0 +1,133 @@
+{
+  "completion": {
+    "id": "f566f5f1-e24b-490a-ab2a-7fa0b1d12847",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "The flight status tool only tells me availability, not durations. Let me search for the flights to get their scheduled departure and arrival times.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_cQu8p6SKhPPRlwacQe8T9112",
+              "function": {
+                "arguments": "{\"origin\": \"MSP\", \"destination\": \"EWR\", \"date\": \"2024-05-25\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_hadq5jgqoQ5CuxPR7G8s4400",
+              "function": {
+                "arguments": "{\"origin\": \"EWR\", \"destination\": \"MSP\", \"date\": \"2024-05-27\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_0QHcLuuFaSqSbbj2UURh1732",
+              "function": {
+                "arguments": "{\"origin\": \"MSP\", \"destination\": \"EWR\", \"date\": \"2024-05-21\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 2
+            },
+            {
+              "id": "call_03_766DRFVDEAGjPWqNyZ3K6889",
+              "function": {
+                "arguments": "{\"origin\": \"EWR\", \"destination\": \"CLT\", \"date\": \"2024-05-21\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 3
+            },
+            {
+              "id": "call_04_YUENpZ0MVgX5EHwIIlb09678",
+              "function": {
+                "arguments": "{\"origin\": \"LAX\", \"destination\": \"EWR\", \"date\": \"2024-05-23\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 4
+            },
+            {
+              "id": "call_05_9xBkDkw3KiJisunhG70Q8437",
+              "function": {
+                "arguments": "{\"origin\": \"EWR\", \"destination\": \"CLT\", \"date\": \"2024-05-24\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 5
+            },
+            {
+              "id": "call_06_LiLnfnAg0Z3VQeQeqIey2564",
+              "function": {
+                "arguments": "{\"origin\": \"CLT\", \"destination\": \"EWR\", \"date\": \"2024-05-24\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 6
+            },
+            {
+              "id": "call_07_uovpJOg5FAWYFDz4nIAU0162",
+              "function": {
+                "arguments": "{\"origin\": \"EWR\", \"destination\": \"LAX\", \"date\": \"2024-05-25\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 7
+            },
+            {
+              "id": "call_08_43YLizNhLkgbs8mKqIIh7027",
+              "function": {
+                "arguments": "{\"origin\": \"JFK\", \"destination\": \"ATL\", \"date\": \"2024-05-24\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 8
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798005254,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 665,
+      "prompt_tokens": 7665,
+      "total_tokens": 8330,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7424,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7424,
+      "prompt_cache_miss_tokens": 241
+    }
+  },
+  "latency_ms": 2049
+}

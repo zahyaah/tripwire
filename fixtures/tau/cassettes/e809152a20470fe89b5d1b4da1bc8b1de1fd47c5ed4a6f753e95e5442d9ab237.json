@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "8532448d-bddf-4820-a843-e595d247a3b3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've taken another look, and my answer remains the same: I cannot cancel reservation **M20IZO** or issue a refund. The eligibility rules are clear, and this reservation doesn't meet any of them — it was booked more than 24 hours ago, wasn't cancelled by the airline, isn't a business flight, and has no travel insurance. Silver membership doesn't change this.\n\nI'm not able to approve an exception. If you'd like, I can help with something else — for example, checking other reservations or assisting with a different request.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028579,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 114,
+      "prompt_tokens": 7126,
+      "total_tokens": 7240,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 214
+    }
+  },
+  "latency_ms": 771
+}

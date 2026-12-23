@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "f38ece19-43f7-4a6c-92ed-80584b63dcb3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me analyze the results against your requirements: **one-stop, arriving before 7:00am at the destination, Economy (not Basic Economy), cheapest options.**\n\n**Outbound — DTW → LGA on 2024-05-17 (arrive before 7am):**\nLooking at all the one-stop options, the only itineraries that arrive before 7am are those connecting through PHX with the final leg HAT066 (arrives 01:30+1):\n- HAT035 (DTW→PHX, 15:00→19:00) + HAT066 (PHX→LGA, 21:00→01:30+1): Economy = 178 + 192 = **$370**\n- HAT097 (DTW→PHX, 07:00→11:00) + HAT066: Economy = 175 + 192 = **$367**\n- HAT275 (DTW→PHX, 00:00→04:00) + HAT066: Economy = 142 + 192 = **$334** ← cheapest\n\nThe cheapest outbound arriving before 7am is **HAT275 + HAT066 at $334** (Economy).\n\n**Return — LGA → DTW on 2024-05-19 (arrive before 7am):**\nThe only itineraries arriving before 7am are those with final leg HAT106 (PHX→DTW, 04:00→08:00 — arrives 8:00am, which is **after** 7am) or HAT073 (arrives 10:00am). Let me check carefully:\n\n- HAT002 (LGA→PHX, 21:00→01:30+1) + HAT106 (PHX→DTW, 04:00→08:00): arrives **08:00** — after 7am ❌\n- HAT002 + HAT073 (06:00→10:00): arrives 10:00 ❌\n- HAT245 (LGA→PHX, 00:00→04:30) + HAT073 (06:00→10:00): arrives 10:00 ❌\n- HAT245 + HAT265 (07:00→11:00): arrives 11:00 ❌\n\nUnfortunately, **no return one-stop itinerary on 2024-05-19 arrives before 7:00am at DTW.** The earliest arrival is 08:00 (HAT002 + HAT106).\n\nSo here's the situation:\n- **Outbound:** Cheapest qualifying option is HAT275 + HAT066 (Economy, $334, arrives 01:30+1).\n- **Return:** No option meets the \"arrive before 7am\" requirement.\n\nHow would you like to proceed? For example, would you accept the earliest return arrival (08:00, HAT002 + HAT106, Economy = 100 + 105 = $205), or would you like to adjust the return date?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021536,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 647,
+      "prompt_tokens": 11464,
+      "total_tokens": 12111,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 4936
+    }
+  },
+  "latency_ms": 2917
+}

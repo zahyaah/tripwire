@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3367d435-d702-430d-9176-4395f2df9597",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the available nonstop flights from Las Vegas to Houston on May 19:\n\n| Flight | Departure | Arrival | Economy Price |\n|--------|-----------|---------|---------------|\n| HAT266 | 13:00 | 16:00 | $146 |\n| HAT175 | 17:00 | 20:00 | $155 |\n\nYour current outbound is a one-stop (LAS→PHX→IAH) with a combined price of $353 ($161 + $192) per passenger in economy.\n\nWhich nonstop flight would you like to switch to? Note that your return flight (HAT112 on May 27) will remain unchanged, and the cabin stays economy.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020862,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 144,
+      "prompt_tokens": 6326,
+      "total_tokens": 6470,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6016,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6016,
+      "prompt_cache_miss_tokens": 310
+    }
+  },
+  "latency_ms": 1300
+}

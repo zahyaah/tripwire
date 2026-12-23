@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "4c5950f0-8759-4246-a73c-93f99084413a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand, but I have to be upfront with you: silver membership by itself does not make a reservation eligible for a refund. Per our policy, a cancellation qualifies for a refund only if one of these applies:\n\n- The booking was made within the last 24 hours\n- The airline cancelled the flight\n- It's a business-class flight\n- You have travel insurance and the reason is covered\n\nFor reservation **M20IZO** (JFK → MCO, May 22, economy, booked May 12, no insurance, reason: change of plans), none of these conditions are met. So I'm unable to process a refund for this cancellation.\n\nI'm sorry I can't do this the way you'd hoped. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020880,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 159,
+      "prompt_tokens": 6741,
+      "total_tokens": 6900,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 213
+    }
+  },
+  "latency_ms": 972
+}

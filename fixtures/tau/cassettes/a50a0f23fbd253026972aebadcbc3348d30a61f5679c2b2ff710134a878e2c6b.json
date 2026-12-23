@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "4a1b0069-64b3-4f09-b169-04bf87a50a0b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the breakdown for upgrading **S61CZX** to business class:\n\n**Business class prices (same flights/dates):**\n- HAT228 LAX→EWR 05-23: $498\n- HAT043 EWR→CLT 05-24: $364\n- HAT157 CLT→EWR 05-24: $457\n- HAT041 EWR→LAX 05-25: $397\n- **New total: $1,716**\n\n**Originally paid (economy):** $637\n\n**Difference you'd need to pay: $1,079**\n\nWould you like to proceed with the business class upgrade for S61CZX? If so, I'll need a payment method from your profile (a single credit card or gift card) for the $1,079 difference.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005271,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 174,
+      "prompt_tokens": 12962,
+      "total_tokens": 13136,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12800,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12800,
+      "prompt_cache_miss_tokens": 162
+    }
+  },
+  "latency_ms": 1640
+}

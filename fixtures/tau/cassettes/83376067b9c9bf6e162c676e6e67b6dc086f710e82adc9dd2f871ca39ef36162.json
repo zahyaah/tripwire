@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "eece077a-861e-422c-a301-6f47dd7d9a6d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I can process the return for the Electric Kettle and Mechanical Keyboard, with the refund going to your original PayPal payment method. Let me confirm the details before proceeding:\n\n**Return Request — Order #W5565470**\n- Return items:\n  - Electric Kettle (item 7602931732) — $153.25\n  - Mechanical Keyboard (item 9570044148) — $231.37\n- Keep: Pet Bed\n- Refund method: Original payment method (PayPal)\n- Refund amount: $384.62\n\nOnce confirmed, the order status will change to \"return requested,\" and you'll receive an email at **isabella.johansson9391@example.com** with instructions on how to return the items.\n\nA couple of notes:\n- The return labels and instructions will be sent to your email on file, and they'll cover how to send the items back from the Houston address.\n- I don't have information about specific return deadlines beyond what's in the email instructions, so please refer to that email for any timeframes.\n\nShall I go ahead and process this return?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021367,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 228,
+      "prompt_tokens": 6838,
+      "total_tokens": 7066,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6656,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6656,
+      "prompt_cache_miss_tokens": 182
+    }
+  },
+  "latency_ms": 1428
+}

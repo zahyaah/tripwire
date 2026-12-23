@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e107b6f3-59d2-40b1-bc44-b6e409edef88",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I appreciate your flexibility, but I'm afraid that won't work in this case. While basic economy reservations can sometimes be upgraded to a different cabin, the cabin change must keep the **same flights** — it doesn't allow changing the origin, destination, or trip type. Since you want to change the destination from Los Angeles to Las Vegas, that's a change to the itinerary itself, which isn't permitted for a basic economy reservation.\n\nSo unfortunately I'm not able to make this change. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020808,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 109,
+      "prompt_tokens": 5890,
+      "total_tokens": 5999,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5632,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5632,
+      "prompt_cache_miss_tokens": 258
+    }
+  },
+  "latency_ms": 1017
+}

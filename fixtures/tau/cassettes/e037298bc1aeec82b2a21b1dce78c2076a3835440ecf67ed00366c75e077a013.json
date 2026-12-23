@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "f1194ad3-02e8-48d0-821d-21f54fc8d9f6",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Cancellation of S61CZX is complete. Now let me proceed with the three upgrades to business class.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_8jerPb2ixLUfYfCmHCpg2781",
+              "function": {
+                "arguments": "{\"reservation_id\": \"NM1VX1\", \"cabin\": \"business\", \"flights\": [{\"flight_number\": \"HAT300\", \"date\": \"2024-05-25\"}, {\"flight_number\": \"HAT208\", \"date\": \"2024-05-27\"}], \"payment_id\": \"credit_card_4196779\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798022179,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 164,
+      "prompt_tokens": 12840,
+      "total_tokens": 13004,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12416,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12416,
+      "prompt_cache_miss_tokens": 424
+    }
+  },
+  "latency_ms": 865
+}

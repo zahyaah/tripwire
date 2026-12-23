@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "10a26d84-8116-4b29-b461-0c5099f50bc2",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, that's exactly right. To confirm clearly:\n\n- **Order affected:** only **#W8661412** (nothing is being cancelled)\n- **Item replaced:** 500 ml stainless steel black water bottle ($52.79)\n- **New item:** 1000 ml stainless steel **red** water bottle (item 2439754078, $49.51) — the red color matches your 1 L bottle\n- **Refund:** $3.28 to credit card ending 8676\n- **No other items or orders are affected**\n\nProceeding now.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_o2SL0TmZuqVVEt135GER8467",
+              "function": {
+                "arguments": "{\"order_id\": \"#W8661412\", \"item_ids\": [\"3453331371\"], \"new_item_ids\": [\"2439754078\"], \"payment_method_id\": \"credit_card_7239357\"}",
+                "name": "modify_pending_order_items"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798020904,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 232,
+      "prompt_tokens": 8408,
+      "total_tokens": 8640,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8192,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8192,
+      "prompt_cache_miss_tokens": 216
+    }
+  },
+  "latency_ms": 1685
+}

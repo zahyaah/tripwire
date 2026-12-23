@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "adfc3c44-bbe8-4d5a-989a-fb85facf95a6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the summary of the total price difference to upgrade all three reservations to business class:\n\n| Reservation | Original Paid | Business Price | Difference |\n|---|---|---|---|\n| NM1VX1 | $153 | $637 | $484 |\n| KC18K6 | $106 | $846 | $740 |\n| H8Q05L | $74 | $237 | $163 |\n| **Total** | | | **$1,387** |\n\n**Total upgrade cost: $1,387**\n\nFor payment, I'll need a single credit card or gift card from your profile for the upgrade charges. Your profile has:\n- Credit card (visa ending 7238)\n- Gift card (balance $274)\n\nNote: The gift card balance ($274) is not enough to cover $1,387, so the credit card would be the practical option for the full amount.\n\nAlso, to confirm the full plan:\n1. **Cancel S61CZX** (reason: change of plan) — this reservation has travel insurance, so it qualifies for cancellation.\n2. **Upgrade NM1VX1, KC18K6, H8Q05L to business** — total $1,387.\n\nWould you like me to proceed with all of this? And which payment method should I use for the $1,387 upgrade charge?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021766,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 275,
+      "prompt_tokens": 11994,
+      "total_tokens": 12269,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11776,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11776,
+      "prompt_cache_miss_tokens": 218
+    }
+  },
+  "latency_ms": 1336
+}

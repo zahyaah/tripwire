@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6f46e83b-ef2c-433e-8736-608f8ff44d20",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I appreciate the flexibility, but I need to clarify how the rules work here.\n\nUpgrading the cabin to economy would allow a **cabin change**, but it would **not** allow changing the origin, destination, or trip type. Your reservation is a round trip LAX → ATL, and you're asking to change the return destination to Las Vegas — that's a change of destination, which isn't permitted on any reservation, regardless of cabin class.\n\nSo even with an economy upgrade, I wouldn't be able to switch the return flight to a nonstop Atlanta → Las Vegas flight.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021062,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 130,
+      "prompt_tokens": 5982,
+      "total_tokens": 6112,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5760,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5760,
+      "prompt_cache_miss_tokens": 222
+    }
+  },
+  "latency_ms": 1636
+}

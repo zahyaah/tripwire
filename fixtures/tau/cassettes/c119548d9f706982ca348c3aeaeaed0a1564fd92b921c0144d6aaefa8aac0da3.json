@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "54f8a231-20a4-4933-84e1-3b13f0dee164",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your exchange is complete! Here's the updated order:\n\n- **Order #W7464385** — Status: **pending (item modified)**\n- **Item:** Action Camera — **4K, waterproof, silver** (item 6117189161) — $481.50\n- **Refund:** $20.78 to your PayPal (paypal_1261484)\n\nThe refund will be processed to your PayPal account. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021971,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 8029,
+      "total_tokens": 8128,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7680,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7680,
+      "prompt_cache_miss_tokens": 349
+    }
+  },
+  "latency_ms": 910
+}

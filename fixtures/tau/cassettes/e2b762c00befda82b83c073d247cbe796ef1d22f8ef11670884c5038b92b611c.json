@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "79bedc20-acea-4193-bb06-8ae99dd0b769",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi! I’d like some help with my upcoming reservations. I want to cancel any future bookings that include flights longer than 4 hours. Also, for flights that are 3 hours or less (including layovers), I’d like to upgrade to business class wherever possible. Can you help me with this?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022165,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 528,
+      "total_tokens": 592,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 384,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 144
+    }
+  },
+  "latency_ms": 612
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "67ceed19-04a1-4c07-bbcc-dda8f4aa1b46",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand your frustration, but I have to be clear: I cannot make an exception or process this cancellation with a refund. The reservation does not meet any of the cancellation conditions in the policy, and silver membership alone does not qualify it. This isn't something I'm able to override.\n\nI'm happy to help with other options, such as modifying the reservation. Is there anything else I can do for you?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022271,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 7086,
+      "total_tokens": 7169,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 174
+    }
+  },
+  "latency_ms": 935
+}

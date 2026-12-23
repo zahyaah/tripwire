@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d88a4c87-5ac9-4aae-aecc-057eace49fef",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You have several payment methods on file. Which one would you like me to use for the refund of the fare difference?\n\n- **Visa** ending in 6521 (this was the card used for the original booking)\n- **Mastercard** ending in 2273\n- **Mastercard** ending in 1949\n- **Gift card** (balance $279)\n\nPlease let me know which one to use, and I'll proceed with the modification.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021088,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 7987,
+      "total_tokens": 8082,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7552,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7552,
+      "prompt_cache_miss_tokens": 435
+    }
+  },
+  "latency_ms": 824
+}

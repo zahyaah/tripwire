@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "96418e14-7d1c-4c70-bd53-1383b57c4f0b",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "KC18K6 upgraded. Now H8Q05L.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_4BXeXwBCHyMEJUdgocpx3758",
+              "function": {
+                "arguments": "{\"reservation_id\": \"H8Q05L\", \"cabin\": \"business\", \"flights\": [{\"flight_number\": \"HAT268\", \"date\": \"2024-05-24\"}], \"payment_id\": \"credit_card_4196779\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798022181,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 135,
+      "prompt_tokens": 13712,
+      "total_tokens": 13847,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 13312,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 13312,
+      "prompt_cache_miss_tokens": 400
+    }
+  },
+  "latency_ms": 1108
+}

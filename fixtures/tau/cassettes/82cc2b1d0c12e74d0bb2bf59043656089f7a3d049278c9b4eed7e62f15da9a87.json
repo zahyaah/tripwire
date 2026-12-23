@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "874efada-53a5-4a36-ac2f-a20db75bc035",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me calculate the upgrade costs for each reservation.\n\n**NM1VX1** (basic economy → business):\n- HAT300: business 280 vs paid 100 → +180\n- HAT208: business 357 vs paid 53 → +304\n- Subtotal: 484\n\n**KC18K6** (basic economy → business):\n- HAT300: business 460 vs paid 55 → +405\n- HAT215: business 386 vs paid 51 → +335\n- Subtotal: 740\n\n**H8Q05L** (basic economy → business):\n- HAT268: business 237 vs paid 74 → +163\n- Subtotal: 163",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_qPqouo2YXAGklTjPObZQ6245",
+              "function": {
+                "arguments": "{\"expression\": \"(280-100)+(357-53)+(460-55)+(386-51)+(237-74)\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798022175,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 203,
+      "prompt_tokens": 11915,
+      "total_tokens": 12118,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11776,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11776,
+      "prompt_cache_miss_tokens": 139
+    }
+  },
+  "latency_ms": 1182
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ba56c314-4b8c-4d3d-845f-045534a436a3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your reservation: **M20IZO** — JFK to MCO on May 22, 2024 (economy, one-way, 2 passengers).\n\nBefore I proceed, I need to confirm the cancellation rules. Cancellation is allowed if any of the following applies:\n- Booking was made within the last 24 hours\n- Flight was cancelled by the airline\n- It is a business flight\n- You have travel insurance and the reason is covered\n\nYour reservation was created on 2024-05-12 (more than 24 hours ago), it's an economy flight (not business), and it has no travel insurance. Being a silver member alone does not make it eligible for a full refund cancellation.\n\nCould you tell me the reason for the cancellation? If it's due to a covered health or weather reason, that would only apply if you had travel insurance, which this reservation does not have.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028524,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 187,
+      "prompt_tokens": 6617,
+      "total_tokens": 6804,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5504,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5504,
+      "prompt_cache_miss_tokens": 1113
+    }
+  },
+  "latency_ms": 1110
+}

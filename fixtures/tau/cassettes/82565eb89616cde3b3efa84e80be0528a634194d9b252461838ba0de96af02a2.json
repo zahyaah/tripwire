@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "77a9e334-bc12-4578-8ee1-e4d40af999ab",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_XRRxn19Cuf9JSlMWKdyz8434",
+              "function": {
+                "arguments": "{\"user_id\": \"raj_brown_5782\", \"origin\": \"DTW\", \"destination\": \"JFK\", \"flight_type\": \"round_trip\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT169\", \"date\": \"2024-05-17\"}, {\"flight_number\": \"HAT033\", \"date\": \"2024-05-20\"}], \"passengers\": [{\"first_name\": \"Raj\", \"last_name\": \"Brown\", \"dob\": \"1967-03-12\"}], \"payment_methods\": [{\"payment_id\": \"credit_card_8003957\", \"amount\": 341}], \"total_baggages\": 1, \"nonfree_baggages\": 0, \"insurance\": \"yes\"}",
+                "name": "book_reservation"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798020839,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 307,
+      "prompt_tokens": 8720,
+      "total_tokens": 9027,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8576,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8576,
+      "prompt_cache_miss_tokens": 144
+    }
+  },
+  "latency_ms": 1129
+}

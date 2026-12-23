@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "21fe2a0d-95c8-49e6-ac56-d9230212d5db",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the booking summary for your confirmation:\n\n- **Trip type:** One-way\n- **Route:** JFK → SEA (HAT069) → SFO (HAT011)\n- **Date:** May 24, 2024\n- **Cabin:** Economy\n- **Passenger:** Aarav Ahmed (DOB 1981-05-26)\n- **Travel insurance:** No\n- **Checked bags:** 0\n- **Total price:** $300\n- **Payment:** credit_card_9074831 (Mastercard ending 7334)\n\nPlease confirm (yes) and I'll book it.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020892,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 10487,
+      "total_tokens": 10615,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 10240,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 10240,
+      "prompt_cache_miss_tokens": 247
+    }
+  },
+  "latency_ms": 923
+}

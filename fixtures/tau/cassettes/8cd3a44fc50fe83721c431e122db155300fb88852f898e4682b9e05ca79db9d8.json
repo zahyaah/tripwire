@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7b883eeb-46f0-4aff-8cd1-692481b88907",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me clarify a couple of things before I make any changes.\n\nFirst, regarding the **change fees**: I want to be transparent with you. The insurance you purchased enables a **full refund if you cancel** the flight for health or weather reasons — it does not waive change fees for modifying flights. So I can't confirm that change fees would be waived on a modification. If your goal is to avoid costs due to your health situation, one option would be to **cancel** the reservation under your insurance (which would give a full refund), rather than modify it. I'm happy to discuss either path.\n\nSecond, let me lay out the details of the **modification** you requested so you can confirm:\n\n**New flights (Economy):**\n- Outbound: HAT169, DTW → JFK, 2024-05-17, 04:00–06:00 — $171\n- Return: HAT033, JFK → DTW, 2024-05-19, 00:00–02:00 — $111\n\n**Baggage:** Add 1 checked bag. As a regular member in Economy, you get 1 free checked bag, so this would be **$0** extra.\n\n**Price difference:** Your original reservation was $686 total. The new flights total $282 ($171 + $111). Since the new price is lower, you'd be **refunded the difference** to a payment method on file.\n\nBefore I proceed, could you confirm:\n1. Do you still want to **modify** the flights (understanding the insurance doesn't waive change fees, but you'd get a refund of the fare difference), or would you prefer to **cancel** under your insurance for a full refund?\n2. If modifying, which payment method on file should I use for the refund?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021085,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 378,
+      "prompt_tokens": 7146,
+      "total_tokens": 7524,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 234
+    }
+  },
+  "latency_ms": 1874
+}

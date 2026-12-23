@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3e0097de-db5d-485b-9160-ee3da4033ced",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You're correct — there are no reservations eligible for a business upgrade that can actually be modified:\n\n- **NM1VX1, KC18K6, H8Q05L** are basic economy (cannot be modified at all).\n- **WUNA5K** has already been flown (cannot be modified).\n- **S61CZX** is economy and upgradeable, but it's the one being cancelled.\n\nNow, regarding cancelling **S61CZX** for \"change of plan\":\n\nLet me verify the cancellation rules. A flight can be cancelled if any of the following is true:\n- Booking made within the last 24 hrs — No (created 2024-05-02)\n- Flight cancelled by airline — No\n- It is a business flight — No (economy)\n- User has travel insurance and the reason is covered — **Yes** (this reservation has insurance, and change of plan... )\n\nLet me check: the insurance covers full refund for cancellation given **health or weather reasons**. \"Change of plan\" is not a health or weather reason, so it is **not covered by insurance**.\n\nThat means none of the cancellation conditions are met for S61CZX:\n- Not within 24 hrs\n- Not airline-cancelled\n- Not business class\n- Insurance does not cover \"change of plan\"\n\nUnfortunately, I'm unable to cancel S61CZX under the policy, since none of the required cancellation conditions apply. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005573,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 308,
+      "prompt_tokens": 12036,
+      "total_tokens": 12344,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11776,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11776,
+      "prompt_cache_miss_tokens": 260
+    }
+  },
+  "latency_ms": 2043
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3ebe8330-e6f7-41fe-8421-a6954a340a0f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi… I’m feeling a bit dumb about this, but I just bought a 500 ml water bottle and I immediately regret it. I also just placed an order for a 1 L bottle, and I’d really like to switch the 500 ml one to the 1 L version instead. I don’t want to cancel anything—just change the smaller one to match the bigger one. Can you help me with that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005233,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 484,
+      "total_tokens": 573,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 128,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 128,
+      "prompt_cache_miss_tokens": 356
+    }
+  },
+  "latency_ms": 774
+}

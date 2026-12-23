@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9e066892-ecfb-420e-83aa-1e2b0b2d6a16",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've double-checked, and I'm sorry, but I can't make an exception here. The cancellation rules are the same regardless of membership level — silver status doesn't grant refund eligibility on its own. Reservation **M20IZO** doesn't meet any of the conditions (booked within 24 hours, airline-cancelled flight, business cabin, or insurance-covered reason), so I'm unable to cancel it or issue a refund.\n\nI won't transfer you since there's nothing further a human agent could do for this request either.\n\nIs there anything else I can help you with — for example, questions about your other reservations?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022139,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 129,
+      "prompt_tokens": 6966,
+      "total_tokens": 7095,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 182
+    }
+  },
+  "latency_ms": 1127
+}

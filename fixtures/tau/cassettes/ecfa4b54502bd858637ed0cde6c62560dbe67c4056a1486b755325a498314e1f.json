@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "b5824f40-836d-4261-a4ca-51cfd15e9aa5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's what I found. You paid **$502.28** for your Action Camera. Looking at the available Action Camera variants that are **waterproof** and within your price range (≤ $502.28):\n\n| Item | Resolution | Waterproof | Color | Price | Available |\n|------|-----------|-----------|-------|-------|-----------|\n| 6700049080 | 4K | Yes | Black | $466.75 | ✅ |\n| 6117189161 | 4K | Yes | Silver | $481.50 | ✅ |\n\nThe **highest-resolution waterproof** option available within your price range is **4K** (the 5K waterproof variants are all currently out of stock).\n\nSo the best match is either:\n- **4K, waterproof, black** — $466.75 (you'd receive a $35.53 refund)\n- **4K, waterproof, silver** — $481.50 (you'd receive a $20.78 refund)\n\nWhich color would you like — **black** or **silver**? And how would you like to receive the price difference refund (your PayPal account is on file)?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022235,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 238,
+      "prompt_tokens": 7151,
+      "total_tokens": 7389,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6400,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6400,
+      "prompt_cache_miss_tokens": 751
+    }
+  },
+  "latency_ms": 1223
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2881adf4-939a-4b06-9e8e-dd64a46795ad",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for breaking that down! Yes, please go ahead and cancel the S61CZX reservation since it has flights over 4 hours. My reason is a change of plan.\n\nFor the upgrades, before you proceed, can you tell me how much it will cost in total to upgrade all three eligible reservations to business class? Once I know the total, I’ll confirm how I’d like to pay.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022174,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 1295,
+      "total_tokens": 1378,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 512,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 783
+    }
+  },
+  "latency_ms": 862
+}

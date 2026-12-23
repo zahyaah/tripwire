@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d0e52391-db81-4981-a89a-2237359e5864",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please go ahead and process the return for the Electric Kettle and Mechanical Keyboard, with the refund to my original PayPal.\n\nA few quick confirmations:\n- Please send the return labels and instructions to the email on file you mentioned.\n- Can you confirm the return will be set up from the Houston delivery address and that I won’t need the original packaging?\n- Will the carrier pick up from that address, or do I need to drop the packages off?\n- Is there any restocking fee or return shipping cost deducted from the refund?\n- Once the return is submitted, please share the return authorization/confirmation number and the updated status.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021368,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 131,
+      "prompt_tokens": 1083,
+      "total_tokens": 1214,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 768,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 315
+    }
+  },
+  "latency_ms": 894
+}

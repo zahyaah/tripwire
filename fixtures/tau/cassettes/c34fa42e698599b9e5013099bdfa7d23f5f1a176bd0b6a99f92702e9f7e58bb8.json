@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "646f4f78-cf14-4ed2-a7c4-5495116fdb19",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand your frustration, but I'm not able to change the destination airport on an existing reservation. Our modification policy only allows changing flights **without changing the origin, destination, or trip type** — this applies regardless of insurance. Insurance covers cancellation refunds for health or weather reasons, but it doesn't permit changing the route.\n\nHere are your options:\n\n1. **Keep the destination as LGA** — I can search for nonstop DTW ↔ LGA flights on your same travel dates that arrive before 7am, in the cheapest Economy (not Basic Economy) cabin, and add one checked bag.\n2. **Cancel the reservation** — Since you have travel insurance and are citing a health reason, you may be eligible to cancel for a full refund. You could then book a new reservation to JFK separately.\n\nWould you like to proceed with option 1 (searching LGA flights), option 2 (cancelling), or something else?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020828,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 194,
+      "prompt_tokens": 5847,
+      "total_tokens": 6041,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5632,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5632,
+      "prompt_cache_miss_tokens": 215
+    }
+  },
+  "latency_ms": 1402
+}

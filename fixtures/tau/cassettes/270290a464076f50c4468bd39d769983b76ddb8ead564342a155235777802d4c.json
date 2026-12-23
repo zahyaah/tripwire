@@ -1,0 +1,124 @@
+{
+  "completion": {
+    "id": "1cc9f19d-1e47-43ed-9367-5317b98ee2d5",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the economy options for JFK → SFO on May 24, sorted by total economy price:\n\n| Option | Flights | Total Economy Price |\n|---|---|---|\n| 1 (cheapest) | HAT069 (JFK→SEA) + HAT011 (SEA→SFO) | $123 + $177 = **$300** |\n| 2 (second cheapest) | HAT083 (JFK→SEA) + HAT011 (SEA→SFO) | $137 + $177 = **$314** |\n| 3 | HAT069 + HAT258 | $123 + $167 = $290... |\n\nLet me recalculate carefully to make sure I identify the second cheapest correctly.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_t7IR9yHdqHrq8SV07Yfy3736",
+              "function": {
+                "arguments": "{\"expression\": \"123 + 177\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_oXI5bsX5C31xuXmor1Tz5909",
+              "function": {
+                "arguments": "{\"expression\": \"137 + 177\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_g536DZYVPh1aHDe3RLdO8812",
+              "function": {
+                "arguments": "{\"expression\": \"123 + 167\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 2
+            },
+            {
+              "id": "call_03_xwIiph9C9Kc8Kr0tZimm4631",
+              "function": {
+                "arguments": "{\"expression\": \"123 + 198\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 3
+            },
+            {
+              "id": "call_04_d1rxGIQUHqgfERfZDWsU2098",
+              "function": {
+                "arguments": "{\"expression\": \"137 + 167\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 4
+            },
+            {
+              "id": "call_05_vTiCsdVsF3mSrtinwWcW0671",
+              "function": {
+                "arguments": "{\"expression\": \"137 + 194\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 5
+            },
+            {
+              "id": "call_06_3J3PJ9S0yaC4dtTvPws59048",
+              "function": {
+                "arguments": "{\"expression\": \"137 + 198\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 6
+            },
+            {
+              "id": "call_07_onhTeJvpKefwGKDDwdPG3184",
+              "function": {
+                "arguments": "{\"expression\": \"163\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 7
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021448,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 399,
+      "prompt_tokens": 9203,
+      "total_tokens": 9602,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7168,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7168,
+      "prompt_cache_miss_tokens": 2035
+    }
+  },
+  "latency_ms": 1364
+}

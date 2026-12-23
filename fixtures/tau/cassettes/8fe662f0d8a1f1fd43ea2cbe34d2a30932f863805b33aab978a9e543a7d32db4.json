@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6b0794d6-a8cc-4a2f-a8b0-1d3d6435dc4a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand, but I'm not able to process this cancellation. Here's why:\n\n- The reservation **M20IZO** was created on **May 12**, which is outside the 24-hour cancellation window.\n- The flight was not cancelled by the airline.\n- It is an **economy** (not business) reservation.\n- There is **no travel insurance** on the reservation.\n\nSilver membership by itself does not make a reservation eligible for cancellation or a full refund. Since none of the cancellation conditions are met, I cannot cancel this reservation.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028365,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 122,
+      "prompt_tokens": 6775,
+      "total_tokens": 6897,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 247
+    }
+  },
+  "latency_ms": 833
+}

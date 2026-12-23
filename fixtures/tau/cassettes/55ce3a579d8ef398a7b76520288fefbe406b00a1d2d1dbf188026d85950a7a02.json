@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "15d2940a-640c-442d-b0fc-0f2f43e4030b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for laying that out. Quick change of plans—I’d like to only exchange the desk lamp and skip the water bottle for now.\n\nPlease confirm the lamp exchange to the black, high-brightness, AC adapter model at $154.17. Using PayPal for the price difference is fine.\n\nCould you also let me know:\n- What the price difference will be (including any taxes/fees)?\n- How the return works for my current lamp (return label, deadline, and whether I need the original packaging)?\n- When the replacement would ship and the estimated delivery timeframe?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020929,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 117,
+      "prompt_tokens": 1065,
+      "total_tokens": 1182,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 425
+    }
+  },
+  "latency_ms": 996
+}

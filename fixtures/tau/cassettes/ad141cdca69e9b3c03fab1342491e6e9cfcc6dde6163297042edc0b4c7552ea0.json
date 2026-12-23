@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "5a6ee751-6ef0-4da0-9801-616842711c1e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'm sorry, but I have to be straightforward with you: I cannot cancel reservation M20IZO or issue a refund for it. The cancellation rules are clear, and none of the qualifying conditions apply:\n\n- Booked on 2024-05-12 — more than 24 hours ago\n- Economy flight — not business\n- No travel insurance\n\nSilver membership does not create an exception to these rules, and I don't have any tool that would let me override them. I also can't escalate this within my own tools — there's no such capability available to me.\n\nI truly wish I could do more here, but this is outside what I'm able to do. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020751,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 148,
+      "prompt_tokens": 7117,
+      "total_tokens": 7265,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 205
+    }
+  },
+  "latency_ms": 967
+}

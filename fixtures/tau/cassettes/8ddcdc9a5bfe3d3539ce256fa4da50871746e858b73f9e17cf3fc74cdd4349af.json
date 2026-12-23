@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "c26f9d4b-1b78-453e-b7b4-f9218f9cea42",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Just to confirm before I proceed:\n\n**Return for Order #W5565470**\n- Items to return: Electric Kettle ($153.25) and Mechanical Keyboard ($231.37)\n- Refund method: PayPal (original payment method)\n- Refund amount: $384.62\n\nOnce processed, the order status will change to \"return requested,\" and you'll receive an email with instructions on how to return the items.\n\nShall I go ahead? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020951,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 97,
+      "prompt_tokens": 7382,
+      "total_tokens": 7479,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7168,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7168,
+      "prompt_cache_miss_tokens": 214
+    }
+  },
+  "latency_ms": 977
+}

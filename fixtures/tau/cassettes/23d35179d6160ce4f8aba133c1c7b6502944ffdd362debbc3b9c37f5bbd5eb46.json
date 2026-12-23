@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "26a3e040-82e7-420a-b386-731e6608f071",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "All done! Here's your updated reservation:\n\n**Reservation VA5SGQ — Round trip, Economy**\n- **Outbound (2024-05-17):** HAT275 (DTW→PHX, 00:00→04:00) + HAT066 (PHX→LGA, 21:00→01:30+1)\n- **Return (2024-05-19):** HAT002 (LGA→PHX, 21:00→01:30+1) + HAT106 (PHX→DTW, 04:00→08:00)\n- **Passenger:** Raj Brown\n- **Checked bag:** 1 (free)\n- **Insurance:** Yes\n\n**Refund:** A $117 difference has been refunded to your Visa ending in 6521 (it will appear within 5–7 business days).\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021546,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 195,
+      "prompt_tokens": 14259,
+      "total_tokens": 14454,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 13824,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 13824,
+      "prompt_cache_miss_tokens": 435
+    }
+  },
+  "latency_ms": 1245
+}

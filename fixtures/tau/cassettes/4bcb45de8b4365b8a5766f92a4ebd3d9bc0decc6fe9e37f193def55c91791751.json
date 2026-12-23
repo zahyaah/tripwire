@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "89f9af99-b3ef-4034-9f4e-aa0227a8dbb6",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'll process the flight change and refund to the gift card now.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_xju6wcVNuQJgz1SXt70I6534",
+              "function": {
+                "arguments": "{\"reservation_id\": \"1N99U6\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT266\", \"date\": \"2024-05-19\"}, {\"flight_number\": \"HAT112\", \"date\": \"2024-05-27\"}], \"payment_id\": \"gift_card_5634230\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798005203,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 158,
+      "prompt_tokens": 6784,
+      "total_tokens": 6942,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 256
+    }
+  },
+  "latency_ms": 916
+}

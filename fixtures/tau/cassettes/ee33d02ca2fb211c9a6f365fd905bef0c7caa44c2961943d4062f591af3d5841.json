@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6dc2f2b4-8466-468a-adaa-b645671637b9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your reservation. Here's what I see:\n\n- **Trip type:** Round trip\n- **Cabin:** Basic economy\n- **Flights:**\n  - HAT030: LAX → ORD on 2024-05-13\n  - HAT223: ORD → ATL on 2024-05-14\n  - HAT252: ATL → DFW on 2024-05-21\n  - HAT124: DFW → LAX on 2024-05-21\n\nI need to let you know about a couple of important limitations:\n\n1. **Basic economy flights cannot be modified.** Your reservation is in basic economy, so I'm unable to change the flights on this reservation.\n2. Additionally, changing the destination from Los Angeles to Las Vegas would change the origin/destination of the trip, which isn't permitted under the modification rules anyway.\n\nSo unfortunately I can't make this change to your reservation. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021931,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 210,
+      "prompt_tokens": 5388,
+      "total_tokens": 5598,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4992,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4992,
+      "prompt_cache_miss_tokens": 396
+    }
+  },
+  "latency_ms": 1224
+}

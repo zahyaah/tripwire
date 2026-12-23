@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "210f4d11-6606-464b-bd47-7b19c1ed76fc",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please proceed with the desk lamp exchange only.\n\n- Keep the water bottle as is.\n- New lamp: black, high brightness, AC adapter — $154.17.\n- Charge the $16.23 difference to the PayPal on file.\n\nPlease send the return instructions to the email you have on file. Could you also confirm:\n- Whether there are any restocking or return shipping fees\n- If you provide a prepaid return label\n- When the replacement lamp will ship (before or after you receive the return)\n- The estimated delivery timeframe",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021201,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 111,
+      "prompt_tokens": 1370,
+      "total_tokens": 1481,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 346
+    }
+  },
+  "latency_ms": 1166
+}

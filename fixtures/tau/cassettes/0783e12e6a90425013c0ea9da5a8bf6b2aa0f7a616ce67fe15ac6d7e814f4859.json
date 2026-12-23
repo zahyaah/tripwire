@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2852e449-093b-4c14-a4da-6628de493a14",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I need to clarify a couple of things before searching, since your request changes the origin/destination airports:\n\n1. Your current reservation is **DTW → LGA**. You're now asking for **DTW → JFK**. Changing the destination airport is not permitted under our modification rules — modifications must keep the same origin, destination, and trip type. So I can only search for **DTW → LGA** nonstop options, not JFK.\n\n2. You mentioned keeping the same travel dates, but also said you want to leave on the 19th for the return. Your current return departs **2024-05-19** (LGA → PHX), so that matches — the outbound would be **2024-05-17** and the return **2024-05-19**.\n\nCould you confirm you'd like me to search for **nonstop DTW → LGA** flights (outbound 2024-05-17, return 2024-05-19) arriving before 7am, in Economy?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021528,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 215,
+      "prompt_tokens": 5523,
+      "total_tokens": 5738,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 147
+    }
+  },
+  "latency_ms": 1536
+}

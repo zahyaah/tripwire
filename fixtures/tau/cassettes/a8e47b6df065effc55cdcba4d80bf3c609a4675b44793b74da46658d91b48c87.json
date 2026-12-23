@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "eb6c020c-a113-4e34-a7be-e76ff381fa59",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your booking is confirmed! 🎫\n\n- **Reservation ID:** HATHAT\n- **Passenger:** Aarav Ahmed (DOB 1981-05-26)\n- **Trip:** One-way, JFK → SFO, May 24\n- **Flights:** HAT069 (JFK → SEA, 06:00–12:00) + HAT258 (SEA → SFO, 17:00–19:00)\n- **Cabin:** Economy\n- **Baggage:** 0 checked bags\n- **Insurance:** No\n- **Total charged:** $290 to credit card ending 7334\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028449,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 146,
+      "prompt_tokens": 10871,
+      "total_tokens": 11017,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 10496,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 10496,
+      "prompt_cache_miss_tokens": 375
+    }
+  },
+  "latency_ms": 785
+}

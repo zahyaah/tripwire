@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d33bf165-8eca-43a7-be7e-0ddfabdbc099",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found the water bottle orders. Here's what I see:\n\n- **Order #W8661412** (pending): Contains a **Water Bottle – 500ml, stainless steel, black** (item 3453331371, $52.79)\n- **Order #W9284598** (pending): Contains a **Water Bottle – 1000ml, glass, red** (item 1434748144, $49.72)\n\nSo the 500ml bottle you want to change is in order **#W8661412**, and the 1000ml bottle you just ordered is in order **#W9284598**.\n\nTo clarify what you'd like: you want to **modify order #W8661412** to replace the 500ml water bottle with a 1000ml bottle (same product, different option). Is that correct?\n\nOne thing to note: the 1000ml bottle in your other order is **glass, red**. Would you like the replacement in order #W8661412 to be the same **1000ml, glass, red** option, or a different color/material? Let me check what 1000ml options are available.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021614,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 247,
+      "prompt_tokens": 6231,
+      "total_tokens": 6478,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4864,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 1367
+    }
+  },
+  "latency_ms": 1632
+}

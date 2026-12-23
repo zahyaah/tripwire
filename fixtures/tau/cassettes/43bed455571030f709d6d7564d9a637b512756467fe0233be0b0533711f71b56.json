@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "962984ca-4dfd-4247-9e0e-34435d4342d6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your exchange is confirmed! ✅\n\n- **Order #W6390527** status is now **'exchange requested'**\n- **Desk Lamp** (white, medium, USB) → **Desk Lamp** (black, high brightness, AC adapter)\n- **Price difference:** $16.23 charged to your PayPal account (`paypal_7644869`)\n\nNow, to your questions:\n\n1. **Shipping timing:** I'm not able to confirm the exact shipping trigger (whether it ships on carrier scan vs. on receipt) — that detail isn't something I have access to. The follow-up email will include the return instructions and any relevant timing details.\n\n2. **Email for return instructions:** The return instructions will be sent to the email on file for your account: **mei.kovacs8232@example.com**. I'm not able to provide the label as a link here or through your account — it's delivered via that email. If you can't access that inbox, you may want to check with the carrier or reach out again once you have email access.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022195,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 231,
+      "prompt_tokens": 9713,
+      "total_tokens": 9944,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9216,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9216,
+      "prompt_cache_miss_tokens": 497
+    }
+  },
+  "latency_ms": 1531
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ade09a58-ac44-44fe-a8d4-746bfdd9591a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your reservation **VA5SGQ** has been cancelled, and a full refund of **$686** will be returned to your original payment method (credit card ending 8003957) within 5–7 business days.\n\nNow, let's look into booking a new reservation to JFK. To search for flights, could you please confirm:\n\n1. **Trip type:** Round trip (I'll assume round trip, matching your original)\n2. **Origin / Destination:** DTW ↔ JFK\n3. **Travel dates:** Same as before — outbound **2024-05-17**, return **2024-05-20**?\n4. **Cabin:** Economy (not Basic Economy)\n5. **Passenger:** Just Raj Brown, or additional passengers?\n6. **Arrival requirement:** You mentioned flights arriving before 7am at the destination — should this apply to both the outbound and return flights?\n\nLet me know and I'll search for the cheapest nonstop options that fit.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020832,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 205,
+      "prompt_tokens": 6638,
+      "total_tokens": 6843,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6272,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6272,
+      "prompt_cache_miss_tokens": 366
+    }
+  },
+  "latency_ms": 1277
+}

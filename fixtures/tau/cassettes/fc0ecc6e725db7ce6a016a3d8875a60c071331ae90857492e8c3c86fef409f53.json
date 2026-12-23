@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "5cfe68cf-3482-49da-b3f0-86f8b48516d6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are all the economy options for JFK → SFO on May 24, sorted by total price:\n\n| Rank | Flights | Total Economy Price |\n|---|---|---|\n| 1 (cheapest) | HAT023 direct (JFK→SFO) | **$163** |\n| 2 (second cheapest) | HAT069 (JFK→SEA) + HAT258 (SEA→SFO) | **$290** |\n| 3 | HAT069 + HAT011 | $300 |\n| 4 | HAT083 + HAT258 | $304 |\n| 5 | HAT083 + HAT011 | $314 |\n| 6 | HAT069 + HAT274 | $321 |\n| 7 | HAT083 + HAT107 | $331 |\n| 8 | HAT083 + HAT274 | $335 |\n\nThe **second cheapest economy option** is:\n- **HAT069**: JFK → SEA, departs 06:00, arrives 12:00\n- **HAT258**: SEA → SFO, departs 17:00, arrives 19:00\n- **Total: $290** per passenger\n\nTo proceed with booking, I'll need:\n1. **Passenger details** — first name, last name, and date of birth for each passenger\n2. **Payment method** — which card/certificate from your profile you'd like to use\n\nAlso, just to confirm: no checked bags and no travel insurance, correct?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021450,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 320,
+      "prompt_tokens": 9694,
+      "total_tokens": 10014,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9472,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9472,
+      "prompt_cache_miss_tokens": 222
+    }
+  },
+  "latency_ms": 1427
+}

@@ -1,0 +1,151 @@
+{
+  "completion": {
+    "id": "01b8dc15-5d4a-496b-91c6-41981fd25415",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me check the flight durations for each reservation to determine which flights are longer than 4 hours and which are 3 hours or less.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_eB8QwYoaILTwFLgquGiL6746",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT300\", \"date\": \"2024-05-25\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_3bcj4Q7r0RHyWmcgcJd20056",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT208\", \"date\": \"2024-05-27\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_urxGdtoTndDepqcZykM83370",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT300\", \"date\": \"2024-05-21\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 2
+            },
+            {
+              "id": "call_03_VY83RKBkWt2veV8Q5CqS5810",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT215\", \"date\": \"2024-05-21\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 3
+            },
+            {
+              "id": "call_04_V0Xrxcr80yyoWGd5pwEL4203",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT228\", \"date\": \"2024-05-23\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 4
+            },
+            {
+              "id": "call_05_o5hWuHaGX0H9RraUWBym0273",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT043\", \"date\": \"2024-05-24\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 5
+            },
+            {
+              "id": "call_06_DFECRHT9F3mcw90DbXEL1940",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT157\", \"date\": \"2024-05-24\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 6
+            },
+            {
+              "id": "call_07_C14bUkHID6GW6jjiUbYA7134",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT041\", \"date\": \"2024-05-25\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 7
+            },
+            {
+              "id": "call_08_QIb5C8LBeCjeaxa9VRMJ0096",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT268\", \"date\": \"2024-05-24\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 8
+            },
+            {
+              "id": "call_09_osa9Rza2EWI5CAuMFyv45576",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT271\", \"date\": \"2024-05-10\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 9
+            },
+            {
+              "id": "call_10_nj1byoo04qKTvUplQ5Ja5056",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT197\", \"date\": \"2024-05-11\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 10
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021474,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 630,
+      "prompt_tokens": 6756,
+      "total_tokens": 7386,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 1380
+    }
+  },
+  "latency_ms": 2005
+}

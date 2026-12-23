@@ -1,0 +1,79 @@
+{
+  "completion": {
+    "id": "4a523cdc-45d9-4377-ab4e-4ddef1b4eee8",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your account. You have three orders: #W7464385, #W8499625, and #W1279004. Let me look at the details of each to find the camera order.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_jpfOTzAr8jEBnfknzHYa5820",
+              "function": {
+                "arguments": "{\"order_id\": \"#W7464385\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_o7VjKnm1ywYxIqZEztiS5302",
+              "function": {
+                "arguments": "{\"order_id\": \"#W8499625\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_8eLD88rHHfODDh5SfhO13419",
+              "function": {
+                "arguments": "{\"order_id\": \"#W1279004\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 2
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021695,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 153,
+      "prompt_tokens": 4681,
+      "total_tokens": 4834,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4480,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4480,
+      "prompt_cache_miss_tokens": 201
+    }
+  },
+  "latency_ms": 889
+}

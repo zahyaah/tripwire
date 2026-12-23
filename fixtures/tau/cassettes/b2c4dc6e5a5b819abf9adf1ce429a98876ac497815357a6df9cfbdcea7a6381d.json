@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "207647e4-e4bc-42e7-900d-034720bc4f30",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for laying that out. I need the color to match the 1 L bottle I just ordered, which is red. So please switch the 500 ml to the 1 L stainless steel/red option (item 2439754078).\n\nI don’t want to cancel anything—just a straight swap on the 500 ml order. The refund to the original Visa is fine.\n\nCan you confirm:\n- The 500 ml order will be changed to the 1 L stainless steel/red, and nothing else on my orders will be canceled or changed?\n- The $3.28 difference will go back to my Visa?\n- Whether this affects shipping timing or costs at all?\n\nAlso, I don’t have my email or order numbers handy—can you locate the 500 ml order using my name and zip, or do you need anything else from me?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005239,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 176,
+      "prompt_tokens": 884,
+      "total_tokens": 1060,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 244
+    }
+  },
+  "latency_ms": 1403
+}

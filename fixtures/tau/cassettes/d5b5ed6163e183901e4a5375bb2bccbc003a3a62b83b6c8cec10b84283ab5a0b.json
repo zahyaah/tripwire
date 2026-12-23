@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "a0d58901-15c3-4454-97b4-987bb6568ede",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand your frustration, but I've already checked the reservation and the policy, and I'm not able to make an exception or escalate this for a refund. Reservation **M20IZO** does not meet any of the cancellation eligibility criteria, and silver membership does not change that.\n\nIf you'd like, I can help with something else — such as modifying the reservation (for example, changing flights or cabin class, since economy reservations can be modified without changing origin, destination, or trip type). Would you like to explore that option?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028546,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 108,
+      "prompt_tokens": 7141,
+      "total_tokens": 7249,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 229
+    }
+  },
+  "latency_ms": 1083
+}

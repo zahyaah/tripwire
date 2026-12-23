@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "b6e4a731-be34-4375-a6b1-b3efdeb4fbc9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your return has been processed successfully! Here's the confirmation:\n\n- **Order:** #W5565470\n- **Status:** Return requested\n- **Items being returned:** Electric Kettle (7602931732), Mechanical Keyboard (9570044148)\n- **Item kept:** Pet Bed\n- **Refund method:** PayPal (original payment method)\n\nYou'll receive an email at **isabella.johansson9391@example.com** with the return instructions and label.\n\nRegarding your follow-up questions: I'm not able to confirm the exact moment the email is sent, nor can I offer expedited return options or bounce notifications — those capabilities aren't available to me. The return email will contain the specific return logistics (label, pickup/drop-off details). If you don't see the email or have concerns about delivery, I'd recommend checking your spam folder, and if needed, I can transfer you to a human agent for further assistance.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021221,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 202,
+      "prompt_tokens": 7617,
+      "total_tokens": 7819,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7168,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7168,
+      "prompt_cache_miss_tokens": 449
+    }
+  },
+  "latency_ms": 1467
+}

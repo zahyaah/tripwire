@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d5b0b4ae-74b7-473b-abfa-ad65ccbf6a36",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You're correct on the first point: **exchanges must be for the same product type** — a bookshelf cannot be exchanged for a camera, since those are different product types. So even after delivery, an exchange of the bookshelf for a camera wouldn't be possible.\n\nAs for your second question — **returning the bookshelf and placing a new order**:\n\n- Once the order is **delivered**, you *can* request a **return** of the bookshelf. The refund would go to your original payment method (gift card) or an existing gift card.\n- Placing a **new order** for a camera would be a separate purchase you'd make on your own — I'm not able to place new orders for you, but you're welcome to do that yourself.\n\nSo yes, the path would be: wait for delivery → request a return of the bookshelf → place a new order for a camera separately.\n\nWould you like me to help with anything else right now?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021279,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 202,
+      "prompt_tokens": 5465,
+      "total_tokens": 5667,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5248,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5248,
+      "prompt_cache_miss_tokens": 217
+    }
+  },
+  "latency_ms": 1275
+}

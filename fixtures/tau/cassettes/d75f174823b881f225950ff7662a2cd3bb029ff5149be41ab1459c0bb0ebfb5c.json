@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "122f053b-739a-4714-8d71-560aedf8fefc",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, that's correct — since S61CZX doesn't qualify for cancellation under policy, it will remain as is, unchanged.\n\nNow, regarding the upgrades and payment: each reservation can only use **one** payment method for the transaction. I'm not able to split a single reservation's payment between a gift card and a credit card. So for each of the three upgrades, I'd need to use either the gift card or the Visa card for the full difference amount.\n\nHere are the amounts per reservation:\n- NM1VX1: **$484**\n- KC18K6: **$740**\n- H8Q05L: **$163**\n\nYour gift card balance is **$274**, which isn't enough to cover any single reservation's full difference. So the gift card can't be applied to any of these upgrades on its own.\n\nHow would you like to proceed? For example, I could charge all three upgrades to your Visa card (total $1,387), or you can tell me a different arrangement. Please let me know.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021640,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 215,
+      "prompt_tokens": 12514,
+      "total_tokens": 12729,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12288,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12288,
+      "prompt_cache_miss_tokens": 226
+    }
+  },
+  "latency_ms": 1454
+}

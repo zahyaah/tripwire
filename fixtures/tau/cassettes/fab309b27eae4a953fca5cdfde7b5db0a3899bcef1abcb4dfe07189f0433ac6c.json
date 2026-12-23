@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ac1c3bcf-d1f2-4aee-a844-d508802a0e45",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me analyze these results against your requirements: **one-stop, arriving before 7:00 AM at the destination, Economy (not Basic Economy), same dates.**\n\n**Outbound — DTW → LGA on 2024-05-17 (must arrive before 7:00 AM):**\n\nLooking through all the one-stop options, the arrival times at LGA are:\n- 01:30 (+1 day) via PHX (HAT066)\n- 16:30 via PHX (HAT081)\n- 17:30 via PHX (HAT256)\n- 18:30 via CLT (HAT087)\n- 12:30 via PHX (HAT226)\n\nThe only option arriving before 7:00 AM is the **01:30 (+1) arrival** — but that arrives at 1:30 AM the *next* day (2024-05-18), not before 7 AM on your travel date. None of the outbound one-stop options arrive before 7:00 AM on 2024-05-17.\n\n**Return — LGA → DTW on 2024-05-19 (must arrive before 7:00 AM):**\n\nThe arrival times at DTW are:\n- 10:00 (HAT073)\n- 08:00 (HAT106)\n- 11:00 (HAT265)\n- 20:00 via CLT (HAT167)\n\nNone of the return options arrive before 7:00 AM either — the earliest is 08:00.\n\n**Unfortunately, there are no one-stop DTW ↔ LGA options that arrive before 7:00 AM at the destination on your travel dates** — neither outbound nor return.\n\nWould you like to:\n1. Relax the \"arrive before 7:00 AM\" requirement and see the cheapest Economy one-stop options, or\n2. Keep your current reservation as-is?\n\nJust let me know how you'd like to proceed.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021384,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 412,
+      "prompt_tokens": 11590,
+      "total_tokens": 12002,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6656,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6656,
+      "prompt_cache_miss_tokens": 4934
+    }
+  },
+  "latency_ms": 1818
+}

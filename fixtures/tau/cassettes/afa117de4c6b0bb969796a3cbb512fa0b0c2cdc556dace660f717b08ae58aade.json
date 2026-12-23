@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "a4b6594e-c970-4da7-a8c4-36a73ec9ad82",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_V2IwPi5Uf6EtuGIIeLzU2625",
+              "function": {
+                "arguments": "{\"summary\": \"User james_lee_6136 wants to change the return portion of reservation XEWRD9 (round trip, basic economy, LAX-ATL) from a one-stop ATL-LAX to a nonstop ATL-LAS. This is not permitted under policy: basic economy flights cannot be modified, and the change would alter the destination. User asked to speak with a human agent for further review.\"}",
+                "name": "transfer_to_human_agents"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798005148,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 123,
+      "prompt_tokens": 6031,
+      "total_tokens": 6154,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5760,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5760,
+      "prompt_cache_miss_tokens": 271
+    }
+  },
+  "latency_ms": 1758
+}

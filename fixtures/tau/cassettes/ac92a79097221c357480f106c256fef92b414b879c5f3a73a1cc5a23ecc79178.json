@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "f2a8f10b-c3a8-429b-b5f5-06779f4d1dce",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I can help you cancel. Let me confirm the details first:\n\n- **Reservation:** VA5SGQ (Round trip, DTW ↔ LGA, Economy)\n- **Passenger:** Raj Brown (1 passenger)\n- **Reason for cancellation:** Health issue\n- **Insurance:** Yes — this covers a full refund for health reasons\n\nSince you have travel insurance and the cancellation is due to a health reason, this reservation is eligible for cancellation with a full refund to your original payment method (credit card ending 8003957), which will be processed within 5–7 business days.\n\nWould you like me to proceed with the cancellation? Please confirm with a **yes**.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020830,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 137,
+      "prompt_tokens": 6088,
+      "total_tokens": 6225,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5888,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5888,
+      "prompt_cache_miss_tokens": 200
+    }
+  },
+  "latency_ms": 1026
+}

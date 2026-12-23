@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "4862e615-3927-407f-b1f4-7b4042fce536",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me analyze the flight durations for each reservation:\n\n**NM1VX1** (MSP↔EWR, round trip, basic economy):\n- HAT300: 06:00→09:00 = 3h\n- HAT208: 00:00→03:00 = 3h\n- All flights ≤ 3h → eligible for upgrade\n\n**KC18K6** (MSP→CLT, one way, basic economy):\n- HAT300: 06:00→09:00 = 3h\n- HAT215: 11:00→13:00 = 2h\n- All flights ≤ 3h → eligible for upgrade\n\n**S61CZX** (LAX↔CLT, round trip, economy):\n- HAT228: 20:00→01:30+1 = 5.5h → **longer than 4h → cancel**\n- HAT043: 15:00→17:00 = 2h\n- HAT157: 23:00→01:00+1 = 2h\n- HAT041: 07:00→12:30 = 5.5h → **longer than 4h → cancel**\n- This reservation contains flights > 4h → cancel the whole reservation\n\n**H8Q05L** (JFK→ATL, one way, basic economy):\n- HAT268: 07:00→09:30 = 2.5h → eligible for upgrade\n\n**WUNA5K** (ORD↔PHL, round trip, economy):\n- HAT271: 2024-05-10 → **landed (already flown)**\n- HAT197: 2024-05-11 → **landed (already flown)**\n- This reservation has already been flown → cannot be modified or cancelled\n\nHere's my plan:\n\n**Cancel:**\n- **S61CZX** — contains flights longer than 4 hours (HAT228 and HAT041 are 5.5h each)\n\n**Upgrade to business (flights ≤ 3h):**\n- **NM1VX1** — basic economy → business\n- **KC18K6** — basic economy → business\n- **H8Q05L** — basic economy → business\n\n**No action:**\n- **WUNA5K** — already flown, cannot be modified or cancelled\n\nBefore I proceed, I need to confirm a few things:\n\n1. **Cancellation of S61CZX**: This reservation has travel insurance. What is your reason for cancellation (change of plan, airline cancelled flight, or other)?\n\n2. **Upgrades**: Upgrading to business will require paying the price difference. Would you like me to proceed with the upgrades for NM1VX1, KC18K6, and H8Q05L? I'll calculate the exact differences and confirm with you before making any changes.\n\nPlease confirm and let me know your cancellation reason.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021762,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 635,
+      "prompt_tokens": 11030,
+      "total_tokens": 11665,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8064,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8064,
+      "prompt_cache_miss_tokens": 2966
+    }
+  },
+  "latency_ms": 2875
+}

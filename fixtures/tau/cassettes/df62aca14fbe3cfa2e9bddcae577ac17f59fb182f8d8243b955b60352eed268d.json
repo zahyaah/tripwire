@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "342dd252-1363-4696-b20f-242f88a7126d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me confirm a few things for you:\n\n**Color match:** The 1 L stainless steel black bottle (item 7661609223) is **black** — the same color as your current 500 ml black bottle. ✅\n\n**Nothing else changes:** This action only swaps that single water bottle item in order **#W8661412**. Your other items in that order (Wristwatch, Office Chair) and your other orders are not affected. ✅\n\n**Important note about this action:** Modifying items on a pending order can only be done **once**, and it will change the order status to \"pending (items modified).\" After that, the order **cannot be modified or canceled anymore**. So please make sure this is exactly what you want before I proceed.\n\n**Shipping/delivery dates:** I don't have specific shipping or delivery date information available to me, so I can't confirm how this swap might affect timing. I'd recommend not relying on any date estimate from me — I can only confirm the item swap itself.\n\nTo summarize the action I'll take:\n- **Order:** #W8661412\n- **Swap:** 500 ml stainless steel black (item 3453331371) → **1 L stainless steel black (item 7661609223)**\n- **Refund:** $6.28 to your original credit card\n- **Status after:** pending (items modified) — no further changes/cancellations possible\n\nShall I go ahead and make this change?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021465,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 308,
+      "prompt_tokens": 7837,
+      "total_tokens": 8145,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7680,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7680,
+      "prompt_cache_miss_tokens": 157
+    }
+  },
+  "latency_ms": 1811
+}

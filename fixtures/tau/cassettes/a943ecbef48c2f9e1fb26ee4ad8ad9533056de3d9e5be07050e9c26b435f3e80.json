@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7554eb71-0ac8-4176-b39a-197e074b3d90",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me confirm the details of the change:\n\n**Outbound flight change (2024-05-19):**\n- **From:** HAT284 (LAS → PHX) + HAT152 (PHX → IAH) — $161 + $192 = $353\n- **To:** HAT266 (LAS → IAH, nonstop, 13:00–16:00) — $146\n\n**Return flight (unchanged):** HAT112 (IAH → LAS, 2024-05-27) — $184\n\n**Price difference:** Your outbound drops from $353 to $146, a decrease of $207 per passenger. Since the new price is lower, you'd be refunded the difference. With 2 passengers, that's a refund of **$414**.\n\n**Checked bag:** As I mentioned, per our policy checked bags can only be added, not removed — so I'm unable to remove the bag or refund it.\n\nWould you like me to proceed with the flight change to HAT266? If so, I'll need a payment method from your profile for the refund (your gift card or certificate).",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020732,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 237,
+      "prompt_tokens": 7269,
+      "total_tokens": 7506,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7040,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7040,
+      "prompt_cache_miss_tokens": 229
+    }
+  },
+  "latency_ms": 1957
+}

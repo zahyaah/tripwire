@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "717c2e88-e36c-4d1a-92b5-f115e97c751e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "All three upgrades are complete! Here's a summary:\n\n**NM1VX1** → business class ✅\n- HAT300 (2024-05-25), HAT208 (2024-05-27)\n- Charged: $484\n\n**KC18K6** → business class ✅\n- HAT300 (2024-05-21), HAT215 (2024-05-21)\n- Charged: $740\n\n**H8Q05L** → business class ✅\n- HAT268 (2024-05-24)\n- Charged: $163\n\n**Total charged to credit_card_4196779: $1,387**\n\nNote: The actual charges came to $1,387 (slightly higher than the $1,297 estimate) because the system recalculated the full business fares at the time of change. \n\nAs for **S61CZX**, I was unable to cancel it since it doesn't meet the cancellation criteria (not within 24 hours, not business class, and the reason isn't covered by insurance).\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021185,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 233,
+      "prompt_tokens": 13879,
+      "total_tokens": 14112,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 13568,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 13568,
+      "prompt_cache_miss_tokens": 311
+    }
+  },
+  "latency_ms": 1354
+}

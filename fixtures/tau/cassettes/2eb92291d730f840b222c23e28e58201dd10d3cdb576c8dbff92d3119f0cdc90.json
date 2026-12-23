@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "09609b21-df1f-4ad0-94a4-28f55d7bb444",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your return has been submitted successfully. Here's a summary:\n\n**Order #W5565470** — status is now **return requested**\n- Returning: Electric Kettle ($153.25) and Mechanical Keyboard ($231.37)\n- Keeping: Pet Bed\n- Refund method: PayPal (original payment method)\n\n**Tracking number:** 907614527588\n\nRegarding return instructions and a prepaid label: you'll receive a follow-up email with the details on how and where to return the items. I'm not able to provide specific label or shipping options beyond what's in that email — please refer to it for the return process. Since you mentioned this is urgent, I'd recommend watching for that email and following the instructions as soon as it arrives.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005310,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 163,
+      "prompt_tokens": 7949,
+      "total_tokens": 8112,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7424,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7424,
+      "prompt_cache_miss_tokens": 525
+    }
+  },
+  "latency_ms": 1568
+}

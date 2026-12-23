@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "bcfb4f41-0506-43ba-a6e8-cdfe27511256",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I need to clarify a couple of things before searching:\n\n1. Your current reservation is **DTW → LGA** (round trip). You've asked for nonstop flights between **DTW and JFK**. Changing the destination airport from LGA to JFK would change the origin/destination of the reservation, which is **not allowed** under our modification policy — flights can only be modified without changing the origin, destination, and trip type.\n\nCould you confirm — do you want to keep the destination as **LGA**, or are you asking about a completely different route? I want to make sure I search for the right thing.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020826,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 5676,
+      "total_tokens": 5804,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5504,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5504,
+      "prompt_cache_miss_tokens": 172
+    }
+  },
+  "latency_ms": 937
+}

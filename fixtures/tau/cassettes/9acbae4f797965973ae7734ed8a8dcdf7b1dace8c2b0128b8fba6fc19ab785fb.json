@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "96fd6ae8-5b9d-4dac-b666-eece5ed43e89",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found two nonstop options for LAS → IAH on 2024-05-19 (economy, to match your current cabin):\n\n| Flight | Departure | Arrival | Economy Price | Seats Available |\n|--------|-----------|---------|---------------|-----------------|\n| HAT266 | 13:00 | 16:00 | $146 | 16 |\n| HAT175 | 17:00 | 20:00 | $155 | 3 |\n\nYour return flight (HAT112, IAH → LAS on 2024-05-27) would remain unchanged.\n\n**A note on pricing:** Your current outbound flights (HAT284 + HAT152) total $161 + $192 = $353 per passenger. The nonstop options are cheaper, so you'd be refunded the difference.\n\nWhich nonstop flight would you like to switch to?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021265,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 183,
+      "prompt_tokens": 6201,
+      "total_tokens": 6384,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5888,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5888,
+      "prompt_cache_miss_tokens": 313
+    }
+  },
+  "latency_ms": 1307
+}

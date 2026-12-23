@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "0c475520-6898-4e50-a644-e91c0a0fd367",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me identify the cheapest Economy (not Basic Economy) one-stop options for each direction.\n\n**Outbound — DTW → LGA on 2024-05-17 (Economy prices):**\n\n| Routing | Flights | Economy price |\n|---|---|---|\n| DTW→PHX→LGA | HAT035 + HAT066 | 178 + 192 = **370** |\n| DTW→PHX→LGA | HAT097 + HAT066 | 175 + 192 = **367** |\n| DTW→PHX→LGA | HAT097 + HAT081 | 175 + 193 = **368** |\n| DTW→PHX→LGA | HAT097 + HAT256 | 175 + 175 = **350** |\n| DTW→CLT→LGA | HAT191 + HAT087 | 188 + 119 = **307** |\n| DTW→PHX→LGA | HAT275 + HAT066 | 142 + 192 = **334** |\n| DTW→PHX→LGA | HAT275 + HAT081 | 142 + 193 = **335** |\n| DTW→PHX→LGA | HAT275 + HAT226 | 142 + 137 = **279** |\n| DTW→PHX→LGA | HAT275 + HAT256 | 142 + 175 = **317** |\n\n**Cheapest outbound:** DTW→PHX→LGA via **HAT275 + HAT226** = **$279** (Economy)\n\n**Return — LGA → DTW on 2024-05-19 (Economy prices):**\n\n| Routing | Flights | Economy price |\n|---|---|---|\n| LGA→PHX→DTW | HAT002 + HAT073 | 100 + 128 = **228** |\n| LGA→PHX→DTW | HAT002 + HAT106 | 100 + 105 = **205** |\n| LGA→PHX→DTW | HAT002 + HAT265 | 100 + 186 = **286** |\n| LGA→CLT→DTW | HAT065 + HAT167 | 159 + 171 = **330** |\n| LGA→PHX→DTW | HAT114 + HAT073 | 144 + 128 = **272** |\n| LGA→PHX→DTW | HAT114 + HAT106 | 144 + 105 = **249** |\n| LGA→PHX→DTW | HAT114 + HAT265 | 144 + 186 = **330** |\n| LGA→CLT→DTW | HAT211 + HAT167 | 199 + 171 = **370** |\n| LGA→PHX→DTW | HAT245 + HAT073 | 147 + 186 = **333** |\n| LGA→PHX→DTW | HAT245 + HAT265 | 147 + 196 = **343** |\n\n**Cheapest return:** LGA→PHX→DTW via **HAT002 + HAT106** = **$205** (Economy)\n\n**Summary of cheapest one-stop Economy options:**\n- **Outbound (2024-05-17):** HAT275 (DTW→PHX) + HAT226 (PHX→LGA) = **$279**\n- **Return (2024-05-19):** HAT002 (LGA→PHX) + HAT106 (PHX→DTW) = **$205**\n\nWould you like me to proceed with changing your reservation to these flights? If so, I'll also add one checked bag as you requested. Please note I'll need to confirm the full details with you before making any changes.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021387,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 816,
+      "prompt_tokens": 12059,
+      "total_tokens": 12875,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11904,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11904,
+      "prompt_cache_miss_tokens": 155
+    }
+  },
+  "latency_ms": 2354
+}

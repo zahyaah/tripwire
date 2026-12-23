@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "78a14b42-c1e0-45c0-9d89-88f3744aa506",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Got it! Here's the modification I'll make to order **#W8661412**:\n\n- **Change:** Water Bottle 500ml stainless steel black ($52.79) → **Water Bottle 1000ml stainless steel red** ($49.51)\n- **Price difference:** $49.51 − $52.79 = **−$3.28** (a refund of $3.28 to you)\n- **Refund method:** Your original payment method, credit card ending in 8676\n\nThis is a modification only — your order will **not** be cancelled. Please note that once I make this change, the order status becomes \"pending (items modified)\" and it can no longer be modified or cancelled afterward.\n\nAlso, please confirm you've provided **all** the items you want to modify (in this case, just the one water bottle).\n\nShall I proceed? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005555,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 189,
+      "prompt_tokens": 8256,
+      "total_tokens": 8445,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8064,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8064,
+      "prompt_cache_miss_tokens": 192
+    }
+  },
+  "latency_ms": 1455
+}

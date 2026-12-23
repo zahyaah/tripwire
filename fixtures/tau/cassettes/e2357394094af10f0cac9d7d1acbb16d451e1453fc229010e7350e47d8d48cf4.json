@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "956ea988-52eb-47ef-993e-2acb36cbff9f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please proceed with the exchange for the desk lamp only.\n\n- Black, high-brightness, AC adapter lamp at $154.17\n- Charge the $16.23 difference to the PayPal on file\n\nPlease send the return instructions to the email on my account. Could you also confirm the estimated delivery timeframe for the replacement and whether the return label is prepaid?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021503,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 76,
+      "prompt_tokens": 1390,
+      "total_tokens": 1466,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1152,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1152,
+      "prompt_cache_miss_tokens": 238
+    }
+  },
+  "latency_ms": 1131
+}

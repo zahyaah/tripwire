@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "fb5b3a93-c81b-4ba5-b66f-f3e09a48204d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'm sorry, but I can't process this cancellation or apply a member exception. The policy is clear: this reservation doesn't meet any of the cancellation conditions (not within 24 hours, not airline-cancelled, not business class, and no travel insurance), and silver membership alone doesn't qualify it for a refund. I'm not able to override that.\n\nIf you'd like, I can help with something else — for example, modifying the reservation (though note this is an economy reservation, so it can be modified without changing origin, destination, or trip type). Would you like to explore that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022269,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 123,
+      "prompt_tokens": 6908,
+      "total_tokens": 7031,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6656,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6656,
+      "prompt_cache_miss_tokens": 252
+    }
+  },
+  "latency_ms": 1148
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "a2e3bc40-1e7e-4725-a5f8-d4fef189a109",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please proceed with switching to the 1000ml stainless steel black bottle (item 7661609223). I don’t want to cancel anything—just modify the 500 ml to the 1 L.\n\nAnd please confirm the color is the same black as my other 1 L bottle. I’m a little nervous about the “one-time modification” note—can you make sure this won’t affect my other order at all? Also, the $6.28 refund back to the Visa ending 8676 sounds fine.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020766,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 111,
+      "prompt_tokens": 1001,
+      "total_tokens": 1112,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 361
+    }
+  },
+  "latency_ms": 942
+}

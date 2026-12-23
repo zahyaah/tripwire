@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "920fea35-c7df-4c58-8753-c64e7521e15b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've taken another look, and I'm sorry, but I can't process this cancellation with a refund. The policy is clear that a reservation can only be cancelled if:\n\n- It was booked within the last 24 hours (yours was booked May 12 — more than 24 hours ago)\n- The airline cancelled the flight (not the case here)\n- It's a business-class flight (yours is economy)\n- You have travel insurance covering the reason (you have no insurance)\n\nSilver membership does not by itself qualify a reservation for cancellation or refund. Since none of these conditions apply to reservation **M20IZO**, I'm unable to cancel it or issue a refund.\n\nI'm sorry I can't do more on this one. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021007,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 161,
+      "prompt_tokens": 6932,
+      "total_tokens": 7093,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 148
+    }
+  },
+  "latency_ms": 1267
+}

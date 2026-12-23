@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "fd1a0dd7-ce80-434f-8a3b-89cc6d84b14e",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'll proceed with all three upgrades using your credit card ending in 7238. Let me also confirm the cancellation of S61CZX.\n\nFirst, let me handle the cancellation of S61CZX (reason: change of plans). Since this reservation was created on 2024-05-02 (more than 24 hours ago), is not a business flight, was not cancelled by the airline, and the reason is not health/weather-related, it does **not** qualify for cancellation under policy.\n\nLet me double-check: the cancellation rules allow cancellation only if:\n- Booking made within last 24 hrs — **No** (created 05-02)\n- Flight cancelled by airline — **No**\n- Business flight — **No** (economy)\n- Travel insurance + covered reason — **No** (change of plans is not covered)\n\nUnfortunately, **S61CZX does not qualify for cancellation** under our policy, so I'm unable to cancel it.\n\nNow, for the upgrades — let me proceed with all three using your credit card ending in 7238:",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_3peDxJhzC5nOuxpuiyV16521",
+              "function": {
+                "arguments": "{\"reservation_id\": \"NM1VX1\", \"cabin\": \"business\", \"flights\": [{\"flight_number\": \"HAT300\", \"date\": \"2024-05-25\"}, {\"flight_number\": \"HAT208\", \"date\": \"2024-05-27\"}], \"payment_id\": \"credit_card_4196779\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798020658,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 362,
+      "prompt_tokens": 12507,
+      "total_tokens": 12869,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12288,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12288,
+      "prompt_cache_miss_tokens": 219
+    }
+  },
+  "latency_ms": 1572
+}

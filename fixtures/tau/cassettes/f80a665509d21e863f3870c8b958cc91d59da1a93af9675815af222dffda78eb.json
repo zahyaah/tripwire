@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "bb001070-6296-46e8-86cb-42d08ff0d5da",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the available nonstop flights from LAS to IAH on May 19:\n\n| Flight | Departure | Arrival | Economy Price | Seats Available |\n|--------|-----------|---------|---------------|-----------------|\n| HAT266 | 13:00 | 16:00 | $146 | 16 |\n| HAT175 | 17:00 | 20:00 | $155 | 3 |\n\nYour current outbound is a one-stop (LAS → PHX → IAH) in economy. If you switch to a nonstop, your return flight (HAT112 on May 27) would remain the same.\n\nWhich nonstop flight would you like to switch to?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021422,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 143,
+      "prompt_tokens": 5784,
+      "total_tokens": 5927,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5504,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5504,
+      "prompt_cache_miss_tokens": 280
+    }
+  },
+  "latency_ms": 931
+}

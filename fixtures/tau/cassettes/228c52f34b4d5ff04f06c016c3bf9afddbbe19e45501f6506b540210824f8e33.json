@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7d9d8ad4-5f62-48d4-bf3b-67b01424b503",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the exchange summary for your confirmation:\n\n- **Order:** #W7464385 (pending)\n- **Item being modified:** Action Camera — 1080p, not waterproof, silver (item 1810466394) — $502.28\n- **New item:** Action Camera — **4K, waterproof, silver** (item 6117189161) — $481.50\n- **Price difference:** $502.28 − $481.50 = **$20.78 refund** to your PayPal (paypal_1261484)\n\nPlease note: this modification can only be done **once**, and after it's applied the order status will change to \"pending (items modified)\" — meaning it can no longer be modified or cancelled afterward.\n\nCan you confirm you'd like to proceed with this exchange? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021968,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 173,
+      "prompt_tokens": 7450,
+      "total_tokens": 7623,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 154
+    }
+  },
+  "latency_ms": 1101
+}

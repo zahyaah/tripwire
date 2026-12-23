@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "535b592b-4cf0-4c5f-9dcc-e15edebe8df1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Just to confirm the refund method: I'll use **gift_card_5634230** for the $414 refund from the flight change.\n\nRegarding the checked bag — as I mentioned, per our policy checked bags can only be added, not removed, so I'm unable to remove your checked bag or refund it. That part of your request can't be done.\n\nShall I proceed with the flight change (outbound to HAT266) with the $414 refund to your gift card?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020989,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 100,
+      "prompt_tokens": 7603,
+      "total_tokens": 7703,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7424,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7424,
+      "prompt_cache_miss_tokens": 179
+    }
+  },
+  "latency_ms": 888
+}

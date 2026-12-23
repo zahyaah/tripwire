@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "2828fdd8-631d-4883-b2aa-0107ff89d220",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I appreciate your flexibility, but upgrading the cabin wouldn't enable this change. Here's why:\n\n- While a basic economy reservation **can** be upgraded to economy (since none of the flights have been flown yet), the cabin change must keep the **same flights, origin, destination, and trip type**.\n- Your request changes the destination from Los Angeles to Las Vegas, which is not permitted under any cabin class or reservation type.\n\nSo unfortunately, this change cannot be made regardless of the cabin upgrade. Since this falls outside what I'm able to do, I'll transfer you to a human agent who may be able to assist further.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_URxU78eA50ToCxmzCSpY6080",
+              "function": {
+                "arguments": "{\"summary\": \"User james_lee_6136 (reservation XEWRD9, basic economy, round trip) wants to change the return flight from a one-stop ATL-LAX to a nonstop ATL-LAS, changing the destination. Not permitted under policy (basic economy cannot be modified; destination change not allowed in any cabin). User asked to be transferred.\"}",
+                "name": "transfer_to_human_agents"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021663,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 240,
+      "prompt_tokens": 5778,
+      "total_tokens": 6018,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5632,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5632,
+      "prompt_cache_miss_tokens": 146
+    }
+  },
+  "latency_ms": 1468
+}

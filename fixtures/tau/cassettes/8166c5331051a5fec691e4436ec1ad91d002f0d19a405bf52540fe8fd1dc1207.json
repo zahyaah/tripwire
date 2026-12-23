@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "db0f805c-6e0d-456f-9f38-da56ac40287a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's what I found for the 1 L (1000ml) water bottle options:\n\n| Item | Capacity | Material | Color | Available? | Price |\n|------|----------|----------|-------|-----------|-------|\n| 7661609223 | 1000ml | stainless steel | **black** | ✅ Yes | $46.51 |\n| 2439754078 | 1000ml | stainless steel | red | ✅ Yes | $49.51 |\n| 1434748144 | 1000ml | glass | red | ❌ No | $49.72 |\n| 6469567736 | 1000ml | glass | blue | ❌ No | $47.84 |\n| 2366567022 | 1000ml | stainless steel | blue | ❌ No | $54.04 |\n\nYour current 500 ml bottle is **black**. The only available 1 L option in **black** is:\n\n- **1000ml, stainless steel, black** — $46.51 (item 7661609223)\n\nThis is the exact 1 L version in the matching color, and it's in stock. \n\nWould you like me to switch your 500 ml black bottle ($52.79) to this **1 L stainless steel black** bottle ($46.51)? This would result in a **refund of $6.28** to your original payment method (credit card). Please confirm and I'll proceed.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021462,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 303,
+      "prompt_tokens": 7427,
+      "total_tokens": 7730,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6400,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6400,
+      "prompt_cache_miss_tokens": 1027
+    }
+  },
+  "latency_ms": 1512
+}

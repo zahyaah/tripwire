@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "154cac17-c0a6-4d70-9635-9bc7cfc8ecc9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the nonstop options that **arrive before 7am** at the destination, in **Economy** (not Basic Economy):\n\n**Outbound — DTW → JFK, 2024-05-17:**\n| Flight | Departs | Arrives | Economy Price |\n|--------|---------|---------|---------------|\n| HAT169 | 04:00 | 06:00 | **$171** |\n\nOnly HAT169 arrives before 7am (the other two arrive at 17:00 and 18:00).\n\n**Return — JFK → DTW, 2024-05-20:**\n| Flight | Departs | Arrives | Economy Price |\n|--------|---------|---------|---------------|\n| HAT033 | 00:00 | 02:00 | $140 |\n| HAT088 | 04:00 | 06:00 | $179 (Economy **sold out** — 0 seats) |\n| HAT092 | 00:00 | 02:00 | $173 |\n| HAT212 | 04:00 | 06:00 | **$154** |\n\nThe cheapest return that arrives before 7am with Economy seats available is **HAT212 at $154** (HAT088 is cheaper at $179? No — HAT088 has no Economy seats, so it's excluded; HAT033 at $140 is actually the cheapest with seats available).\n\nLet me correct that — the cheapest return with Economy seats available is **HAT033 at $140** (arrives 02:00).\n\n**Summary of cheapest qualifying options:**\n- **Outbound:** HAT169 — DTW → JFK, 2024-05-17, 04:00–06:00, Economy **$171**\n- **Return:** HAT033 — JFK → DTW, 2024-05-20, 00:00–02:00, Economy **$140**\n\n**Baggage:** As a regular member in Economy, you get **1 free checked bag**, so adding one checked bag costs **$0**.\n\n**Estimated total:** $171 + $140 = **$311** (plus $0 baggage).\n\nWould you like to proceed with booking these two flights? If so, I'll also need to confirm your **payment method** (a credit card or gift card already on your profile) and whether you'd like **travel insurance** for this new booking.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020835,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 511,
+      "prompt_tokens": 7945,
+      "total_tokens": 8456,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7040,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7040,
+      "prompt_cache_miss_tokens": 905
+    }
+  },
+  "latency_ms": 1841
+}

@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "9480259e-d560-4e7f-bf7d-98bd699c469a",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me work through the pricing and the insurance question.\n\n**New itinerary (Economy):**\n- Outbound: HAT275 (DTW→PHX) + HAT066 (PHX→LGA) = 142 + 192 = **$334**\n- Return: HAT002 (LGA→PHX) + HAT106 (PHX→DTW) = 100 + 105 = **$205**\n- **New flight total: $539**\n\n**Original flight total:** 163 + 184 + 174 + 135 = **$656**\n\nSo the new flights are **cheaper** than the original by $656 − $539 = **$117**, which would be refunded to you.\n\n**Checked bag:** You're a regular member (let me confirm your membership level to be sure of the free allowance). Let me check your profile.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_cajEIb5iMgPH4e80RA8b8410",
+              "function": {
+                "arguments": "{\"user_id\": \"raj_brown_5782\"}",
+                "name": "get_user_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021540,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 224,
+      "prompt_tokens": 12214,
+      "total_tokens": 12438,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12032,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12032,
+      "prompt_cache_miss_tokens": 182
+    }
+  },
+  "latency_ms": 1201
+}

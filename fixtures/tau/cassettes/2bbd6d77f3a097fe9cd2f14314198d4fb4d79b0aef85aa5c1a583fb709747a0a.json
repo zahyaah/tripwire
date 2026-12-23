@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "0e09380e-046b-4291-b27c-7afcb1359cca",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for checking. Since there’s no return option arriving before 7am, I’d like to go with the earliest available return—HAT002 + HAT106, arriving at 8am—in Economy. For the outbound, I’ll take the cheapest qualifying option you found: HAT275 + HAT066. Please also add one checked bag. Can you confirm the total price and let me know if the change fees will be waived due to my insurance?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021539,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 2385,
+      "total_tokens": 2484,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1664,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1664,
+      "prompt_cache_miss_tokens": 721
+    }
+  },
+  "latency_ms": 854
+}

@@ -1,0 +1,88 @@
+{
+  "completion": {
+    "id": "72a1ed00-eb1c-4675-996d-ea145b913bdb",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'll proceed with the cancellation and the three upgrades now.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_S9X57ewMuElPV8ez1gd26138",
+              "function": {
+                "arguments": "{\"reservation_id\": \"S61CZX\"}",
+                "name": "cancel_reservation"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_NEGZBRE7EcBjmhImnSyf0464",
+              "function": {
+                "arguments": "{\"reservation_id\": \"NM1VX1\", \"cabin\": \"business\", \"flights\": [{\"flight_number\": \"HAT300\", \"date\": \"2024-05-25\"}, {\"flight_number\": \"HAT208\", \"date\": \"2024-05-27\"}], \"payment_id\": \"credit_card_4196779\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_sWKbz8SlRVm8EvBkiQeq1867",
+              "function": {
+                "arguments": "{\"reservation_id\": \"KC18K6\", \"cabin\": \"business\", \"flights\": [{\"flight_number\": \"HAT300\", \"date\": \"2024-05-21\"}, {\"flight_number\": \"HAT215\", \"date\": \"2024-05-21\"}], \"payment_id\": \"credit_card_4196779\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function",
+              "index": 2
+            },
+            {
+              "id": "call_03_fSOx18VeCA7EZihFVPPy1995",
+              "function": {
+                "arguments": "{\"reservation_id\": \"H8Q05L\", \"cabin\": \"business\", \"flights\": [{\"flight_number\": \"HAT268\", \"date\": \"2024-05-24\"}], \"payment_id\": \"credit_card_4196779\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function",
+              "index": 3
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021768,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 435,
+      "prompt_tokens": 12335,
+      "total_tokens": 12770,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12160,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12160,
+      "prompt_cache_miss_tokens": 175
+    }
+  },
+  "latency_ms": 1740
+}

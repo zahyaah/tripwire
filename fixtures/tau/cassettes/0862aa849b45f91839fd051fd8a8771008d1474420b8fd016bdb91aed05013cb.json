@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "8169c725-adeb-4a9f-a2d8-3e349a9369bf",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your changes are complete! Here's your updated reservation:\n\n**Reservation VA5SGQ**\n- **Outbound:** HAT169 — DTW → JFK, 2024-05-17, 04:00–06:00, Economy, $171\n- **Return:** HAT033 — JFK → DTW, 2024-05-20, 00:00–02:00, Economy, $140\n- **Cabin:** Economy\n- **Checked bags:** 1 (free — within your regular/Economy allowance)\n- **Insurance:** Yes (retained)\n- **Refund:** $345 credited back to your Visa ending 6521 (within 5–7 business days)\n\nEverything is set. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020570,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 165,
+      "prompt_tokens": 8631,
+      "total_tokens": 8796,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8064,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8064,
+      "prompt_cache_miss_tokens": 567
+    }
+  },
+  "latency_ms": 1025
+}

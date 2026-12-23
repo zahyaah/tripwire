@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "207fa47e-7783-4ec1-a963-d8b4f8816468",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Just to confirm before I proceed:\n\n**Change to reservation 1N99U6:**\n- Replace outbound flights HAT284 + HAT152 with **HAT266** (LAS → IAH, 2024-05-19, economy)\n- Keep return flight HAT112 (IAH → LAS, 2024-05-27, economy)\n- Refund the price difference to **gift_card_5634230**\n\nShall I go ahead and make this change?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005505,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 102,
+      "prompt_tokens": 6757,
+      "total_tokens": 6859,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 229
+    }
+  },
+  "latency_ms": 1363
+}

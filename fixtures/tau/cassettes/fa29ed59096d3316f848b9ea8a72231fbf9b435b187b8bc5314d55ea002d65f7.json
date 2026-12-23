@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "894d6103-a2c6-4bb2-84ad-206d46e6c8f8",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'm sorry, but I can't make an exception here. The cancellation eligibility rules apply regardless of membership level, and reservation **M20IZO** doesn't meet any of the conditions:\n\n- Booked more than 24 hours ago (May 12)\n- Not cancelled by the airline\n- Not a business flight (economy)\n- No travel insurance\n\nSilver membership does not grant cancellation eligibility on its own. I'm unable to cancel this reservation or issue a refund.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028577,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 107,
+      "prompt_tokens": 6967,
+      "total_tokens": 7074,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 183
+    }
+  },
+  "latency_ms": 899
+}

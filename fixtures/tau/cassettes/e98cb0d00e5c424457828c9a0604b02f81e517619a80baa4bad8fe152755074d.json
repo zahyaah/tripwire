@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3c002718-04b5-454f-8c37-c98c0a482b3b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "All three upgrades are complete! Here's the summary:\n\n| Reservation | Route | Cabin | Charged |\n|---|---|---|---|\n| NM1VX1 | MSP↔EWR | business | $484 |\n| KC18K6 | MSP→CLT | business | $740 |\n| H8Q05L | JFK→ATL | business | $163 |\n\n**Total charged to credit card ...7238: $1,387**\n\nNote: the actual charges came to $1,387 (slightly higher than the $1,297 estimate) because the system applied the current business fares at the time of change. \n\nRegarding S61CZX — as explained, it could not be cancelled since it doesn't meet the cancellation criteria.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021490,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 162,
+      "prompt_tokens": 14039,
+      "total_tokens": 14201,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 13696,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 13696,
+      "prompt_cache_miss_tokens": 343
+    }
+  },
+  "latency_ms": 1255
+}

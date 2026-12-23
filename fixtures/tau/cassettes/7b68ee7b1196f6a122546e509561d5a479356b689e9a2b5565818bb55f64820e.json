@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "18ea9bec-f903-48b5-adf6-2b313be84110",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've double-checked, and I'm sorry to say there is no exception for silver members in this case. The cancellation rules are the same regardless of membership level — silver status affects free checked baggage allowances, but it does not create a cancellation or refund entitlement.\n\nFor reservation **M20IZO**, none of the four cancellation conditions are met (booked more than 24 hours ago, not an airline cancellation, economy not business, no travel insurance), so I'm unable to cancel it or issue a refund.\n\nWhat I *can* do is help you **modify** the flight (change to a different date/flight, or change cabin) if that would help with your change of plan. Would you like to explore that option?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028349,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 150,
+      "prompt_tokens": 7078,
+      "total_tokens": 7228,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 166
+    }
+  },
+  "latency_ms": 1069
+}

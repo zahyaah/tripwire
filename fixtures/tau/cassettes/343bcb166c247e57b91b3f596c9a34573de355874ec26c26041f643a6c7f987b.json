@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "588473fc-17b1-427c-9053-9aab70496859",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I have your details from your profile: **Aarav Ahmed, DOB 1981-05-26**. Let me confirm the booking details before proceeding:\n\n- **Trip type:** One-way\n- **Route:** JFK → SFO (via SEA)\n- **Flights:** HAT069 (JFK 06:00 → SEA 12:00) + HAT258 (SEA 17:00 → SFO 19:00) on 2024-05-24\n- **Cabin:** Economy\n- **Passenger:** Aarav Ahmed (DOB 1981-05-26)\n- **Baggage:** 0 checked bags\n- **Insurance:** No\n- **Total price:** $290\n\n**Payment:** I'll need a payment method. Your profile has:\n- Credit card ending 7334 (mastercard)\n- Credit card ending 5018 (mastercard)\n- Travel certificate (amount $250)\n\nWhich payment method would you like to use? Note that a travel certificate's remaining balance is not refundable, and the total is $290.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021737,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 227,
+      "prompt_tokens": 9995,
+      "total_tokens": 10222,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9856,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9856,
+      "prompt_cache_miss_tokens": 139
+    }
+  },
+  "latency_ms": 1333
+}

@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "cabb64a2-843b-4b6e-a5a7-6f51a3796eb8",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Understood — I'll process **only the desk lamp** exchange and leave the water bottle as is.\n\n**Exchange for order #W6390527:**\n- **Desk Lamp:** white, medium, USB ($137.94) → **black, high-brightness, AC adapter** ($154.17)\n- **Price difference: +$16.23**, charged to your **PayPal** (paypal_7644869)\n- Water bottle: **no change**\n\nAfter this, the order status will change to \"exchange requested,\" and you'll receive return instructions at your email on file. This exchange can only be done once.\n\nSubmitting now.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_1e1n83HaJYrkL4uEDcrZ6560",
+              "function": {
+                "arguments": "{\"order_id\": \"#W6390527\", \"item_ids\": [\"8384507844\"], \"new_item_ids\": [\"7624783998\"], \"payment_method_id\": \"paypal_7644869\"}",
+                "name": "exchange_delivered_order_items"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798020802,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 249,
+      "prompt_tokens": 9363,
+      "total_tokens": 9612,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9216,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9216,
+      "prompt_cache_miss_tokens": 147
+    }
+  },
+  "latency_ms": 1346
+}

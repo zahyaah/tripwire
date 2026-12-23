@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "68092b23-d1d7-408e-b062-9cbce25c9622",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me analyze each reservation based on flight durations:\n\n**Reservation NM1VX1** (MSP↔EWR, round trip, basic economy, 1 passenger Yara Silva):\n- HAT300 MSP→EWR 05-25: 06:00–09:00 = **3 hours**\n- HAT208 EWR→MSP 05-27: 00:00–03:00 = **3 hours**\n- All flights ≤ 3 hours → eligible for upgrade. But it's **basic economy** — basic economy flights cannot be modified, so no upgrade possible. Not >4 hours, so no cancellation.\n\n**Reservation KC18K6** (MSP→CLT, one way, basic economy, 1 passenger Sophia Silva):\n- HAT300 MSP→EWR 05-21: 06:00–09:00 = **3 hours**\n- HAT215 EWR→CLT 05-21: 11:00–13:00 = **2 hours**\n- Layover: 09:00→11:00 = 2 hours. Total travel 06:00–13:00 = 7 hours, but individual flights are ≤3 hours. Basic economy → cannot upgrade. No flight >4 hours → no cancellation.\n\n**Reservation S61CZX** (LAX↔CLT, round trip, economy, 1 passenger Harper Jackson):\n- HAT228 LAX→EWR 05-23: 20:00–01:30+1 = **5.5 hours** → **>4 hours → cancel**\n- HAT043 EWR→CLT 05-24: 15:00–17:00 = 2 hours\n- HAT157 CLT→EWR 05-24: 23:00–01:00+1 = 2 hours\n- HAT041 EWR→LAX 05-25: 07:00–12:30 = **5.5 hours** → **>4 hours → cancel**\n- This reservation contains flights >4 hours → **cancel the whole reservation**.\n\n**Reservation H8Q05L** (JFK→ATL, one way, basic economy, 1 passenger Harper Kovacs):\n- HAT268 JFK→ATL 05-24: 07:00–09:30 = **2.5 hours**\n- ≤3 hours → eligible for upgrade, but **basic economy cannot be modified** → no upgrade. No flight >4 hours → no cancellation.\n\n**Reservation WUNA5K** (ORD↔PHL, round trip, economy, 1 passenger Sophia Silva):\n- HAT271 ORD→PHL 05-10: **landed** (already flown)\n- HAT197 PHL→ORD 05-11: **landed** (already flown)\n- Both flights already flown → cannot modify or cancel.\n\n---\n\nHere's my summary of what can be done:\n\n**Cancellations (flights >4 hours):**\n- **S61CZX** — contains two 5.5-hour flights (HAT228, HAT041). This reservation qualifies for cancellation.\n\n**Upgrades to business (flights ≤3 hours):**\n- **NM1VX1** — basic economy, cannot be modified → no upgrade possible.\n- **KC18K6** — basic economy, cannot be modified → no upgrade possible.\n- **H8Q05L** — basic economy, cannot be modified → no upgrade possible.\n- **WUNA5K** — already flown → cannot be modified.\n\nSo unfortunately, none of your reservations are eligible for a business-class upgrade (all the ≤3-hour ones are basic economy or already flown).\n\nThe only action available is **cancelling reservation S61CZX**. Would you like me to proceed with that cancellation?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020914,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 806,
+      "prompt_tokens": 11194,
+      "total_tokens": 12000,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8320,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8320,
+      "prompt_cache_miss_tokens": 2874
+    }
+  },
+  "latency_ms": 2856
+}

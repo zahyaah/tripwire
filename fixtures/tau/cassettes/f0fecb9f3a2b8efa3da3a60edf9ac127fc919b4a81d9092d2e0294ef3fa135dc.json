@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "78920369-c3bd-40ca-ad00-bea5af65e7dc",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found the water bottle you just placed. It's in order **#W8661412** (status: pending), which contains:\n\n- **Water Bottle** — 500ml, stainless steel, **black** — $52.79\n\nYou mentioned you want to switch to the 1 L version, and if the exact one isn't available, a different material is okay **as long as the color matches the 1 L bottle you ordered**.\n\nI want to make sure I understand the color requirement correctly. You said \"the color has to match the 1 L bottle I ordered.\" Could you clarify — do you mean the color should match the **black** 500 ml bottle in this order, or is there a specific 1 L bottle you're referring to? \n\nLet me check the available 1 L options for this water bottle product so we can see what's in stock.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_X18nVwXNfyze8DUq2Alf3611",
+              "function": {
+                "arguments": "{\"product_id\": \"8310926033\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021461,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 223,
+      "prompt_tokens": 6220,
+      "total_tokens": 6443,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4864,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 1356
+    }
+  },
+  "latency_ms": 1312
+}

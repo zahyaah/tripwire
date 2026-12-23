@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "bf8fe3a2-5c20-430a-938a-3e2d633de2a3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found two nonstop options for LAS → IAH on 2024-05-19 (economy):\n\n1. **HAT175** — Departs 17:00, arrives 20:00 — Economy price: $155\n2. **HAT266** — Departs 13:00, arrives 16:00 — Economy price: $146\n\nWhich one would you like to switch to?\n\nAlso, regarding your **checked bag removal** request: I'm sorry, but per our policy, checked bags can only be added, not removed. So I'm unable to remove the checked bag or refund it.\n\nLet me know which nonstop flight you'd prefer for the outbound leg.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022116,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 145,
+      "prompt_tokens": 6323,
+      "total_tokens": 6468,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6016,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6016,
+      "prompt_cache_miss_tokens": 307
+    }
+  },
+  "latency_ms": 1229
+}

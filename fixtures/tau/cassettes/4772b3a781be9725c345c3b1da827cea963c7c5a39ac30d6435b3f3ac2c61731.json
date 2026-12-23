@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "fb1dd172-364e-4144-9243-be8879248ff4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes — please go ahead and make the change.\n\nJust to be crystal clear: swap the 500 ml in order #W8661412 to the 1 L stainless steel/red (item 2439754078), refund the $3.28 to my Visa, and don’t cancel or change anything else.\n\nPlease confirm once it’s done and let me know the new order status. If there’s any chance shipping timing or costs will change, I’d appreciate a heads-up before you finalize—otherwise, proceed.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005243,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 110,
+      "prompt_tokens": 1400,
+      "total_tokens": 1510,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 376
+    }
+  },
+  "latency_ms": 1062
+}

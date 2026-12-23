@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "682af0c6-b837-4a29-9fb4-886427a4525c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "All done! Here's a summary of the actions completed:\n\n**Cancelled:**\n- **S61CZX** (LAX↔CLT) — cancelled per your change of plan. Refund of $667 will go to your original payment method (credit card ending 7238) within 5–7 business days.\n\n**Upgraded to business class (charged to credit card ending 7238):**\n- **NM1VX1** (MSP↔EWR) — $484\n- **KC18K6** (MSP→CLT) — $740\n- **H8Q05L** (JFK→ATL) — $163\n\n**Total charged for upgrades: $1,387**\n\n**No action taken:**\n- **WUNA5K** (ORD↔PHL) — flights have already been flown, so it cannot be modified or cancelled.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022182,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 200,
+      "prompt_tokens": 14085,
+      "total_tokens": 14285,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 13824,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 13824,
+      "prompt_cache_miss_tokens": 261
+    }
+  },
+  "latency_ms": 1232
+}

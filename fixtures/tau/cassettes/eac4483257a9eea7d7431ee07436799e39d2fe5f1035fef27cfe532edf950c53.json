@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "027d17e7-0c6c-4f9b-ab3f-299a3f16e137",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for laying out the options. For the water bottle, I’d like the 1000ml stainless steel in black. And yes, the black high-brightness desk lamp with the AC adapter works for me. PayPal for any price difference is fine.\n\nCan you confirm the total price difference and whether there are any exchange fees or return shipping charges? Also, how do I send the original items back—will you provide prepaid labels?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021051,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 1008,
+      "total_tokens": 1098,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 368
+    }
+  },
+  "latency_ms": 1008
+}

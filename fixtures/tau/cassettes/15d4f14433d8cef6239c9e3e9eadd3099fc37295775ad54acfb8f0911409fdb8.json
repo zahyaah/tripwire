@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "b8d7548f-6873-46d2-a55c-ad4a4c747d51",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your other 1 L water bottle is in order **#W9284598**, and its color is **red** (1000ml, glass, red).\n\nSo you'd like to switch the 500ml bottle in order **#W8661412** to a **1000ml red** bottle. Looking at the available options, the only in-stock 1000ml red variant is:\n\n- **1000ml, stainless steel, red** — item 2439754078 — **$49.51**\n\n(The 1000ml glass red is out of stock, so this is the closest match with the correct color.)\n\nHere's the change summary:\n- **Order:** #W8661412 (pending)\n- **Item being modified:** 500ml stainless steel black (item 3453331371) — $52.79\n- **New item:** 1000ml stainless steel red (item 2439754078) — $49.51\n- **Price difference:** $49.51 − $52.79 = **−$3.28** (a refund of $3.28 to you)\n\nSince this is a price decrease, you'll receive a $3.28 refund. Your original payment method was a **credit card** (visa ending 8676). I can refund the difference to that same credit card.\n\n⚠️ Please note: modifying items can only be done **once** per order, and after this the order can no longer be modified or cancelled. Please confirm you've provided **all** the items you want to change (just this one water bottle).\n\nShall I proceed with this change and refund the $3.28 to your credit card ending 8676?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021309,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 353,
+      "prompt_tokens": 7612,
+      "total_tokens": 7965,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7424,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7424,
+      "prompt_cache_miss_tokens": 188
+    }
+  },
+  "latency_ms": 1761
+}

@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "08c2ab0e-ab1a-44ca-98e4-322c1263e0a3",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me calculate the upgrade costs for each eligible reservation.\n\n**NM1VX1** (basic economy → business, 1 passenger):\n- HAT300 MSP→EWR 05-25: business $280 (was basic economy $100)\n- HAT208 EWR→MSP 05-27: business $357 (was basic economy $53)\n- Business total: $280 + $357 = $637\n- Original paid: $100 + $53 = $153\n- Difference: $637 − $153 = **$484**\n\n**KC18K6** (basic economy → business, 1 passenger):\n- HAT300 MSP→EWR 05-21: business $460 (was basic economy $55)\n- HAT215 EWR→CLT 05-21: business $386 (was basic economy $51)\n- Business total: $460 + $386 = $846\n- Original paid: $55 + $51 = $106\n- Difference: $846 − $106 = **$740**\n\n**H8Q05L** (basic economy → business, 1 passenger):\n- HAT268 JFK→ATL 05-24: business $237 (was basic economy $74)\n- Difference: $237 − $74 = **$163**\n\nLet me verify the totals.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_89Wb92GJSGzGhbd6l1nE8187",
+              "function": {
+                "arguments": "{\"expression\": \"(280 + 357 - 100 - 53) + (460 + 386 - 55 - 51) + (237 - 74)\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798020783,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 341,
+      "prompt_tokens": 12061,
+      "total_tokens": 12402,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11904,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11904,
+      "prompt_cache_miss_tokens": 157
+    }
+  },
+  "latency_ms": 1389
+}

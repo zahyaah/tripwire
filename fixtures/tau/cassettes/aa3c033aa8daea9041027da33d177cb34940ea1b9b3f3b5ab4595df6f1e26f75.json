@@ -1,0 +1,79 @@
+{
+  "completion": {
+    "id": "fdf8289a-7407-4dc3-85ac-bfd5e648c2cf",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me look at the details of your orders to find the water bottle and desk lamp.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_x1Yagn1tJRqZn1mWDXRQ8109",
+              "function": {
+                "arguments": "{\"order_id\": \"#W6390527\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_RhPULLHfLXYzkrCsnxcp8615",
+              "function": {
+                "arguments": "{\"order_id\": \"#W7800651\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_DE4mPkdOxv9DjAkgIk7S9143",
+              "function": {
+                "arguments": "{\"order_id\": \"#W8065207\"}",
+                "name": "get_order_details"
+              },
+              "type": "function",
+              "index": 2
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798005280,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 5296,
+      "total_tokens": 5424,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5120,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5120,
+      "prompt_cache_miss_tokens": 176
+    }
+  },
+  "latency_ms": 811
+}

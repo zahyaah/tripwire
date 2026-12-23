@@ -1,0 +1,70 @@
+{
+  "completion": {
+    "id": "6723dc6e-3e7b-4139-9b04-cd64009c7943",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me calculate the business class upgrade cost for S61CZX.\n\nThe reservation has 4 flight segments. Current prices paid (economy):\n- HAT228 LAX→EWR 05-23: $131\n- HAT043 EWR→CLT 05-24: $163\n- HAT157 CLT→EWR 05-24: $157\n- HAT041 EWR→LAX 05-25: $186\n- **Total paid: $637**\n\nBusiness class prices for those same flights/dates:\n- HAT228 LAX→EWR 05-23: $498\n- HAT043 EWR→CLT 05-24: $364\n- HAT157 CLT→EWR 05-24: $457\n- HAT041 EWR→LAX 05-25: $397",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_LWLMKtNtx105VdPYKrYP2832",
+              "function": {
+                "arguments": "{\"expression\": \"498 + 364 + 457 + 397\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_5aKLo1dkiRjESiH4bMlm5048",
+              "function": {
+                "arguments": "{\"expression\": \"(498 + 364 + 457 + 397) - (131 + 163 + 157 + 186)\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798005269,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 277,
+      "prompt_tokens": 12657,
+      "total_tokens": 12934,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12416,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12416,
+      "prompt_cache_miss_tokens": 241
+    }
+  },
+  "latency_ms": 1934
+}

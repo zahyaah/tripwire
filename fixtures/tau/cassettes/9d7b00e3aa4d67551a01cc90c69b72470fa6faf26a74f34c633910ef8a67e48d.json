@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "fd79594a-c2b8-4f32-a132-ce11910ec163",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You're a **regular member**, so in Economy you get **1 free checked bag**. Since you only want one checked bag, it's **free** — no extra charge.\n\nNow, regarding your question about **change fees being waived due to insurance**:\n\nI want to be clear and accurate here. Under our policy, **travel insurance enables a full refund if you cancel** the flight for health or weather reasons — it does **not** waive change fees for modifying a flight. However, in your case there are **no change fees to waive** anyway, because:\n\n- The new flights are **cheaper** than your original ($539 vs $656), so you'd actually receive a **$117 refund** of the difference.\n- The checked bag is **free** (1 free bag as a regular member in Economy).\n\nSo there's no fee being charged at all — you're due a refund of $117.\n\n**Summary of the change:**\n- **Outbound:** HAT275 (DTW→PHX, 00:00→04:00) + HAT066 (PHX→LGA, 21:00→01:30+1) on 2024-05-17\n- **Return:** HAT002 (LGA→PHX, 21:00→01:30+1) + HAT106 (PHX→DTW, 04:00→08:00) on 2024-05-19\n- **Cabin:** Economy\n- **Checked bag:** 1 (free)\n- **Refund due:** $117\n\nFor the refund, I'll need a payment method from your profile. Which would you like the $117 refund sent to — your Visa (ending 6521), Mastercard (ending 2273), or Mastercard (ending 1949)?\n\nShall I proceed with this change once you confirm the refund method?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021541,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 394,
+      "prompt_tokens": 12803,
+      "total_tokens": 13197,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12416,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12416,
+      "prompt_cache_miss_tokens": 387
+    }
+  },
+  "latency_ms": 2066
+}

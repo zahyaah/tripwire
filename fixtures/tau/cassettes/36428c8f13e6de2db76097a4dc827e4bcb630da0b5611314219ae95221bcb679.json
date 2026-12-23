@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "a2d77971-324c-46a1-83fa-68812a1d0f4e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi! I’d like to set up exchanges for two items from a recent order: a water bottle and a desk lamp. For the bottle, I’m hoping to swap to a bigger size. For the lamp, I’d like a brighter model—ideally one that uses an AC adapter (battery would be okay, USB is my last choice). What do you need from me to get this started?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022051,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 85,
+      "prompt_tokens": 452,
+      "total_tokens": 537,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 256,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 196
+    }
+  },
+  "latency_ms": 887
+}

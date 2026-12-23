@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "80fd63ae-31e0-43fd-ac86-3f2a2fbb2cb4",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_hvypeLE4j1ejaLZWEp9S4226",
+              "function": {
+                "arguments": "{\"summary\": \"User james_lee_6136 (regular member) wants to change the return portion of reservation XEWRD9 from ATL-LAX (one-stop) to ATL-LAS (nonstop). Reservation is basic_economy, which cannot be modified; the change also alters origin/destination and trip type, and the outbound segments (LAX-ORD-ATL, May 13-14) have already been flown. User requests transfer to a human agent.\"}",
+                "name": "transfer_to_human_agents"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798022070,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 137,
+      "prompt_tokens": 6003,
+      "total_tokens": 6140,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5760,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5760,
+      "prompt_cache_miss_tokens": 243
+    }
+  },
+  "latency_ms": 891
+}

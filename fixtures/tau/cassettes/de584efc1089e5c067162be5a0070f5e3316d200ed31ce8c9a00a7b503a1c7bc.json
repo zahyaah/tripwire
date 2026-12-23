@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ff5e3f2d-5c35-4f84-9ca1-3bbb655d5c2d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I hear you, and I've taken another look — but the answer is the same. Reservation **M20IZO** does not meet any of the cancellation eligibility conditions:\n\n- Booked May 12 — outside the 24-hour window\n- Economy cabin (not business)\n- No travel insurance\n- Reason is change of plan, which isn't covered\n\nSilver membership doesn't change these rules, so I'm unable to cancel it or issue a refund. I won't transfer you, since this is fully within my scope — the outcome is simply that this reservation isn't eligible.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022007,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 7134,
+      "total_tokens": 7262,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 222
+    }
+  },
+  "latency_ms": 1125
+}

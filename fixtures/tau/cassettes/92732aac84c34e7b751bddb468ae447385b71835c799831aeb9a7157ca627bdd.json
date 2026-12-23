@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "4d0664a0-efea-44c6-bc7d-f84d90b8c8ff",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let’s book the second cheapest economy option: HAT069 (JFK→SEA) + HAT258 (SEA→SFO) on May 24 for $290.\n\n- Passengers: 1 adult — Aarav Ahmed\n- Date of birth: I don’t have that available to share right now—can you proceed without it or tell me if it’s required?\n- No baggage and no insurance\n- Payment: I’ll use my credit card ending in 7334\n\nPlease confirm the total and proceed with booking.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028533,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 114,
+      "prompt_tokens": 2241,
+      "total_tokens": 2355,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1536,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1536,
+      "prompt_cache_miss_tokens": 705
+    }
+  },
+  "latency_ms": 898
+}

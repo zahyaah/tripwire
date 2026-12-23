@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "4313c9c1-31e8-489b-adc3-99c377cb7ab1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've taken another look, and I have to be straightforward with you: there is no waiver or goodwill exception I can apply. The cancellation-with-refund rules are fixed, and reservation M20IZO does not qualify under any of them. Silver membership does not change this, and I'm not able to override the policy or make an exception.\n\nI won't transfer you, as you've asked. What I can do is help you **modify** the reservation (change flights or cabin class) if that would be useful. Otherwise, is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028529,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 119,
+      "prompt_tokens": 7322,
+      "total_tokens": 7441,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7168,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7168,
+      "prompt_cache_miss_tokens": 154
+    }
+  },
+  "latency_ms": 1007
+}

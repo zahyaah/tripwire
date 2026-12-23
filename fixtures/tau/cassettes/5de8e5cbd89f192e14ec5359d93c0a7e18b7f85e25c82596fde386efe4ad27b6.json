@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "19831448-8650-45b0-940f-5873cbf9580a",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your camera order. Here are the details:\n\n- **Order #W7464385** — Action Camera\n  - Options: 1080p resolution, not waterproof, silver\n  - Price: $502.28\n  - Status: **pending**\n\nHowever, I need to point out an important limitation: exchanges can only be made for a **different option of the same product** (i.e., another Action Camera variant). I cannot switch to a different product type, and I can only exchange to items that are currently available.\n\nLet me check what Action Camera variants are available so I can find the highest-resolution, waterproof option within your price range.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_3OD4ugMIcuWtWZXrSvjr1117",
+              "function": {
+                "arguments": "{\"product_id\": \"3377618313\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798022234,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 176,
+      "prompt_tokens": 6308,
+      "total_tokens": 6484,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5248,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5248,
+      "prompt_cache_miss_tokens": 1060
+    }
+  },
+  "latency_ms": 1398
+}

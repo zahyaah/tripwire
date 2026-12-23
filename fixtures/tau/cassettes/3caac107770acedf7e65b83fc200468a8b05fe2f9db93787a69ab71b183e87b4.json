@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6d40f876-423b-44e4-ace3-b3bde9c53f95",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I have your passenger details from your profile: **Aarav Ahmed, DOB 1981-05-26**. Before I book, please confirm the full details:\n\n- **Trip:** One-way, JFK → SFO on 2024-05-24\n- **Flights:** HAT069 (JFK→SEA 06:00–12:00) + HAT258 (SEA→SFO 17:00–19:00)\n- **Cabin:** Economy\n- **Passenger:** Aarav Ahmed, DOB 1981-05-26\n- **Baggage:** 0 checked bags\n- **Insurance:** No\n- **Total price:** $290\n\nHow would you like to pay? You have these payment methods on file:\n- Credit card ending 7334 (mastercard)\n- Credit card ending 5018 (mastercard)\n- Travel certificate ($250)\n\nPlease confirm the details and your payment method, and I'll complete the booking.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028516,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 207,
+      "prompt_tokens": 10027,
+      "total_tokens": 10234,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9856,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9856,
+      "prompt_cache_miss_tokens": 171
+    }
+  },
+  "latency_ms": 1137
+}

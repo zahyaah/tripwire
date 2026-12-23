@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6b340a38-37d0-49a6-aff4-9e63d5bb2fac",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me verify the cancellation eligibility for S61CZX before proceeding.\n\nCancellation rules — flight can be cancelled if any of the following is true:\n- Booking made within last 24 hrs → No (created 2024-05-02)\n- Flight cancelled by airline → No\n- Business flight → No (economy)\n- User has travel insurance and reason is covered → **Yes** — the reservation has insurance (\"yes\"), and the reason is change of plan.\n\nWait — the insurance covers cancellation for **health or weather reasons**. A \"change of plan\" is not a health or weather reason, so the insurance does not cover this cancellation.\n\nLet me re-check all conditions:\n- Within 24 hrs: No\n- Airline cancelled: No\n- Business flight: No\n- Insurance covers reason: No (change of plan is not health/weather)\n\nUnfortunately, **S61CZX does not meet any of the cancellation criteria**. The reservation is economy class, was booked more than 24 hours ago, was not cancelled by the airline, and the travel insurance only covers health or weather reasons — not a change of plan.\n\nI'm unable to cancel S61CZX under the policy. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021041,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 254,
+      "prompt_tokens": 12010,
+      "total_tokens": 12264,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11776,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11776,
+      "prompt_cache_miss_tokens": 234
+    }
+  },
+  "latency_ms": 1613
+}

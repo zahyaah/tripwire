@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "cfc99430-9344-4e2e-a7e1-dbd7c90c9d36",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Understood — we'll exchange **only the desk lamp** and leave the water bottle as-is.\n\n**Updated exchange summary:**\n- **Desk Lamp** (item 8384507844) → **black, high brightness, AC adapter** (item 7624783998)\n- Price difference: **+$16.23** (you pay)\n- Payment method: **PayPal (paypal_7644869)**\n- Water bottle: **not included** — no change\n\nPlease note: the return instructions are sent via email as part of the process, so I'm not able to provide them here in the chat — you'll receive them at the email on file once the exchange is set up.\n\nTo confirm: shall I proceed with exchanging **only the desk lamp** and charging the **$16.23** difference to your **PayPal**?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021347,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 177,
+      "prompt_tokens": 9063,
+      "total_tokens": 9240,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8832,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8832,
+      "prompt_cache_miss_tokens": 231
+    }
+  },
+  "latency_ms": 1325
+}

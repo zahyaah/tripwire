@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "26d05899-51fe-4996-97ce-18ac271e6a03",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'm sorry, but the date of birth is absolutely required to book — there's no way to proceed without it, and I don't have a secure self-entry option or a way to place a hold on the itinerary. I also can't transfer you since you've asked me not to.\n\nThe good news is that nothing is lost by waiting: once you retrieve the date of birth, just come back and I'll complete the booking for you right away. The itinerary details are:\n\n- **HAT069** (JFK→SEA, May 24, 06:00→12:00) + **HAT258** (SEA→SFO, May 24, 17:00→19:00)\n- **Economy**, 1 passenger, 0 bags, no insurance\n- **Total: $290** on your Mastercard ending 7334\n\nJust note that fares and seat availability can change, so I can't guarantee this price until the booking is actually completed. Is there anything else I can help you with in the meantime?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028536,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 218,
+      "prompt_tokens": 10608,
+      "total_tokens": 10826,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 10368,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 10368,
+      "prompt_cache_miss_tokens": 240
+    }
+  },
+  "latency_ms": 1355
+}

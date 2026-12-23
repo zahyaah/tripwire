@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ab6adcd3-37b6-474f-bf68-6c090df8c59b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I’m sorry… I don’t actually know my email. Is there another way you can verify me? My name is Emma Kovacs, and my zip code is 32190. I don’t have the order numbers either. I really don’t want to cancel anything—just switch the 500 ml to the 1 L, and if the exact item isn’t available, the material can be different, but the color needs to match the other 1 L bottle I just placed.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021885,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 103,
+      "prompt_tokens": 598,
+      "total_tokens": 701,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 384,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 214
+    }
+  },
+  "latency_ms": 712
+}

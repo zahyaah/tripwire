@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7d6bd134-caba-4807-922b-8e6601fd6e7a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes… please proceed with the switch to the 1000 ml red bottle (item 2439754078). I understand it’s a one-time modification and the order can’t be changed or canceled after this. I don’t want anything canceled—just this swap.\n\nThe $3.28 refund back to the Visa ending 8676 within 5–7 business days is fine. Please confirm once it’s done.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021750,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 1202,
+      "total_tokens": 1291,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 306
+    }
+  },
+  "latency_ms": 1124
+}

@@ -1,0 +1,70 @@
+{
+  "completion": {
+    "id": "c3b452c9-d139-4a9c-abde-84490bd48183",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me search for nonstop flights that match your requirements. I'll look at both directions.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_1imcNsPSNGXq9HIlYNvz0039",
+              "function": {
+                "arguments": "{\"origin\": \"DTW\", \"destination\": \"JFK\", \"date\": \"2024-05-17\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_qF7uUCBcYBwAgbw8gjze9919",
+              "function": {
+                "arguments": "{\"origin\": \"JFK\", \"destination\": \"DTW\", \"date\": \"2024-05-19\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021815,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 167,
+      "prompt_tokens": 5683,
+      "total_tokens": 5850,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5504,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5504,
+      "prompt_cache_miss_tokens": 179
+    }
+  },
+  "latency_ms": 1442
+}

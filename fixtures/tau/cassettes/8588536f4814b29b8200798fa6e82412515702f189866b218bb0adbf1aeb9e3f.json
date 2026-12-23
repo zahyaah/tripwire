@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "993ca6e9-5cb4-4d0c-8bea-b0a651a218c9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Just to confirm before I proceed — this will **modify** order #W8661412 (not cancel it):\n\n- **Change:** Water Bottle 500ml (stainless steel, black) → Water Bottle 1000ml (stainless steel, red)\n- **Refund:** $3.28 back to your credit card (visa ending 8676) within 5–7 business days\n- **Note:** This modification can only be done once, and after it's made, the order can no longer be modified or canceled.\n\nPlease confirm you'd like me to proceed with this change.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021620,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 7918,
+      "total_tokens": 8046,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7680,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7680,
+      "prompt_cache_miss_tokens": 238
+    }
+  },
+  "latency_ms": 890
+}

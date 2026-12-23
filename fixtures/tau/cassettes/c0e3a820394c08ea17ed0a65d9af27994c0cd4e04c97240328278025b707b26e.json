@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2db46ec0-2599-4a47-8ca0-3fc4065cf18d",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You're a **regular member**, so as an economy passenger you get **1 free checked bag**. Since you only want to add one checked bag, that bag is **free** — no extra charge.\n\nHere's the full summary of the changes:\n\n**New flights (Economy, nonstop, arriving before 7 AM):**\n- **Outbound:** HAT169 — DTW → JFK, 2024-05-17, 04:00 → 06:00 — $171\n- **Return:** HAT033 — JFK → DTW, 2024-05-20, 00:00 → 02:00 — $140\n\n**Baggage:** 1 checked bag (free for you as a regular economy passenger)\n\n**Cost:**\n- New flight total: $311\n- Original amount paid: $686\n- **Refund due to you: $375**\n\nSince the new price is lower than what you originally paid, you'll be refunded the difference. I'll need a payment method on file for the refund. You have these options:\n- Credit card ending 6521 (Visa) — the original payment method\n- Credit card ending 2273 (Mastercard)\n- Credit card ending 1949 (Mastercard)\n- Gift card (balance $279)\n\nWhich payment method would you like the refund sent to? And shall I proceed with these changes?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022089,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 290,
+      "prompt_tokens": 7482,
+      "total_tokens": 7772,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7040,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7040,
+      "prompt_cache_miss_tokens": 442
+    }
+  },
+  "latency_ms": 1505
+}

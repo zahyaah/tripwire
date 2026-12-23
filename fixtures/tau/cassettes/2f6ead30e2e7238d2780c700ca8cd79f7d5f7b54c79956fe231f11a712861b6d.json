@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "d04605f1-e023-46e0-9a0d-14c2f35b2ac1",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, that's correct — NM1VX1, KC18K6, and H8Q05L are all basic economy, which cannot be modified, so no upgrades are possible for them. (WUNA5K is economy but its flights have already been flown, so it can't be changed either.)\n\nLet me cancel S61CZX now.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_TvOxQWAj2eEaN9byqLWD2325",
+              "function": {
+                "arguments": "{\"reservation_id\": \"S61CZX\"}",
+                "name": "cancel_reservation"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021908,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 116,
+      "prompt_tokens": 11869,
+      "total_tokens": 11985,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11648,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11648,
+      "prompt_cache_miss_tokens": 221
+    }
+  },
+  "latency_ms": 799
+}

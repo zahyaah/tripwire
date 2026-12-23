@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d8ba6405-4df1-471c-b31d-b6b48a13a24e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your exchange has been processed successfully! ✅\n\n**Order #W6390527 — Exchange requested:**\n- **Returning:** Desk Lamp — white, medium brightness, USB ($137.94)\n- **Replacement:** Desk Lamp — black, high brightness, AC adapter ($154.17)\n- **Price difference charged:** $16.23 to your PayPal account on file\n- **New status:** exchange requested\n\nYou'll receive a follow-up email with instructions on how and where to return the original lamp. No new order is needed — the replacement is handled through this exchange.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005289,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 9708,
+      "total_tokens": 9836,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9216,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9216,
+      "prompt_cache_miss_tokens": 492
+    }
+  },
+  "latency_ms": 1335
+}

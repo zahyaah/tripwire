@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3b74ae2d-5b13-49bd-85cb-113745571f4c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've double-checked, and there is no exception for silver members in the cancellation policy. The eligibility conditions are the same regardless of membership level:\n\n- Booked within the last 24 hours\n- Flight cancelled by the airline\n- Business flight\n- Travel insurance covering the reason\n\nReservation **M20IZO** doesn't meet any of these, so I'm unable to cancel it or issue a refund. I'm sorry I can't do more on this one.\n\nIs there anything else I can help you with — for example, modifying the flights or baggage on this reservation?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028421,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 119,
+      "prompt_tokens": 7044,
+      "total_tokens": 7163,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 260
+    }
+  },
+  "latency_ms": 858
+}

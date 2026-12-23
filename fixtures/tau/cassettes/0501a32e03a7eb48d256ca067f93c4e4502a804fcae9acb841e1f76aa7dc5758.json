@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "4c0b9c8c-5a09-49db-9daa-b1c108ed8f60",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Okay, I understand. I don’t want to be transferred to a human agent—please keep this with you.\n\nLet’s move on. I’d like to book a new flight from JFK to SFO on May 24 in economy. I want the second cheapest option, since the cheapest is usually not great. I don’t need baggage or insurance. Can you show me the options?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028317,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 1251,
+      "total_tokens": 1334,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 227
+    }
+  },
+  "latency_ms": 631
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "58afd5de-9f08-4fac-93cf-2b9005c1d467",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the economy options for JFK → SFO on May 24, sorted by total price:\n\n| # | Itinerary | Total economy price |\n|---|---|---|\n| 1 | HAT069 (JFK→SEA) + HAT011 (SEA→SFO) | $123 + $177 = **$300** |\n| 2 | HAT083 (JFK→SEA) + HAT011 (SEA→SFO) | $137 + $177 = **$314** |\n| 3 | HAT023 direct (JFK→SFO) | **$163** |\n| 4 | HAT069 + HAT258 | $123 + $167 = **$290** |\n| 5 | HAT083 + HAT107 | $137 + $194 = **$331** |\n| 6 | HAT083 + HAT258 | $137 + $167 = **$304** |\n| 7 | HAT069 + HAT274 | $123 + $198 = **$321** |\n| 8 | HAT083 + HAT274 | $137 + $198 = **$335** |\n\nSorted from cheapest: $163 (direct HAT023), $290 (HAT069+HAT258), $300 (HAT069+HAT011), $304, $314, $321, $331, $335.\n\nThe **second cheapest economy option** is the one-stop **HAT069 (JFK→SEA, 06:00–12:00) + HAT258 (SEA→SFO, 17:00–19:00)** at **$290** total per passenger.\n\nTo book this, I'll need:\n1. Number of passengers and each passenger's first name, last name, and date of birth\n2. A payment method from your profile (you have credit cards ending 7334 and 5018, and a $250 travel certificate)\n\nWould you like to proceed with this itinerary?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022143,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 418,
+      "prompt_tokens": 9391,
+      "total_tokens": 9809,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7424,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7424,
+      "prompt_cache_miss_tokens": 1967
+    }
+  },
+  "latency_ms": 1492
+}

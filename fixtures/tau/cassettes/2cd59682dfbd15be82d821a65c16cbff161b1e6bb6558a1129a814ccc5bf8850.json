@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e9dd0375-f748-431c-a5d2-06324ddde7f8",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes. Please proceed with swapping the 500 ml black bottle for the 1000 ml stainless steel red bottle (item 2439754078), and refund the $3.28 difference to the Visa ending 8676.\n\nJust to be clear: I do not want any orders canceled—only this one-time item modification. Will the rest of the order stay exactly the same?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020641,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1266,
+      "total_tokens": 1343,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 370
+    }
+  },
+  "latency_ms": 717
+}

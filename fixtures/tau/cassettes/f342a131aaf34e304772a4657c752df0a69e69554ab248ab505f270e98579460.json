@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "99010f84-d1f9-4423-a699-ce16e03f2b1a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the full breakdown of upgrade costs to business class:\n\n| Reservation | Business Total | Original Paid | Difference |\n|---|---|---|---|\n| NM1VX1 | $637 | $153 | **$484** |\n| KC18K6 | $846 | $106 | **$740** |\n| H8Q05L | $237 | $74 | **$163** |\n| **Total** | | | **$1,387** |\n\nThe total cost to upgrade all eligible flights to business class would be **$1,387**.\n\nA couple of notes:\n- Each upgrade requires a payment method (credit card or gift card) from your profile. Your profile has a Visa credit card (…7238) and a gift card (…5094406, $274 balance).\n- The S61CZX cancellation (change of plans) — since it has travel insurance but the reason is not health/weather-related, and it's not within 24 hours, not a business flight, and not airline-cancelled, it does **not** qualify for cancellation under policy. I'm sorry, but I won't be able to cancel that one.\n\nWould you like to proceed with any of the upgrades? If so, please let me know which payment method to use.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021637,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 260,
+      "prompt_tokens": 12172,
+      "total_tokens": 12432,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12032,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12032,
+      "prompt_cache_miss_tokens": 140
+    }
+  },
+  "latency_ms": 1737
+}

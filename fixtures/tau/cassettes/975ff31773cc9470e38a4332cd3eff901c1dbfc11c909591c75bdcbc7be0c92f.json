@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6d715c2d-19d5-4e40-a850-67abcf618404",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please proceed with exchanging only the desk lamp—skipping the water bottle.\n\nFor the $16.23 difference, please charge the PayPal account on file (paypal_7644869).\n\nA couple of quick questions:\n- Will there be any return shipping charges for sending back the original lamp?\n- Do you ship the replacement once the return is scanned, or only after it’s received?\n- I don’t have my email handy—could you also confirm the email you’ll send the return instructions to, or provide them here/in my account?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005119,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 114,
+      "prompt_tokens": 1281,
+      "total_tokens": 1395,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 896,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 385
+    }
+  },
+  "latency_ms": 1180
+}

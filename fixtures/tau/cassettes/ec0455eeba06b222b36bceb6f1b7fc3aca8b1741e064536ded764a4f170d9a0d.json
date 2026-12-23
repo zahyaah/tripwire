@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "bef3c210-a2b6-47b5-9300-b47e7ad49659",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'm sorry, but I'm not able to set up a new gift card for you, and I don't have a way to look up a gift card ID that isn't already on your profile. Your profile currently only shows a PayPal account.\n\nFor the refund, you have two options:\n1. **Provide an existing gift card ID** (if you can locate one), or\n2. **Receive the refund to your PayPal account** (the original payment method).\n\nWould you like to proceed with the refund to your **PayPal account** instead, or would you prefer to hold off until you can find a gift card ID?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005344,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 7734,
+      "total_tokens": 7862,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7552,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7552,
+      "prompt_cache_miss_tokens": 182
+    }
+  },
+  "latency_ms": 1122
+}

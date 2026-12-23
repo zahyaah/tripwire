@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "cd391217-5b95-4fe3-bdf9-7f4e29613e0c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I appreciate the thought, but upgrading the cabin wouldn't help here. The restriction is on the **flights themselves** — basic economy reservations cannot have their flights modified at all, and changing the cabin doesn't lift that restriction. Also, changing the destination from Los Angeles to Las Vegas would change the origin/destination of the trip, which isn't permitted on a modification regardless of cabin.\n\nSo unfortunately I'm not able to make this change to reservation XEWRD9. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005146,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 105,
+      "prompt_tokens": 5888,
+      "total_tokens": 5993,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5632,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5632,
+      "prompt_cache_miss_tokens": 256
+    }
+  },
+  "latency_ms": 1123
+}

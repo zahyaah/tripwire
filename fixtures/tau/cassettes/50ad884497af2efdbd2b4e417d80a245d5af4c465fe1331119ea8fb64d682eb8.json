@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "8f56a607-d811-464e-a207-3c876d961347",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand, but I have to follow the cancellation policy. Silver membership alone doesn't make a reservation eligible for cancellation/refund.\n\nFor reservation **M20IZO**:\n- Created May 12 (more than 24 hours ago)\n- Economy class (not business)\n- No travel insurance\n- Reason: change of plan (not an airline cancellation)\n\nNone of the cancellation eligibility conditions are met, so I'm unable to cancel this reservation or issue a refund. I'm sorry for the inconvenience.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021005,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 112,
+      "prompt_tokens": 6765,
+      "total_tokens": 6877,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 237
+    }
+  },
+  "latency_ms": 1069
+}

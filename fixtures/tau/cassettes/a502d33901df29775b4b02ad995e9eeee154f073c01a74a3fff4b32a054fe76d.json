@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "19b2fe43-a0cd-47a8-a713-e7ec70042bc6",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_levnvRExOZCbkiWKBzUx9765",
+              "function": {
+                "arguments": "{\"summary\": \"User james_lee_6136 (regular member) wants to change the return portion of reservation XEWRD9 from ATL-LAX (one-stop) to ATL-LAS (nonstop). Reservation is basic economy, which cannot be modified, and the change would also alter the destination. Outbound segments (LAX-ORD-ATL, May 13-14) have already been flown. User requests transfer to a human agent.\"}",
+                "name": "transfer_to_human_agents"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798005449,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 131,
+      "prompt_tokens": 6024,
+      "total_tokens": 6155,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5888,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5888,
+      "prompt_cache_miss_tokens": 136
+    }
+  },
+  "latency_ms": 1575
+}

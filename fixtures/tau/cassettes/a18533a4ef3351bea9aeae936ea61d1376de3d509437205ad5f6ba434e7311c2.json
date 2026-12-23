@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "da9f0a9a-1491-4b1b-bbd8-90139b5ef9f7",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your Action Camera order (#W7464385), but I need to point out an important detail: this order is currently **pending**, not delivered. Exchanges are only available for **delivered** orders.\n\nFor a **pending** order, I can instead **modify the item** to a different option of the same product (the Action Camera). Let me check what options are available for this camera so I can find the highest resolution, waterproof option for the same price.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_44ETeKTM1IqenIHbjXpz1600",
+              "function": {
+                "arguments": "{\"product_id\": \"3377618313\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021099,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 139,
+      "prompt_tokens": 6352,
+      "total_tokens": 6491,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 976
+    }
+  },
+  "latency_ms": 854
+}

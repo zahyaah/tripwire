@@ -1,0 +1,70 @@
+{
+  "completion": {
+    "id": "faa885cd-c425-4b65-aee7-c26d11f280ed",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me calculate the upgrade costs for both reservations.\n\n**NM1VX1 (basic economy → business):**\n- HAT300 MSP→EWR 05-25: business $280 (currently paid basic economy $100)\n- HAT208 EWR→MSP 05-27: business $357 (currently paid basic economy $53)\n- Business total: $280 + $357 = $637\n- Original paid: $100 + $53 = $153\n- Difference: $637 − $153 = **$484**\n\n**H8Q05L (basic economy → business):**\n- HAT268 JFK→ATL 05-24: business $237 (currently paid basic economy $74)\n- Difference: $237 − $74 = **$163**\n\n**Total upgrade cost: $484 + $163 = $647**\n\nNote: For NM1VX1, the original payment was a gift card ($183 total, which covered the $153 fare plus... actually the payment history shows $183). The upgrade difference is based on the fare difference. Let me confirm the exact amounts.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_g0rc1cHTJW1Ie3ELPY755271",
+              "function": {
+                "arguments": "{\"expression\": \"(280 + 357) - (100 + 53)\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_lJwAWiewiJVLik5ljQWc5504",
+              "function": {
+                "arguments": "{\"expression\": \"237 - 74\"}",
+                "name": "calculate"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021326,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 305,
+      "prompt_tokens": 11948,
+      "total_tokens": 12253,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11776,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11776,
+      "prompt_cache_miss_tokens": 172
+    }
+  },
+  "latency_ms": 2042
+}

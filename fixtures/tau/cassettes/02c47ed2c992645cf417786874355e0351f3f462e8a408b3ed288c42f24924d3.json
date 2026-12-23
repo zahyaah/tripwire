@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "c990e745-3311-455c-a101-a895c3c58239",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me calculate the price difference for the change.\n\nYour current outbound flights: HAT284 ($161) + HAT152 ($192) = $353 per passenger.\nNew outbound flight: HAT266 ($146) per passenger.\n\nDifference: $353 − $146 = $207 per passenger, times 2 passengers = **$414 refund**.\n\nHere's the full updated reservation I'll apply:\n\n- **Flights:**\n  1. HAT266 — LAS → IAH, 2024-05-19 (nonstop)\n  2. HAT112 — IAH → LAS, 2024-05-27 (unchanged)\n- **Cabin:** Economy\n- **Passengers:** James Taylor, Ivan Taylor (unchanged)\n- **Baggage:** 1 total (unchanged)\n- **Refund:** $414 to your original payment method (gift card 5634230)\n\nSince this is a refund, I'll need a payment method on file to process it. Your gift card (5634230) will be used.\n\nShall I proceed with this change? (Please confirm with \"yes\".)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021266,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 234,
+      "prompt_tokens": 6401,
+      "total_tokens": 6635,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6144,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6144,
+      "prompt_cache_miss_tokens": 257
+    }
+  },
+  "latency_ms": 1120
+}

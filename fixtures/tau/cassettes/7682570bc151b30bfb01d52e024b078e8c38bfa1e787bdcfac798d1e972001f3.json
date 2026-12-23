@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9512ea34-def1-487e-b572-0f4419bb4ac7",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand, but I have to follow the cancellation policy. A \"change of plan\" cancellation is only eligible for a refund if:\n\n- The booking was made within the last 24 hours (this one was made 2024-05-12, more than 24 hours ago)\n- The flight was cancelled by the airline\n- It's a business flight (this is economy)\n- You have travel insurance covering the reason (this reservation has no insurance)\n\nSilver membership by itself does not make a reservation eligible for cancellation. Based on the policy, I'm unable to cancel this reservation for a refund.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028383,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 132,
+      "prompt_tokens": 6798,
+      "total_tokens": 6930,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6656,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6656,
+      "prompt_cache_miss_tokens": 142
+    }
+  },
+  "latency_ms": 946
+}

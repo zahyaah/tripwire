@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "c5ef4da5-2bad-4b60-bda5-e4a4c5bc407a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Reservation **S61CZX** has been cancelled. The refund of $667 will go back to your original payment method (credit card ending 7238) within 5–7 business days.\n\nTo confirm: no upgrades were possible for the other reservations because NM1VX1, KC18K6, and H8Q05L are all basic economy (not modifiable), and WUNA5K's flights have already been flown.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021909,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 102,
+      "prompt_tokens": 12345,
+      "total_tokens": 12447,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11904,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11904,
+      "prompt_cache_miss_tokens": 441
+    }
+  },
+  "latency_ms": 913
+}

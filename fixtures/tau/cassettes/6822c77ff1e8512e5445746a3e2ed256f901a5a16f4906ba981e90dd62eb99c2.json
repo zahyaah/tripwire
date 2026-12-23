@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "edc0bef4-36f4-40a8-a056-e31297a60ea3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand. Let me clarify what's possible for this order:\n\nSince the order status is **processed** (not **pending**), I'm unable to cancel or modify it. Cancellation and modification are only available for orders in **pending** status. Once an order has been processed, those options are no longer available.\n\nSo unfortunately, there's no way to cancel or change this order at this stage. Once it's delivered, you would be able to request an exchange or return.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005374,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 108,
+      "prompt_tokens": 5759,
+      "total_tokens": 5867,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5504,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5504,
+      "prompt_cache_miss_tokens": 255
+    }
+  },
+  "latency_ms": 1311
+}

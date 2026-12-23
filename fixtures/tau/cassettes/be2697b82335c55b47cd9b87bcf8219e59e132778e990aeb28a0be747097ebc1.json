@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "0b11d966-2f91-4176-b1b8-a35bc47fdf88",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me confirm the full booking details before proceeding:\n\n- **Trip:** Round trip, DTW ↔ JFK\n- **Cabin:** Economy\n- **Passenger:** Raj Brown (DOB 1967-03-12)\n- **Flights:**\n  - HAT169: DTW → JFK, 2024-05-17, 04:00–06:00, $171\n  - HAT033: JFK → DTW, 2024-05-20, 00:00–02:00, $140\n- **Checked bag:** 1 (free for Economy regular member — $0)\n- **Travel insurance:** Yes — $30 per passenger = $30\n- **Payment method:** Credit card ending 8003957 (same as before)\n\n**Total:** $171 + $140 + $30 = **$341**\n\nShall I proceed with this booking? Please confirm with a **yes**.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020838,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 198,
+      "prompt_tokens": 8510,
+      "total_tokens": 8708,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8320,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8320,
+      "prompt_cache_miss_tokens": 190
+    }
+  },
+  "latency_ms": 1050
+}

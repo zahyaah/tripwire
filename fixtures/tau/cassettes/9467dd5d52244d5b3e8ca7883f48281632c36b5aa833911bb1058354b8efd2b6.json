@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e14eb10e-6474-4abc-b4dd-d298ac7054e3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please book the second cheapest option: HAT069 + HAT258, JFK → SEA → SFO on May 24, economy, at $290 per passenger. No baggage and no insurance.\n\nPassenger details: Aarav Ahmed. I don’t have the date of birth handy—do you need it to proceed, or can you hold the fare while I provide it?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028634,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 1959,
+      "total_tokens": 2039,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1408,
+      "prompt_cache_miss_tokens": 551
+    }
+  },
+  "latency_ms": 755
+}

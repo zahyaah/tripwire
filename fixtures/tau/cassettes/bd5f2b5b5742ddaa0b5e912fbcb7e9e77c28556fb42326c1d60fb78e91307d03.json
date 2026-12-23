@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "58c56b6e-1055-4eaa-819c-bb6c68ed55e4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found your most recent order (#W5362037), but I need to let you know about a couple of things:\n\n1. **Order status:** This order is currently **\"processed\"**, not \"delivered.\" Exchanges can only be done on **delivered** orders, so I'm unable to process an exchange for this order at this time.\n\n2. **Product type:** Even if it were eligible, exchanges can only be made for a different option of the **same product type** — you can't exchange a bookshelf for a camera (that would be a change of product type).\n\nI'm sorry I can't help with this particular request. Is there anything else I can assist you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005210,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 144,
+      "prompt_tokens": 5645,
+      "total_tokens": 5789,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5248,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5248,
+      "prompt_cache_miss_tokens": 397
+    }
+  },
+  "latency_ms": 1107
+}

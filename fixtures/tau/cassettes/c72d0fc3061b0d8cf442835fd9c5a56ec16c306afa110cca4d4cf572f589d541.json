@@ -1,0 +1,151 @@
+{
+  "completion": {
+    "id": "6ec8fb52-69a5-44c8-8d2f-7f8f5a0f3eb4",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me check the flight durations for each of these flights.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_hwUWULYp8Uyop4npsgVw2239",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT300\", \"date\": \"2024-05-25\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_BD6PqahizPXk73PEnFeV2133",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT208\", \"date\": \"2024-05-27\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_tX0muPeKeRQiTLUbtaPy6562",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT300\", \"date\": \"2024-05-21\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 2
+            },
+            {
+              "id": "call_03_0KE5lfM7xVJLh6bt0JOl3301",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT215\", \"date\": \"2024-05-21\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 3
+            },
+            {
+              "id": "call_04_pgtU7moMsVp9AID9yX937443",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT228\", \"date\": \"2024-05-23\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 4
+            },
+            {
+              "id": "call_05_fwf9hxIpPirVYept48U78970",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT043\", \"date\": \"2024-05-24\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 5
+            },
+            {
+              "id": "call_06_eszKulwz85LDUdkZkLcm0244",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT157\", \"date\": \"2024-05-24\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 6
+            },
+            {
+              "id": "call_07_VQJcRoHjSMvlaFCiDbmf2758",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT041\", \"date\": \"2024-05-25\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 7
+            },
+            {
+              "id": "call_08_teVbGyTw0Fqjd98iIn503510",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT268\", \"date\": \"2024-05-24\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 8
+            },
+            {
+              "id": "call_09_y6BR2RdDM1TwlPgCVP0O1140",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT271\", \"date\": \"2024-05-10\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 9
+            },
+            {
+              "id": "call_10_rlQOwh4Er1m4T1FPjVcD1143",
+              "function": {
+                "arguments": "{\"flight_number\": \"HAT197\", \"date\": \"2024-05-11\"}",
+                "name": "get_flight_status"
+              },
+              "type": "function",
+              "index": 10
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021901,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 614,
+      "prompt_tokens": 6918,
+      "total_tokens": 7532,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 134
+    }
+  },
+  "latency_ms": 1757
+}

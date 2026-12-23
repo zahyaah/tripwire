@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "a401f628-b8c9-4130-9cac-e067acb3ccd4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's what I found. Your 500 ml bottle is **stainless steel, black**. The available 1 L (1000ml) options are:\n\n- **1000ml, stainless steel, red** — $49.51 (item 2439754078)\n- **1000ml, stainless steel, black** — $46.51 (item 7661609223) ✅ *matches your current material & color*\n\nThe 1000ml glass/red one from your other order (item 1434748144) is **not available**, so it can't be selected.\n\nSince you want the 1 L \"the same as the other bottle,\" I want to confirm which one you'd like. The closest match to your current 500ml (stainless steel, black) is the **1000ml stainless steel black** for $46.51.\n\nWhich 1 L option would you like — the **stainless steel black** ($46.51) or the **stainless steel red** ($49.51)?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020638,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 217,
+      "prompt_tokens": 7934,
+      "total_tokens": 8151,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 1022
+    }
+  },
+  "latency_ms": 1190
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "1af7a7e4-9227-4668-be36-e28ecdade16e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks, Raj. I've pulled up your reservation **VA5SGQ**. Here's a summary:\n\n- **Trip type:** Round trip\n- **Cabin:** Economy\n- **Passengers:** 1 (Raj Brown)\n- **Insurance:** Yes\n- **Flights:**\n  1. HAT035 — DTW → PHX — 2024-05-17\n  2. HAT066 — PHX → LGA — 2024-05-17\n  3. HAT002 — LGA → PHX — 2024-05-19\n  4. HAT106 — PHX → DTW — 2024-05-20\n\nNow, could you tell me exactly what changes you'd like to make to these flights? For example, are you looking to change the dates, the flights, or something else?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022217,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 179,
+      "prompt_tokens": 5392,
+      "total_tokens": 5571,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5248,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5248,
+      "prompt_cache_miss_tokens": 144
+    }
+  },
+  "latency_ms": 1123
+}

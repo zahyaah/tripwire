@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "0ce371ba-5fb0-400a-a555-e7df4100ac4f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your exchange is all set! ✅\n\n**Exchange confirmed:**\n- **Desk Lamp** (item 8384507844) → **black, high brightness, AC adapter** (item 7624783998)\n- Price difference: **$16.23** charged to **PayPal (paypal_7644869)**\n- Order status: **exchange requested**\n- Water bottle: **unchanged**\n\n**Regarding your questions:**\n- **Email address:** The return instructions will be sent to the email on file, which is **m***@example.com** (masked for privacy). If you'd like the full address, I can confirm it's the one associated with your account.\n- **Timeline:** I'm not able to provide specific timelines for the email delivery or the replacement shipment — that information isn't available to me. You'll receive the return instructions via email, and the replacement will be shipped per the process outlined in that email.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021350,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 206,
+      "prompt_tokens": 9847,
+      "total_tokens": 10053,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9344,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9344,
+      "prompt_cache_miss_tokens": 503
+    }
+  },
+  "latency_ms": 1630
+}

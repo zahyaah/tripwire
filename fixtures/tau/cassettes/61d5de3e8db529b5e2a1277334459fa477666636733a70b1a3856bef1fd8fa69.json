@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "dcf362b7-6a07-4eae-b0dd-11f5253a8c1b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "All done! Here's a summary of everything completed:\n\n**Cancelled:**\n- **S61CZX** — cancelled (change of plan). $667 refund to your Visa ending 7238 within 5–7 business days.\n\n**Upgraded to business class (charged to Visa ending 7238):**\n- **NM1VX1** — $484 (HAT300 + HAT208)\n- **KC18K6** — $740 (HAT300 + HAT215)\n- **H8Q05L** — $163 (HAT268)\n- **Total charged: $1,387**\n\n**No action:**\n- **WUNA5K** — already flown, cannot be modified.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020791,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 161,
+      "prompt_tokens": 14438,
+      "total_tokens": 14599,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 13568,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 13568,
+      "prompt_cache_miss_tokens": 870
+    }
+  },
+  "latency_ms": 1173
+}

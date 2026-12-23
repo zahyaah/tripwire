@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "0e2d05e9-fe6e-4255-bddf-9898d4626173",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I appreciate you offering those options, but unfortunately none of those would let me locate the order — my tools simply can't search for orders by shipping address, card digits, or order total. An **order ID** is the only way I can pull up an order's details.\n\nSo the best path forward is for you to check your **packing slip** (or your account's order history) when you get a chance, and come back with the order ID. Once you have it, I'll be glad to confirm the water bottle and desk lamp and set up the exchanges for you.\n\nIs there anything else I can help you with today?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021657,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 130,
+      "prompt_tokens": 5017,
+      "total_tokens": 5147,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4864,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 153
+    }
+  },
+  "latency_ms": 1096
+}

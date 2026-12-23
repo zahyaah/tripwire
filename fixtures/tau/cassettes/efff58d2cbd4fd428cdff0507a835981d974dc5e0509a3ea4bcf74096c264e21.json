@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "dc2d87a3-4fb4-46a8-8eeb-5caa2f094da1",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Great. To book HAT069 + HAT258 (JFK→SEA 06:00–12:00, SEA→SFO 17:00–19:00) in economy for $290, I'll need:\n\n1. **Passenger details** — first name, last name, and date of birth for each passenger (up to 5).\n2. **Payment method** — which of your saved payment methods you'd like to use. Your profile has:\n   - credit_card_9074831 (Mastercard ending 7334)\n   - credit_card_4959530 (Mastercard ending 5018)\n   - certificate_9645872 ($250 travel certificate)\n\nNote: the travel certificate has a $250 balance, and any remaining amount on a certificate is not refundable. If you use it, the remaining $40 would need to be paid by a card.\n\nPlease provide the passenger details and your preferred payment method.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028408,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 195,
+      "prompt_tokens": 9987,
+      "total_tokens": 10182,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9728,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9728,
+      "prompt_cache_miss_tokens": 259
+    }
+  },
+  "latency_ms": 1176
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ae324c90-c901-4af8-868c-07d639835d35",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Great — I've already located your 500 ml order using your name and zip: it's **order #W8661412** (status: pending). No further info needed from you.\n\nHere's the confirmation of what will happen:\n\n**Modification details for order #W8661412:**\n- **Item being changed:** Water Bottle — 500ml, stainless steel, black (item 3453331371, $52.79)\n- **New item:** Water Bottle — 1000ml (1 L), stainless steel, red (item 2439754078, $49.51)\n- **Price difference:** $52.79 − $49.51 = **$3.28 refund** to your original Visa credit card (credit_card_7239357)\n- **Nothing else** on this order or any other order will be canceled or changed — this is a straight swap on the 500 ml item only.\n\n**A couple of important notes:**\n- This is a **pending order modification**, which can only be done **once**. After I make this change, the order status becomes \"pending (items modified)\" and it can no longer be modified or canceled. So please make sure this is exactly what you want.\n- Regarding **shipping timing/costs**: I don't have information indicating any change to shipping timing or costs from this item swap — the policy doesn't specify any shipping impact for item modifications. I can't make up details beyond what's available, so I'd recommend confirming shipping specifics once the change is processed.\n\nShall I go ahead and make this change? Please reply **yes** to confirm.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005241,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 336,
+      "prompt_tokens": 8303,
+      "total_tokens": 8639,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8064,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8064,
+      "prompt_cache_miss_tokens": 239
+    }
+  },
+  "latency_ms": 2156
+}

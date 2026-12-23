@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6a120f4c-66cb-4fa3-87ac-4a86028a562c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I can help you switch the 500 ml bottle to a 1 L version. Here are the **available 1 L (1000 ml)** options for this water bottle:\n\n| Item ID | Capacity | Material | Color | Price |\n|---------|----------|----------|-------|-------|\n| 2439754078 | 1000 ml | stainless steel | red | $49.51 |\n| 7661609223 | 1000 ml | stainless steel | black | $46.51 |\n\nNote: The 1 L glass/red one from your other order (item `1434748144`) is currently **out of stock**, so it can't be selected as a replacement.\n\nWhich 1 L option would you like? (The stainless steel black at $46.51 is the closest match to your current 500 ml stainless steel black bottle.)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021154,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 176,
+      "prompt_tokens": 7951,
+      "total_tokens": 8127,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 1039
+    }
+  },
+  "latency_ms": 1321
+}

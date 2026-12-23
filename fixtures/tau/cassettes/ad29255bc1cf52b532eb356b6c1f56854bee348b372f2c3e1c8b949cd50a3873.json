@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "ff0c53cd-df09-4201-a1df-d60f051ed244",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me address both requests:\n\n**1. Changing the outbound flight to nonstop:**\nLet me search for available nonstop flights from Las Vegas to Houston on 2024-05-19.\n\n**2. Removing the checked bag:**\nI'm sorry, but per our policy, checked bags can only be added — they cannot be removed from a reservation. So I'm unable to remove the checked bag or refund it.\n\nLet me search for the nonstop options for you.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_kCAMh1x0stCY5Luz92Sm6614",
+              "function": {
+                "arguments": "{\"origin\": \"LAS\", \"destination\": \"IAH\", \"date\": \"2024-05-19\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798020728,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 175,
+      "prompt_tokens": 6649,
+      "total_tokens": 6824,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6400,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6400,
+      "prompt_cache_miss_tokens": 249
+    }
+  },
+  "latency_ms": 1831
+}

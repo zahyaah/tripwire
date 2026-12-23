@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e851f915-a42b-47a7-b52a-e123145e0bc5",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've pulled up your reservation XEWRD9. Here's what I see:\n\n- **Trip type:** Round trip, LAX → ATL (return: ATL → DFW → LAX on 2024-05-21)\n- **Cabin:** Basic economy\n- **Passengers:** James Lee, Mason Lopez\n\nUnfortunately, I'm not able to make this change. This reservation is booked in **basic economy**, and basic economy flights cannot be modified — including changing the destination or switching to a nonstop flight.\n\nI'm sorry I can't help with this particular change. Is there anything else I can assist you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021061,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 131,
+      "prompt_tokens": 5805,
+      "total_tokens": 5936,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4992,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4992,
+      "prompt_cache_miss_tokens": 813
+    }
+  },
+  "latency_ms": 917
+}

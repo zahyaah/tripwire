@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2fcf3dea-2bc8-4d9e-a120-9b428ade75c9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your other 1L (1000ml) bottle in order #W9284598 is **glass, red** — so the color is **red**.\n\nThe available 1000ml option in **red** is:\n- **1000ml, stainless steel, red** — $49.51 (item 2439754078)\n\nWould you like me to modify order **#W8661412** to replace the 500ml stainless steel black bottle ($52.79) with the **1000ml stainless steel red** bottle ($49.51)?\n\nThis would result in a price difference of **-$3.28** (a refund to you). Since your original payment was by credit card, the refund would go back to that card within 5–7 business days.\n\nPlease confirm: shall I proceed with this modification? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022025,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 173,
+      "prompt_tokens": 8095,
+      "total_tokens": 8268,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7936,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7936,
+      "prompt_cache_miss_tokens": 159
+    }
+  },
+  "latency_ms": 1071
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "51dfe7c8-d781-4f91-a7a7-3b46ac3da69f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've checked thoroughly, and I'm confident in the answer: there is no provision in our policy that grants silver members a refunded cancellation outside of the standard conditions. I cannot make an exception.\n\nYour reservation M20IZO does not qualify for a refunded cancellation because:\n- It was booked more than 24 hours ago (May 12)\n- The airline did not cancel the flight\n- It is an economy flight, not business\n- It has no travel insurance\n\nI'm sorry I can't give you the answer you were hoping for. If you'd like, I can help you modify the reservation instead, or assist with anything else.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005531,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 132,
+      "prompt_tokens": 7124,
+      "total_tokens": 7256,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 212
+    }
+  },
+  "latency_ms": 1178
+}

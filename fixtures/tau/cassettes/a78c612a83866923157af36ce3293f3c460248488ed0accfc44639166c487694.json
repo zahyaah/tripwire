@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9b8b132e-639b-42cc-bb95-c99c6e65f1fe",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Okay… I need to be careful here. I want the 1 L to match the color of my other 1 L bottle—which is red. I’m fine if the material is different, but the color has to be red.\n\nSo please switch the 500 ml black bottle to the 1000 ml red one (item 2439754078). And please don’t cancel any orders—just swap that item. Is that doable?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021748,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 93,
+      "prompt_tokens": 864,
+      "total_tokens": 957,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 224
+    }
+  },
+  "latency_ms": 925
+}

@@ -1,0 +1,70 @@
+{
+  "completion": {
+    "id": "7c5fe155-d84d-4a87-998f-e8ac4b04687b",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_RA6fipMFZBCNImzY4mSI1288",
+              "function": {
+                "arguments": "{\"origin\": \"JFK\", \"destination\": \"SFO\", \"date\": \"2024-05-24\"}",
+                "name": "search_direct_flight"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_di3urDS8dVDyNyRA6W3z0152",
+              "function": {
+                "arguments": "{\"origin\": \"JFK\", \"destination\": \"SFO\", \"date\": \"2024-05-24\"}",
+                "name": "search_onestop_flight"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021010,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 150,
+      "prompt_tokens": 7331,
+      "total_tokens": 7481,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7168,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7168,
+      "prompt_cache_miss_tokens": 163
+    }
+  },
+  "latency_ms": 1119
+}

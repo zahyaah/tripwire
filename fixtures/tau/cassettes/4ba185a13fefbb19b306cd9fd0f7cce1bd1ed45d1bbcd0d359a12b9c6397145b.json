@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3c80da8d-1e97-4d69-9856-c1e469bbb8db",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks. Here's the baggage situation:\n\nYou're a **regular member**, and your new flights are in **Economy**. Regular members get **1 free checked bag per economy passenger**. So the **1 checked bag you want is free** — no extra charge.\n\nHere's the full summary of the changes I'll make to reservation **VA5SGQ**:\n\n**Flights (Economy, nonstop):**\n- **HAT169** — DTW → JFK — 2024-05-17 — departs 04:00, arrives 06:00 — $171\n- **HAT033** — JFK → DTW — 2024-05-20 — departs 00:00, arrives 02:00 — $140\n\n**Baggage:** 1 checked bag (free for regular member in Economy)\n\n**Cost:** New flight total = **$311** vs. original **$686** → you'll be **refunded the $375 difference** to your original payment method (credit card ending 6521).\n\n**Note on change fees:** Travel insurance doesn't waive change fees, but since the new fare is lower, there's no additional charge — you're actually getting a refund.\n\nWould you like me to proceed with these changes? Please confirm with a **yes** and I'll make the update.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020706,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 278,
+      "prompt_tokens": 7787,
+      "total_tokens": 8065,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 491
+    }
+  },
+  "latency_ms": 1561
+}

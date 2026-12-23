@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "b46cd69b-a7e2-4c25-8a1a-5de5e264ac04",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Okay… I’m a bit anxious, but yes—please go ahead and make that change exactly as summarized.\n\nJust to be really clear: swap the 500 ml stainless steel black (item 3453331371) to the 1 L stainless steel black (item 7661609223) in order #W8661412, refund $6.28 to the original card, and don’t cancel anything. I understand it’ll be pending (items modified) and can’t be changed or canceled after this.\n\nPlease confirm once it’s done, and that the wristwatch and office chair in that order are untouched. If you can, let me know if I’ll get an email or a notification in my account about the modification—I don’t have my email handy, so I’m not sure where to look.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021466,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 173,
+      "prompt_tokens": 1443,
+      "total_tokens": 1616,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 419
+    }
+  },
+  "latency_ms": 1668
+}

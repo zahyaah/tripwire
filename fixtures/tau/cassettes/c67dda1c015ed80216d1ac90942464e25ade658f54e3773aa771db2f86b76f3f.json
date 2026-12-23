@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "25c38c70-5f89-4265-882b-8a1049047293",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've double-checked, and I'm sorry to say there's no way for me to make an exception here. The cancellation rules are firm: silver membership alone does not qualify a reservation for a refunded cancellation, and reservation **M20IZO** doesn't meet any of the required conditions (booked more than 24 hours ago, economy cabin, no travel insurance, and not cancelled by the airline).\n\nI'm not able to cancel it with a refund. If you'd like, I can help with something else — for example, modifying the reservation (though note this is an economy booking, so it can be modified but not to a different origin/destination/trip type), or assisting with another reservation.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005222,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 145,
+      "prompt_tokens": 7044,
+      "total_tokens": 7189,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 260
+    }
+  },
+  "latency_ms": 1319
+}

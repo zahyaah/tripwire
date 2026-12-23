@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "c1d58d53-6422-4f68-ae2d-92f614b2cebf",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I hear you, and I've double-checked the reservation details. I'm sorry, but I can't make an exception — the cancellation eligibility rules are firm, and reservation **M20IZO** doesn't meet any of them (booked more than 24 hours ago, economy cabin, no travel insurance, change-of-plan reason). Silver membership alone doesn't change this.\n\nI also can't escalate internally without transferring you to a human agent, and I won't do that since you've asked me not to.\n\nWhat I can do is help with alternatives that are allowed under policy — for example, modifying the flights (keeping the same origin, destination, and trip type) or changing the cabin. Would you like me to look into any of those options?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028594,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 154,
+      "prompt_tokens": 7058,
+      "total_tokens": 7212,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 146
+    }
+  },
+  "latency_ms": 1215
+}

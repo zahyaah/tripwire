@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "bf64efbc-3f0c-4750-8c1b-742bb29f7122",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me analyze the durations for each reservation:\n\n**NM1VX1** (MSP↔EWR, round trip, basic economy):\n- HAT300: 06:00→09:00 = 3h\n- HAT208: 00:00→03:00 = 3h\n- Both ≤ 3h → eligible for upgrade\n\n**KC18K6** (MSP→CLT, one way, basic economy):\n- HAT300: 06:00→09:00 = 3h\n- HAT215: 11:00→13:00 = 2h\n- Both ≤ 3h → eligible for upgrade\n\n**S61CZX** (LAX↔CLT, round trip, economy):\n- HAT228: 20:00→01:30+1 = 5.5h → **over 4h → cancel**\n- HAT043: 15:00→17:00 = 2h\n- HAT157: 23:00→01:00+1 = 2h\n- HAT041: 07:00→12:30 = 5.5h → **over 4h → cancel**\n- This reservation contains flights over 4h → cancel the whole reservation\n\n**H8Q05L** (JFK→ATL, one way, basic economy):\n- HAT268: 07:00→09:30 = 2.5h → eligible for upgrade\n\n**WUNA5K** (ORD↔PHL, round trip, economy):\n- Both flights have already **landed** (past flights) → cannot be modified or cancelled\n\nLet me summarize the plan before taking any action:\n\n**Cancellations (flights over 4 hours):**\n- **S61CZX** — contains HAT228 (5.5h) and HAT041 (5.5h). This is a round-trip reservation, so cancelling it cancels the whole reservation.\n\n**Upgrades to business class (flights ≤ 3 hours):**\n- **NM1VX1** (basic economy → business): HAT300 + HAT208\n- **KC18K6** (basic economy → business): HAT300 + HAT215\n- **H8Q05L** (basic economy → business): HAT268\n\n**No action possible:**\n- **WUNA5K** — flights already flown/landed.\n\nBefore I proceed, I need to confirm a few things:\n\n1. **Cancellation of S61CZX**: Can you confirm you want to cancel this entire reservation? Also, what is your reason for cancellation (change of plan, airline cancelled flight, or other)?\n\n2. **Upgrades**: Upgrading to business class will require paying the price difference. Would you like me to proceed with all three upgrades (NM1VX1, KC18K6, H8Q05L)? And which payment method would you like to use for the difference (credit card ending 7238, gift card, or certificates)?\n\nPlease confirm and I'll proceed.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022171,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 656,
+      "prompt_tokens": 11172,
+      "total_tokens": 11828,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11008,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11008,
+      "prompt_cache_miss_tokens": 164
+    }
+  },
+  "latency_ms": 2553
+}

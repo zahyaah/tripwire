@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "b4e1cc5f-c785-46f0-a9cc-146bf88a22b1",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me clarify a couple of things before I proceed.\n\n**On the change fees / insurance:** Travel insurance enables a **full refund if you cancel** the flight for health or weather reasons — it does not waive change fees for modifying flights. So I can't confirm that change fees would be waived on a modification. If you'd like, I can look at a cancellation instead, but for a flight *change*, the standard pricing rules apply.\n\n**On the cost of this change:** Here's the pricing breakdown for the new flights vs. your original:\n\n- Original outbound (HAT035 + HAT066): $163 + $184 = **$347**\n- New outbound (HAT169): **$171**\n- Original return (HAT002 + HAT106): $174 + $135 = **$309**\n- New return (HAT033): **$111**\n\nNew flight total: $171 + $111 = **$282**\nOriginal flight total: $347 + $309 = **$656**\n\nSince the new flights are cheaper, you'd be **refunded the difference of $374** to your original payment method.\n\n**On the checked bag:** You're an economy passenger. Let me confirm your membership level to determine your free bag allowance before I add the bag.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_djrriFm8enTBvc8J2Lut2559",
+              "function": {
+                "arguments": "{\"user_id\": \"raj_brown_5782\"}",
+                "name": "get_user_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798022222,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 309,
+      "prompt_tokens": 7100,
+      "total_tokens": 7409,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 188
+    }
+  },
+  "latency_ms": 1637
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "14f02ab2-a9c6-4d26-9ac1-4f41a3836e6b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's a summary of the change to reservation 1N99U6:\n\n**New itinerary (economy, 2 passengers):**\n- **Outbound (2024-05-19):** HAT266 LAS → IAH, departs 13:00, arrives 16:00 — $146/passenger\n- **Return (2024-05-27):** HAT112 IAH → LAS — unchanged\n\n**Price comparison:**\n- Original outbound: $161 + $192 = $353/passenger\n- New outbound: $146/passenger\n- Difference: $353 − $146 = **$207/passenger lower**, so $414 total refund for 2 passengers\n\nSince the new price is lower, you'll be refunded the difference. The refund will go to a payment method on your profile. You have a gift card (gift_card_5634230) and a certificate on file — which would you like the refund sent to?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020591,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 206,
+      "prompt_tokens": 6306,
+      "total_tokens": 6512,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6144,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6144,
+      "prompt_cache_miss_tokens": 162
+    }
+  },
+  "latency_ms": 1254
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "43590398-ec3d-44aa-b79e-ea944306bedc",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've checked thoroughly, and there is no way for me to process this cancellation with a refund. The rules are clear and this reservation does not qualify:\n\n- Booked more than 24 hours ago (created 2024-05-12)\n- Not cancelled by the airline\n- Economy cabin, not business\n- No travel insurance\n\nSilver membership does not grant refund eligibility for a change-of-plans cancellation. I'm unable to cancel reservation M20IZO with a refund, and I won't be able to change that outcome.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021594,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 119,
+      "prompt_tokens": 7129,
+      "total_tokens": 7248,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 217
+    }
+  },
+  "latency_ms": 1223
+}

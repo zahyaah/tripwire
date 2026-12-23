@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "fb2d3ee0-1355-4af4-aab0-7db685a19fa5",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found the 500 ml water bottle in order **#W8661412** (pending status). It's the black, stainless steel, 500ml bottle (item 3453331371).\n\nYou mentioned you want the 1 L one \"the same as the other bottle you just placed.\" I see in order **#W9284598** you have a 1000ml water bottle, but it's **glass, red** — not the same material/color as your 500ml (stainless steel, black).\n\nLet me check what 1 L options are available for this water bottle product so we can pick the right one.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_bjdUxYaiPCEixJG6S95z5008",
+              "function": {
+                "arguments": "{\"product_id\": \"8310926033\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021745,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 174,
+      "prompt_tokens": 6158,
+      "total_tokens": 6332,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4864,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 1294
+    }
+  },
+  "latency_ms": 1133
+}

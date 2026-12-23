@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "fcd04459-0d8f-4ff2-9b62-16bb17fbd39a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes. Please proceed with switching to the 1000ml stainless steel red bottle (item 2439754078).\n\nJust to be absolutely sure:\n- This only modifies order #W8661412 and won’t touch my other orders.\n- The color is red, matching my other 1 L bottle.\n- The refund is $3.28 back to the Visa ending 8676.\n\nI’m a little anxious about the one-time change, but I understand it. Please go ahead and confirm once it’s done.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020770,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 108,
+      "prompt_tokens": 1705,
+      "total_tokens": 1813,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1408,
+      "prompt_cache_miss_tokens": 297
+    }
+  },
+  "latency_ms": 915
+}

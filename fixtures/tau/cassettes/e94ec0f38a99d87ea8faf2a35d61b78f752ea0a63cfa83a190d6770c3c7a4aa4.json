@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "11a8f849-39b8-4fc9-ad2c-10b991607c47",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Just to confirm before I proceed:\n\n- **Order:** #W7464385\n- **Change:** Action Camera from 1080p / not waterproof / silver → **4K / waterproof / silver** (item 6117189161)\n- **Price difference:** $502.28 → $481.50 = **$20.78 refund** to your PayPal (paypal_1261484)\n\n⚠️ Please note: this modification can only be done **once**, and after it's applied the order can no longer be modified or cancelled. Please make sure this is the only item you want to change.\n\nShall I go ahead? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020850,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 135,
+      "prompt_tokens": 7518,
+      "total_tokens": 7653,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 222
+    }
+  },
+  "latency_ms": 1020
+}

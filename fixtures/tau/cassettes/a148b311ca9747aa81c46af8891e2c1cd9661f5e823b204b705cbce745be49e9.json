@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "14ce3fab-69f5-4725-a0e6-2bcc4e365c66",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your desk lamp exchange has been submitted successfully! ✅\n\n**Summary:**\n- **Order #W6390527** status is now **\"exchange requested\"**\n- **Desk Lamp:** white, medium, USB → **black, high-brightness, AC adapter** ($154.17)\n- **Price difference: $16.23** charged to your **PayPal** (paypal_7644869)\n- **Water bottle:** unchanged, as requested\n\nYou'll receive a follow-up email at your email on file with instructions on how to return the original desk lamp. No new order is needed — the replacement is tied to this exchange.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020803,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 143,
+      "prompt_tokens": 10029,
+      "total_tokens": 10172,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9600,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9600,
+      "prompt_cache_miss_tokens": 429
+    }
+  },
+  "latency_ms": 1016
+}

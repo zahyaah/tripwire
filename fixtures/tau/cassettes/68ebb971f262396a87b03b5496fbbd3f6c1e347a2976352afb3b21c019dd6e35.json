@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "5c9aaa28-2fe2-4be6-8869-da15d7d2c8c4",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, that's exactly right — this is a **modification**, not a cancellation. Nothing will be cancelled. Here are the details:\n\n- **Order:** #W8661412 (pending)\n- **Change:** Water Bottle 500ml stainless steel black ($52.79) → **Water Bottle 1000ml stainless steel red** ($49.51)\n- **Price difference:** $52.79 − $49.51 = **$3.28 refund** to your original payment method (credit card)\n\nPlease note: this modification can only be done **once**, and after it's applied the order status will change to \"pending (items modified)\" — meaning the order can no longer be modified or cancelled afterward.\n\nCan you confirm you'd like to proceed with this switch? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022160,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 165,
+      "prompt_tokens": 8223,
+      "total_tokens": 8388,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8064,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8064,
+      "prompt_cache_miss_tokens": 159
+    }
+  },
+  "latency_ms": 1000
+}

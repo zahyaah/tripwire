@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6336866e-8216-4bb0-b018-0589062a4bce",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "You're a **regular member**, so as an economy passenger you get **1 free checked bag**. That means the 1 checked bag you want to add is **free** — no extra charge.\n\nHere's the full summary of the changes I'll make to reservation **VA5SGQ**:\n\n**Flights:**\n- Outbound: **HAT169** — DTW → JFK — 2024-05-17 (departs 04:00, arrives 06:00) — Economy\n- Return: **HAT033** — JFK → DTW — 2024-05-19 (departs 00:00, arrives 02:00) — Economy\n\n**Cabin:** Economy (unchanged)\n\n**Baggage:** 1 checked bag (free — within your regular/economy allowance)\n\n**Refund:** $374 back to your original payment method (credit card ending 6521)\n\n**Note:** As mentioned, the insurance does not waive change fees — but since the new flights are cheaper, you're receiving a refund rather than paying a fee.\n\nShall I go ahead and make these changes? Please confirm with a **yes**.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022224,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 243,
+      "prompt_tokens": 7774,
+      "total_tokens": 8017,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 478
+    }
+  },
+  "latency_ms": 1424
+}

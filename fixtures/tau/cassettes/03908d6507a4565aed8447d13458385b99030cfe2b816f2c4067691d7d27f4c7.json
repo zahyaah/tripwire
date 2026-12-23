@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2f03219c-9ade-47fb-99c0-320f2fbc6353",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the situation, James:\n\nYour camera order **#W7464385** is still **pending**, so I can't do an exchange — but I *can* **modify** the item to a different option of the same Action Camera product.\n\nYou asked for the **highest resolution, waterproof** camera for the **same price** as your previous purchase ($502.28). Let me look at the available waterproof options:\n\n| Option | Resolution | Waterproof | Color | Price | Available |\n|--------|-----------|-----------|-------|-------|-----------|\n| 6700049080 | 4K | Yes | Black | $466.75 | ✅ |\n| 6117189161 | 4K | Yes | Silver | $481.50 | ✅ |\n| 5925362855 | 1080p | Yes | Black | $503.51 | ✅ |\n\nThe **highest resolution waterproof** option that's available is **4K** (there are no available 5K waterproof options). The 4K waterproof options are:\n- **Black, $466.75** (cheaper than your original)\n- **Silver, $481.50** (cheaper than your original)\n\nNeither is exactly $502.28, but both are **under** your original price, so you'd receive a refund of the difference. The **Silver 4K waterproof at $481.50** is the closest to your original price while being the highest resolution waterproof option available.\n\nWould you like to modify your order to one of these 4K waterproof options? If so, please confirm which one (Black $466.75 or Silver $481.50), and note that the price difference would be refunded to your PayPal account.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021249,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 358,
+      "prompt_tokens": 6636,
+      "total_tokens": 6994,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5888,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5888,
+      "prompt_cache_miss_tokens": 748
+    }
+  },
+  "latency_ms": 1569
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "a15dcc96-1f6d-4c52-82f0-4d716eee1726",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've checked again, and I'm sorry — there's no exception or override I can apply. The cancellation eligibility rules are firm, and silver membership alone doesn't qualify this reservation for a refunded cancellation. Since you've asked me not to transfer you, I won't.\n\nTo be clear, the only conditions that would allow a refunded cancellation are: booking within the last 24 hours, an airline-cancelled flight, a business-class flight, or travel insurance covering the reason — and none of these apply to reservation M20IZO.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028493,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 121,
+      "prompt_tokens": 7158,
+      "total_tokens": 7279,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 246
+    }
+  },
+  "latency_ms": 879
+}

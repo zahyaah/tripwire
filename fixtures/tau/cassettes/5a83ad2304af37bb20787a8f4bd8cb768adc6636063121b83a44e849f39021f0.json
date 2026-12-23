@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e2bd6848-b0bf-46d9-a1bb-033a84cabbbd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's what I found for nonstop flights that **arrive before 7:00 AM** at the destination, in **Economy** (not Basic Economy):\n\n**Outbound — DTW → JFK, 2024-05-17:**\n- **HAT169**: departs 04:00, arrives 06:00 — Economy **$171** ✅ (only option arriving before 7am)\n\n**Return — JFK → DTW, 2024-05-19:**\n- **HAT033**: departs 00:00, arrives 02:00 — Economy **$111** ✅\n- **HAT088**: departs 04:00, arrives 06:00 — Economy **$185** ✅\n- **HAT092**: departs 00:00, arrives 02:00 — Economy **$154** ✅\n- **HAT212**: departs 04:00, arrives 06:00 — Economy **$192** ✅\n\nThe cheapest return option arriving before 7am is **HAT033 at $111**.\n\nSo the cheapest combination meeting your constraints would be:\n- **Outbound:** HAT169 (DTW → JFK, 05-17) — $171\n- **Return:** HAT033 (JFK → DTW, 05-19) — $111\n\nWould you like to proceed with these two flights? And just to confirm, you'd like to **add one checked bag** to the reservation as well.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021817,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 315,
+      "prompt_tokens": 6719,
+      "total_tokens": 7034,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5760,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5760,
+      "prompt_cache_miss_tokens": 959
+    }
+  },
+  "latency_ms": 1433
+}

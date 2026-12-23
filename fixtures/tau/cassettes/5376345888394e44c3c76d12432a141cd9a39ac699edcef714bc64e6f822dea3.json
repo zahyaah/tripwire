@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d4a5d041-ab22-44f9-a134-ba52bc7bd2b3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Got it — we'll exchange only the desk lamp and skip the water bottle.\n\nHere are the details for the exchange:\n\n- **Order:** #W6390527 (delivered)\n- **Item being exchanged:** Desk Lamp — white, medium brightness, USB — $137.94\n- **New item:** Desk Lamp — black, high brightness, AC adapter — $154.17\n- **Price difference:** $154.17 − $137.94 = **$16.23** (you'll need to pay this)\n\nFor the price difference, I'll need a payment method. Your order was paid via PayPal (`paypal_7644869`). Would you like to use that same PayPal account to cover the $16.23 difference?\n\nOnce you confirm the payment method and give me the go-ahead, here's what happens next:\n- The order status will change to **'exchange requested'**.\n- You'll receive a **follow-up email** with instructions on how and where to return the lamp (no new order needed).\n- The $16.23 difference will be charged to your chosen payment method.\n\nShall I proceed with the exchange using your PayPal account?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022192,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 241,
+      "prompt_tokens": 8846,
+      "total_tokens": 9087,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8704,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8704,
+      "prompt_cache_miss_tokens": 142
+    }
+  },
+  "latency_ms": 1534
+}

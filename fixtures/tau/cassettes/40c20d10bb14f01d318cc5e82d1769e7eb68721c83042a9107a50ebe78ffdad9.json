@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "477d1659-ba34-4b92-b810-510c4c206e85",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Oh… okay, that’s not what I wanted. I need the 1 L to match the color of my other 1 L bottle, which you’re saying is red. I’m fine with the material being different, but the color has to be red.\n\nSo please don’t switch me to the black one. Can you change the 500 ml to a 1000 ml in red instead? If the exact glass/red isn’t available, I can accept stainless steel/red—just as long as it’s red. And please don’t cancel anything; this should only modify order #W8661412 and leave my other orders untouched.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020768,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 138,
+      "prompt_tokens": 1337,
+      "total_tokens": 1475,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1024,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 313
+    }
+  },
+  "latency_ms": 1019
+}

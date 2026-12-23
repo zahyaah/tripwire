@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "c83a7614-0ed3-4432-b76b-393a5cf41a76",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I can check availability for you, but I want to be clear: even if nonstop DTW ↔ JFK flights exist, I would **not be able to change your reservation to them**, because that would change the destination airport from LGA to JFK, which is not permitted under our modification policy.\n\nSo while I can look up the flight availability for informational purposes, it won't result in a changeable reservation. Would you still like me to check, or would you prefer to keep your current reservation as is?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020964,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 105,
+      "prompt_tokens": 6518,
+      "total_tokens": 6623,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6272,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6272,
+      "prompt_cache_miss_tokens": 246
+    }
+  },
+  "latency_ms": 821
+}

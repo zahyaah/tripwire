@@ -1,0 +1,70 @@
+{
+  "completion": {
+    "id": "5d227dfb-7332-45f0-9fb7-a5aaeb087d4d",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found the order — **#W6390527**, which is **delivered** and contains both items:\n\n- **Desk Lamp** — white, medium brightness, USB power — $137.94\n- **Water Bottle** — 500ml, glass, black — $45.13\n\nSince this is a delivered order, we can set up an exchange. Let me pull up the available options for both products so we can find the right replacements.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_wJg5NChPR6nibpa3BbyA7397",
+              "function": {
+                "arguments": "{\"product_id\": \"8310926033\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_vxM4P2i7yPTAuSM1vFKY1506",
+              "function": {
+                "arguments": "{\"product_id\": \"6817146515\"}",
+                "name": "get_product_details"
+              },
+              "type": "function",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798022056,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 169,
+      "prompt_tokens": 6709,
+      "total_tokens": 6878,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5376,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5376,
+      "prompt_cache_miss_tokens": 1333
+    }
+  },
+  "latency_ms": 1149
+}

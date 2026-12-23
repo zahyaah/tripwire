@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3e034112-84c0-4a3c-aa1e-16d848f2eca0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I hear you, and I've looked into it thoroughly — but I have to be straight with you: there is no provision in our policy for cancelling this reservation with a full refund based on silver membership. Re-checking won't change the outcome, and I don't want to give you false hope.\n\nTo recap reservation **M20IZO**:\n- Booked 2024-05-12 (more than 24 hours ago)\n- Economy cabin (not business)\n- No travel insurance\n- Reason: change of plan\n\nNone of the cancellation conditions are met, so I cannot cancel it or process a refund.\n\nThe options I *can* offer are:\n1. **Modify the flight** — change to a different date/flight or cabin (any fare difference would apply).\n2. **Keep the reservation as is.**\n\nWould you like to modify the flight, or is there anything else I can help with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028351,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 188,
+      "prompt_tokens": 7287,
+      "total_tokens": 7475,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7040,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7040,
+      "prompt_cache_miss_tokens": 247
+    }
+  },
+  "latency_ms": 1310
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d45d9203-9118-4c8e-894d-e54eb759e2c2",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Good question. Let me clarify your options based on the order's current status:\n\nThe order status is **\"processed\"** — not **\"pending\"** and not **\"delivered\"**.\n\n- **Cancellation** is only possible for **pending** orders.\n- **Modification** (changing items, address, or payment) is only possible for **pending** orders.\n- **Exchange** is only possible for **delivered** orders.\n\nSince your order is in the **\"processed\"** state, unfortunately I'm not able to cancel it, modify it, or exchange it at this time. None of those actions are available for orders in this status.\n\nOnce the order is **delivered**, you would be able to request an **exchange** (for example, swapping the bookshelf for a camera of the same product type — though note that exchanges must be for the same product type, so a bookshelf cannot be exchanged for a camera, as those are different product types).\n\nI'm sorry I don't have better news for this particular order. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021276,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 225,
+      "prompt_tokens": 5183,
+      "total_tokens": 5408,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4992,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4992,
+      "prompt_cache_miss_tokens": 191
+    }
+  },
+  "latency_ms": 1692
+}

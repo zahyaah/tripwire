@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "da1324de-99f2-48a4-a036-a4bc1560653f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Great! To book this reservation, I'll need the following:\n\n1. **Passenger details** — first name, last name, and date of birth for each passenger (up to 5 passengers).\n2. **Payment method** — a payment method already saved in your profile. Your profile has:\n   - Credit card ending 7334 (mastercard)\n   - Credit card ending 5018 (mastercard)\n   - Travel certificate (balance $250)\n\nPlease note: the total is $290, and the travel certificate balance is $250, so it wouldn't cover the full amount on its own. Let me know which payment method(s) you'd like to use.\n\nAlso, just to confirm the details before booking:\n- **Trip type:** one way\n- **Route:** JFK → SFO (one-stop via SEA)\n- **Flights:** HAT069 (JFK→SEA, 06:00→12:00) + HAT258 (SEA→SFO, 17:00→19:00) on 2024-05-24\n- **Cabin:** economy\n- **Baggage:** 0 checked bags\n- **Insurance:** no\n- **Total:** $290\n\nPlease provide the passenger details and payment choice.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005536,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 263,
+      "prompt_tokens": 9835,
+      "total_tokens": 10098,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9600,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9600,
+      "prompt_cache_miss_tokens": 235
+    }
+  },
+  "latency_ms": 2145
+}

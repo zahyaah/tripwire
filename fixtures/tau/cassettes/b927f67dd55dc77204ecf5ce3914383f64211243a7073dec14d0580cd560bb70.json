@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "65d121c8-95e0-48b2-9ccb-d095bd346b71",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "All three upgrades are complete. Here's a summary:\n\n**Upgrades completed (charged to credit card ...7238):**\n- ✅ **NM1VX1** → business class — $484\n- ✅ **KC18K6** → business class — $740\n- ✅ **H8Q05L** → business class — $163\n- **Total charged: $1,387**\n\n**Cancellation:**\n- ❌ **S61CZX** — could not be cancelled. It doesn't meet any of the cancellation criteria (booked more than 24 hours ago, not a business flight, not cancelled by the airline, and \"change of plans\" is not covered by insurance).\n\n**No action:**\n- **WUNA5K** — flights already flown.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020662,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 172,
+      "prompt_tokens": 13952,
+      "total_tokens": 14124,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 13696,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 13696,
+      "prompt_cache_miss_tokens": 256
+    }
+  },
+  "latency_ms": 1344
+}

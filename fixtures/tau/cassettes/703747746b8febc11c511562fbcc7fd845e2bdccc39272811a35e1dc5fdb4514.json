@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7b84c407-bfb1-4540-944b-208141ded8a6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the economy class options for JFK → SFO on May 24:\n\n**Direct flight:**\n- HAT023: departs 14:00, arrives 20:00 — **$163**\n\n**One-stop flights (via SEA):**\n- HAT069 + HAT011: departs 06:00, arrives 15:00 — $123 + $177 = **$300**\n- HAT069 + HAT258: departs 06:00, arrives 19:00 — $123 + $167 = **$290**\n- HAT069 + HAT274: departs 06:00, arrives 22:00 — $123 + $198 = **$321**\n- HAT083 + HAT011: departs 01:00, arrives 15:00 — $137 + $177 = **$314**\n- HAT083 + HAT107: departs 01:00, arrives 11:00 — $137 + $194 = **$331**\n- HAT083 + HAT258: departs 01:00, arrives 19:00 — $137 + $167 = **$304**\n- HAT083 + HAT274: departs 01:00, arrives 22:00 — $137 + $198 = **$335**\n\nSorted by total economy price:\n1. HAT023 (direct) — $163 ← cheapest\n2. **HAT069 + HAT258 — $290 ← second cheapest**\n3. HAT069 + HAT011 — $300\n4. HAT083 + HAT258 — $304\n5. HAT083 + HAT011 — $314\n6. HAT069 + HAT274 — $321\n7. HAT083 + HAT107 — $331\n8. HAT083 + HAT274 — $335\n\nThe **second cheapest** is the one-stop **HAT069 + HAT258** (JFK → SEA → SFO), departing 06:00 and arriving 19:00, for **$290** per passenger.\n\nWould you like to book this one? If so, please provide the passenger details (first name, last name, and date of birth for each passenger).",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028389,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 470,
+      "prompt_tokens": 9441,
+      "total_tokens": 9911,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7424,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7424,
+      "prompt_cache_miss_tokens": 2017
+    }
+  },
+  "latency_ms": 1542
+}

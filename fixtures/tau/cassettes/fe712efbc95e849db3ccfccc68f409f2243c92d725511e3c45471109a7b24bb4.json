@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7b962c34-3012-476a-a822-f7bab74b1de9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's a summary of the change:\n\n**Change outbound flight to nonstop HAT266 (LAS → IAH, May 19, 13:00–16:00, Economy)**\n\n- **New outbound price:** $146 per passenger (was $353)\n- **Return flight:** HAT112 unchanged\n- **Price difference:** $146 − $353 = −$207 per passenger × 2 passengers = **−$414** (a refund of $414 to you)\n\nSince the new price is lower, you'll be refunded the difference. Per policy, I need a single payment method (gift card or credit card) from your profile for the refund. Your previous payment was a gift card (gift_card_5634230).\n\nWould you like the $414 refund to go to **gift_card_5634230**? And shall I proceed with this change?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021570,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 184,
+      "prompt_tokens": 6002,
+      "total_tokens": 6186,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5760,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5760,
+      "prompt_cache_miss_tokens": 242
+    }
+  },
+  "latency_ms": 1710
+}

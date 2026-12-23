@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "498813d0-826b-481e-b0b7-dc316cb112c3",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thank you for confirming. Here's the return summary:\n\n- **Order:** #W5565470\n- **Items to return:** Electric Kettle ($153.25) and Mechanical Keyboard ($231.37)\n- **Keeping:** Pet Bed\n- **Refund method:** PayPal (original payment method)\n- **Refund amount:** $384.62\n\nOnce processed, the order status will change to \"return requested,\" and you'll receive a follow-up email with instructions on how to return the items.\n\nDo you confirm you'd like to proceed with this return? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005459,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 119,
+      "prompt_tokens": 7414,
+      "total_tokens": 7533,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7168,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7168,
+      "prompt_cache_miss_tokens": 246
+    }
+  },
+  "latency_ms": 994
+}

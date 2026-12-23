@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "f4241eef-eed2-45d5-8e2f-00e50908f534",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the **available 1000ml** water bottle options you could switch to:\n\n| Option | Material | Color | Price |\n|--------|----------|-------|-------|\n| 2439754078 | stainless steel | red | $49.51 |\n| 7661609223 | stainless steel | black | $46.51 |\n\nNote: The 1000ml glass (red) and 1000ml glass (blue) options are currently **out of stock**, so those aren't available.\n\nYour current 500ml bottle is $52.79. Which 1000ml option would you like to switch to? The price difference will be refunded to your original payment method (credit card).",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022156,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 145,
+      "prompt_tokens": 7851,
+      "total_tokens": 7996,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 1067
+    }
+  },
+  "latency_ms": 1420
+}

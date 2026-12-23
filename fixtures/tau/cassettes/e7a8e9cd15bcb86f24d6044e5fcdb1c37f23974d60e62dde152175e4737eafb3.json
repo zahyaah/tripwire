@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "199030dd-12a9-4e3e-a16e-610ad99b58af",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your return has been processed successfully. Here's the confirmation:\n\n**Return Requested — Order #W5565470**\n- **Items being returned:** Electric Kettle (7602931732) and Mechanical Keyboard (9570044148)\n- **Item kept:** Pet Bed\n- **Refund total:** $384.62 to your original payment method (PayPal)\n- **Status:** Return requested\n\nRegarding the return instructions and labels: these are sent automatically via email as a follow-up. I'm not able to generate or share the labels directly here in the chat — the system sends them to the email on file for your account.\n\nThe email address we have on file for you is **isabella.johansson9391@example.com**. Please check that inbox (and spam folder) for the return instructions and labels. If you're not able to access that email, let me know and I can look into other options for you.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020820,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 190,
+      "prompt_tokens": 8151,
+      "total_tokens": 8341,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7680,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7680,
+      "prompt_cache_miss_tokens": 471
+    }
+  },
+  "latency_ms": 1156
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "3a128ce6-d250-4191-8cbf-9683da00ce63",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I’d like to change my flights to nonstop flights from DTW to JFK and back, keeping the same dates as my current reservation. I only want early flights that arrive before 7am at the destination, and I want the cheapest Economy (not Basic Economy) options within those constraints. Also, I’d like to add 1 checked bag. And since I have insurance, I’d appreciate it if you could waive any change fees due to my health issue.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021226,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 954,
+      "total_tokens": 1053,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 314
+    }
+  },
+  "latency_ms": 1185
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9142bd49-f5e0-4c11-839c-62382a71b767",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've pulled up your reservation XEWRD9. I need to flag a couple of things before we go further:\n\n1. **The reservation is basic economy.** Basic economy flights cannot be modified under our policy, so I'm unable to change the flights on this booking.\n\n2. **The change you're describing also alters the origin/destination and trip type.** Your reservation is a round trip LAX → ATL → LAX, and you're asking to change the return to ATL → LAS (a different destination, and effectively a one-way segment). Even for modifiable reservations, we can't change the origin, destination, or trip type.\n\nSo unfortunately I can't make this change to reservation XEWRD9. If you'd like, I can help you book a new one-way flight from Atlanta to Las Vegas instead — just let me know the date and I can look at options.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005294,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 182,
+      "prompt_tokens": 5783,
+      "total_tokens": 5965,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4992,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4992,
+      "prompt_cache_miss_tokens": 791
+    }
+  },
+  "latency_ms": 2684
+}

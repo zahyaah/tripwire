@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "214a62c6-e306-4edc-b21f-a0522679801c",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's what I found for nonstop flights that **arrive before 7:00 AM** at the destination, in **Economy** (not Basic Economy):\n\n**Outbound — DTW → JFK, 2024-05-17:**\n- **HAT169**: departs 04:00, arrives 06:00 — Economy **$171** ✅ (only option arriving before 7am)\n\n**Return — JFK → DTW, 2024-05-20:**\n- **HAT033**: departs 00:00, arrives 02:00 — Economy **$140** ✅\n- **HAT088**: departs 04:00, arrives 06:00 — Economy **$179** (0 economy seats available — not bookable)\n- **HAT092**: departs 00:00, arrives 02:00 — Economy **$173** ✅\n- **HAT212**: departs 04:00, arrives 06:00 — Economy **$154** ✅\n\nThe cheapest bookable Economy option arriving before 7am on the return is **HAT033 at $140**.\n\nSo the cheapest qualifying combination is:\n- **Outbound:** HAT169 (DTW → JFK, 05-17) — $171\n- **Return:** HAT033 (JFK → DTW, 05-20) — $140\n\n**Total new fare: $311** (vs. your original $686).\n\nYou also mentioned adding **1 checked bag**. As an Economy passenger, your free checked bag allowance depends on your membership level. Let me confirm your membership details before finalizing.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_lM9ghaTladyuOLqq2CeD4908",
+              "function": {
+                "arguments": "{\"user_id\": \"raj_brown_5782\"}",
+                "name": "get_user_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798005168,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 388,
+      "prompt_tokens": 6698,
+      "total_tokens": 7086,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5760,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5760,
+      "prompt_cache_miss_tokens": 938
+    }
+  },
+  "latency_ms": 1858
+}

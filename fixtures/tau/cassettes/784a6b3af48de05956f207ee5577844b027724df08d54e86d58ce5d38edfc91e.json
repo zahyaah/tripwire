@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "1750ac58-ac77-449c-887c-b0546df4ec21",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "The flights have been updated. Now let me add the checked bag.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_yGTEcpQchrDR1XTRqgeA0620",
+              "function": {
+                "arguments": "{\"reservation_id\": \"VA5SGQ\", \"total_baggages\": 1, \"nonfree_baggages\": 0, \"payment_id\": \"credit_card_8003957\"}",
+                "name": "update_reservation_baggages"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021092,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 120,
+      "prompt_tokens": 8726,
+      "total_tokens": 8846,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8448,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8448,
+      "prompt_cache_miss_tokens": 278
+    }
+  },
+  "latency_ms": 901
+}

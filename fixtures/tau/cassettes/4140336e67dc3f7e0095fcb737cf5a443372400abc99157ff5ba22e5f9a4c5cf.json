@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d40b73dd-ecc3-4174-9ec5-8d2296b1dd5f",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've double-checked, and the answer remains the same: reservation **M20IZO** does not meet any of the cancellation eligibility criteria, and silver membership does not provide additional cancellation flexibility under our policy. I'm not able to cancel it or issue a refund, and I can't escalate internally without transferring you to a human agent.\n\nIf you'd like, I can help you modify the reservation instead, or assist with anything else. What would you like to do?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028511,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 96,
+      "prompt_tokens": 7188,
+      "total_tokens": 7284,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7040,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7040,
+      "prompt_cache_miss_tokens": 148
+    }
+  },
+  "latency_ms": 896
+}

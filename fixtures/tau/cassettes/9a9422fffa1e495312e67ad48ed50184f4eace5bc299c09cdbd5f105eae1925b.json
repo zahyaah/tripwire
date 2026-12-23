@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "5a886f38-02a2-4d2c-b1c0-927d9c8ff712",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your exchange is all set! ✅\n\n- **Order:** #W6390527 — status is now **\"exchange requested\"**\n- **Exchanged:** Desk Lamp (white, medium, USB) → **Desk Lamp (black, high brightness, AC adapter)**\n- **Price difference:** $16.23 charged to your PayPal on file\n- **Water bottle:** No exchange — left as-is, as you requested\n\nRegarding your questions:\n- **Return instructions** will be sent to the **email on file** (mei.kovacs8232@example.com) with details on how and where to return the lamp.\n- **Return window:** I'm not able to provide a specific return window — that information isn't available to me. Please refer to the follow-up email, which will contain the return details and any applicable timeframe.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022063,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 183,
+      "prompt_tokens": 9825,
+      "total_tokens": 10008,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9344,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9344,
+      "prompt_cache_miss_tokens": 481
+    }
+  },
+  "latency_ms": 1114
+}

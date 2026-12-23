@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9506de48-c5c8-4c44-b61c-36d403ea2567",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Done! Here's the confirmation for **Order #W8661412**:\n\n- ✅ Water Bottle swapped: **500ml stainless steel black** → **1000ml stainless steel red** ($49.51)\n- ✅ Order status: **pending (item modified)**\n- ✅ Refund of **$3.28** issued to your **credit card** (5–7 business days)\n\n**Updated order total:**\n- Wristwatch: $2,009.03\n- Water Bottle (1000ml stainless steel red): $49.51\n- Office Chair: $488.81\n- **New total: $2,547.35** (was $2,550.63 — reflecting the $3.28 refund)\n\nAs noted, this order can no longer be modified or cancelled. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005410,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 177,
+      "prompt_tokens": 8939,
+      "total_tokens": 9116,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8448,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8448,
+      "prompt_cache_miss_tokens": 491
+    }
+  },
+  "latency_ms": 1344
+}

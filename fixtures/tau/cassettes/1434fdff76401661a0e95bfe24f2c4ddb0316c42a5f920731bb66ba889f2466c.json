@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "c4dc503c-244d-443c-b476-6a59c924b01b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I hear you, and I understand this is frustrating. Unfortunately, my answer has to stay the same: I'm not able to cancel reservation **M20IZO** or issue a refund, because it doesn't meet any of the cancellation eligibility conditions (booked within 24 hours, airline-cancelled flight, business cabin, or travel insurance covering the reason). Silver membership alone doesn't qualify a reservation for cancellation.\n\nIf you'd like, I can help with something else — for example, modifying the reservation (changing flights or cabin) rather than cancelling it. Would you like to explore that?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028300,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 123,
+      "prompt_tokens": 7156,
+      "total_tokens": 7279,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6912,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6912,
+      "prompt_cache_miss_tokens": 244
+    }
+  },
+  "latency_ms": 982
+}

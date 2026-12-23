@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "879d4fb4-d671-4be1-9c5b-1ec2f34a1c79",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the breakdown of the business class upgrade costs:\n\n**NM1VX1** (MSP↔EWR, 1 passenger)\n- Business: HAT300 $280 + HAT208 $357 = $637\n- Originally paid: $183\n- **Difference due: $454**\n\n**KC18K6** (MSP→CLT, 1 passenger)\n- Business: HAT300 $460 + HAT215 $386 = $846\n- Originally paid: $136\n- **Difference due: $710**\n\n**H8Q05L** (JFK→ATL, 1 passenger)\n- Business: HAT268 $237\n- Originally paid: $104\n- **Difference due: $133**\n\n**Total upgrade cost: $1,297**\n\nAlso, regarding the **S61CZX cancellation**: since the booking was made on 2024-05-02 (not within 24 hours), it's economy class (not business), and the reason is not covered by insurance (no health/weather issue), I'm unable to cancel this reservation under our policy. I'm sorry for the inconvenience.\n\nWould you like me to proceed with any of the business class upgrades? If so, please let me know which ones, and note that payment must be made with a single gift card or credit card already on your profile.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021178,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 281,
+      "prompt_tokens": 12152,
+      "total_tokens": 12433,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 11904,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 11904,
+      "prompt_cache_miss_tokens": 248
+    }
+  },
+  "latency_ms": 1412
+}

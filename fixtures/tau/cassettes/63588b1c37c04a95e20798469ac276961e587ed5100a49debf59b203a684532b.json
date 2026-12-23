@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "aa783af5-faca-4914-93cb-1995ab9ef141",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I found two nonstop options for your outbound leg (LAS → IAH on 2024-05-19), both in economy:\n\n| Flight | Departure | Arrival | Economy Price |\n|--------|-----------|---------|---------------|\n| HAT266 | 13:00 | 16:00 | $146 |\n| HAT175 | 17:00 | 20:00 | $155 |\n\nA couple of things to note:\n- Your reservation is a **round trip**, so the return flight (HAT112, IAH → LAS on 2024-05-27) will remain unchanged.\n- The current outbound flights (HAT284 + HAT152) total $161 + $192 = **$353** per passenger. The new nonstop flight will replace both segments.\n\nWhich nonstop flight would you like — **HAT266** or **HAT175**?\n\nAlso, just to confirm: I'm unable to remove the checked bag, as bags can only be added, not removed. Would you still like to proceed with the flight change?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021847,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 223,
+      "prompt_tokens": 6326,
+      "total_tokens": 6549,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6016,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6016,
+      "prompt_cache_miss_tokens": 310
+    }
+  },
+  "latency_ms": 1378
+}

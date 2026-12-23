@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "27daca3b-aca3-49cb-8497-8d37b9ea5a13",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me verify the cancellation eligibility for S61CZX first. The booking was made on 2024-05-02, which is more than 24 hours ago. The flight is not airline-cancelled, it's not a business flight, and the reason (change of plan) is not covered by insurance. \n\nUnfortunately, S61CZX does **not** meet any of the cancellation criteria:\n- Not within the last 24 hours (booked 2024-05-02)\n- Not cancelled by the airline\n- Not a business flight (it's economy)\n- Travel insurance is present, but \"change of plan\" is not a covered reason (only health or weather)\n\nI'm sorry, but I'm unable to cancel S61CZX under the policy.\n\nFor the upgrades, I can proceed with all three using your credit card. Let me confirm the details before I make any changes:\n\n**Upgrade 1 — NM1VX1** (MSP↔EWR, → business):\n- HAT300 MSP→EWR 05-25, HAT208 EWR→MSP 05-27\n- Charge: $454 to credit card ...7238\n\n**Upgrade 2 — KC18K6** (MSP→CLT, → business):\n- HAT300 MSP→EWR 05-21, HAT215 EWR→CLT 05-21\n- Charge: $710 to credit card ...7238\n\n**Upgrade 3 — H8Q05L** (JFK→ATL, → business):\n- HAT268 JFK→ATL 05-24\n- Charge: $133 to credit card ...7238\n\n**Total charge: $1,297 to credit card ...7238**\n\nShall I proceed with these three upgrades?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021485,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 378,
+      "prompt_tokens": 12394,
+      "total_tokens": 12772,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12160,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12160,
+      "prompt_cache_miss_tokens": 234
+    }
+  },
+  "latency_ms": 1793
+}

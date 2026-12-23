@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ecfb0883-79db-4be7-98fb-92cb53515b65",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand, but I have to follow the cancellation policy. Let me check your reservation against the eligibility rules:\n\n- **Booked within the last 24 hours?** No — it was created on 2024-05-12, and today is 2024-05-15.\n- **Flight cancelled by airline?** No.\n- **Business class?** No — this reservation is economy.\n- **Travel insurance covering the reason?** No — this reservation has no insurance.\n\nSince none of these conditions are met, I'm unable to cancel this reservation for a refund. Silver membership alone does not qualify a reservation for cancellation/refund under our policy.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005383,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 145,
+      "prompt_tokens": 6737,
+      "total_tokens": 6882,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 209
+    }
+  },
+  "latency_ms": 1402
+}

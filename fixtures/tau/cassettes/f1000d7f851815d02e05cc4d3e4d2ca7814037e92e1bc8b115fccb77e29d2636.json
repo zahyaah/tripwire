@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2e380498-2b03-4f19-91a4-c3f68a76cafd",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the full breakdown of the upgrade costs:\n\n| Reservation | Flights | Upgrade Cost |\n|---|---|---|\n| **NM1VX1** | HAT300 + HAT208 | $484 |\n| **KC18K6** | HAT300 + HAT215 | $740 |\n| **H8Q05L** | HAT268 | $163 |\n| **Total** | | **$1,387** |\n\nSo the total cost to upgrade all eligible flights to business class is **$1,387**.\n\nPlease note:\n- Each upgrade requires a payment method (a single gift card or credit card from your profile) to cover the difference.\n- The cancellation of **S61CZX** (change of plan) is separate and would be refunded to the original payment method.\n\nWould you like me to proceed with all three upgrades, and confirm the cancellation of S61CZX?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020785,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 185,
+      "prompt_tokens": 12418,
+      "total_tokens": 12603,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12160,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12160,
+      "prompt_cache_miss_tokens": 258
+    }
+  },
+  "latency_ms": 1095
+}

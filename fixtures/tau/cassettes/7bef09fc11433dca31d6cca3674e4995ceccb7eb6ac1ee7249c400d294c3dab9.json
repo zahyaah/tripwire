@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "6431ba3f-4760-4d10-b422-66e539951e99",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the modification I'll make to your pending order **#W7464385**:\n\n- **Change:** Action Camera (1080p, not waterproof, silver) → **Action Camera (4K, waterproof, black)**\n- **New item price:** $466.75 (was $502.28)\n- **Refund difference:** $35.53 to your PayPal (paypal_1261484)\n\nPlease note: this modification can only be done **once**, and after it's applied the order status will change to \"pending (items modified)\" — meaning it can no longer be modified or cancelled afterward.\n\nCan you confirm you'd like to proceed with this modification? (yes/no)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020580,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 143,
+      "prompt_tokens": 7501,
+      "total_tokens": 7644,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 205
+    }
+  },
+  "latency_ms": 1061
+}

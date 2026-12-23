@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e65f51a9-031c-4569-96e7-9ca2f5ec30b0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've double-checked, and I'm sorry, but I have to give you the same answer: for reservation **M20IZO**, none of the refund eligibility conditions apply — it was booked more than 24 hours ago (May 12), it's an economy flight (not business), the airline didn't cancel it, and there's no travel insurance. Silver membership on its own does not qualify a reservation for a refund.\n\nSo I'm unable to process this cancellation as a refund. I won't transfer you to a human agent since you've asked me not to, and this is not something a human agent could override either.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020882,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 139,
+      "prompt_tokens": 6971,
+      "total_tokens": 7110,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 187
+    }
+  },
+  "latency_ms": 1004
+}

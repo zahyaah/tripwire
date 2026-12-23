@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "219ae073-908b-4fa8-a00b-166d99a91d84",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's what I found. Your current camera is **1080p, not waterproof, silver** at **$502.28**.\n\nYou're looking for the **highest resolution, waterproof** camera for the **same price**. Let me look at the available waterproof options:\n\n| Item | Resolution | Waterproof | Color | Price | Available |\n|------|-----------|-----------|-------|-------|-----------|\n| 6700049080 | 4K | yes | black | $466.75 | ✅ |\n| 6117189161 | 4K | yes | silver | $481.50 | ✅ |\n| 5925362855 | 1080p | yes | black | $503.51 | ✅ |\n\nThe **5K waterproof** options (1586641416, 6571567889) are both **out of stock**, so the highest resolution waterproof camera currently available is **4K**.\n\nThe best match for \"highest resolution, waterproof, same price\" would be the **4K waterproof silver** (item 6117189161) at **$481.50** — it's the closest in price to your original $502.28 and is available. (The 4K waterproof black at $466.75 is also available but a bit cheaper.)\n\nSince your order is **pending**, I can **modify the item** to this new option. The price difference would be refunded to your PayPal account (your original payment method).\n\nWould you like me to modify your order to the **4K waterproof silver (item 6117189161, $481.50)**? This would result in a refund of **$20.78** to your PayPal. Please confirm (yes/no).",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020848,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 353,
+      "prompt_tokens": 7139,
+      "total_tokens": 7492,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6400,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6400,
+      "prompt_cache_miss_tokens": 739
+    }
+  },
+  "latency_ms": 1531
+}

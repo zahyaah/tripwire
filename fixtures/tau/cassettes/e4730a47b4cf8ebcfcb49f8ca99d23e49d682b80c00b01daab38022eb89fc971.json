@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2a0f1120-3d63-4b0a-923c-dcb9afa7df11",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've located your reservation. Unfortunately, I'm not able to make this change. Here's why:\n\nYour reservation XEWRD9 is booked in **basic economy** cabin class. Per our policy, basic economy flights cannot be modified — this includes changing the flights, origin, or destination. Additionally, changing the destination from Los Angeles to Las Vegas would change the origin/destination of the reservation, which isn't permitted on any reservation type.\n\nI'm sorry I can't help with this particular change. Is there anything else I can assist you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021661,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 111,
+      "prompt_tokens": 5618,
+      "total_tokens": 5729,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4864,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 754
+    }
+  },
+  "latency_ms": 858
+}

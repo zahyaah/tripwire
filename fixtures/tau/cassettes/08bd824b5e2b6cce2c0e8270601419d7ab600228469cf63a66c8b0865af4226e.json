@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "d74940f0-9f24-452a-b732-e85b1bd51c1c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand your frustration, but I have to be clear: I cannot cancel reservation M20IZO with a refund, and I cannot escalate internally without transferring you to a human agent. The cancellation eligibility rules are fixed and this reservation does not qualify:\n\n- Booked more than 24 hours ago (created 2024-05-12)\n- Not cancelled by the airline\n- Economy cabin, not business\n- No travel insurance\n\nSilver membership does not change these rules. If you'd like, I can transfer you to a human agent to discuss further, but I cannot process the refund myself.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021592,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 131,
+      "prompt_tokens": 6940,
+      "total_tokens": 7071,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 156
+    }
+  },
+  "latency_ms": 936
+}

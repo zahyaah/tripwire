@@ -1,0 +1,79 @@
+{
+  "completion": {
+    "id": "232de0d8-7d05-4ea6-9e18-b3ff7447e49c",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'll proceed with all three actions. Let me confirm the details before executing:\n\n1. **Cancel S61CZX** (LAX↔CLT round trip, contains 5.5h flights)\n2. **Upgrade NM1VX1 to business** — pay $484 with Visa ...7238\n3. **Upgrade H8Q05L to business** — pay $163 with Visa ...7238\n\nLet me execute these now.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_kuqkx72dniWydlnLRTVt5008",
+              "function": {
+                "arguments": "{\"reservation_id\": \"S61CZX\"}",
+                "name": "cancel_reservation"
+              },
+              "type": "function",
+              "index": 0
+            },
+            {
+              "id": "call_01_PfgRxM8DXOdY5pZ7RFf43950",
+              "function": {
+                "arguments": "{\"reservation_id\": \"NM1VX1\", \"cabin\": \"business\", \"flights\": [{\"flight_number\": \"HAT300\", \"date\": \"2024-05-25\"}, {\"flight_number\": \"HAT208\", \"date\": \"2024-05-27\"}], \"payment_id\": \"credit_card_4196779\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function",
+              "index": 1
+            },
+            {
+              "id": "call_02_UHqvbJGJ7bk26x4LudXy5669",
+              "function": {
+                "arguments": "{\"reservation_id\": \"H8Q05L\", \"cabin\": \"business\", \"flights\": [{\"flight_number\": \"HAT268\", \"date\": \"2024-05-24\"}], \"payment_id\": \"credit_card_4196779\"}",
+                "name": "update_reservation_flights"
+              },
+              "type": "function",
+              "index": 2
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798021330,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 385,
+      "prompt_tokens": 12510,
+      "total_tokens": 12895,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12288,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12288,
+      "prompt_cache_miss_tokens": 222
+    }
+  },
+  "latency_ms": 1737
+}

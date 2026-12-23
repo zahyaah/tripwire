@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ab1bf10c-6b1c-4e6c-b017-e285ff38013e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the full breakdown of upgrade costs to business class:\n\n| Reservation | Original Paid | New Business Total | Difference |\n|---|---|---|---|\n| **NM1VX1** | $183 | $637 | **$454** |\n| **KC18K6** | $136 | $846 | **$710** |\n| **H8Q05L** | $104 | $237 | **$133** |\n| **Total** | | | **$1,297** |\n\nThe total cost to upgrade all three eligible reservations to business class would be **$1,297**.\n\nPlease note:\n- Each upgrade requires a payment method (a single gift card or credit card) for the difference, and it must already be in your profile.\n- The cancellation of **S61CZX** is separate and would be refunded to the original payment method (credit card) within 5–7 business days.\n\nWould you like to proceed with all three upgrades, and with the cancellation of S61CZX?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022042,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 206,
+      "prompt_tokens": 12318,
+      "total_tokens": 12524,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12160,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12160,
+      "prompt_cache_miss_tokens": 158
+    }
+  },
+  "latency_ms": 1636
+}

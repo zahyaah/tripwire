@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "06e6f789-50a6-445d-a57e-b4d5f247fd40",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks for laying that out. I need the color to match my other 1 L bottle—so color has to be the same as that one. I’m not sure what color my other 1 L bottle is, and I don’t have the order number. Could you look it up under my name and zip (Emma Kovacs, 32190) and tell me the color on that 1 L order?\n\nOnce you confirm the color, please switch my 500 ml bottle to the 1 L in that same color. If the exact material isn’t available, I can accept a different material, but the color must match. And please don’t cancel any orders—just change the 500 ml item.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021308,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 148,
+      "prompt_tokens": 832,
+      "total_tokens": 980,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 192
+    }
+  },
+  "latency_ms": 1224
+}

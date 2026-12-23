@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "2e357ab9-12b2-4787-b171-c783565bb47e",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Your return has been successfully submitted. Here's the confirmation:\n\n**Return Confirmation — Order #W5565470**\n- **Updated status:** return requested\n- **Items being returned:**\n  - Electric Kettle (item 7602931732) — $153.25\n  - Mechanical Keyboard (item 9570044148) — $231.37\n- **Kept:** Pet Bed\n- **Refund method:** Original payment method (PayPal)\n- **Refund amount:** $384.62\n\nThe return labels and instructions will be sent to your email on file: **isabella.johansson9391@example.com**.\n\nRegarding your specific questions:\n- **Return from Houston address / packaging:** The return is set up against the Houston delivery address on the order. The email instructions will detail how to return the items from that address. I don't have information about packaging requirements beyond what's in those instructions, so please refer to the email.\n- **Carrier pickup vs. drop-off:** The email instructions will specify the return method (pickup or drop-off).\n- **Restocking fee / return shipping cost:** I don't have information about any restocking fees or return shipping costs — please refer to the email instructions for those details.\n- **Return authorization/confirmation number:** I don't have a separate return authorization number to provide beyond the order ID (#W5565470) and the updated status of \"return requested.\" The email you receive will contain any return-specific reference details.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021370,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 319,
+      "prompt_tokens": 7718,
+      "total_tokens": 8037,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7296,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7296,
+      "prompt_cache_miss_tokens": 422
+    }
+  },
+  "latency_ms": 1770
+}

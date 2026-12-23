@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9d450963-1f62-46bd-a691-8e2f1f1fe36c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's the upgrade cost breakdown:\n\n**NM1VX1 (MSP↔EWR, 1 pax):**\n- HAT300 business: $280 (was $100)\n- HAT208 business: $357 (was $53)\n- Difference: **$484**\n\n**H8Q05L (JFK→ATL, 1 pax):**\n- HAT268 business: $237 (was $74)\n- Difference: **$163**\n\n**Total upgrade cost: $647**\n\nFor payment, I'll need a single credit card or gift card from your profile for each upgrade. Your profile has:\n- Credit card (visa ...7238)\n- Gift card ($274 balance)\n\nNote: the gift card only has $274, which wouldn't cover the $484 for NM1VX1. How would you like to pay for each upgrade? And shall I proceed with cancelling S61CZX as well?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021328,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 196,
+      "prompt_tokens": 12279,
+      "total_tokens": 12475,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12032,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12032,
+      "prompt_cache_miss_tokens": 247
+    }
+  },
+  "latency_ms": 1526
+}

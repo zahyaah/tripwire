@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "0916865c-20d8-4f2c-a101-d609f6d23649",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Hi. I just bought a 500ml water bottle, but now I’m feeling kind of bad about it. I actually just placed another order for a 1000ml bottle, and I’d really prefer to switch the smaller one for the bigger size instead. Is that possible? I don’t want to cancel anything, just change the 500ml to the 1L one.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798022282,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 81,
+      "prompt_tokens": 484,
+      "total_tokens": 565,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 256,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 256,
+      "prompt_cache_miss_tokens": 228
+    }
+  },
+  "latency_ms": 744
+}

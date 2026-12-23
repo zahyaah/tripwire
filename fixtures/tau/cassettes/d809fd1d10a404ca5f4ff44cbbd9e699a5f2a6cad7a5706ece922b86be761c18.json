@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "5908dc7d-a66c-47c3-8ea6-003ba3c40d4a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand your frustration, but I have to follow the policy. Silver membership does not create an exception to the cancellation refund rules, and I'm not able to make exceptions to policy.\n\nTo summarize: your reservation M20IZO (JFK→MCO, May 22, economy, no insurance, booked May 12) does not meet any of the conditions for a refunded cancellation, so I cannot process it with a refund.\n\nIs there anything else I can help you with — for example, modifying the reservation instead?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798005528,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 107,
+      "prompt_tokens": 6947,
+      "total_tokens": 7054,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6784,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6784,
+      "prompt_cache_miss_tokens": 163
+    }
+  },
+  "latency_ms": 1531
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "47ffdabc-8b08-4993-85e9-997be5d2cd4b",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here's what I found. You want the **highest resolution, waterproof** Action Camera for the **same price** ($502.28). Let me look at the available waterproof options:\n\n| Item ID | Resolution | Waterproof | Color | Price | Available |\n|---------|-----------|-----------|-------|-------|-----------|\n| 6700049080 | 4K | Yes | Black | $466.75 | ✅ |\n| 6117189161 | 4K | Yes | Silver | $481.50 | ✅ |\n| 5925362855 | 1080p | Yes | Black | $503.51 | ✅ |\n\nThe **5K waterproof** variants (1586641416, 6571567889) are both **out of stock**, so the highest-resolution waterproof option currently available is **4K**.\n\nThe best match for \"highest resolution, waterproof, same price\" is:\n- **Item 6117189161** — 4K, waterproof, silver, **$481.50** (closest to your original $502.28, and it's the higher-priced of the two available 4K waterproof options)\n\nThis would be a **price difference of -$20.78** (a refund to you), since $481.50 is less than the $502.28 you paid.\n\nWould you like to proceed with modifying your order **#W7464385** to this **4K waterproof silver** camera (item 6117189161)? Please confirm with **yes** to proceed.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021833,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 318,
+      "prompt_tokens": 7189,
+      "total_tokens": 7507,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6400,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6400,
+      "prompt_cache_miss_tokens": 789
+    }
+  },
+  "latency_ms": 1769
+}

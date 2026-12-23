@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "673e331d-96c3-416c-9e7a-38d56ea37bbe",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand, and I'm sorry for the frustration. Unfortunately, I'm not able to make an exception here. For reservation **M20IZO**:\n\n- It was booked on May 12, which is more than 24 hours ago\n- It's an economy reservation (not business)\n- There's no travel insurance on the reservation\n- The reason is a change of plan, which isn't covered by insurance\n\nUnder our policy, none of the cancellation eligibility conditions are met, and silver membership alone does not qualify a reservation for cancellation. So I'm unable to cancel this reservation or issue a refund.\n\nIs there anything else I can help you with — for example, modifying the reservation instead?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028593,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 142,
+      "prompt_tokens": 6865,
+      "total_tokens": 7007,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6656,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6656,
+      "prompt_cache_miss_tokens": 209
+    }
+  },
+  "latency_ms": 1041
+}

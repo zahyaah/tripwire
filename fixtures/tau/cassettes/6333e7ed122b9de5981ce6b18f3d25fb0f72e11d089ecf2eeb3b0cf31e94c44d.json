@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "b4e58770-29f9-4ef5-acf2-582f59305a4c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Done! Here's the summary of your order **#W8661412**:\n\n- ✅ Water bottle swapped: **1000ml stainless steel red** (item 2439754078) — $49.51\n- ✅ Refund of **$3.28** issued to your Visa ending 8676\n- ✅ Wristwatch and Office Chair — unchanged\n- ✅ No orders cancelled\n- Order status is now **\"pending (item modified)\"**\n\nAs noted, this order can no longer be modified or cancelled going forward. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020643,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 120,
+      "prompt_tokens": 9165,
+      "total_tokens": 9285,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 8704,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 8704,
+      "prompt_cache_miss_tokens": 461
+    }
+  },
+  "latency_ms": 1046
+}

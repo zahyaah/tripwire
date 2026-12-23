@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "fd36a366-c1a1-46f4-ab5a-0185757840a2",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand your preference, and I'm sorry for the inconvenience. Unfortunately, changing the origin or destination airport is not permitted under our modification policy — this applies regardless of insurance or the reason for the change. Travel insurance covers cancellation refunds for health/weather reasons, but it does not allow changing the origin or destination of a reservation.\n\nSo I'm unable to switch you to DTW ↔ JFK. What I **can** do is search for **nonstop DTW ↔ LGA** flights on your same dates (outbound 2024-05-17, return 2024-05-19) arriving before 7am, in Economy, and add one checked bag.\n\nWould you like me to proceed with that search?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021530,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 149,
+      "prompt_tokens": 5815,
+      "total_tokens": 5964,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5632,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5632,
+      "prompt_cache_miss_tokens": 183
+    }
+  },
+  "latency_ms": 1018
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "ae2eb2ed-d29b-4c52-b6a0-d6150ab26239",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "S61CZX is cancelled and the $667 refund will go to your credit card within 5–7 business days.\n\nNow for the upgrades. I'll need a payment method for each. You have these options in your profile:\n- **credit_card_4196779** (Visa ending 7238)\n- **gift_card_5094406** ($274 balance)\n- **certificate_8045380** ($500)\n- **certificate_3887113** ($150)\n\nNote: travel certificates cannot be used for upgrade payments per policy — only a single gift card or credit card. Which payment method would you like to use for the upgrade charges? (You can use the same one for all three, or specify per reservation.)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020787,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 153,
+      "prompt_tokens": 13066,
+      "total_tokens": 13219,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12672,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12672,
+      "prompt_cache_miss_tokens": 394
+    }
+  },
+  "latency_ms": 1644
+}

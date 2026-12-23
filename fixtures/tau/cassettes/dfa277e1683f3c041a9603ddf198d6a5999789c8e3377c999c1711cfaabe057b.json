@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "7720308b-c026-4ed2-9c1b-d062d04e9838",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "All done! Here's a summary of your updated reservation **VA5SGQ**:\n\n**New flights (Economy):**\n- **Outbound 2024-05-17:** HAT275 (DTW→PHX, dep 00:00, arr 04:00) + HAT226 (PHX→LGA, dep 08:00, arr 12:30)\n- **Return 2024-05-19:** HAT002 (LGA→PHX, dep 21:00, arr 01:30+1) + HAT106 (PHX→DTW, dep 04:00, arr 08:00)\n\n**Baggage:** 1 checked bag (free — no charge)\n\n**Refund:** The new flight total came to **$614** (142 + 137 + 174 + 131), so the refund of **$72** has been applied to your original card, **credit_card_8003957 (Visa ••••6521)**. Refunds typically post within 5–7 business days.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021400,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 236,
+      "prompt_tokens": 15127,
+      "total_tokens": 15363,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 14720,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 14720,
+      "prompt_cache_miss_tokens": 407
+    }
+  },
+  "latency_ms": 1650
+}

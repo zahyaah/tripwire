@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "15904354-0c87-47ac-9f78-5906fd7f11ee",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I’d like to change my flights to nonstop options from DTW to JFK and back, but keep the same travel dates as my current reservation. I only want flights that arrive before 7am at the destination, and I’d like the cheapest Economy (not Basic Economy) options within those constraints. Also, I want to add one checked bag. For the return, I’d like it to leave on the 19th. Can you help me figure out which flights fit these requirements?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021375,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 103,
+      "prompt_tokens": 933,
+      "total_tokens": 1036,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 293
+    }
+  },
+  "latency_ms": 811
+}

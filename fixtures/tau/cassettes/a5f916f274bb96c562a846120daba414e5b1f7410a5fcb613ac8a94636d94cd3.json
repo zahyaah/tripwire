@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "1be0fd72-eefa-4afa-8819-2d54244c7292",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Thanks, Raj. I've pulled up your reservation **VA5SGQ**. Here's a summary:\n\n- **Trip type:** Round trip\n- **Cabin:** Economy\n- **Passengers:** 1 (Raj Brown)\n- **Insurance:** Yes\n- **Flights:**\n  1. HAT035 — DTW → PHX — 2024-05-17\n  2. HAT066 — PHX → LGA — 2024-05-17\n  3. HAT002 — LGA → PHX — 2024-05-19\n  4. HAT106 — PHX → DTW — 2024-05-20\n\nYou mentioned you'd like to make some changes. Could you tell me specifically what you'd like to change? For example:\n\n- Changing the **flights/dates**\n- Changing the **cabin class**\n- Adding **checked bags**\n- Modifying **passenger information**\n\nAlso, just to clarify on the insurance: travel insurance enables a **full refund if you cancel** the flight for a covered health or weather reason. It doesn't waive change fees for modifying flights. So if your goal is to cancel due to your health issue, that's something we can look into. Could you let me know exactly what you're hoping to do?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020700,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 274,
+      "prompt_tokens": 5414,
+      "total_tokens": 5688,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4992,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4992,
+      "prompt_cache_miss_tokens": 422
+    }
+  },
+  "latency_ms": 1542
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "61f898d5-3358-4616-86c6-103292737990",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Let me sort the economy options by total price:\n\n1. **HAT023** (direct) — $163\n2. **HAT069 + HAT258** — $290\n3. **HAT069 + HAT011** — $300\n4. **HAT083 + HAT258** — $304\n5. **HAT083 + HAT011** — $314\n6. **HAT069 + HAT274** — $321\n7. **HAT083 + HAT107** — $331\n8. **HAT083 + HAT274** — $335\n\nThe **second cheapest** is **HAT069 + HAT258** at **$290**:\n- **HAT069** — JFK→SEA, departs 06:00, arrives 12:00\n- **HAT258** — SEA→SFO, departs 17:00, arrives 19:00\n\nHere's the booking summary:\n\n- **Trip type:** One-way\n- **Cabin:** Economy\n- **Passenger:** Aarav Ahmed (DOB 1981-05-26)\n- **Flights:** HAT069 (JFK→SEA, 2024-05-24) + HAT258 (SEA→SFO, 2024-05-24)\n- **Travel insurance:** No\n- **Checked bags:** 0\n- **Total price:** $290\n\nFor payment, I'll need a payment method from your profile. You have:\n- Credit card ending 7334 (mastercard)\n- Credit card ending 5018 (mastercard)\n- Travel certificate ($250)\n\nWhich payment method would you like to use? (Note: only one credit card can be used per reservation.)",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020624,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 372,
+      "prompt_tokens": 10017,
+      "total_tokens": 10389,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 9856,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 9856,
+      "prompt_cache_miss_tokens": 161
+    }
+  },
+  "latency_ms": 1811
+}

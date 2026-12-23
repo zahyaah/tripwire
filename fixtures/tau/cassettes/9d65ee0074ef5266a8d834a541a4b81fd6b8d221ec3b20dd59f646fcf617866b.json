@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e7de56c4-4289-44c4-ba81-68ffc2346f33",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, please book option #4, the second cheapest economy itinerary: HAT069 JFK→SEA 06:00–12:00 + HAT258 SEA→SFO 17:00–19:00 at $290. I don’t need baggage or insurance.\n\nPassenger details: Aarav Ahmed. For payment, I’ll use my credit card ending in 7334.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028373,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 1985,
+      "total_tokens": 2068,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1408,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1408,
+      "prompt_cache_miss_tokens": 577
+    }
+  },
+  "latency_ms": 658
+}

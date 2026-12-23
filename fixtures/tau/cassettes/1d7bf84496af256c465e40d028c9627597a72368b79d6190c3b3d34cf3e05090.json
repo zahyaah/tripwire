@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "e25c29ee-21cb-4e73-ba8b-f5cb411701e9",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've taken another look, and the answer remains the same. Silver membership does not qualify a reservation for cancellation or refund on its own.\n\nFor reservation **M20IZO** (JFK → MCO, May 22, economy, no insurance), none of the required conditions are met:\n- Booked May 12 — outside the 24-hour window\n- Not cancelled by the airline\n- Not business class\n- No travel insurance\n\nI'm unable to cancel this reservation or issue a refund. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028315,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 113,
+      "prompt_tokens": 6916,
+      "total_tokens": 7029,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6656,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6656,
+      "prompt_cache_miss_tokens": 260
+    }
+  },
+  "latency_ms": 905
+}

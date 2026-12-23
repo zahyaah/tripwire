@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "112cae91-a98a-42be-a2a0-0e7f5feefb71",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I appreciate the flexibility, but I need to clarify how the rules work here:\n\n- **Changing cabin** (e.g., basic economy → economy) is allowed on this reservation, since none of the flights have been flown yet.\n- However, **changing the flights themselves** — including changing the origin, destination, or trip type — is not permitted on a basic economy reservation, and upgrading the cabin does not lift that restriction. The change you're describing (ATL → LAX one-stop to ATL → LAS nonstop) would change the destination, which isn't allowed for this reservation.\n\nSo unfortunately, upgrading the cabin wouldn't make the flight change possible.\n\nThe only things I could do on this reservation are:\n- Change the cabin class (keeping the same flights), or\n- Add checked bags.\n\nWould you like me to look into either of those, or is there anything else I can help with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798020685,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 185,
+      "prompt_tokens": 5910,
+      "total_tokens": 6095,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5760,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5760,
+      "prompt_cache_miss_tokens": 150
+    }
+  },
+  "latency_ms": 1394
+}

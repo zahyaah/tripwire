@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9b633dbb-6ad0-4d07-9a3e-ff2ee1090fa0",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I'll process all three upgrades to business class, charging the Visa card ending in 7238. Here's the confirmation of what I'm about to do:\n\n- **NM1VX1**: basic economy → business, both flights (HAT300 05-25, HAT208 05-27), charge **$484**\n- **KC18K6**: basic economy → business, both flights (HAT300 05-21, HAT215 05-21), charge **$740**\n- **H8Q05L**: basic economy → business, flight (HAT268 05-24), charge **$163**\n- **Total charged to Visa …7238: $1,387**\n\nPlease confirm (yes) and I'll proceed.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021642,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 158,
+      "prompt_tokens": 12777,
+      "total_tokens": 12935,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 12544,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 12544,
+      "prompt_cache_miss_tokens": 233
+    }
+  },
+  "latency_ms": 1016
+}

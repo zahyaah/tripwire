@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "357c9386-81e4-425f-8e19-b1087820cc4a",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Yes, that’s right—I want to change the 500ml bottle in order #W8661412 to a 1000ml one. I’d really prefer it to be the same color as the other 1L bottle I just ordered, so red. If the exact material isn’t available, I can accept a different material, but I want the color to be red for sure. Can you check if that’s possible?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021615,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 92,
+      "prompt_tokens": 1003,
+      "total_tokens": 1095,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 640,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 363
+    }
+  },
+  "latency_ms": 834
+}

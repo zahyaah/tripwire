@@ -1,0 +1,61 @@
+{
+  "completion": {
+    "id": "d5f15338-37b9-49d1-a319-63c2c2dc8c96",
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Here are the nonstop options that **arrive before 7:00 AM** at the destination:\n\n**Outbound — DTW → JFK on 2024-05-17:**\n- HAT169: departs 04:00, arrives 06:00 — Economy **$171**\n\n**Return — JFK → DTW on 2024-05-19:**\n- HAT033: departs 00:00, arrives 02:00 — Economy **$111**\n- HAT088: departs 04:00, arrives 06:00 — Economy **$185**\n- HAT092: departs 00:00, arrives 02:00 — Economy **$154**\n- HAT212: departs 04:00, arrives 06:00 — Economy **$192**\n\nThe cheapest qualifying return is **HAT033 at $111**.\n\nSo the cheapest qualifying combination is:\n- **Outbound:** HAT169 (DTW → JFK, 05-17, 04:00–06:00) — $171\n- **Return:** HAT033 (JFK → DTW, 05-19, 00:00–02:00) — $111\n\n**New flight total: $282** (vs. your original $686).\n\nNow, regarding your questions about fees and insurance: I want to be clear about what I can and cannot do. The insurance you purchased provides a full refund **if you cancel** the flight for health or weather reasons — it does not waive change fees for modifying flights. So the change would be processed as a standard modification, with any fare difference applied.\n\nSince the new fare ($282) is **lower** than your original ($686), you would be **refunded the difference** to your original payment method.\n\nFor the **1 checked bag**: as an Economy passenger, your free baggage allowance depends on your membership level. Let me confirm your membership level before I quote the bag cost.",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "call_00_zTp3GyOLSGW517bwKJ0e9355",
+              "function": {
+                "arguments": "{\"user_id\": \"raj_brown_5782\"}",
+                "name": "get_user_details"
+              },
+              "type": "function",
+              "index": 0
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1798005322,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 457,
+      "prompt_tokens": 6757,
+      "total_tokens": 7214,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 5888,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 5888,
+      "prompt_cache_miss_tokens": 869
+    }
+  },
+  "latency_ms": 4192
+}

@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "34333ac8-91bb-4782-bc51-1e853ebaaf78",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I've pulled up your reservation. I need to let you know about a couple of important limitations:\n\n1. **Your reservation is in basic economy.** Basic economy flights cannot be modified, so I'm unable to change the flights on this reservation.\n\n2. **The change you're describing also changes the destination** (from Los Angeles to Las Vegas) and the trip type structure. Even for modifiable reservations, changes must keep the same origin, destination, and trip type.\n\nSo unfortunately I can't make this change to reservation XEWRD9. Is there anything else I can help you with — for example, cancelling this reservation or booking a new one?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021355,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 133,
+      "prompt_tokens": 5627,
+      "total_tokens": 5760,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 4864,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 4864,
+      "prompt_cache_miss_tokens": 763
+    }
+  },
+  "latency_ms": 1015
+}

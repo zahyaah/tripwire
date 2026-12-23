@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "5443e7ee-aa6c-4e15-a55f-5fdbd80758ee",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "Done! ✅ The switch is complete:\n\n- **Order #W8661412** now has the **Water Bottle — 1000ml, stainless steel, red** (item 2439754078) at $49.51, replacing the 500ml black one.\n- **Status:** pending (item modified) — as noted, this order can no longer be modified or cancelled.\n- **Refund:** $3.28 back to your Visa ending 8676 within 5–7 business days.\n\nNo orders were cancelled. Is there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798021753,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 120,
+      "prompt_tokens": 8461,
+      "total_tokens": 8581,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 7936,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 7936,
+      "prompt_cache_miss_tokens": 525
+    }
+  },
+  "latency_ms": 1004
+}

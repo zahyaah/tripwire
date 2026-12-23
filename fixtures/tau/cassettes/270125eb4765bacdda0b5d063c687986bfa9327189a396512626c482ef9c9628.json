@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "9e70fbf8-b6f7-4684-a8f5-9d4060d4b4a6",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "I understand, but I have to follow the cancellation policy. Let me check the details for reservation **M20IZO**:\n\n- **Booked:** 2024-05-12 (more than 24 hours ago)\n- **Cabin:** Economy (not business)\n- **Insurance:** No\n- **Reason:** Change of plan\n\nUnfortunately, this reservation does not meet any of the cancellation eligibility criteria:\n- It was not booked within the last 24 hours\n- The airline did not cancel the flight\n- It is not a business flight\n- You do not have travel insurance covering this reason\n\nSilver membership alone does not make a reservation eligible for cancellation or a full refund. I'm sorry, but I'm unable to cancel this reservation under the policy.\n\nIs there anything else I can help you with?",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798028507,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 166,
+      "prompt_tokens": 6763,
+      "total_tokens": 6929,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 6528,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 6528,
+      "prompt_cache_miss_tokens": 235
+    }
+  },
+  "latency_ms": 1212
+}
