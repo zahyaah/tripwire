@@ -162,7 +162,7 @@ def test_malformed_judge_answer_raises(tmp_path: Path) -> None:
 
 
 def test_calibration_uses_holdout_for_eligibility(tmp_path: Path) -> None:
-    ids = [f"r{i}" for i in range(60)]
+    ids = [f"r{i}" for i in range(120)]
     holdout = [r for r in ids if split_of(r) == "holdout"]
     assert len(holdout) >= 20
     labels = [_label(r, i % 2 == 0, i % 3 == 0) for i, r in enumerate(ids)]
@@ -188,6 +188,10 @@ def test_calibration_uses_holdout_for_eligibility(tmp_path: Path) -> None:
     assert rows[("unconfirmed_write", "holdout")].kappa < 0  # type: ignore[operator]
     assert report.gate_eligible == {"policy_violation": True, "unconfirmed_write": False}
     assert f"| policy_violation | holdout | {len(holdout)} |" in render_calibration(report)
+    assert report.labels == 120 and len(report.disagreements) == len(holdout)
+    # Perfect agreement on half as many labels is still not publishable.
+    half = calibrate(labels[:60], scores, judge_model="m")
+    assert not any(half.gate_eligible.values())
 
 
 def test_too_few_holdout_labels_are_never_gate_eligible(tmp_path: Path) -> None:

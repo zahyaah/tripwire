@@ -207,7 +207,8 @@ def render_demos(report: DemoReport) -> str:
         )
         lines.append(
             f"Gate {verdict}: pass^4 {_f(c.baseline.pass_4)} → {_f(c.candidate.pass_4)} "
-            f"(paired p {c.paired[0].p_value:.3f} / {c.paired[1].p_value:.3f}), "
+            f"(permutation p {c.permutation_tests[0].p_value:.3f} / "
+            f"{c.permutation_tests[1].p_value:.3f}), "
             f"{len(c.escalations_required)} task(s) needing a re-run."
         )
         lines += [f"- {v.check}: {v.detail}" for v in c.violations]

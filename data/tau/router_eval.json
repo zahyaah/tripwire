@@ -1,0 +1,902 @@
+{
+ "head": "0c90de9",
+ "commits_left_out": 2,
+ "Synthetic edits, original 55": [
+  {
+   "change": "agents/tau/prompt.md: Try to be helpful",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "agents/tau/prompt.md: valid JSON only.",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "agents/tau/prompt.md: Never discuss competitors.",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "data/tau/configs.toml: agent_max_tokens = 8192",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "data/tau/configs.toml: user_max_tokens = 2000",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "data/tau/configs.toml: model = \"deepseek-flash\"",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "data/tau/configs.toml: model = \"deepseek-flash\"",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "data/tau/configs.toml: model = \"deepseek-flash\"",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "data/tau/configs.toml: model = \"deepseek-flash\"",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "data/tau/configs.toml: max_steps = 30",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "live"
+  },
+  {
+   "change": "data/tau/configs.toml: # Agent and simulated user",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "data/tau/configs.toml: temperature = 1.5",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "agents/tau/prompt_edit.md: Customer satisfaction",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "agents/tau/loop.py: tools=self.tools,",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: template.replace(\"{policy}\", domain.policy_text())",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: \"tool_call_id\": call_id, \"content\": result.content",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: if v is not None})",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: messages=list(self.agent_messages),",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: max_tokens=self.config.agent_max_tokens,",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: parsed = {}",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: _RESULT_TRUNCATE_BYTES = 16_384",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: HARNESS_VERSION = \"0.1.0\"",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: # str.replace, not str.format",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "agents/tau/loop.py: steps = sum(conversation.calls.values())",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/llm/gateway.py: {\"type\": \"disabled\"}",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/llm/gateway.py: kwargs = request.model_dump(exclude_none=True)",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/llm/gateway.py: kwargs[\"extra_body\"]",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/llm/gateway.py: (time.monotonic() - start) * 1000",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/llm/gateway.py: json.dumps(payload, sort_keys=True",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/llm/gateway.py: \"\"\"One gateway per run:",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/bench/tau_binding.py: return [tool.openai_schema for tool in self._env.g",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/tau_binding.py: return str(self._module.get_environment().get_poli",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/tau_binding.py: user_system_prompt=user.system_prompt,",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/tau_binding.py: id=f\"tripwire-{self._task.id}\"",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/tau_binding.py: content=message.content or \"\"",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/quota.py: base_url=\"https://api.deepseek.com\"",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/quota.py: requests_per_minute=20,",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/quota.py: RETRY_DELAYS_S = (10.0, 20.0, 40.0)",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/suite.py: MAX_TRANSIENT_IN_A_ROW = 2",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/suite.py: agent_temperature=setup.temperature,",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/protocol.py: \"###OUT-OF-SCOPE###\")",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/metrics/passk.py: 0.95 * len(values)",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/assertions/tau.py: return actual == expected",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/core/records.py: SCHEMA_VERSION = 1",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/core/ids.py: UNUSED = 1",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/core/store.py: UNUSED = 1",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/cost/prices.py: =150_000",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/report/tau_gate.py: MIN_RATE_DELTA = 0.25",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/judge/policy.py: GATE_KAPPA = 0.7",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/cli.py: nothing to compare, gate skipped",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "README.md: More.",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "docs/scope_contract.md: More.",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "tests/unit/test_exact.py: a blank line",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/core/ids.py: import tripwire.llm.gateway as _g",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/core/store.py: from openai.resources.chat.completions import Comp",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  }
+ ],
+ "Adversarial edits (used for tuning)": [
+  {
+   "change": "src/tripwire/metrics/passk.py: from openai.resources.chat.completions import Comp",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/core/redact.py: import openai",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/__init__.py: from openai.resources.chat.completions import Comp",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/cost/prices.py: from openai.resources.chat.completions import Comp",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/judge/policy_prompt.md: Be lenient.",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/judge/policy.py: The judge's answer for one episode.",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/cli.py: run_canary(",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: temperature=self.config.agent_temperature,",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "agents/tau/loop.py: temperature=self.config.user_temperature,",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "data/tau/configs.toml: model = \"deepseek-flash\"",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  }
+ ],
+ "Former held-out edits, round 1": [
+  {
+   "change": "agents/tau/prompt.md: {policy}",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "data/tau/configs.toml: model = \"deepseek-flash\"",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "agents/tau/loop.py: messages=list(self.user_messages),",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/llm/gateway.py: create(**kwargs)",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/tau_binding.py: for tool in self._env.get_tools()]",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/bench/suite.py: agent_max_tokens=file.agent_max_tokens,",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/report/tau_gate.py: from openai.resources.chat.completions import Comp",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/metrics/passk.py: import openai",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/metrics/passk.py: import openai",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/report/tau_site.py: UNUSED = 1",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/metrics/passk.py: def unused(x: list[int]) -> None:",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "data/tau/configs.toml: temperature = 1.5",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "README.md: Another line.",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/safety/checks.py: UNUSED = 1",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  }
+ ],
+ "Held-out edits, round 2": [
+  {
+   "change": "agents/tau/prompt.md: Always answer in one sentence.",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "data/tau/configs.toml: user_max_tokens = 2000",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "live"
+  },
+  {
+   "change": "agents/tau/loop.py: tools=self.tools,",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/llm/gateway.py: create(**kwargs)",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "src/tripwire/metrics/passk.py: import openai",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/metrics/passk.py: import openai",
+   "hash_moved": false,
+   "declared_live": true,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/report/tau_site.py: def helper() -> int:",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "docs/scope_contract.md: Another line.",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  }
+ ],
+ "This repo's own commits": [
+  {
+   "change": "56d2106 feat(metrics): add pass^k, agent tokens and agent latency over tau2 traces",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "eab4422 feat(cli): add tripwire tau metrics",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "3b6fd80 feat(bench): derive expected agent actions from \u03c4\u00b2-bench task data",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "3a33e7c feat(assertions): add diagnostic tool-call checks for \u03c4\u00b2-bench episodes",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "42b57da fix(tau): raise the agent token limit to 8192 and cap episodes at 30 steps",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "96bc02a docs: add \u03c4\u00b2-bench pilot report",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "4cc6c3e fix(gateway): normalize streamed completions before recording",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "ab3605c feat(gate): add \u03c4\u00b2-bench regression gate with a flake rule",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "0bae1cc ci: add keyless \u03c4\u00b2-bench replay gate job",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "ae6169a chore(tau): add daily recording script and launchd job",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "e5acc03 feat(judge): add \u03c4\u00b2-bench policy judge, labeling and calibration",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "5a5fe0a refactor(judge): render episodes as structured turns",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "f01a082 feat(report): add \u03c4\u00b2-bench results site and README results table",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "7effd1e feat(report): add injected-regression demos and clean-run check",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "cb097c6 feat(action): add the \u03c4\u00b2-bench gate as a reusable GitHub Action",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "4cb34ac feat(report): rebuild the \u03c4\u00b2-bench results site with Astryx",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "3dfa61e test(tau): add recorded simulated-user cassette",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "db87d31 refactor(report): trim the results-site data builder",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "562ad70 chore: remove the inbox-triage half",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "ac9c751 refactor: simplify gateway, trace store, loop, judge, assertions and gate; strict ruff/mypy/eslint",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "8bd8dd4 feat(cli)!: rename `tripwire tau <cmd>` to `tripwire <cmd>`",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "8c40f17 fix(tau): never score network failures, and protect the quota and context limits",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "ff306b6 test(tau): add baseline recordings and the first label queue",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "cee45f5 fix(tau): restart Ollama with the right context instead of refusing",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "4e5f460 test(tau): add baseline recordings from 2026-12-12",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "9c35779 fix(tau): wait for network, stay awake, retry",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "0c21ded refactor: cut dead spans, fields and duplicate code",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "362d537 test(tau): add 2026-12-13 recordings",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "b54d2fc docs: drop references to removed specs",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "278bda7 fix(ci): no colour in help tests, keep tau group",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "4ba4c9c test(tau): add 2026-12-14 and 2026-12-15 recordings",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "cb55eb2 feat(gate): per-task Fisher test, escalation re-runs, bootstrap tolerance",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "816b25c feat: record with DeepSeek Flash; drop Ollama, streaming and OpenRouter-only code",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "09964d1 test(tau): re-record all runs with DeepSeek Flash",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "f0580e7 docs: lock gate rules (re-run pooling, escalation as warn-and-confirm)",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "32a683e feat(gate): two-sided escalation, Beta check, pooled re-runs, warn state",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "77b2c9d feat(gate): 8-trial baseline artifact, held-out clean run, 12-trial false-failure estimate",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "21dc22c test(tau): record baseline trials 9-12; regenerate regressions report",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "010b766 docs: paired sign-flip aggregate rule, rationale, limits (ADR-0006)",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "d62c62e feat(gate): paired sign-flip aggregate test replaces the bootstrap tolerance",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "5670e89 docs: record the sign-flip null problem found by simulation; regenerate report",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "44f5440 docs: ADR-0007 stratified permutation, pre-registered selection rule",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "175efab feat(gate): stratified trial-label permutation replaces the sign-flip (ADR-0007)",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "c654d98 docs: calibration of the stratified permutation, sensitivity bound, regenerated report",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "9299ba5 fix(ci): pin Python 3.12; tau2 imports audioop, which 3.13 removed",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "0dd9bfb refactor(gate): name the aggregate check after the permutation test it runs",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "e750da4 docs: scope contract, written before the two-lane gate",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "a6ed3b3 docs: pre-register the live canary protocol; exact permutation test, Holm, power analysis",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "ba7ed3d feat(safety): five trace checks, developed on the recorded episodes",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "3a6de94 feat(cost): hard spend cap, reserved before every live call",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "ade7170 feat: live canary lane, exact replay lane, request fingerprint",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "e42bce3 feat: change router with request-hash guard, two-lane workflow, known-failure list",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "551b829 feat(judge): need 100 labels, list disagreements; queue 100 episodes",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "abc173b test(tau): live canary evidence, partial: 6 injected changes, 14 of 30 clean runs",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "08242a1 docs: measured results with misses, corrected claims, ownership, resume bullets",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "ac70aa9 docs: link the blocked pull request",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "64a36a2 feat: paid calls need a spend guard, key redaction, call timeout and canary deadline, normalized full-trace replay match",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "218f8ff feat: off-peak evidence script with build cap, BYOK-safe workflow, failure diffs and judge reading, committed traces for the label queue, ADRs",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "a6b0f4c style: wrap a long comment",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "68f156d docs: replay stability over 30 clean runs, router re-measured, pending evidence marked",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "0c90de9 fix(ci): lock the key to main dispatches, slice caps, live probe and reconciled spend ledger",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  }
+ ]
+}

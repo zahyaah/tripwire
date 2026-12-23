@@ -1,0 +1,35 @@
+name: Wrong verdict
+description: The gate failed a change that was fine, or passed one that was not.
+title: "[verdict] "
+labels: [bug]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened
+      options:
+        - Failed a harmless change (false failure)
+        - Passed a harmful change (miss)
+        - Routed to the wrong lane
+    validations:
+      required: true
+  - type: dropdown
+    id: lane
+    attributes:
+      label: Lane
+      options: [Replay, Live canary, Router, Metrics Action]
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit or pull request
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Gate summary and the command that reproduces it
+      description: Remove keys and private data before pasting.
+    validations:
+      required: true

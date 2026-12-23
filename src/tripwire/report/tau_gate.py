@@ -9,7 +9,7 @@ Compares one config's tasks in a candidate metrics report against a committed ba
    two samples are compared with the same Fisher test. Confirmed only if that test is significant
    *and* a Beta-posterior check says the candidate is worse with probability above 0.95.
    Until both re-runs are recorded the gate warns ("escalation required") and does not fail.
-2. **Aggregate (paired).** Per task, delta = candidate - baseline with re-run trials pooled.
+2. **Aggregate (permutation).** Per task, delta = candidate - baseline with re-run trials pooled.
    A stratified trial-label permutation test (tasks are the strata; ADR-0007), primary on pass^4
    and secondary on pass^1, fails the gate when two-sided p < 0.05 and the mean delta is
    negative. There is no independent tolerance (ADR-0006).
@@ -44,7 +44,7 @@ FISHER_ALPHA = 0.05
 MIN_RATE_DELTA = 0.25
 ESCALATION_TRIALS = 20
 _EVIDENCE_CHARS = 300  # per failed trial in the report; the trace has the rest
-PAIRED_ALPHA = 0.05
+PERMUTATION_ALPHA = 0.05
 PERMUTATIONS = 10_000
 PERMUTATION_SEED = 20261227
 _EPS = 1e-12
@@ -111,8 +111,8 @@ class TaskReport(BaseModel):
     escalation_posterior: float | None = None  # P(candidate rate < baseline rate)
     pooled_baseline_pass_k: float | None = None
     pooled_candidate_pass_k: float | None = None
-    paired_delta_pass_4: float = 0.0  # candidate - baseline, re-run trials pooled
-    paired_delta_pass_1: float = 0.0
+    pooled_delta_pass_4: float = 0.0  # candidate - baseline, re-run trials pooled
+    pooled_delta_pass_1: float = 0.0
     evidence: list[str] = []
 
     @property
@@ -120,7 +120,7 @@ class TaskReport(BaseModel):
         return f"{self.domain}/{self.task_id}"
 
 
-class PairedTest(BaseModel):
+class PermutationTest(BaseModel):
     """A stratified permutation test over the per-task deltas of one metric. `nonzero` is the
     number of tasks that moved."""
 
@@ -135,7 +135,7 @@ class PairedTest(BaseModel):
     @property
     def significant(self) -> bool:
         """Significantly worse. A significant improvement is reported, never a failure."""
-        return self.p_value < PAIRED_ALPHA and self.mean_delta < 0
+        return self.p_value < PERMUTATION_ALPHA and self.mean_delta < 0
 
 
 class SideSummary(BaseModel):
@@ -158,7 +158,7 @@ class TauGateResult(BaseModel):
     status: Literal["pass", "warn", "fail"]
     baseline: SideSummary
     candidate: SideSummary
-    paired: list[PairedTest]  # primary (pass^4) first
+    permutation_tests: list[PermutationTest]  # primary (pass^4) first
     aggregate_baseline_pass_4: float | None  # pooled with any re-run trials
     aggregate_candidate_pass_4: float | None
     tasks: list[TaskReport]
@@ -298,8 +298,10 @@ def stratified_permutation_p(
     return min(1.0, 2 * min(lower, upper) / (permutations + 1))
 
 
-def _paired_test(metric: Metric, counts: Sequence[TaskCounts], deltas: list[float]) -> PairedTest:
-    return PairedTest(
+def _permutation_test(
+    metric: Metric, counts: Sequence[TaskCounts], deltas: list[float]
+) -> PermutationTest:
+    return PermutationTest(
         metric=metric,
         tasks=len(deltas),
         nonzero=sum(abs(d) > _EPS for d in deltas),
@@ -515,14 +517,17 @@ def evaluate_tau_gate(
         ],
     }
     reports = [
-        r.model_copy(update={"paired_delta_pass_4": d4, "paired_delta_pass_1": d1})
+        r.model_copy(update={"pooled_delta_pass_4": d4, "pooled_delta_pass_1": d1})
         for r, d4, d1 in zip(reports, deltas[4], deltas[1], strict=True)
     ]
     counts = [
         (b.successes, b.trials, c.successes, c.trials)
         for b, c in zip(base_pooled, cand_pooled, strict=True)
     ]
-    paired = [_paired_test("pass^4", counts, deltas[4]), _paired_test("pass^1", counts, deltas[1])]
+    permutation_tests = [
+        _permutation_test("pass^4", counts, deltas[4]),
+        _permutation_test("pass^1", counts, deltas[1]),
+    ]
 
     base_summary, cand_summary = _summary(baseline_config, base), _summary(candidate_config, cand)
     violations = [
@@ -540,7 +545,7 @@ def evaluate_tau_gate(
     ]
     violations[:0] = [
         GateViolation(
-            check=f"{t.metric} (paired)",
+            check=f"{t.metric} (permutation)",
             baseline="baseline",
             current="candidate",
             delta=f"{t.mean_delta:+.3f}",
@@ -551,7 +556,7 @@ def evaluate_tau_gate(
                 "cassettes, and update the baseline with `tripwire gate --update`."
             ),
         )
-        for t in paired
+        for t in permutation_tests
         if t.significant
     ]
     warnings = [
@@ -568,7 +573,7 @@ def evaluate_tau_gate(
         status="fail" if violations else "warn" if warnings else "pass",
         baseline=base_summary,
         candidate=cand_summary,
-        paired=paired,
+        permutation_tests=permutation_tests,
         aggregate_baseline_pass_4=base_pass4,
         aggregate_candidate_pass_4=cand_pass4,
         tasks=reports,
@@ -614,10 +619,10 @@ def format_tau_gate(result: TauGateResult) -> str:
             f"{_fmt(result.aggregate_candidate_pass_4)} (pooled)"
         ),
         *(
-            f"  paired {t.metric}: mean delta {t.mean_delta:+.3f}, {t.nonzero}/{t.tasks} tasks "
-            f"moved, permutation p {t.p_value:.4f} "
+            f"  {t.metric} permutation test: mean delta {t.mean_delta:+.3f}, "
+            f"{t.nonzero}/{t.tasks} tasks moved, p {t.p_value:.4f} "
             f"{'SIGNIFICANTLY WORSE' if t.significant else 'not significant'}"
-            for t in result.paired
+            for t in result.permutation_tests
         ),
         (
             f"  trials recorded for this gate: {result.recorded_trials}; cost delta "
@@ -631,7 +636,7 @@ def format_tau_gate(result: TauGateResult) -> str:
             f"  {t.name:<15} {t.stability:<10} {t.baseline_successes}/{t.baseline_trials:<3} "
             f"{t.candidate_successes}/{t.candidate_trials:<3} "
             f"{t.baseline_pass_k:.2f} -> {t.candidate_pass_k:.2f}  "
-            f"{t.paired_delta_pass_4:+.2f}  {t.paired_delta_pass_1:+.2f}   "
+            f"{t.pooled_delta_pass_4:+.2f}  {t.pooled_delta_pass_1:+.2f}   "
             f"{t.fisher_p:.3f}     {_outcome(t)}"
         )
         lines.append(row)

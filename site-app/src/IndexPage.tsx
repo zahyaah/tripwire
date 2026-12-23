@@ -190,11 +190,6 @@ function Headline({row}: {row: SummaryRow}) {
           {count(row.episodes)}
         </Text>
       </MetadataListItem>
-      <MetadataListItem label="Spend">
-        <Text size="2xl" weight="semibold" hasTabularNumbers>
-          $0
-        </Text>
-      </MetadataListItem>
     </MetadataList>
   );
 }
@@ -221,7 +216,7 @@ export function IndexPage({data}: {data: IndexData}) {
                 status="info"
                 collapsible={false}
                 title="How to read these numbers"
-                description="pass^k is the chance that k independent tries of the same task all succeed: pass^1 is the success rate, pass^4 is reliability. τ²-bench's own reward decides success. The simulated customer runs on a small local model, so these numbers are not comparable to the τ²-bench leaderboard. Every model call used a free tier or a local model."
+                description="pass^k is the chance that k independent tries of the same task all succeed: pass^1 is the success rate, pass^4 is reliability. τ²-bench's own reward decides success. The simulated customer is the same small model as the agent, so these numbers are not comparable to the τ²-bench leaderboard. Recordings were made with a paid API."
               />
             </VStack>
 

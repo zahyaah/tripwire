@@ -31,6 +31,7 @@ from tripwire.bench.protocol import Domain, TauDomain
 from tripwire.bench.quota import (
     DEFAULT_PROVIDERS,
     EPISODE_STOPS,
+    HARD_STOPS,
     DailyQuotaReached,
     ProviderConfig,
     QuotaTracker,
@@ -40,7 +41,15 @@ from tripwire.bench.quota import (
 from tripwire.core.ids import new_run_id
 from tripwire.core.store import TraceError, TraceWriter, load_trace
 from tripwire.cost.prices import PRICE_TABLE, PriceEntry
-from tripwire.llm.gateway import CassetteStore, Live, Mode, ModelGateway, Record, Replay
+from tripwire.llm.gateway import (
+    CassetteStore,
+    Live,
+    Mode,
+    ModelGateway,
+    Record,
+    Replay,
+    SpendGuard,
+)
 
 type ModeName = Literal["live", "record", "replay"]
 # Transient errors (timeout, connection, 5xx) on this many episodes in a row mean the network or
@@ -204,6 +213,7 @@ class _Seats:
     client_factory: Callable[[ProviderConfig], OpenAI]
     quota: QuotaTracker | None
     sleep: Callable[[float], None]
+    spend: SpendGuard | None = None
     clients: dict[str, OpenAI] = field(default_factory=dict)
 
     def _mode(self, provider: str, model: str) -> Mode:
@@ -214,9 +224,9 @@ class _Seats:
         hook = self.quota.hook(provider, model) if self.quota else None
         match self.mode:
             case "record":
-                return Record(self.clients[provider], hook)
+                return Record(self.clients[provider], hook, self.spend)
             case "live":
-                return Live(self.clients[provider], hook)
+                return Live(self.clients[provider], hook, self.spend)
             case _:
                 assert_never(self.mode)
 
@@ -292,6 +302,7 @@ def run_suite(  # noqa: PLR0913 - dependencies are injected so tests need no net
     providers: Mapping[str, ProviderConfig] = DEFAULT_PROVIDERS,
     client_factory: Callable[[ProviderConfig], OpenAI] = make_client,
     sleep: Callable[[float], None] = time.sleep,
+    spend: SpendGuard | None = None,
     today: date | None = None,
     on_episode: Callable[[EpisodeKey, EpisodeResult], None] | None = None,
 ) -> SuiteOutcome:
@@ -310,6 +321,7 @@ def run_suite(  # noqa: PLR0913 - dependencies are injected so tests need no net
         client_factory=client_factory,
         quota=quota,
         sleep=sleep,
+        spend=spend,
     )
     finished: list[EpisodeResult] = []
     discarded: list[EpisodeKey] = []  # cut by a transient error: retried on the next run
@@ -338,10 +350,10 @@ def run_suite(  # noqa: PLR0913 - dependencies are injected so tests need no net
         # trace (its cassettes stay, so a retry replays that prefix for free).
         shutil.rmtree(key.directory(runs_root))
         transient_in_a_row += 1
-        if isinstance(result, DailyQuotaReached) or transient_in_a_row >= MAX_TRANSIENT_IN_A_ROW:
+        if isinstance(result, HARD_STOPS) or transient_in_a_row >= MAX_TRANSIENT_IN_A_ROW:
             reason = (
                 str(result)
-                if isinstance(result, DailyQuotaReached)
+                if isinstance(result, HARD_STOPS)
                 else f"{MAX_TRANSIENT_IN_A_ROW} transient errors in a row, last: "
                 f"{type(result).__name__}: {result}"
             )

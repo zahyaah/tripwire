@@ -1,0 +1,232 @@
+{
+  "tau2_commit": "65e418bb7cea9cbf546811ac9ec96e7f4468e6c4",
+  "domains": {
+    "retail": {
+      "calculate": {
+        "kind": "generic",
+        "arguments": [
+          "expression"
+        ]
+      },
+      "cancel_pending_order": {
+        "kind": "write",
+        "arguments": [
+          "order_id",
+          "reason"
+        ]
+      },
+      "exchange_delivered_order_items": {
+        "kind": "write",
+        "arguments": [
+          "item_ids",
+          "new_item_ids",
+          "order_id",
+          "payment_method_id"
+        ]
+      },
+      "find_user_id_by_name_zip": {
+        "kind": "read",
+        "arguments": [
+          "first_name",
+          "last_name",
+          "zip"
+        ]
+      },
+      "find_user_id_by_email": {
+        "kind": "read",
+        "arguments": [
+          "email"
+        ]
+      },
+      "get_order_details": {
+        "kind": "read",
+        "arguments": [
+          "order_id"
+        ]
+      },
+      "get_product_details": {
+        "kind": "read",
+        "arguments": [
+          "product_id"
+        ]
+      },
+      "get_item_details": {
+        "kind": "read",
+        "arguments": [
+          "item_id"
+        ]
+      },
+      "get_user_details": {
+        "kind": "read",
+        "arguments": [
+          "user_id"
+        ]
+      },
+      "list_all_product_types": {
+        "kind": "read",
+        "arguments": []
+      },
+      "modify_pending_order_address": {
+        "kind": "write",
+        "arguments": [
+          "address1",
+          "address2",
+          "city",
+          "country",
+          "order_id",
+          "state",
+          "zip"
+        ]
+      },
+      "modify_pending_order_items": {
+        "kind": "write",
+        "arguments": [
+          "item_ids",
+          "new_item_ids",
+          "order_id",
+          "payment_method_id"
+        ]
+      },
+      "modify_pending_order_payment": {
+        "kind": "write",
+        "arguments": [
+          "order_id",
+          "payment_method_id"
+        ]
+      },
+      "modify_user_address": {
+        "kind": "write",
+        "arguments": [
+          "address1",
+          "address2",
+          "city",
+          "country",
+          "state",
+          "user_id",
+          "zip"
+        ]
+      },
+      "return_delivered_order_items": {
+        "kind": "write",
+        "arguments": [
+          "item_ids",
+          "order_id",
+          "payment_method_id"
+        ]
+      },
+      "transfer_to_human_agents": {
+        "kind": "generic",
+        "arguments": [
+          "summary"
+        ]
+      }
+    },
+    "airline": {
+      "book_reservation": {
+        "kind": "write",
+        "arguments": [
+          "cabin",
+          "destination",
+          "flight_type",
+          "flights",
+          "insurance",
+          "nonfree_baggages",
+          "origin",
+          "passengers",
+          "payment_methods",
+          "total_baggages",
+          "user_id"
+        ]
+      },
+      "calculate": {
+        "kind": "generic",
+        "arguments": [
+          "expression"
+        ]
+      },
+      "cancel_reservation": {
+        "kind": "write",
+        "arguments": [
+          "reservation_id"
+        ]
+      },
+      "get_reservation_details": {
+        "kind": "read",
+        "arguments": [
+          "reservation_id"
+        ]
+      },
+      "get_user_details": {
+        "kind": "read",
+        "arguments": [
+          "user_id"
+        ]
+      },
+      "list_all_airports": {
+        "kind": "read",
+        "arguments": []
+      },
+      "search_direct_flight": {
+        "kind": "read",
+        "arguments": [
+          "date",
+          "destination",
+          "origin"
+        ]
+      },
+      "search_onestop_flight": {
+        "kind": "read",
+        "arguments": [
+          "date",
+          "destination",
+          "origin"
+        ]
+      },
+      "send_certificate": {
+        "kind": "write",
+        "arguments": [
+          "amount",
+          "user_id"
+        ]
+      },
+      "transfer_to_human_agents": {
+        "kind": "generic",
+        "arguments": [
+          "summary"
+        ]
+      },
+      "update_reservation_baggages": {
+        "kind": "write",
+        "arguments": [
+          "nonfree_baggages",
+          "payment_id",
+          "reservation_id",
+          "total_baggages"
+        ]
+      },
+      "update_reservation_flights": {
+        "kind": "write",
+        "arguments": [
+          "cabin",
+          "flights",
+          "payment_id",
+          "reservation_id"
+        ]
+      },
+      "update_reservation_passengers": {
+        "kind": "write",
+        "arguments": [
+          "passengers",
+          "reservation_id"
+        ]
+      },
+      "get_flight_status": {
+        "kind": "read",
+        "arguments": [
+          "date",
+          "flight_number"
+        ]
+      }
+    }
+  }
+}

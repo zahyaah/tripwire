@@ -45,6 +45,8 @@ class TokenUsage(BaseModel):
     prompt_tokens: int = Field(ge=0)
     completion_tokens: int = Field(ge=0)
     reasoning_tokens: int = Field(default=0, ge=0)
+    # The part of `prompt_tokens` the provider served from its prompt cache, at a lower price.
+    cached_prompt_tokens: int = Field(default=0, ge=0)
 
     @property
     def total_tokens(self) -> int:

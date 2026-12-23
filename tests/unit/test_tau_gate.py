@@ -112,7 +112,7 @@ def test_clean_baseline_has_no_flags_and_no_escalations() -> None:
     assert result.passed and result.status == "pass" and result.violations == []
     assert result.escalations_required == [] and result.warnings == []
     assert not any(t.flagged for t in result.tasks)
-    assert [(t.metric, t.p_value, t.significant) for t in result.paired] == [
+    assert [(t.metric, t.p_value, t.significant) for t in result.permutation_tests] == [
         ("pass^4", 1.0, False),
         ("pass^1", 1.0, False),
     ]
@@ -190,7 +190,7 @@ def test_a_reverted_flake_keeps_its_pooled_loss_but_diluted_it_does_not_fail_the
     cand = _report(_many(0), [_rerun("0", 18)])
     result = evaluate_tau_gate(base, cand)
     assert result.tasks[0].escalation == "reverted"
-    assert result.tasks[0].paired_delta_pass_4 == pytest.approx(pass_hat_k(24, 18, 4) - 1.0)
+    assert result.tasks[0].pooled_delta_pass_4 == pytest.approx(pass_hat_k(24, 18, 4) - 1.0)
     assert result.status == "pass" and result.violations == []
 
 
@@ -206,7 +206,7 @@ def test_one_lost_trial_on_a_stable_task_is_not_flagged_at_four_trials() -> None
     # escalates. It still counts in the aggregate (pass^4 1.0 -> 0.9 is past the 0.05 floor).
     result = evaluate_tau_gate(_BASE, _ten([3] + [4] * 9))
     assert not any(t.flagged for t in result.tasks) and result.escalations_required == []
-    assert result.status == "pass"  # one task of ten moved: nothing for a paired test to see
+    assert result.status == "pass"  # one task of ten moved: nothing for a permutation test to see
 
 
 def test_two_lost_trials_on_a_stable_task_are_not_flagged_either() -> None:
@@ -337,7 +337,7 @@ def _worse(counts: list[tuple[int, int, int, int]], metric: str) -> bool:
     return mean < 0 and stratified_permutation_p(counts, metric, permutations=400) < 0.05  # type: ignore[arg-type]
 
 
-def _paired(
+def _loser_suite(
     losers: int, *, base: tuple[int, int] = (8, 8), cand: tuple[int, int] = (3, 4), n: int = 10
 ) -> tuple[MetricsReport, MetricsReport]:
     """`n` tasks; the first `losers` go from `base` (successes, trials) to `cand`, the rest from
@@ -360,51 +360,51 @@ def _paired(
 
 def test_every_stable_task_losing_one_trial_fails_with_no_forgiveness() -> None:
     result = evaluate_tau_gate(_BASE, _ten([3] * 10))
-    assert [v.check for v in result.violations] == ["pass^4 (paired)", "pass^1 (paired)"]
+    assert [v.check for v in result.violations] == ["pass^4 (permutation)", "pass^1 (permutation)"]
     assert result.candidate.pass_4 == 0.0
-    assert result.paired[0].p_value < 0.01
+    assert result.permutation_tests[0].p_value < 0.01
 
 
 def test_six_stable_tasks_each_losing_a_trial_fail_the_primary_test() -> None:
-    result = evaluate_tau_gate(*_paired(6))
-    primary = result.paired[0]
+    result = evaluate_tau_gate(*_loser_suite(6))
+    primary = result.permutation_tests[0]
     assert (primary.metric, primary.nonzero, primary.significant) == ("pass^4", 6, True)
     assert primary.mean_delta == pytest.approx(-0.6)
     assert result.status == "fail"
-    assert all(t.paired_delta_pass_4 == -1.0 for t in result.tasks[:6])
+    assert all(t.pooled_delta_pass_4 == -1.0 for t in result.tasks[:6])
 
 
 def test_rare_successes_lost_are_not_significant_where_the_sign_flip_said_they_were() -> None:
     # Six tasks at 1/8 now 0/4. A sign-flip over the six equal -0.125 deltas gave p = 0.031; the
     # permutation knows a lone success is lost 2 times in 3 by chance, and gives about 0.18.
-    result = evaluate_tau_gate(*_paired(6, base=(1, 8), cand=(0, 4)))
-    secondary = result.paired[1]
+    result = evaluate_tau_gate(*_loser_suite(6, base=(1, 8), cand=(0, 4)))
+    secondary = result.permutation_tests[1]
     assert secondary.metric == "pass^1" and secondary.nonzero == 6
     assert secondary.p_value > 0.1 and not secondary.significant
     assert result.violations == []
 
 
-def test_an_improvement_is_significant_but_never_a_paired_failure() -> None:
-    result = evaluate_tau_gate(*_paired(6, base=(1, 8), cand=(4, 4)))
-    assert result.paired[1].p_value < 0.05 and result.paired[1].mean_delta > 0
-    assert not any(t.significant for t in result.paired)
+def test_an_improvement_is_significant_but_never_a_permutation_failure() -> None:
+    result = evaluate_tau_gate(*_loser_suite(6, base=(1, 8), cand=(4, 4)))
+    assert result.permutation_tests[1].p_value < 0.05 and result.permutation_tests[1].mean_delta > 0
+    assert not any(t.significant for t in result.permutation_tests)
     assert result.violations == []
 
 
 def test_a_lone_collapsing_stable_task_fails_the_aggregate_as_well_as_its_own_test() -> None:
     # Every other task is constant, so the stratified permutation reduces to this one task's exact
     # test (8/8 against 0/4: p = 2/495). The aggregate fails; the task is still flagged.
-    result = evaluate_tau_gate(*_paired(1, cand=(0, 4)))
-    assert result.paired[0].significant and result.status == "fail"
+    result = evaluate_tau_gate(*_loser_suite(1, cand=(0, 4)))
+    assert result.permutation_tests[0].significant and result.status == "fail"
     assert result.escalations_required == ["retail/0"]
 
 
-def test_paired_deltas_use_the_pooled_trials() -> None:
+def test_pooled_deltas_use_the_pooled_trials() -> None:
     base = _report(_many(4), baseline_reruns=[_rerun("0", 20)])
     cand = _report(_many(0), [_rerun("0", 18)])
     task = evaluate_tau_gate(base, cand).tasks[0]
-    assert task.paired_delta_pass_4 == pytest.approx(pass_hat_k(24, 18, 4) - 1.0)
-    assert task.paired_delta_pass_1 == pytest.approx(18 / 24 - 1.0)
+    assert task.pooled_delta_pass_4 == pytest.approx(pass_hat_k(24, 18, 4) - 1.0)
+    assert task.pooled_delta_pass_1 == pytest.approx(18 / 24 - 1.0)
 
 
 # --- Cost ----------------------------------------------------------------------------------------
@@ -494,7 +494,7 @@ def test_cli_skips_without_baseline_fails_on_regression_and_updates(tmp_path: Pa
     assert gate("--candidate", str(good), "--update").exit_code == 0
     assert gate("--candidate", str(good)).exit_code == 0
     failed = gate("--candidate", str(bad))
-    assert failed.exit_code == 1 and "VIOLATION pass^4 (paired)" in failed.output
+    assert failed.exit_code == 1 and "VIOLATION pass^4 (permutation)" in failed.output
 
 
 def test_cli_exits_zero_on_a_warning_and_prints_it(tmp_path: Path) -> None:

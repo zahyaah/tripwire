@@ -1,0 +1,21 @@
+name: Trying TripWire on your agent
+description: Tell us what you tried and where it stopped.
+title: "[adoption] "
+body:
+  - type: textarea
+    id: agent
+    attributes:
+      label: Your agent
+      description: What it does, which tools it calls, and how you test it today. No private data.
+    validations:
+      required: true
+  - type: textarea
+    id: stopped
+    attributes:
+      label: What you tried, and where it stopped
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What a merge gate would have to catch for you

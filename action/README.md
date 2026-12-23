@@ -1,18 +1,17 @@
 # TripWire τ²-bench gate (GitHub Action)
 
-Fails a pull request when an agent gets measurably worse on τ²-bench: a task that always passed in
-the baseline drops significantly (Fisher exact test, then a 20-trial re-run to confirm), mean pass^4
-falls by more than a bootstrap tolerance, or agent tokens per task rise by more than a set
-fraction. A task with mixed baseline results is flaky and is never escalated. When a re-run is
-needed the gate fails and prints the `tripwire run` command that records it.
+Compares two metrics reports written by `tripwire metrics` and fails when the candidate is
+significantly worse (stratified permutation test on pass^4 and pass^1, `docs/gate_rules.md`) or uses
+more tokens per task than allowed.
 
-The action compares two metrics reports written by `tripwire metrics`. It never calls a
-model and needs no API key: recording happens elsewhere, and this only compares numbers.
+**It compares files. It does not run an agent, so it cannot see a prompt, tool or model change
+unless someone records that change first.** The two-lane gate in `.github/workflows/eval.yml` is
+separate and is not packaged as an action.
 
 ## Usage
 
 ```yaml
-- uses: zahyaah/tripwire/action@<ref>
+- uses: zahyaah/tripwire/action@0c90de982454a9a836d9094a4b1271138e0adc32
   with:
     baseline: baselines/tau.json
     candidate: runs/tau/metrics.json
@@ -33,10 +32,7 @@ step fails when the gate fails.
 
 It installs `uv`, then runs `tripwire gate` from this repository's own source tree at the ref
 you pin (`uv run --project`), with Python 3.12. It runs from source rather than an installed
-package because `tripwire.assertions` imports the inbox agent under `agents/`, which the wheel
-does not include. Pin a commit SHA rather than a branch so the gate rules cannot change under
+package because the agent under `agents/` is not part of the wheel. Pin a commit SHA rather than a branch so the gate rules cannot change under
 you.
 
-Publishing it on the GitHub Marketplace needs the action in its own repository with
-`action.yml` at the root; this folder is ready to move as it is, with a step that checks out
-`zahyaah/tripwire` at a pinned SHA and points `TRIPWIRE_SOURCE` at it.
+Marketplace needs `action.yml` at a repository root: see [marketplace.md](../docs/marketplace.md).

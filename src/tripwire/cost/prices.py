@@ -77,6 +77,12 @@ PRICE_TABLE: Mapping[str, PriceEntry] = MappingProxyType(
             prompt_micro_dollars_per_million=150_000,
             completion_micro_dollars_per_million=600_000,
         ),
+        "deepseek-v4-pro": PriceEntry(
+            model="deepseek-v4-pro",
+            as_of=date(2026, 12, 23),
+            prompt_micro_dollars_per_million=660_000,
+            completion_micro_dollars_per_million=1_980_000,
+        ),
         "gemini-3-flash-preview": PriceEntry(
             model="gemini-3-flash-preview",
             as_of=date(2026, 9, 23),

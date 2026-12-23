@@ -25,6 +25,8 @@ import openai
 from openai import OpenAI
 from pydantic import BaseModel, ConfigDict, Field
 
+from tripwire.cost.budget import BudgetExhausted
+
 ProviderName = Literal["gemini", "openrouter", "deepseek"]
 
 
@@ -62,7 +64,8 @@ DEFAULT_PROVIDERS: Mapping[str, ProviderConfig] = MappingProxyType(
             requests_per_day=50,
             requests_per_minute=20,
         ),
-        # Paid, pay-as-you-go: no daily cap, no pacing (2,500 concurrent requests, no RPM limit).
+        # Paid: the gateway refuses a call with no spend guard. No daily cap, no pacing
+        # (2,500 concurrent requests, no RPM limit).
         # Base URL and prices read from api-docs.deepseek.com on 2026-12-23.
         "deepseek": ProviderConfig(
             name="deepseek",
@@ -91,11 +94,16 @@ TRANSIENT_ERRORS: tuple[type[Exception], ...] = (
     openai.APIConnectionError,
     openai.InternalServerError,
 )
-EPISODE_STOPS: tuple[type[Exception], ...] = (DailyQuotaReached, *TRANSIENT_ERRORS)
+# Stops the whole suite, not one episode: nothing after it could run either.
+HARD_STOPS: tuple[type[Exception], ...] = (DailyQuotaReached, BudgetExhausted)
+EPISODE_STOPS: tuple[type[Exception], ...] = (*HARD_STOPS, *TRANSIENT_ERRORS)
 
 
 class MissingApiKeyError(Exception):
     """A provider needs an API key and its environment variable is unset."""
+
+
+CALL_TIMEOUT_S = 120.0  # the SDK default is 600: one hung call would outlast a CI job
 
 
 def make_client(provider: ProviderConfig) -> OpenAI:
@@ -108,7 +116,7 @@ def make_client(provider: ProviderConfig) -> OpenAI:
         )
     # No hidden SDK retries: the provider counts them and quota.json would not. 429 retry is
     # call_with_rate_limit_retry's, and every attempt passes the quota hook.
-    return OpenAI(api_key=key, base_url=provider.base_url, max_retries=0)
+    return OpenAI(api_key=key, base_url=provider.base_url, max_retries=0, timeout=CALL_TIMEOUT_S)
 
 
 class _Counter(BaseModel):

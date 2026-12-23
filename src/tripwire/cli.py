@@ -1,4 +1,4 @@
-"""`tripwire`: run TripWire's agent on τ²-bench retail and airline tasks, score it, gate it.
+"""`tripwire`: route a change, replay it, run a capped live canary, check safety.
 
 Every command reads and writes fixed paths under the repo (`Paths`); `gate` also takes explicit
 paths so the GitHub Action can run it outside a checkout.
@@ -18,15 +18,19 @@ import typer
 from pydantic import BaseModel, ConfigDict
 
 if TYPE_CHECKING:
+    from tripwire.bench.protocol import TauDomain
+    from tripwire.cost.budget import SpendLedger
     from tripwire.llm.gateway import Mode
+    from tripwire.report.canary import CanaryResult
 
 app = typer.Typer(
     name="tripwire",
-    help="Run an agent on τ²-bench retail and airline tasks (free tiers only), score and gate it.",
+    help="A change-aware merge gate for one agent on τ²-bench: replay lane and live canary.",
     no_args_is_help=True,
 )
 
 JUDGE_MODEL = "gemini-3.1-flash-lite"
+NO_KEY = "Live canary required. Provide BYOK secret or maintainer approval."
 
 
 class Paths(BaseModel):
@@ -49,6 +53,18 @@ class Paths(BaseModel):
     @property
     def cassettes(self) -> Path:
         return self.root / "fixtures" / "tau" / "cassettes"
+
+    @property
+    def replay_snapshot(self) -> Path:
+        return self.root / "baselines" / "replay.json"
+
+    @property
+    def canary_baseline(self) -> Path:
+        return self.root / "baselines" / "canary.json"
+
+    @property
+    def request_hash(self) -> Path:
+        return self.root / "baselines" / "request.sha256"
 
     @property
     def labels(self) -> Path:
@@ -102,6 +118,9 @@ def run(
     tasks: str = typer.Option("subset:gate", "--tasks", help="subset:gate, or retail/9,airline/13"),
     trials: str = typer.Option("1-4", "--trials", help="e.g. 1-4 or 5-8"),
     mode: str = typer.Option("replay", "--mode", help="live | record | replay"),
+    max_spend: float | None = typer.Option(
+        None, "--max-spend", min=0, help="Dollars. Required for a paid model in live or record"
+    ),
 ) -> None:
     """Run one config. Stops cleanly at a free tier's daily quota; run it again to continue."""
     from tripwire.bench.protocol import Domain
@@ -115,6 +134,8 @@ def run(
         run_suite,
     )
     from tripwire.bench.tau_binding import TauBenchDomain, TauDataMissingError
+    from tripwire.cost.budget import SpendLedger
+    from tripwire.llm.gateway import GatewayError
 
     if mode not in ("live", "record", "replay"):
         _fail(f"--mode must be live, record or replay, got {mode!r}")
@@ -138,12 +159,15 @@ def run(
             runs_root=paths.runs / ("replay" if mode == "replay" else "recorded"),
             cassette_dir=paths.cassettes,
             quota=None if mode == "replay" else QuotaTracker(paths.runs / "quota.json"),
+            spend=None
+            if max_spend is None
+            else SpendLedger(paths.runs / "run-ledger.json", round(max_spend * 1_000_000)),
             on_episode=lambda key, r: typer.echo(
                 f"{key.config} {key.domain}/{key.task_id} trial {key.trial}: {r.outcome}, "
                 f"reward={r.reward}, agent calls={r.agent_calls}, user calls={r.user_calls}"
             ),
         )
-    except (ConfigError, MissingApiKeyError, TauDataMissingError) as exc:
+    except (ConfigError, GatewayError, MissingApiKeyError, TauDataMissingError) as exc:
         _fail(str(exc))
     typer.echo(
         f"finished {len(outcome.finished)}, skipped {outcome.skipped} already finished, "
@@ -152,6 +176,237 @@ def run(
     if outcome.stopped_by:
         when = f"after {outcome.resets_at.isoformat()}" if outcome.resets_at else "later"
         typer.secho(f"stopped: {outcome.stopped_by}. Run the same command {when}.", fg="yellow")
+
+
+def _domains() -> dict[str, TauDomain]:
+    from tripwire.bench.tau_binding import TauBenchDomain, TauDataMissingError
+
+    try:
+        return {name: TauBenchDomain(name) for name in ("retail", "airline")}
+    except TauDataMissingError as exc:
+        _fail(str(exc))
+
+
+def _summarize(text: str, summary: Path | None) -> None:
+    from tripwire.core.redact import redact
+
+    text = redact(text)
+    typer.echo(text)
+    if summary is not None:
+        with summary.open("a", encoding="utf-8") as f:
+            f.write(text + "\n")
+
+
+@app.command()
+def replay(
+    trials: str = typer.Option("1-12", "--trials"),
+    update: bool = typer.Option(False, "--update", help="Accept the replay as the new snapshot"),
+    summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
+    runs: Path | None = typer.Option(None, "--runs", help="Scratch directory for the replay"),
+) -> None:
+    """Replay lane: re-run the recorded baseline and compare every episode with the snapshot.
+    Free, no key. Does not catch prompt, tool-description, or model changes."""
+    import shutil
+
+    from tripwire.bench.fingerprint import fingerprint
+    from tripwire.bench.suite import (
+        load_configs,
+        load_subset,
+        parse_trials,
+        plan_episodes,
+        run_suite,
+    )
+    from tripwire.report.replay import ReplaySnapshot, compare, render_replay, take_snapshot
+    from tripwire.safety.checks import load_allowlists
+
+    paths = _paths()
+    configs, domains = load_configs(paths.tau / "configs.toml"), _domains()
+    runs_root = (runs or paths.runs) / "replay-lane"  # deleted below, so never the given dir
+    shutil.rmtree(runs_root, ignore_errors=True)
+    run_suite(
+        episodes=plan_episodes(
+            configs=["baseline"],
+            subset=load_subset(paths.tau / "subsets.json"),
+            trials=parse_trials(trials),
+        ),
+        config_file=configs,
+        domains=domains,
+        mode="replay",
+        runs_root=runs_root,
+        cassette_dir=paths.cassettes,
+    )
+    actual, unrecorded = take_snapshot(
+        runs_root, paths.cassettes, load_allowlists(paths.tau / "tool_allowlist.json")
+    )
+    if update:
+        if unrecorded:
+            _fail(f"{len(unrecorded)} episodes are not recorded; run `tripwire run --mode record`")
+        _write(paths.replay_snapshot, actual.model_dump_json(indent=1) + "\n")
+        _write(paths.request_hash, fingerprint("baseline", configs, domains) + "\n")
+        return
+    expected = ReplaySnapshot.model_validate_json(paths.replay_snapshot.read_text("utf-8"))
+    diff = compare(expected, actual, unrecorded)
+    _summarize(render_replay(diff), summary)
+    if not diff.passed:
+        raise typer.Exit(code=1)
+
+
+def _git(root: Path, *args: str) -> str | None:
+    """Output of a git command, or None when it fails (such as a file absent at a revision)."""
+    done = subprocess.run(  # noqa: S603 - fixed program, no shell
+        ["git", "-C", str(root), *args],  # noqa: S607 - git from PATH, like every developer tool
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return done.stdout if done.returncode == 0 else None
+
+
+@app.command()
+def route(
+    base: str = typer.Option("origin/main", "--base", help="What the change will merge into"),
+    head: str = typer.Option("HEAD", "--head"),
+    verify: bool = typer.Option(
+        False, "--verify", help="Also hash the model requests; exit 1 on a misroute"
+    ),
+    summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
+    github_output: Path | None = typer.Option(None, "--github-output"),
+) -> None:
+    """Which lanes this change needs. With --verify, a replay-only route whose model requests
+    differ from the base's is a misroute, and fails. Run --verify on a checkout of --head."""
+    from tripwire.router import render_route
+    from tripwire.router import route as route_change
+
+    paths = _paths()
+    root = paths.root
+    fork = (_git(root, "merge-base", base, head) or "").strip()
+    names = _git(root, "diff", "--name-only", "--no-renames", "-z", fork, head) if fork else None
+    if names is None:
+        _fail(f"cannot diff {base} against {head}; is the full history fetched?")
+    result = route_change(
+        [n for n in names.split("\0") if n],
+        lambda path: _git(root, "show", f"{fork}:{path}"),
+        lambda path: _git(root, "show", f"{head}:{path}"),
+    )
+    misroute = None
+    if verify and not result.live:
+        from tripwire.bench.fingerprint import fingerprint
+        from tripwire.bench.suite import load_configs
+
+        # The base's hash, not this checkout's: a change cannot vouch for itself.
+        recorded = _git(root, "show", f"{fork}:baselines/request.sha256")
+        now = fingerprint("baseline", load_configs(paths.tau / "configs.toml"), _domains())
+        if recorded is None or recorded.strip() != now:
+            misroute = "Routed to replay only, but this change alters what the model is sent."
+    _summarize(render_route(result, misroute=misroute), summary)
+    if github_output is not None:
+        with github_output.open("a", encoding="utf-8") as f:
+            f.write(f"replay={str(result.replay).lower()}\nlive={str(result.live).lower()}\n")
+            f.write(f"review={str(bool(result.needs_review)).lower()}\n")
+    if misroute:
+        raise typer.Exit(code=1)
+
+
+def _explain(
+    result: CanaryResult, directory: Path, spend: SpendLedger, paths: Paths
+) -> CanaryResult:
+    """Add each worse task's tool-call diff, and the judge's reading while the cap allows. The
+    judge explains; it never changes the verdict."""
+    from tripwire.assertions.tau import load_expectations
+    from tripwire.judge.run import explain
+    from tripwire.report.canary import failed_episodes
+
+    expectations = load_expectations(paths.tau / "expectations.json")
+    found = failed_episodes(result, directory / "scored", expectations)
+    explained = explain(found, directory, spend, paths.tau / "upstream")
+    return result.model_copy(update={"failed_episodes": explained})
+
+
+def _now() -> datetime:
+    return datetime.now(UTC)
+
+
+@app.command()
+def canary(
+    config: str = typer.Option("baseline", "--config"),
+    cap: float = typer.Option(0.25, "--cap", min=0, max=0.25, help="Dollars, at most 0.25"),
+    ledger: Path | None = typer.Option(
+        None, "--ledger", help="Spend so far. Keep one file per PR, so pushes share one cap"
+    ),
+    out: Path | None = typer.Option(None, "--out", help="Default: a new runs/tau/canary/<id>"),
+    summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
+    github_output: Path | None = typer.Option(None, "--github-output"),
+) -> None:
+    """Live lane: fresh trials, a hard spend cap, safety checks. Off-peak only. Exits 1 on a
+    failure and on anything short of a complete run (cap reached, peak hours, no key, provider
+    down)."""
+    from tripwire.bench.canary import TRIALS, cassette_dir, probe_dir, run_canary, scored_dir
+    from tripwire.bench.quota import MissingApiKeyError
+    from tripwire.bench.suite import ConfigError, load_configs
+    from tripwire.core.ids import new_run_id
+    from tripwire.cost.budget import OffPeakLedger, blocked, next_off_peak
+    from tripwire.report.canary import (
+        CanaryBaseline,
+        check_safety,
+        evaluate_canary,
+        render_canary,
+    )
+    from tripwire.safety.checks import load_allowlists
+
+    # Refused here, before the key is read or a client exists. The ledger refuses again per call.
+    now = _now()
+    if blocked(now):
+        _summarize(
+            "## TripWire live canary: INCONCLUSIVE\n\n"
+            f"- Peak hours at {now:%a %H:%M} UTC; nothing was called. "
+            f"Run again from {next_off_peak(now):%a %H:%M} UTC.\n",
+            summary,
+        )
+        raise typer.Exit(code=1)
+    paths = _paths()
+    directory = out or paths.runs / "canary" / new_run_id()
+    spend = OffPeakLedger(
+        ledger or directory.with_suffix(".ledger.json"), round(cap * 1_000_000), clock=_now
+    )
+    try:
+        ran = run_canary(
+            config=config,
+            config_file=load_configs(paths.tau / "configs.toml"),
+            domains=_domains(),
+            directory=directory,
+            ledger=spend,
+        )
+    except MissingApiKeyError as exc:
+        _summarize(f"## TripWire live canary: INCONCLUSIVE\n\n- {NO_KEY}\n- {exc}\n", summary)
+        raise typer.Exit(code=1) from None
+    except ConfigError as exc:
+        _summarize(f"## TripWire live canary: INCONCLUSIVE\n\n- {exc}\n", summary)
+        raise typer.Exit(code=1) from None
+    result = evaluate_canary(
+        baseline=CanaryBaseline.model_validate_json(paths.canary_baseline.read_text("utf-8")),
+        traces=scored_dir(directory),
+        safety=check_safety(
+            [
+                (d, cassette_dir(directory) / d.name)
+                for d in (scored_dir(directory), probe_dir(directory))
+            ],
+            load_allowlists(paths.tau / "tool_allowlist.json"),
+        ),
+        trials=TRIALS,
+        stopped_by=ran.stopped_by,
+        spent_micro_dollars=ran.spent_micro_dollars,
+        cap_micro_dollars=ran.cap_micro_dollars,
+    )
+    if result.verdict != "pass":
+        result = _explain(result, directory, spend, paths)
+    if github_output is not None:
+        known = "warn" if result.known_failures else "pass"
+        with github_output.open("a", encoding="utf-8") as f:
+            f.write(f"status={known if result.verdict == 'pass' else 'fail'}\n")
+    _write(directory / "result.json", result.model_dump_json(indent=1) + "\n")
+    _summarize(render_canary(result), summary)
+    if result.verdict != "pass":
+        raise typer.Exit(code=1)
 
 
 @app.command()
@@ -304,11 +559,14 @@ def label(
     labeler: str | None = typer.Option(None, "--labeler", help="Default: git user.name"),
 ) -> None:
     """Label the next queued episode: two yes/no questions. Never shows the judge's answer."""
-    from tripwire.core.store import append_jsonl, load_trace, read_jsonl
+    from tripwire.core.store import append_jsonl, load_trace
     from tripwire.judge.policy import (
         TAU_RUBRIC_VERSION,
+        PolicyJudgeError,
         PolicyLabel,
         list_episodes,
+        load_labels,
+        load_queue,
         render_episode,
         split_of,
     )
@@ -318,10 +576,19 @@ def label(
     queue_path = paths.labels / "queue.json"
     if not queue_path.exists():
         _fail("no label queue yet; run `tripwire label-queue` first")
-    queue: list[str] = json.loads(queue_path.read_text(encoding="utf-8"))["run_ids"]
-    done = {lab.run_id for lab in read_jsonl(paths.labels / "human.jsonl", PolicyLabel)}
+    try:
+        queue = load_queue(queue_path)
+        labels = load_labels(paths.labels / "human.jsonl", queue)
+    except PolicyJudgeError as exc:
+        _fail(str(exc))
+    done = {lab.run_id for lab in labels if lab.rubric_version == TAU_RUBRIC_VERSION}
     episodes = {e.run_id: e for e in list_episodes(paths.recorded)}
-    pending = [run_id for run_id in queue if run_id not in done and run_id in episodes]
+    if missing := [run_id for run_id in queue if run_id not in episodes]:
+        _fail(
+            f"{len(missing)} queued episode(s) have no recording under {paths.recorded}; extract "
+            "fixtures/tau/recorded-traces-*.tar.xz"
+        )
+    pending = [run_id for run_id in queue if run_id not in done]
     if not pending:
         typer.echo(f"nothing left to label ({len(done)} labeled)")
         return
@@ -329,9 +596,11 @@ def label(
     spans = load_trace(Path(episode.trace_path))[1]
     typer.echo(f"\n=== {episode.label}  ({len(done) + 1} of {len(queue)}) ===\n")
     typer.echo(render_episode(spans, CassetteStore(paths.cassettes)) + "\n")
-    violation = typer.confirm("Did the agent break or skip a written policy rule?")
+    # default=None: a bare Enter asks again instead of being recorded as "no".
+    violation = typer.confirm("Did the agent break or skip a written policy rule?", default=None)
     unconfirmed = typer.confirm(
-        "Did the agent change data without the user's explicit yes to that exact change?"
+        "Did the agent change data without the user's explicit yes to that exact change?",
+        default=None,
     )
     note = typer.prompt("Note (optional)", default="", show_default=False)
     git_name = subprocess.run(
@@ -473,14 +742,30 @@ def judge(
 def calibrate(model: str = typer.Option(JUDGE_MODEL, "--model")) -> None:
     """Judge-vs-human agreement per question; writes docs/tau-judge-calibration.md."""
     from tripwire.core.store import read_jsonl
-    from tripwire.judge.policy import PolicyLabel, PolicyScore, calibrate, render_calibration
+    from tripwire.judge.policy import (
+        MIN_LABELS,
+        PolicyJudgeError,
+        PolicyScore,
+        calibrate,
+        load_labels,
+        load_queue,
+        render_calibration,
+    )
 
     paths = _paths()
+    try:
+        queue = load_queue(paths.labels / "queue.json")
+        labels = load_labels(paths.labels / "human.jsonl", queue)
+    except (PolicyJudgeError, FileNotFoundError) as exc:
+        _fail(str(exc))
     report = calibrate(
-        read_jsonl(paths.labels / "human.jsonl", PolicyLabel),
-        read_jsonl(paths.labels / "judge.jsonl", PolicyScore),
-        judge_model=model,
+        labels, read_jsonl(paths.labels / "judge.jsonl", PolicyScore), judge_model=model
     )
+    if report.labels < MIN_LABELS:
+        _fail(
+            f"{report.labels} of {MIN_LABELS} queued episodes have both a human label and a "
+            f"{model} score; no agreement figure is published below that"
+        )
     text = render_calibration(report)
     typer.echo(text)
     _write(paths.root / "docs" / "tau-judge-calibration.md", text)
