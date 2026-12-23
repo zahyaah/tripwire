@@ -23,9 +23,9 @@ fixtures/tau/cassettes/      the recorded answers, committed
         +--> judge/policy.py        policy questions, calibrated against hand labels
         |
         v
-report/tau_gate.py           per-task Fisher test with escalation, bootstrap pass^4 tolerance, token rise vs baselines/tau.json
+report/tau_gate.py           offline comparison of two metrics reports (docs/gate_rules.md)
 report/tau_site.py           static results site (site-app/ bundle) and README table
-.github/workflows/eval.yml   replays the baseline and gates every PR, with no API key
+.github/workflows/eval.yml   router, replay lane, live canary lane, one final check
 ```
 
 ## Record and replay
@@ -44,14 +44,31 @@ The agent never imports the modules that score it, and scoring never imports the
 `bench/suite.py` is the single orchestrator that runs the agent. Rationale: ADR-0004; enforced on
 the AST by `tests/unit/test_boundaries.py`.
 
-## Free tiers only
+## The merge gate
 
-Every model call uses a free tier (OpenRouter, Gemini) or a local model (Ollama for the simulated
-user), so budgets are requests per day, not dollars (ADR-0005). `bench/quota.py` counts requests,
-paces per-minute limits, and stops a suite cleanly before a daily cap.
+```
+diff ──> router.py ──┬── replay ──> report/replay.py    every recorded episode must match exactly
+                     └── live ────> bench/canary.py     36 fresh episodes, each call through
+                                      cost/budget.py    the spend cap
+                                      safety/checks.py  five checks on every trace
+                                      report/canary.py  verdict; incomplete means blocked
+```
+
+The router reads only the diff. `bench/fingerprint.py` checks it: a scripted episode per domain runs
+through the real loop and SDK with a stub network, and everything sent to the model is hashed. If a
+change was routed to replay only and that hash moved, the route job fails. The hash is compared with
+the base branch's copy, so a change cannot vouch for itself.
+
+## Money
+
+`SpendLedger` reserves the worst case of a call before sending it (each request byte counted as a
+token, full `max_tokens` of output, peak price) and refuses a call that could pass the cap. The bill
+then replaces the reservation. A model without a listed price cannot be used in the live lane.
+`bench/quota.py` separately counts free-tier requests for providers that limit by request.
 
 ## Judge calibration, not judge trust
 
 The policy judge answers two yes/no questions per episode through structured output. Its answers
 are compared with the owner's hand labels on a dev/holdout split chosen by a hash of the run id;
-a question counts only once its holdout kappa is at least 0.7 on at least 20 episodes. The statistics are hand-written so the number can be checked (ADR-0003).
+a question counts only once 100 episodes are labeled and its holdout kappa is at least 0.7 on at
+least 20. **No labels exist yet, so the judge is not calibrated and blocks nothing.** The statistics are hand-written so the number can be checked (ADR-0003).

@@ -212,8 +212,8 @@ def readme_block(metrics: MetricsReport, baseline_config: str = "baseline") -> s
     lines += [
         "",
         (
-            "τ²-bench retail and airline, 10 gate tasks, simulated user on a local model "
-            "(not comparable to the τ²-bench leaderboard). Spend: $0."
+            "τ²-bench retail and airline, 10 gate tasks, simulated user on the same model "
+            "(not comparable to the τ²-bench leaderboard). Recorded with a paid API."
         ),
         "",
         README_END,
