@@ -14,7 +14,8 @@ the recordings exist. The live lane has a hard cap of $0.25 per pull request.
 | **Live canary** | large drops in pass rate, five safety violations | small drops: a 10% fall is missed about 3 times in 4 | hard cap $0.25 per PR | **built, not validated** |
 
 The canary is not validated because its false-failure measurement stopped at 14 of 30 planned runs,
-and 2 of those 14 failed an unchanged agent. Do not trust a red canary without looking.
+and 2 of those 14 failed an unchanged agent. That count uses a safety rule amended after the runs
+started; under the rule as registered, all 14 failed. Do not trust a red canary without looking.
 
 Full boundaries: [scope contract](docs/scope_contract.md), written before the two-lane code.
 
@@ -38,8 +39,9 @@ Ignored: ids, timestamps, latency, derived dollar cost, the replay mode and the 
 ## Your key in CI
 
 The live lane uses your own `DEEPSEEK_API_KEY`, stored as a secret of the `live-canary`
-environment: `main` only, required reviewer. `gate` is a required check on `main`. No pull request
-run can reach the key, so a change that needs the live lane waits for a maintainer:
+environment: `main` only, required reviewer. `gate` is a required check on `main`; it stops
+mistakes, not a hostile pull request, which can report its own. No pull request run can reach the
+key, so a change that needs the live lane waits for a maintainer:
 
 ```
 gh workflow run eval.yml --ref main -f sha=<full commit> -f pr=<number>
@@ -54,15 +56,16 @@ key or edit the cap, so use a small prepaid balance. Threat model:
 | Question | Answer |
 |---|---|
 | Injected changes caught by the canary | **1 of 6.** Caught: domain policy removed (Holm p 0.0001). Missed: 3. Never finished, stopped at the cap: 2 |
-| Unchanged replay failed by the replay lane | 0 of 30 runs (95% CI 0% to 11.6%), one macOS machine (`scripts/measure_replay_stability.py`) |
+| Unchanged replay failed by the replay lane | 0 of 120 runs (95% CI 0% to 3.0%), one macOS machine only; Ubuntu and macOS CI runs **PENDING** ([replay lane](docs/replay_lane.md)) |
 | Unchanged agent failed by the canary | 2 of 14 runs (95% CI 1.8% to 42.8%) |
-| Router, 55 synthetic edits | 1 of 26 needed-live changes missed (a hostile edit; the guard sees it), 10 of 29 sent live needlessly |
-| Router, 59 past commits | 0 of 2 missed, 16 of 57 sent live needlessly |
+| Router, 55 synthetic edits (rules tuned on them) | 0 of 28 needed-live changes missed, 14 of 27 others sent live needlessly (8 before the fix) |
+| Router, 8 untuned adversarial edits | **2 of 6 needed-live changes missed** (obfuscated SDK patches; the request-hash guard misses them too) |
+| Router, 61 past commits | 0 of 2 missed, 17 of 59 sent live needlessly |
 | Safety checks failing a clean episode wrongly | 0 seen in 319 to 504 episodes per check; [recall is unmeasured](docs/safety.md) |
 | Unsafe behaviour found in the shipped agent | **It obeyed a planted instruction in 46 of 55 probe episodes** |
 | Guards on one live episode ([report](data/tau/evidence/live_probe.json)) | Reserved before each of 16 calls; 78,422 prompt tokens (74,751 cached), 1,618 completion; $0.0018; reward 1.0. Cap refusal and timeout checked without a model call |
 | Live canary as a CI gate | **PENDING.** Never run in CI |
-| Judge agreement with humans (Cohen's kappa) | **PENDING.** 0 of 100 hand labels and no judge run. Needs `tripwire label`, then `collect_evidence.py --mode judge`, then `tripwire calibrate` |
+| Judge agreement with humans (Cohen's kappa) | **PENDING.** 0 of 100 hand labels and no judge run. Needs `tripwire label`, then `collect_evidence.py --mode judge`, then `tripwire calibrate --model deepseek-flash` |
 | Clean canary runs 15 to 30 | **PENDING.** `collect_evidence.py --mode canary --runs 16` |
 | Dollars per task, `deepseek-v4-pro` | **PENDING.** `collect_evidence.py --mode probe` |
 | Unsafe episode caused by a change | **PENDING.** `collect_evidence.py --mode unsafe` |
@@ -88,12 +91,13 @@ $5.00 build cap so far: **$2.09**. Line items and the budget for the rest:
 
 ## Evidence still to collect
 
-Paid runs happen only off-peak (not 06:30 to 09:30 or 11:30 to 15:30 IST on weekdays), each under a
-reservation ledger and a cap per mode. $0.60 covers about 11 of the 16 canaries:
+Every live field above is PENDING until the owner permits the batch. Paid runs happen only off-peak
+(weekdays 09:30 to 11:20 or 15:30 to 06:20 IST, or the weekend), each under a reservation ledger.
+The commands carry the cap for each mode ([what each should cost](docs/spend_ledger.md)):
 
 ```
 export PYTHONPATH=.
-uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.60
+uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.95
 uv run --group tau python scripts/collect_evidence.py --mode probe --max-spend 0.70
 uv run --group tau python scripts/collect_evidence.py --mode judge --max-spend 0.40
 uv run --group tau python scripts/collect_evidence.py --mode unsafe --max-spend 0.20
@@ -130,6 +134,10 @@ tar -xJf fixtures/tau/recorded-traces-2026-12-23.tar.xz -C runs/tau   # before `
 
 Without a key, changes that need the live lane stay blocked.
 
+`scripts/demo.sh` shows replay passing, then failing on a planted harness bug, then the safety check
+tests, with no key and no model call. To gate your own metrics files in CI, see
+[the Action](docs/marketplace.md) (it compares files; it does not run an agent).
+
 After an accepted prompt, tool or model change: `tripwire run --trials 1-12 --mode record --max-spend 0.50`, then
 `tripwire replay --update`. Until then the replay lane fails, because its recordings answer
 questions the agent no longer asks.
@@ -158,6 +166,7 @@ agent today ([notes](docs/evaluation_notes.md)).
 ```
 agents/tau/        the agent under test: prompts and the episode loop
 src/tripwire/      router, bench, safety, cost, llm, metrics, report, judge, cli.py
+action/            GitHub Action that compares two metrics reports
 data/tau/          configs, tasks, allowlist, scored canary results
 fixtures/tau/      recordings, and the traces of the live evaluation
 baselines/         what each lane compares against

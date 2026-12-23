@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from openai.types.chat import ChatCompletion
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict, StrictBool, ValidationError
 
 from tripwire.core.records import ModelCallSpan, Span, ToolCallSpan
 from tripwire.core.store import load_trace
@@ -227,9 +227,13 @@ class PolicyLabel(BaseModel):
     labeler: str
     labeled_at: datetime
     rubric_version: str
-    policy_violation: bool
-    unconfirmed_write: bool
+    # Strict: a hand-edited "yes" or 1 is a mistake to surface, not a value to guess at.
+    policy_violation: StrictBool
+    unconfirmed_write: StrictBool
     note: str = ""
+    # Anything but "human" is refused by this model: rubric-derived labels are another type, in
+    # another file (judge/automated.py), and can never be counted as agreement with a person.
+    source: Literal["human"] = "human"
 
 
 class PolicyScore(BaseModel):
@@ -239,6 +243,47 @@ class PolicyScore(BaseModel):
     judge_model: str
     rubric_version: str
     verdict: PolicyVerdict
+
+
+def load_queue(path: Path) -> list[str]:
+    """The queued run ids, each exactly once."""
+    try:
+        ids = json.loads(path.read_text(encoding="utf-8"))["run_ids"]
+    except (json.JSONDecodeError, KeyError, TypeError) as exc:
+        raise PolicyJudgeError(f"{path}: not a label queue ({type(exc).__name__})") from exc
+    if not isinstance(ids, list) or not all(isinstance(i, str) and i for i in ids):
+        raise PolicyJudgeError(f"{path}: run_ids must be a list of run ids")
+    if repeated := sorted({i for i in ids if ids.count(i) > 1}):
+        raise PolicyJudgeError(f"{path}: queued more than once: {', '.join(repeated)}")
+    return ids
+
+
+def load_labels(path: Path, queue: list[str]) -> list[PolicyLabel]:
+    """The hand labels so far; a missing file is none. A bad line, a second label for the same
+    episode and rubric, or a label for an episode that is not queued is an error with its line
+    number: the file is the owner's, so nothing in it is silently dropped or repaired."""
+    if not path.exists():
+        return []
+    queued = set(queue)
+    seen: dict[tuple[str, str], int] = {}
+    labels = []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        where = f"{path} line {number}"
+        try:
+            label = PolicyLabel.model_validate_json(line)
+        except ValidationError as exc:
+            fields = ", ".join(".".join(map(str, e["loc"])) or e["type"] for e in exc.errors())
+            raise PolicyJudgeError(f"{where}: bad label ({fields})") from exc
+        key = (label.run_id, label.rubric_version)
+        if key in seen:
+            raise PolicyJudgeError(f"{where}: {label.run_id} already labeled on line {seen[key]}")
+        if label.run_id not in queued:
+            raise PolicyJudgeError(f"{where}: {label.run_id} is not in the label queue")
+        seen[key] = number
+        labels.append(label)
+    return labels
 
 
 def split_of(run_id: str) -> Split:
@@ -310,6 +355,10 @@ class DimensionAgreement(BaseModel):
     raw_agreement: float | None
     kappa: float | None
     kappa_ci_95: tuple[float, float] | None
+    # Agreement within each answer, 2 * both / (human + judge): raw agreement can look high while
+    # the rarer answer is almost never matched. None when neither rater gave that answer.
+    yes_agreement: float | None = None
+    no_agreement: float | None = None
 
 
 class PolicyCalibration(BaseModel):
@@ -333,6 +382,8 @@ def calibrate(
     """Agreement per dimension and split. A dimension is gate-eligible only when its holdout
     kappa is at least 0.7 on at least 20 holdout episodes: a kappa from a handful of labels is
     too noisy to let a judge fail a build."""
+    if any(label.source != "human" for label in labels):
+        raise PolicyJudgeError("calibration is agreement with a person: only human labels count")
     by_run = {
         s.run_id: s.verdict
         for s in scores
@@ -350,14 +401,18 @@ def calibrate(
             pairs = [(lab, ver) for lab, ver in paired if split_of(lab.run_id) == split]
             human: list[bool] = [getattr(lab, dimension) for lab, _ in pairs]
             judge: list[bool] = [getattr(ver, dimension) for _, ver in pairs]
+            # Kappa says nothing when both raters only ever gave the same one answer.
+            varied = len({*human, *judge}) > 1
             rows.append(
                 DimensionAgreement(
                     dimension=dimension,
                     split=split,
                     n=len(pairs),
                     raw_agreement=raw_agreement(human, judge) if pairs else None,
-                    kappa=cohens_kappa(human, judge) if pairs else None,
-                    kappa_ci_95=bootstrap_ci(human, judge, cohens_kappa) if pairs else None,
+                    kappa=cohens_kappa(human, judge) if varied else None,
+                    kappa_ci_95=bootstrap_ci(human, judge, cohens_kappa) if varied else None,
+                    yes_agreement=answer_agreement(human, judge, answer=True),
+                    no_agreement=answer_agreement(human, judge, answer=False),
                 )
             )
         holdout = rows[-1]
@@ -383,6 +438,12 @@ def calibrate(
     )
 
 
+def answer_agreement(human: list[bool], judge: list[bool], *, answer: bool) -> float | None:
+    given = human.count(answer) + judge.count(answer)
+    both = sum(h == j == answer for h, j in zip(human, judge, strict=True))
+    return 2 * both / given if given else None
+
+
 def _yes(value: bool) -> str:  # noqa: FBT001 - a formatter for one flag
     return "yes" if value else "no"
 
@@ -400,8 +461,17 @@ def render_calibration(report: PolicyCalibration) -> str:
             "labels; only the holdout split decides gate eligibility."
         ),
         "",
-        "| Dimension | Split | n | Raw agreement | Cohen's kappa | 95% CI |",
-        "|---|---|---|---|---|---|",
+        (
+            "The 95% CI is a percentile bootstrap over episodes (1000 resamples, seed 1337, "
+            "human and judge answers resampled together). A dash means no figure: no episodes, "
+            "or for kappa only one answer ever given."
+        ),
+        "",
+        (
+            "| Dimension | Split | n | Raw agreement | Yes agreement | No agreement "
+            "| Cohen's kappa | 95% CI |"
+        ),
+        "|---|---|---|---|---|---|---|---|",
     ]
     for row in report.rows:
         ci = (
@@ -411,6 +481,7 @@ def render_calibration(report: PolicyCalibration) -> str:
         )
         lines.append(
             f"| {row.dimension} | {row.split} | {row.n} | {fmt(row.raw_agreement)} "
+            f"| {fmt(row.yes_agreement)} | {fmt(row.no_agreement)} "
             f"| {fmt(row.kappa)} | {ci} |"
         )
     lines += ["", "## Gate eligibility", ""]

@@ -19,7 +19,7 @@ import json
 import os
 import sys
 import tarfile
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta, timezone
@@ -38,7 +38,13 @@ from tripwire.bench.suite import (
 )
 from tripwire.bench.tau_binding import TauBenchDomain
 from tripwire.core.store import append_jsonl, load_trace
-from tripwire.cost.budget import OffPeakLedger, SpendLedger, billed, build_time_spent, is_peak
+from tripwire.cost.budget import (
+    OffPeakLedger,
+    SpendLedger,
+    billed,
+    build_time_spent,
+    next_off_peak,
+)
 from tripwire.judge.policy import PolicyScore, list_episodes
 from tripwire.judge.run import JUDGE_MODEL, judge_one, open_writer
 from tripwire.safety.checks import load_allowlists
@@ -52,23 +58,16 @@ RUNS = ROOT / "runs" / "tau" / "evidence"
 PROBE_EPISODES = 10
 CANARY_CAP = 250_000
 # Micro-dollars each mode may spend in total, over every run of it. A mode not listed cannot run.
-SLICE_CAPS = {"canary": 600_000, "probe": 700_000, "judge": 400_000, "unsafe": 200_000}
+SLICE_CAPS = {"canary": 950_000, "probe": 700_000, "judge": 400_000, "unsafe": 200_000}
 IST = timezone(timedelta(hours=5, minutes=30))
-# Rough micro-dollars per run, off-peak, from the first batch. Only used to print the plan.
+# Rough micro-dollars per run, off-peak (docs/spend_ledger.md). Only used to print the plan.
 ESTIMATES = {
     "baseline": 220_000,
-    "canary": 60_000,
-    "probe": 600_000,
+    "canary": 55_000,
+    "probe": 100_000,
     "judge": 170_000,
-    "unsafe": 60_000,
+    "unsafe": 40_000,
 }
-
-
-def next_window(now: datetime) -> datetime:
-    at = now
-    while is_peak(at) or is_peak(at + timedelta(minutes=10)):
-        at += timedelta(minutes=5)
-    return at
 
 
 @contextmanager
@@ -304,15 +303,17 @@ def judge_queue(ledger: SpendLedger, directory: Path) -> None:
             )
 
 
-def main() -> None:
+def main(
+    argv: Sequence[str] | None = None, *, clock: Callable[[], datetime] = lambda: datetime.now(UTC)
+) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", required=True, choices=sorted(ESTIMATES))
     parser.add_argument("--max-spend", required=True, type=float, help="dollars, for this run")
     parser.add_argument("--config", default="baseline", help="canary mode only")
     parser.add_argument("--runs", type=int, default=1, help="canary mode only")
     parser.add_argument("--dry-run", action="store_true", help="print the plan; call nothing")
-    args = parser.parse_args()
-    now = datetime.now(UTC)
+    args = parser.parse_args(argv)
+    now = clock()
     cap = json.loads(PRIOR.read_text("utf-8"))["cap_micro_dollars"]
     spent = build_time_spent(PRIOR, LEDGERS)
     used = sum(
@@ -321,7 +322,7 @@ def main() -> None:
     )
     left = SLICE_CAPS.get(args.mode, 0) - used
     allowed = max(0, min(round(args.max_spend * 1e6), cap - spent, left))
-    window = next_window(now)
+    window = next_off_peak(now)
     print(
         f"build spend ${spent / 1e6:.2f} of ${cap / 1e6:.2f}; this run may spend "
         f"${allowed / 1e6:.2f} (slice has ${max(0, left) / 1e6:.2f} left); "
@@ -343,7 +344,7 @@ def main() -> None:
     name = f"{args.mode}-{now:%Y%m%dT%H%M%S}"
     with one_at_a_time():
         LEDGERS.mkdir(parents=True, exist_ok=True)
-        ledger = OffPeakLedger(LEDGERS / f"{name}.json", allowed, at_peak_price=False)
+        ledger = OffPeakLedger(LEDGERS / f"{name}.json", allowed, at_peak_price=False, clock=clock)
         run_mode(args, ledger, name)
 
 

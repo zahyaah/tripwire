@@ -50,7 +50,8 @@ jobs:
           ref: ${{ inputs.sha }}
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
-          enable-cache: true
+          # A dispatch runs PR code in main's cache scope: write nothing there.
+          enable-cache: ${{ github.event_name != 'workflow_dispatch' }}
       - run: uv sync --locked --group tau
       - run: uv run python scripts/fetch_tau_data.py
       - run: uv run ruff check .
@@ -64,7 +65,21 @@ jobs:
       replay: ${{ steps.route.outputs.replay }}
       live: ${{ steps.route.outputs.live }}
       review: ${{ steps.route.outputs.review }}
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
+      # A dispatch hands `sha` to a job that holds the key: only the PR's own head commit, in full,
+      # so no branch name can move underneath and no other PR's ledger can be charged.
+      - name: Check the dispatched commit is the head of the named pull request
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.sha }}
+        run: |
+          [[ "$PR" =~ ^[0-9]+$ ]] || { echo "::error::pr must be a number"; exit 1; }
+          head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.sha)
+          [ "$SHA" = "$head" ] || { echo "::error::sha must be the full head commit of PR $PR"; exit 1; }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
@@ -72,7 +87,8 @@ jobs:
           ref: ${{ inputs.sha }}
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
-          enable-cache: true
+          # A dispatch runs PR code in main's cache scope: write nothing there.
+          enable-cache: ${{ github.event_name != 'workflow_dispatch' }}
       - run: uv sync --locked --group tau
       - run: uv run python scripts/fetch_tau_data.py
       - id: route
@@ -91,7 +107,8 @@ jobs:
           ref: ${{ inputs.sha }}
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
-          enable-cache: true
+          # A dispatch runs PR code in main's cache scope: write nothing there.
+          enable-cache: ${{ github.event_name != 'workflow_dispatch' }}
       - run: uv sync --locked --group tau
       - run: uv run python scripts/fetch_tau_data.py
       - run: uv run --group tau tripwire replay --summary "$GITHUB_STEP_SUMMARY"
@@ -112,16 +129,21 @@ jobs:
           ref: ${{ inputs.sha }}
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
-          enable-cache: true
+          # The job with the key takes no cached packages.
+          enable-cache: false
       - run: uv sync --locked --group tau
       - run: uv run python scripts/fetch_tau_data.py
       # The PR's spend so far, so the cap covers every push together. GitHub drops a cache after 7
       # days without use, and the count restarts then.
+      # On a cache miss a ledger.json committed by the PR would be read as the spend so far.
+      - run: rm -f ledger.json
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ledger.json
           key: canary-ledger-${{ env.PR }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: canary-ledger-${{ env.PR }}-
+      # Manual dispatch only, never scheduled. `tripwire canary` refuses DeepSeek peak hours before it
+      # builds a client: dispatch on weekdays 09:30-11:20 or 15:30-06:20 IST, or at the weekend.
       - name: Live canary, hard cap $0.25 per PR
         id: canary
         env:

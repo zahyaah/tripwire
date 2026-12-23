@@ -32,6 +32,8 @@ _EPISODES: tuple[tuple[Domain, str, str], ...] = (
 
 
 class _NoSpend:
+    offline = True  # the transport is a stub, so the off-peak rule has nothing to guard
+
     def reserve(self, model: str, request_bytes: int, max_tokens: int) -> int:
         del model, request_bytes, max_tokens
         return 0

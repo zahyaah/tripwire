@@ -74,10 +74,15 @@ def open_writer(path: Path, run_id: str) -> TraceWriter:
 
 
 def explain(
-    episodes: list[FailedEpisode], directory: Path, spend: SpendGuard, data: Path
+    episodes: list[FailedEpisode],
+    directory: Path,
+    spend: SpendGuard,
+    data: Path,
+    client: OpenAI | None = None,
 ) -> list[FailedEpisode]:
     """Fill in each episode's judge reading. A cap, a missing key or a bad answer leaves it saying
-    why, and changes nothing else."""
+    why, and changes nothing else. `client` replaces the DeepSeek client, so an offline run can
+    stub the judge."""
     if not episodes:
         return []
     traces = {load_trace(p)[0].run_id: p for p in (directory / "scored").rglob("trace.jsonl")}
@@ -91,7 +96,7 @@ def explain(
                     judge_cassettes=directory / "judge" / "cassettes",
                     spend=spend,
                     data=data,
-                    client=make_client(DEFAULT_PROVIDERS["deepseek"]),
+                    client=client or make_client(DEFAULT_PROVIDERS["deepseek"]),
                     writer=writer,
                     run_id="explain",
                 )

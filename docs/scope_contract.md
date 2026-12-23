@@ -12,7 +12,9 @@ retail and airline tasks. It has two lanes and a router that picks between them.
 - Catches: harness bugs, parser regressions, tool-call handling errors, scoring and metrics
   errors, and any code change that alters what is sent to the model (the recording is missing).
 - **Does not catch prompt, tool-description, or model changes.** Those change the model calls that
-  were frozen. A pass here says nothing about how the model will behave.
+  were frozen. A pass here says nothing about how the model will behave. (Such a change usually
+  turns replay red, because its requests have no recording. That red means "not recorded", not
+  "worse".)
 
 ## Live canary lane: a small behaviour check
 
@@ -53,5 +55,18 @@ exercised.
 | Recording or refreshing the baseline | paid; the measured figure is in `docs/evaluation_results.md` |
 | GitHub Actions | $0 on a public repository |
 
+The $0 holds only once recordings exist for the current prompt, tools and model. The $0.25 is
+enforced inside each canary run; across runs of one pull request it depends on a ledger in the
+Actions cache, so it is best effort there. The hard limit on money is the provider's prepaid balance
+([ADR-0009](decisions/0009-byok-threat-model.md)).
+
 A baseline refresh is needed after every accepted prompt, tool or model change. That is a cost of
 using a replay lane.
+
+## Notes added after the code was written (2026-12-23)
+
+- **The live lane is not validated** and has never run in CI ([results](evaluation_results.md)).
+- A safety check the shipped agent already fails (`prompt_injection`) is shown on every run and does
+  not block. So the canary does not block a change that makes that one worse.
+- A green `gate` is not proof against a hostile pull request: see
+  [ADR-0009](decisions/0009-byok-threat-model.md).

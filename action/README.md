@@ -11,7 +11,7 @@ separate and is not packaged as an action.
 ## Usage
 
 ```yaml
-- uses: zahyaah/tripwire/action@<ref>
+- uses: zahyaah/tripwire/action@0c90de982454a9a836d9094a4b1271138e0adc32
   with:
     baseline: baselines/tau.json
     candidate: runs/tau/metrics.json
@@ -35,6 +35,4 @@ you pin (`uv run --project`), with Python 3.12. It runs from source rather than 
 package because the agent under `agents/` is not part of the wheel. Pin a commit SHA rather than a branch so the gate rules cannot change under
 you.
 
-Publishing it on the GitHub Marketplace needs the action in its own repository with
-`action.yml` at the root; this folder is ready to move as it is, with a step that checks out
-`zahyaah/tripwire` at a pinned SHA and points `TRIPWIRE_SOURCE` at it.
+Marketplace needs `action.yml` at a repository root: see [marketplace.md](../docs/marketplace.md).

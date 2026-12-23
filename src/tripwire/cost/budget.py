@@ -175,16 +175,29 @@ class SpendLedger:
 _MARGIN = timedelta(minutes=10)  # a call sent just before peak must not finish inside it
 
 
+def blocked(at: datetime) -> bool:
+    """Peak, or close enough that a call sent now could finish inside it. No paid build or CI
+    call may start then. In IST, weekdays: 06:20-09:30 and 11:20-15:30 (start included)."""
+    return is_peak(at) or is_peak(at + _MARGIN)
+
+
+def next_off_peak(at: datetime) -> datetime:
+    """`at` if a call may be sent then, else a later time (to 5 minutes) when one may."""
+    while blocked(at):
+        at += timedelta(minutes=5)
+    return at
+
+
 class PeakHours(BudgetExhausted):
-    """A build-time run may not call the model now."""
+    """A build-time or CI run may not call the model now."""
 
 
 class OffPeakLedger(SpendLedger):
-    """The ledger for build-time evidence runs: refuses every call in or just before peak hours."""
+    """For evidence runs and the CI canary: refuses every call in or just before peak hours."""
 
     def reserve(self, model: str, request_bytes: int, max_tokens: int) -> int:
         now = self._clock()
-        if is_peak(now) or is_peak(now + _MARGIN):
+        if blocked(now):
             raise PeakHours(f"peak hours at {now.astimezone(UTC):%a %H:%M} UTC; run off-peak")
         return super().reserve(model, request_bytes, max_tokens)
 

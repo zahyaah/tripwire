@@ -33,6 +33,7 @@ from tripwire.core.ids import new_span_id
 from tripwire.core.records import ModelCallSpan, TokenUsage
 from tripwire.core.redact import redact
 from tripwire.core.store import TraceWriter
+from tripwire.cost.budget import PeakHours, blocked
 from tripwire.cost.prices import PRICE_TABLE, PriceEntry, UnknownModelError, price_call
 
 
@@ -262,9 +263,18 @@ class ModelGateway:
             raise error
 
 
+def _utc_now() -> datetime:
+    return datetime.now(UTC)
+
+
 def _call_api(client: OpenAI, request: ModelRequest, spend: SpendGuard | None) -> ChatCompletion:
+    paid = any(host in str(getattr(client, "base_url", "")) for host in PAID_HOSTS)
+    # The one place every paid call passes, so the off-peak rule holds for every command and script.
+    # `offline` marks the route fingerprint's stub transport, which reaches no network.
+    if paid and not getattr(spend, "offline", False) and blocked(_utc_now()):
+        raise PeakHours("DeepSeek calls are made off-peak only; nothing was sent")
     if spend is None:
-        if any(host in str(getattr(client, "base_url", "")) for host in PAID_HOSTS):
+        if paid:
             raise GatewayError(
                 "refusing a paid call with no spend reservation; pass a SpendLedger (--max-spend)"
             )
