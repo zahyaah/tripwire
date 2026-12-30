@@ -38,13 +38,14 @@ class _LedgerFile(BaseModel):
 
 
 class LiveRate(BaseModel):
-    """Peak list price, micro-dollars per million tokens. Off-peak is half."""
+    """Peak list price, micro-dollars per million tokens."""
 
     model_config = ConfigDict(frozen=True)
 
     prompt_miss: int
     prompt_hit: int
     completion: int
+    half_off_peak: bool = True  # DeepSeek only
 
 
 # api-docs.deepseek.com/quick_start/pricing, read 2026-12-23. A model missing here cannot be used
@@ -52,6 +53,11 @@ class LiveRate(BaseModel):
 LIVE_RATES: dict[str, LiveRate] = {
     "deepseek-flash": LiveRate(prompt_miss=300_000, prompt_hit=6_000, completion=1_200_000),
     "deepseek-v4-pro": LiveRate(prompt_miss=1_320_000, prompt_hit=44_000, completion=3_960_000),
+    # ai.google.dev/gemini-api/docs/pricing, read 2026-12-30: $0.25 in, $1.50 out, all day.
+    # A cached token is charged in full here, though listed at $0.025: that can only overstate.
+    "gemini-3.1-flash-lite": LiveRate(
+        prompt_miss=250_000, prompt_hit=250_000, completion=1_500_000, half_off_peak=False
+    ),
 }
 _PEAK_HOURS_UTC = (range(1, 4), range(6, 10))
 _WEEKEND = 5
@@ -92,7 +98,7 @@ def billed(model: str, usage: TokenUsage, *, peak: bool = True) -> int:
         + hit * rate.prompt_hit
         + (usage.completion_tokens + usage.reasoning_tokens) * rate.completion
     )
-    return _ceil_div(cost, MICRO if peak else 2 * MICRO)
+    return _ceil_div(cost, MICRO if peak or not rate.half_off_peak else 2 * MICRO)
 
 
 class SpendLedger:

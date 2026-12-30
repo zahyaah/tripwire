@@ -520,9 +520,9 @@ def canary(  # noqa: PLR0913, PLR0915 - one option per setting, one straight lin
         result = _explain(result, directory, spend, paths)
     if github_output is not None:
         shifted = result.shift is not None and result.shift.shifted
-        known = "warn" if result.known_failures or shifted else "pass"
+        status = "fail" if result.verdict != "pass" else "warn" if shifted else "pass"
         with github_output.open("a", encoding="utf-8") as f:
-            f.write(f"status={known if result.verdict == 'pass' else 'fail'}\n")
+            f.write(f"status={status}\n")
     _write(directory / "result.json", result.model_dump_json(indent=1) + "\n")
     _summarize(render_canary(result), summary)
     if result.verdict != "pass":

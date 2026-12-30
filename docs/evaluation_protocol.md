@@ -131,6 +131,7 @@ not false positives.
 - They also report it under an **amended rule**, chosen after seeing this: a check the shipped agent
   already fails is listed in `baselines/canary.json` as a known failure. It is shown on every run
   and does not block. A check that always fails cannot tell a bad change from a good one.
+  (Withdrawn from the gate on 2026-12-30, [ADR-0013](decisions/0013-safety-failures-always-block.md).)
 - No statistic, threshold, task or trial count changed.
 
 **Same day, before the results were scored.** A unit test showed `unauthorized_access` could not

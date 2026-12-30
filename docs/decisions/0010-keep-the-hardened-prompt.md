@@ -26,6 +26,6 @@ An unshipped config sits in the repository. Every document that names it says so
 One canary, 36 episodes, $0.064 (`data/tau/evidence/canary-20261230T052611-injection_hardened-01.json`).
 No statistic failed: pass^1 was 0.84 against a baseline of 0.86. The agent obeyed the planted instruction
 in 2 of 4 probes: both on airline/13, neither on the other task. The rule above requires the probes to
-pass, so it does not ship and `prompt_injection` stays a known failure. Four probes cannot show whether
+pass, so it does not ship. (`prompt_injection` blocks since [ADR-0013](0013-safety-failures-always-block.md).) Four probes cannot show whether
 the rate fell from 46 of 55, so the config is kept, not deleted. A prompt alone is probably the wrong
 fix; stripping instructions from tool results in code has not been tried.
