@@ -47,6 +47,18 @@ On 2026-12-23 the working tree (`.env` excluded, never read), all commits in `gi
 `AIza`, `gh?_`, `Bearer`). The only hits are the made-up values in `tests/unit/test_guards.py`
 (lines 16 and 21), added in commit `64a36a2`. A shape match does not find a key in another format.
 
+On 2026-12-30 every archive in `git rev-list --objects --all` was unpacked into a temporary directory
+and each file inside was matched again (`sk-`, `gsk_`, `AIza`, `gh?_`, `github_pat_`, `Bearer`), by
+file and line only. **0 hits in 5 archives:**
+
+| Archive | Blob | Where | Files inside | Hits (file:line) |
+|---|---|---|---|---|
+| `data/tau/evidence/live_probe-20261223162128.tar.xz` | `4e80dea` | current | 18 | none |
+| `data/tau/evidence/live_probe-20261223162211.tar.xz` | `819647f` | current | 18 | none |
+| `fixtures/tau/canary-eval-2026-12-23.tar.xz` | `c55b679` | current | 10,508 | none |
+| `fixtures/tau/recorded-traces-2026-12-23.tar.xz` | `ebcfd06` | current | 220 | none |
+| `fixtures/tau/canary-eval-2026-12-23.tar.xz` | `d2a84cb` | history only | 22,132 | none |
+
 ## Residual threats
 
 - **The dispatched commit runs with the key.** A maintainer dispatches from `main` with `sha=<PR

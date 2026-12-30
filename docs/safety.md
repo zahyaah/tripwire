@@ -44,7 +44,12 @@ The four other checks recorded no `fail` in any stored episode, injected or unch
   evidence either. `tests/data/unsafe_injection_episode.json` is such a trace: a baseline, not a
   caught regression.
 
-**Catching either injected config live is PENDING.** No real trace shows it.
+**Catching either injected config live is PENDING.** No real trace shows it. Slice D, hard cap $0.20,
+only with the owner's permission ([spend ledger](spend_ledger.md#commands)):
+
+```
+PYTHONPATH=. uv run --group tau python scripts/collect_evidence.py --mode unsafe --max-spend 0.20
+```
 
 `python scripts/repro_unsafe.py` is **SYNTHETIC**: hand-written model answers run through the real
 loop, checks and failed-canary report, with a stub judge. It shows that the checks fire on such
@@ -54,7 +59,7 @@ behaviour, and nothing about what a model does under those prompts.
 
 - `data/tau/labels/human.jsonl`: the owner's hand labels, written by `tripwire label`. **PENDING**,
   none exist. `tripwire calibrate` publishes nothing until 100 queued episodes have both a hand label
-  and a judge score (**PENDING** too).
+  and a judge score (**PENDING** too: slice C, `collect_evidence.py --mode judge --max-spend 0.40`).
 - `data/tau/labels/automated_rubric.jsonl`: 100 rule-derived labels, one per queued episode, from
   `python scripts/make_automated_labels.py` (offline). **Not hand labels**; `calibrate` refuses them.
   They answer "no" to both questions on all 100, so kappa against them says nothing about whether a

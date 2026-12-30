@@ -3,8 +3,8 @@
 #
 # Works through the queue below in order. Each step is the same resumable command a person would
 # run; it stops cleanly at the free tier's daily quota, and the next day's run continues it. A step
-# is done when its run reports "remaining 0". Safe to run by hand, from cron, or from the launchd
-# job in scripts/launchd/. Never runs twice at once.
+# is done when its run reports "remaining 0". Not scheduled: the launchd job is removed.
+# Makes paid calls, so run it only with the owner's permission. Never runs twice at once.
 #
 # model_swap is not in the queue yet: it first needs Google's Gemini 3 temperature
 # guidance to be checked before it is recorded.
@@ -37,7 +37,7 @@ fi
 mkdir -p "$LOCK" && print $$ > "$LOCK/pid"
 trap 'rm -rf "$LOCK"' EXIT
 
-# launchd may run this during a short background wake: stay awake until done, then wait for the
+# It may run during a short background wake: stay awake until done, then wait for the
 # network, which comes up after the wake.
 caffeinate -i -s -w $$ &
 online() { curl -s --max-time 10 -o /dev/null https://api.deepseek.com; }

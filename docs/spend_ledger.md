@@ -109,8 +109,10 @@ key is the owner's decision. **PENDING:** a measured Pro cost per episode, from 
 
 ## Commands
 
-**Do not run any of these without the owner's explicit permission for that batch.** Nothing
-schedules them. Run off-peak: weekdays 09:30 to 11:20 or 15:30 to 06:20 IST, or any time at the
+**Do not run any of these without the owner's explicit permission for that batch.** No CI
+workflow has a schedule, and no evidence run is scheduled. A local macOS launchd job used to run
+`scripts/tau_daily_record.sh` every day at 05:35. It is unloaded, its plist is removed from the
+repository, and it must not be used. Run off-peak: weekdays 09:30 to 11:20 or 15:30 to 06:20 IST, or any time at the
 weekend (the last ten minutes before peak are refused too). At peak they exit before a client is
 built. Add `--dry-run` to see the plan and call nothing.
 

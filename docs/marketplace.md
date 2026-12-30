@@ -44,12 +44,12 @@ The layout to copy into that repository:
 ```
 action.yml   from action/marketplace/action.yml (checks out this repository at a pinned SHA)
 README.md    from action/README.md, with the `uses:` line changed to the new repository
-LICENSE      MIT; this repository declares MIT in pyproject.toml but has no LICENSE file yet
+LICENSE      MIT, a copy of this repository's LICENSE
 ```
 
 Before publishing, the owner has to:
 
-1. Add the `LICENSE` file.
+1. Copy the `LICENSE` file into it.
 2. Set the pinned `ref` in `action.yml` to the merged commit.
 3. Run the action once from a scratch repository, on a passing and on a failing report.
 4. Check that the name is free, accept the Marketplace Developer Agreement, enable two-factor
