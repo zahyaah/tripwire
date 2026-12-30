@@ -12,7 +12,7 @@ import random
 import sys
 
 from tripwire.metrics.passk import pass_hat_k
-from tripwire.report.tau_gate import PAIRED_ALPHA, Metric, TaskCounts, stratified_permutation_p
+from tripwire.report.tau_gate import PERMUTATION_ALPHA, Metric, TaskCounts, stratified_permutation_p
 
 BASELINE_TRIALS = 8
 # Baseline successes of 8 per task, as recorded on 2026-12-21: five retail, five airline.
@@ -28,7 +28,7 @@ def worse(counts: list[TaskCounts], metric: Metric, permutations: int) -> bool:
     mean = sum(pass_hat_k(cn, cs, k) - pass_hat_k(bn, bs, k) for bs, bn, cs, cn in counts)
     return (
         mean < 0
-        and stratified_permutation_p(counts, metric, permutations=permutations) < PAIRED_ALPHA
+        and stratified_permutation_p(counts, metric, permutations=permutations) < PERMUTATION_ALPHA
     )
 
 

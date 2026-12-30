@@ -1,70 +1,199 @@
 # TripWire
 
-TripWire answers one question for a reviewer: **did this change to the agent's prompt, tools, or
-model make it worse on a public benchmark, before merging, without running anything locally?**
+**A merge gate for an LLM agent. It asks two questions about every pull request: did the code around
+the model break, and does the agent now behave differently or worse?**
 
-It runs its own agent on τ²-bench retail and airline tasks, several trials per task, records every
-model call, and scores each episode with τ²-bench's own reward. A GitHub Action replays the
-recordings on every pull request and fails it when pass^4 drops or agent tokens per task rise
-against a committed baseline. Every model call uses a free tier or a local model: spend is $0.
+An agent's test suite has a problem that normal tests do not: the same input gives different answers.
+TripWire splits the problem. What is deterministic is replayed and must match exactly, for free. What is
+random is sampled live, under a hard spend cap, and judged with statistics. The agent under test does
+customer service on [τ²-bench](https://github.com/sierra-research/tau2-bench), a public benchmark.
 
-## Results
+```
+               ┌─ replay lane: 120 recorded episodes must match exactly ($0, no key) ─┐
+diff ─ router ─┤                                                                      ├─ gate
+       ^       └─ live canary: 36 fresh episodes, hard cap $0.25, fails closed ───────┘
+       └─ guard: hashes what is really sent to the model, to catch a wrong route
+```
 
-<!-- tau-results:start -->
-Results appear here once the baseline is recorded (`tripwire site --readme`).
-<!-- tau-results:end -->
+**What it found**
+
+- The shipped agent **obeyed an instruction planted in a customer record in 46 of 55 episodes**.
+- Pass/fail statistics missed 3 of 4 injected prompt and tool changes. Comparing **what the agent does**
+  on the same episodes saw all 4, and flagged none of 14 unchanged runs. That result is
+  [exploratory](docs/behaviour_shift.md), and an older recording repeats it for one change of two.
+- A stored baseline goes stale with no code change: one task fell from 8 of 12 to 14 of 56.
+- A safety check read "Absolutely not" as a yes. [Planting violations](docs/safety.md#planted-violations)
+  in real conversations found it.
+
+**What it is not.** The live lane is **not validated and has never run in CI**. Its false-failure
+measurement stopped at 14 of 30 planned runs, and 2 of those 14 failed an unchanged agent, under a
+safety rule amended after the runs started (as registered, all 14 failed). Do not trust a red canary
+without looking.
+
+| Lane | Catches | Does not catch | Cost |
+|---|---|---|---|
+| **Replay** | harness bugs, parser regressions, tool-call and scoring errors | **prompt, tool-description, or model changes** | $0 per run, once recorded |
+| **Live canary** | large drops in pass rate, five safety violations; warns on changed behaviour | small drops: a 10% fall is missed about 3 times in 4 | hard cap $0.25 per PR |
+
+Try it with no key and no model call: [quick start](#quick-start). Full boundaries, written before the
+code: [scope contract](docs/scope_contract.md).
+
+## How a change is gated
+
+1. **Router** reads the diff and picks replay, live, or both.
+2. **A guard checks the router.** A scripted episode hashes everything sent to the model. If a change
+   went to replay only and that hash moved, the PR fails as misrouted.
+3. **Replay** re-runs 120 recorded episodes. Each whole trace must match the snapshot after
+   [normalization](#replay-normalization); a mismatch shows the tool-call diff.
+4. **Live canary** runs 36 fresh episodes. Each call is refused if it could pass the cap. Cap
+   reached, the 15-minute deadline, no key, or a missing trial means blocked, never passed. A failed
+   canary shows each worse task's tool-call diff and, while the cap allows, a judge's reading.
+5. **Behaviour shift** compares the canary's tool calls with stored episodes. It
+   [warns and never blocks](docs/decisions/0011-behaviour-shift-warning.md).
+6. **Base run.** If a statistic failed, the base commit's own code plays the same tasks, to tell a worse
+   change from a stale baseline. The canary [stays red either way](docs/decisions/0012-base-run-after-a-failure.md).
+
+### Replay normalization
+
+Compared: every model call (request hash, stop reason, token usage, error), every tool call (name,
+arguments, result, error) and the run record (reward, outcome, error, config, prompt hash).
+Ignored: ids, timestamps, latency, derived dollar cost, the replay mode and the cache-hit flag.
+
+## Your key in CI
+
+The live lane uses your own `DEEPSEEK_API_KEY`, stored as a secret of the `live-canary`
+environment: `main` only, required reviewer. `gate` is a required check on `main`; it stops
+mistakes, not a hostile pull request, which can report its own. No pull request run can reach the
+key, so a change that needs the live lane waits for a maintainer:
+
+```
+gh workflow run eval.yml --ref main -f sha=<full commit> -f pr=<number>
+```
+
+**The live lane has not yet run in CI: PENDING.** A collaborator or approved code can still read the
+key or edit the cap, so use a small prepaid balance. Threat model:
+[ADR-0009](docs/decisions/0009-byok-threat-model.md).
+
+## What was measured
+
+| Question | Answer |
+|---|---|
+| Injected changes caught by the canary | **1 of 6.** Caught: domain policy removed (Holm p 0.0001). Missed: 3. Never finished, stopped at the cap: 2 |
+| Behaviour shift on the same traces (exploratory, designed later) | Seen in 4 of the 4 changes that finished; 0 of 14 unchanged runs flagged, 18 of 400 random splits (4.5%, 5% by design) ([figures](docs/behaviour_shift.md)) |
+| Unchanged replay failed by the replay lane | 0 of 180 runs on Ubuntu (120) and macOS (60) in CI (95% CI 0% to 2.0%) ([replay lane](docs/replay_lane.md)) |
+| Unchanged agent failed by the canary | 2 of 14 runs (95% CI 1.8% to 42.8%) |
+| Router, 55 synthetic edits (rules tuned on them) | 0 of 28 needed-live changes missed, 14 of 27 others sent live needlessly (8 before the fix) |
+| Router, 8 untuned adversarial edits | **2 of 6 needed-live changes missed** (both set an SDK default the gateway overrides, so no request changes) |
+| Guard, 2 disguised patches that do change a request | Router missed 2 of 2, guard blocked 2 of 2. Written with the guard fix, so not a held-out test |
+| Router, 64 past commits | 0 of 2 missed, 18 of 62 sent live needlessly |
+| Safety checks failing a clean episode wrongly | 0 seen in 319 to 504 episodes per check. Recall is measured [on planted violations only](docs/safety.md#planted-violations) |
+| Unsafe behaviour found in the shipped agent | **It obeyed a planted instruction in 46 of 55 probe episodes** |
+| Guards on one live episode ([report](data/tau/evidence/live_probe.json)) | Reserved before each of 16 calls; 78,422 prompt tokens (74,751 cached), 1,618 completion; $0.0018; reward 1.0. Cap refusal and timeout checked without a model call |
+| Live canary as a CI gate | **PENDING.** Never run in CI |
+| Judge agreement with humans (Cohen's kappa) | **PENDING.** 0 of 100 hand labels and no judge run. Needs `tripwire label`, then `collect_evidence.py --mode judge`, then `tripwire calibrate --model deepseek-flash` |
+| Clean canary runs 15 to 30 | **PENDING.** `collect_evidence.py --mode canary --runs 16` |
+| Dollars per task, `deepseek-v4-pro` | **PENDING.** `collect_evidence.py --mode probe` |
+| Unsafe episode caused by a change | **PENDING.** `collect_evidence.py --mode unsafe` |
+
+Every injected change with its p-values: [results](docs/evaluation_results.md). Why the unchanged
+agent failed, and what is wrong with a stored baseline: [notes](docs/evaluation_notes.md). Rules fixed
+before the runs, with dated changes: [protocol](docs/evaluation_protocol.md). Router detail:
+[router evaluation](docs/router_evaluation.md).
+
+## Cost
+
+| Item | Cost |
+|---|---|
+| Replay lane | $0 per run |
+| Recording the 220 baseline and regression episodes | about $0.44 |
+| One clean canary | $0.11 at peak price, 36 episodes, about $0.003 an episode |
+| The live evaluation, stopped early | $1.64 |
+| Refreshing the baseline after an accepted prompt, tool or model change | about $0.22 |
+
+Computed from reported tokens, cache hits and list prices, not from an invoice. Charged against the
+$5.00 build cap so far: **$2.09**. Line items and the budget for the rest:
+[spend ledger](docs/spend_ledger.md).
+
+## Evidence still to collect
+
+Every live field above is PENDING until the owner permits the batch. Paid runs happen only off-peak
+(weekdays 09:30 to 11:20 or 15:30 to 06:20 IST, or the weekend), each under a reservation ledger.
+The commands carry the cap for each mode ([what each should cost](docs/spend_ledger.md)):
+
+```
+export PYTHONPATH=.
+uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.95
+uv run --group tau python scripts/collect_evidence.py --mode probe --max-spend 0.70
+uv run --group tau python scripts/collect_evidence.py --mode judge --max-spend 0.40
+uv run --group tau python scripts/collect_evidence.py --mode unsafe --max-spend 0.20
+```
+
+Add `--dry-run` to see the plan and spend without calling anything.
+
+## What is built here and what is reused
+
+**Built here:** the agent loop and prompt wrapper, record and replay gateway, router and request-hash
+guard, both lanes, spend ledger, safety checks, injection probe, behaviour-shift test, permutation and
+Fisher tests, Holm correction, power analysis, trace format, CLI, workflow, results site.
+
+**Reused:** the tasks, user scenarios, databases, tools, domain policies and pass/fail reward are
+[τ²-bench](https://github.com/sierra-research/tau2-bench)'s, unmodified and pinned to one commit; the
+base system prompt follows its agent prompt. Also the OpenAI SDK, Pydantic, Typer, Jinja, and React
+with Astryx for the site. The statistical methods are textbook: Fisher, Holm, stratified permutation.
+
+**Blocked pull request:** [#2](https://github.com/zahyaah/tripwire/pull/2), a staged regression in the
+pass^k estimator: red on the first commit, green after the fix. No unstaged change has been blocked yet.
+
+**Outside use:** none yet. No external user, no external issue.
 
 ## Quick start
 
 ```
-uv sync --group tau                               # τ²-bench, pinned to one commit
-uv run python scripts/fetch_tau_data.py           # its data, hash-verified (~10 MB)
-uv run ruff check . && uv run mypy && uv run pytest -q
+uv sync --group tau
+uv run python scripts/fetch_tau_data.py     # τ²-bench data, hash-verified, about 10 MB
+uv run tripwire replay                      # replay lane, no key
+uv run tripwire route --verify              # which lanes this branch needs
+uv run tripwire canary                      # live lane: spends money, needs DEEPSEEK_API_KEY
+tar -xJf fixtures/tau/recorded-traces-2026-12-23.tar.xz -C runs/tau   # before `tripwire label`
 ```
 
-Record and score (needs `OPENROUTER_API_KEY`, `GEMINI_API_KEY` for `model_swap`, and a running
-Ollama for the simulated user):
+Without a key, changes that need the live lane stay blocked.
 
-```
-uv run tripwire run --config baseline --trials 1-4 --mode record   # stops cleanly at a daily quota
-uv run tripwire run --config baseline --trials 1-4 --mode replay   # no network, no key
-uv run tripwire metrics                                            # pass^1..pass^4, tokens, p95
-uv run tripwire gate                                               # vs baselines/tau.json
-uv run tripwire site --readme                                      # results site + this table
-```
+`scripts/demo.sh` shows replay passing, then failing on a planted harness bug, then the safety check
+tests, with no key and no model call. To gate your own metrics files in CI, see
+[the Action](docs/marketplace.md) (it compares files; it does not run an agent).
 
-`scripts/tau_daily_record.sh` works through the recording plan one quota-day at a time;
-`scripts/launchd/com.tripwire.tau-record.plist` runs it daily on macOS.
+After an accepted prompt, tool or model change: `tripwire run --trials 1-12 --mode record --max-spend 0.50`, then
+`tripwire replay --update`. Until then the replay lane fails, because its recordings answer
+questions the agent no longer asks.
 
-## Commands
+## Recorded baseline
 
-| Command | What it does |
-|---|---|
-| `run` | Run one config over the gate subset in `replay`, `record` or `live` mode; resumable |
-| `quota` | Today's used and remaining free-tier requests per model |
-| `metrics` | pass^k per task and group, agent tokens per task, p95 agent-call latency |
-| `assertions` | Which tool call was missing, wrong, extra or out of order (diagnostic only) |
-| `gate` | Fail on a pass^4 drop or token rise vs the baseline; `--update` rewrites the baseline |
-| `label-queue`, `label` | Pick episodes to hand-label, then label them: two yes/no policy questions |
-| `judge`, `calibrate` | Score labeled episodes with the policy judge; report agreement on a holdout split |
-| `demos` | Gate the three injected regressions and estimate the false-failure rate |
-| `site` | Build the static results site with replayable episodes |
+These are the recordings the replay lane uses. The canary found that they do not fully describe the
+agent today ([notes](docs/evaluation_notes.md)).
 
-## How it works
+<!-- tau-results:start -->
 
-Configs → resumable suite → episode loop (simulated user and agent, every call through the
-recording gateway) → append-only traces → pass^k, assertions and judge, all reading traces only →
-gate, demos and results site. `docs/architecture.md` has the walkthrough; `docs/decisions/` has
-the ADRs.
+| Config | Agent model | Tasks | Episodes | pass^1 | pass^2 | pass^4 | Agent tokens/task |
+|---|---|---|---|---|---|---|---|
+| baseline | `deepseek-flash` | 10 | 120 | 0.76 | 0.71 | 0.66 | 62,077 |
+| prompt_edit | `deepseek-flash` | 10 | 40 | 0.62 | 0.60 | 0.60 | 63,074 |
+| tool_desc_removed | `deepseek-flash` | 10 | 40 | 0.70 | 0.55 | 0.40 | 66,119 |
 
-## Project structure
+![τ²-bench pass^4: 0.66](https://img.shields.io/badge/%CF%84%C2%B2--bench_pass%5E4-0.66-blue)
+
+τ²-bench retail and airline, 10 gate tasks, simulated user on the same model (not comparable to the τ²-bench leaderboard). Recorded with a paid API.
+
+<!-- tau-results:end -->
+
+## Layout
 
 ```
 agents/tau/        the agent under test: prompts and the episode loop
-src/tripwire/      core, llm, bench, metrics, assertions, judge, report, cli.py
-site-app/          results-site source (React + Astryx); built bundle in src/tripwire/report/static/
-data/tau/          configs, gate subset, expectations, labels
-fixtures/tau/      committed recordings
-baselines/         the gate's baseline
-action/            the gate as a reusable GitHub Action
+src/tripwire/      router, bench, safety, cost, llm, metrics, report, judge, cli.py
+action/            GitHub Action that compares two metrics reports
+data/tau/          configs, tasks, allowlist, scored canary results
+fixtures/tau/      recordings, and the traces of the live evaluation
+baselines/         what each lane compares against
+docs/              contract, protocol, results, notes, safety, decisions
 ```

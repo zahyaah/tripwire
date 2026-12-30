@@ -1,0 +1,71 @@
+name: TripWire τ²-bench gate
+description: Compare two recorded metrics reports and fail when pass^4 or pass^1 drops significantly or tokens per task rise. Reads files only; it does not run an agent.
+author: zahyaah
+branding:
+  icon: shield
+  color: orange
+
+inputs:
+  baseline:
+    description: Path to the baseline metrics report (a `tripwire metrics` JSON file).
+    required: true
+  candidate:
+    description: Path to the metrics report to check.
+    required: true
+  baseline-config:
+    description: Config in the baseline report to compare against.
+    default: baseline
+  candidate-config:
+    description: Config in the candidate report to check.
+    default: baseline
+  max-token-rise:
+    description: Largest allowed rise in agent tokens per task, as a fraction (0.25 = 25%).
+    default: "0.25"
+
+outputs:
+  passed:
+    description: "\"true\" unless the gate failed. A warning (a re-run is needed) is still \"true\"."
+    value: ${{ steps.gate.outputs.passed }}
+  status:
+    description: "\"pass\", \"warn\" (confirm by recording the re-runs the summary names) or \"fail\"."
+    value: ${{ steps.gate.outputs.status }}
+
+runs:
+  using: composite
+  steps:
+    - name: Fetch TripWire at a pinned commit
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      with:
+        repository: zahyaah/tripwire
+        # Bump deliberately: this commit is the code that judges your change.
+        ref: 0c90de982454a9a836d9094a4b1271138e0adc32
+        path: .tripwire-source
+        persist-credentials: false
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+
+    - name: Run the gate
+      id: gate
+      shell: bash
+      env:
+        BASELINE: ${{ inputs.baseline }}
+        CANDIDATE: ${{ inputs.candidate }}
+        BASELINE_CONFIG: ${{ inputs.baseline-config }}
+        CANDIDATE_CONFIG: ${{ inputs.candidate-config }}
+        MAX_TOKEN_RISE: ${{ inputs.max-token-rise }}
+        TRIPWIRE_SOURCE: ${{ github.workspace }}/.tripwire-source
+      run: |
+        set +e
+        uv run --locked --no-dev --python 3.12 --project "$TRIPWIRE_SOURCE" tripwire gate \
+          --baseline "$BASELINE" \
+          --candidate "$CANDIDATE" \
+          --baseline-config "$BASELINE_CONFIG" \
+          --candidate-config "$CANDIDATE_CONFIG" \
+          --max-token-rise "$MAX_TOKEN_RISE" \
+          --summary "$GITHUB_STEP_SUMMARY" | tee "$RUNNER_TEMP/tripwire-gate.txt"
+        rc=${PIPESTATUS[0]}
+        status=$(head -n1 "$RUNNER_TEMP/tripwire-gate.txt" | sed 's/.*: //' | tr 'A-Z' 'a-z')
+        echo "status=$status" >> "$GITHUB_OUTPUT"
+        if [ "$rc" -eq 0 ]; then echo "passed=true" >> "$GITHUB_OUTPUT"; else echo "passed=false" >> "$GITHUB_OUTPUT"; fi
+        exit "$rc"

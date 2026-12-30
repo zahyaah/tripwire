@@ -11,7 +11,7 @@ import openai
 import pytest
 from openai.types.chat import ChatCompletion
 
-from tripwire.core.records import ModelCallSpan, RunRecord, Span
+from tripwire.core.records import ModelCallSpan, RunRecord, Span, TokenUsage
 from tripwire.core.store import TraceWriter, load_trace
 from tripwire.cost.prices import PriceEntry, UnknownModelError
 from tripwire.llm.gateway import (
@@ -274,7 +274,7 @@ def test_deepseek_requests_switch_thinking_off() -> None:
     # Thinking is on by default and then ignores temperature; other providers get no extra field.
     from types import SimpleNamespace
 
-    from tripwire.llm.gateway import _call_api
+    from tripwire.llm.gateway import _send
 
     seen: list[dict[str, Any]] = []
 
@@ -288,7 +288,44 @@ def test_deepseek_requests_switch_thinking_off() -> None:
         )
 
     request = ModelRequest(model="deepseek-flash", messages=[], max_tokens=100)
-    _call_api(fake("https://api.deepseek.com/"), request)
-    _call_api(fake("https://openrouter.ai/api/v1/"), request)
+    _send(fake("https://api.deepseek.com/"), request)
+    _send(fake("https://openrouter.ai/api/v1/"), request)
     assert seen[0]["extra_body"] == {"thinking": {"type": "disabled"}}
     assert "extra_body" not in seen[1]
+
+
+class _Guard:
+    def __init__(self) -> None:
+        self.settled: list[TokenUsage | None] = []
+
+    def reserve(self, model: str, request_bytes: int, max_tokens: int) -> int:
+        assert request_bytes > 0 and max_tokens == 100
+        return 7
+
+    def settle(self, reserved: int, model: str, usage: TokenUsage | None) -> None:
+        assert reserved == 7
+        self.settled.append(usage)
+
+
+def test_a_capped_call_reserves_then_settles_even_when_it_fails() -> None:
+    from types import SimpleNamespace
+
+    from tripwire.llm.gateway import _call_api
+
+    def failing(**_: Any) -> None:
+        raise ConnectionError("dropped")
+
+    client: Any = SimpleNamespace(
+        base_url="x", chat=SimpleNamespace(completions=SimpleNamespace(create=failing))
+    )
+    guard = _Guard()
+    with pytest.raises(ConnectionError):
+        _call_api(client, ModelRequest(model="m", messages=[], max_tokens=100), guard)
+    assert guard.settled == [None]  # unknown usage: the ledger keeps the full reservation
+
+
+def test_a_capped_call_without_max_tokens_is_refused() -> None:
+    from tripwire.llm.gateway import _call_api
+
+    with pytest.raises(GatewayError, match="max_tokens"):
+        _call_api(None, ModelRequest(model="m", messages=[]), _Guard())  # type: ignore[arg-type]

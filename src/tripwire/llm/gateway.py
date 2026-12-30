@@ -22,7 +22,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal, assert_never, cast
+from typing import Any, Literal, Protocol, assert_never, cast
 
 import openai
 from openai import OpenAI
@@ -31,12 +31,26 @@ from pydantic import BaseModel, ConfigDict, Field, JsonValue, ValidationError
 
 from tripwire.core.ids import new_span_id
 from tripwire.core.records import ModelCallSpan, TokenUsage
+from tripwire.core.redact import redact
 from tripwire.core.store import TraceWriter
+from tripwire.cost.budget import PeakHours, blocked
 from tripwire.cost.prices import PRICE_TABLE, PriceEntry, UnknownModelError, price_call
 
 
 class GatewayError(Exception):
     """A replay request has no cassette, or a cassette file is corrupt."""
+
+
+# A call to one of these costs money, so it is never sent without a spend guard.
+PAID_HOSTS = ("api.deepseek.com",)
+
+
+class SpendGuard(Protocol):
+    """Asked before each real API call; raising refuses the call (tripwire.cost.budget)."""
+
+    def reserve(self, model: str, request_bytes: int, max_tokens: int) -> int: ...
+
+    def settle(self, reserved: int, model: str, usage: TokenUsage | None) -> None: ...
 
 
 @dataclass(frozen=True)
@@ -48,6 +62,7 @@ class Replay:
 class Record:
     client: OpenAI
     before_call: Callable[[], None] | None = None
+    spend: SpendGuard | None = None
     kind: Literal["record"] = "record"
 
 
@@ -55,6 +70,7 @@ class Record:
 class Live:
     client: OpenAI
     before_call: Callable[[], None] | None = None
+    spend: SpendGuard | None = None
     kind: Literal["live"] = "live"
 
 
@@ -124,7 +140,7 @@ class CassetteStore:
         path.parent.mkdir(parents=True, exist_ok=True)
         # Write a temp file and rename: a crash mid-write never leaves a half-written cassette.
         tmp = path.with_suffix(f".json.tmp-{os.getpid()}")
-        tmp.write_text(record.model_dump_json(indent=2), encoding="utf-8")
+        tmp.write_text(redact(record.model_dump_json(indent=2)), encoding="utf-8")
         tmp.replace(path)
 
 
@@ -181,12 +197,12 @@ class ModelGateway:
                 raise GatewayError(
                     f"no cassette for {key} in replay mode; re-record with --mode record"
                 )
-            case Record(client, before_call) | Live(client, before_call):
+            case Record(client, before_call, spend) | Live(client, before_call, spend):
                 if before_call is not None:
                     before_call()
                 start = time.monotonic()
                 try:
-                    completion = _call_api(client, request)
+                    completion = _call_api(client, request, spend)
                 except (
                     openai.APIError,
                     openai.LengthFinishReasonError,
@@ -247,7 +263,39 @@ class ModelGateway:
             raise error
 
 
-def _call_api(client: OpenAI, request: ModelRequest) -> ChatCompletion:
+def _utc_now() -> datetime:
+    return datetime.now(UTC)
+
+
+def _call_api(client: OpenAI, request: ModelRequest, spend: SpendGuard | None) -> ChatCompletion:
+    paid = any(host in str(getattr(client, "base_url", "")) for host in PAID_HOSTS)
+    # The one place every paid call passes, so the off-peak rule holds for every command and script.
+    # `offline` marks the route fingerprint's stub transport, which reaches no network.
+    if paid and not getattr(spend, "offline", False) and blocked(_utc_now()):
+        raise PeakHours("DeepSeek calls are made off-peak only; nothing was sent")
+    if spend is None:
+        if paid:
+            raise GatewayError(
+                "refusing a paid call with no spend reservation; pass a SpendLedger (--max-spend)"
+            )
+        return _send(client, request)
+    if request.max_tokens is None:
+        raise GatewayError("a capped call needs max_tokens: without it the cost has no bound")
+    size = len(request.model_dump_json(exclude_none=True).encode())
+    reserved = spend.reserve(request.model, size, request.max_tokens)
+    usage: TokenUsage | None = None  # unknown after a failure: the full reservation is charged
+    try:
+        completion = _send(client, request)
+        usage = usage_from_completion(completion) if completion.usage else None
+    except openai.RateLimitError:
+        usage = TokenUsage(prompt_tokens=0, completion_tokens=0)  # refused, so not billed
+        raise
+    finally:
+        spend.settle(reserved, request.model, usage)
+    return completion
+
+
+def _send(client: OpenAI, request: ModelRequest) -> ChatCompletion:
     kwargs = request.model_dump(exclude_none=True)
     if "api.deepseek.com" in str(getattr(client, "base_url", "")):
         # Thinking is on by default and then ignores `temperature`: turn it off so the
@@ -262,10 +310,12 @@ def usage_from_completion(completion: ChatCompletion) -> TokenUsage:
     usage = completion.usage
     if usage is None:
         return TokenUsage(prompt_tokens=0, completion_tokens=0)
+    details = usage.prompt_tokens_details
     return TokenUsage(
         prompt_tokens=usage.prompt_tokens,
         completion_tokens=usage.completion_tokens,
         reasoning_tokens=max(0, usage.total_tokens - usage.prompt_tokens - usage.completion_tokens),
+        cached_prompt_tokens=(details.cached_tokens or 0) if details else 0,
     )
 
 

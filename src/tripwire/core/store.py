@@ -16,6 +16,7 @@ from typing import Self
 from pydantic import BaseModel, TypeAdapter, ValidationError
 
 from tripwire.core.records import RunRecord, Span
+from tripwire.core.redact import redact
 
 _SPAN: TypeAdapter[Span] = TypeAdapter(Span)
 
@@ -38,7 +39,7 @@ class TraceWriter:
         self._write({"record_type": "span", **span.model_dump(mode="json")})
 
     def _write(self, line: dict[str, object]) -> None:
-        self._file.write(json.dumps(line, separators=(",", ":")) + "\n")
+        self._file.write(redact(json.dumps(line, separators=(",", ":"))) + "\n")
         self._file.flush()
 
     def close(self) -> None:
@@ -87,4 +88,4 @@ def read_jsonl[T: BaseModel](path: Path, model: type[T]) -> list[T]:
 def append_jsonl(path: Path, item: BaseModel) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as f:
-        f.write(item.model_dump_json() + "\n")
+        f.write(redact(item.model_dump_json()) + "\n")

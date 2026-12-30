@@ -1,0 +1,48 @@
+name: replay-stability
+
+# Re-runs the replay lane on an unchanged checkout, many times, on two operating systems, and
+# uploads every trial. No secrets, no model call. See docs/replay_lane.md.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/measure_replay_stability.py
+      - .github/workflows/replay-stability.yml
+
+permissions:
+  contents: read
+
+jobs:
+  trials:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        # Seeds are disjoint from a local run's (1 upward), so results can be merged.
+        start: [1001, 1061]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --group tau
+      - run: uv run python scripts/fetch_tau_data.py
+      - name: 60 clean replay trials
+        env:
+          PYTHONPATH: .
+          START: ${{ matrix.start }}
+          OUT: replay_stability-${{ matrix.os }}-${{ matrix.start }}.json
+        run: >-
+          uv run --group tau python scripts/measure_replay_stability.py --runs 60 --start "$START"
+          --jobs "$(python3 -c 'import os; print(os.cpu_count())')" --out "$OUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: replay-stability-${{ matrix.os }}-${{ matrix.start }}
+          path: replay_stability-*.json
+          if-no-files-found: error

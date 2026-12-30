@@ -1,0 +1,15 @@
+{
+ "cap_micro_dollars": 5000000,
+ "prior": [
+  {
+   "what": "2026-12-23 recording of the 220 baseline and regression episodes",
+   "micro_dollars": 440000,
+   "basis": "computed from reported tokens, cache hits and off-peak list price; not an invoice"
+  },
+  {
+   "what": "2026-12-23 live canary evaluation, stopped early",
+   "micro_dollars": 1643571,
+   "basis": "spend ledger (runs/tau/eval/ledger.json)"
+  }
+ ]
+}

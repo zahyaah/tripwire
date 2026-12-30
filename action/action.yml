@@ -1,5 +1,5 @@
 name: TripWire τ²-bench gate
-description: Fail a pull request when a task's pass rate drops significantly, pass^4 falls past a bootstrap tolerance, or tokens per task rise against a committed baseline.
+description: Compare two recorded metrics reports and fail when pass^4 or pass^1 drops significantly or tokens per task rise. Reads files only; it does not run an agent.
 author: zahyaah
 branding:
   icon: shield
@@ -34,7 +34,7 @@ runs:
   using: composite
   steps:
     - name: Install uv
-      uses: astral-sh/setup-uv@v5
+      uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
 
     - name: Run the gate
       id: gate
@@ -48,7 +48,7 @@ runs:
         TRIPWIRE_SOURCE: ${{ github.action_path }}/..
       run: |
         set +e
-        uv run --python 3.12 --project "$TRIPWIRE_SOURCE" tripwire gate \
+        uv run --locked --no-dev --python 3.12 --project "$TRIPWIRE_SOURCE" tripwire gate \
           --baseline "$BASELINE" \
           --candidate "$CANDIDATE" \
           --baseline-config "$BASELINE_CONFIG" \

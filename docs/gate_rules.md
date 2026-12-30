@@ -1,4 +1,8 @@
-# Gate rules
+# Rules of the offline comparison (`tripwire gate`)
+
+This page covers `tripwire gate`, which compares two recorded metrics reports. The two-lane merge
+gate has its own rules: `docs/evaluation_protocol.md` for the live lane, exact comparison for the
+replay lane. The sign-flip test described below **failed calibration** and is not used.
 
 These rules are fixed before the next round of recordings. They are not tuned on any injected
 regression, and changing one is a deliberate edit of this file.
