@@ -19,8 +19,8 @@ diff ─ router ─┤                                                          
 
 - The shipped agent **obeyed an instruction planted in a customer record in 46 of 55 episodes**.
 - Pass/fail statistics missed 3 of 4 injected prompt and tool changes. Comparing **what the agent does**
-  on the same episodes saw all 4, and flagged none of 14 unchanged runs, then one unchanged run a week later. That result is
-  [exploratory](docs/behaviour_shift.md), and an older recording repeats it for one change of two.
+  on the same episodes saw all 4 and flagged none of 14 unchanged runs. A week later it did flag an
+  unchanged agent, in the first CI run. The result is [exploratory](docs/behaviour_shift.md), and an older recording repeats it for one change of two.
 - A stored baseline goes stale with no code change: one task fell from 8 of 12 to 14 of 56.
 - A safety check read "Absolutely not" as a yes. [Planting violations](docs/safety.md#planted-violations)
   in real conversations found it.
