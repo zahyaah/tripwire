@@ -90,4 +90,6 @@ A fork's token cannot post a status, so a fork pull request also needs this step
 ## Proven, and not
 `scripts/live_probe.py` showed, with the real key on one episode, that each call is reserved on disk
 before it is sent and that tokens and dollars are logged. Refusal at the cap and the timeout were
-shown without a model call. **The live lane has never run in CI.**
+shown without a model call. **The live lane first ran in CI on
+2026-12-30** ([run](https://github.com/zahyaah/tripwire/actions/runs/52687356176)): it waited for the
+environment approval, stayed under its cap, masked the key in the log, and posted `gate`.

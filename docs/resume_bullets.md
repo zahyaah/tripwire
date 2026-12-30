@@ -19,7 +19,7 @@ are what an interviewer will ask about first.
 
 - Designed a behaviour-shift test (stratified permutation on tool-call distance) that, on the saved
   traces and at no extra model cost, saw all 4 measured changes where pass/fail statistics saw 1, and
-  flagged 0 of 14 unchanged runs. Exploratory: designed after those results were known, one run per
+  flagged 0 of 14 unchanged runs (and later 1 unchanged CI run). Exploratory: designed after those results were known, one run per
   change; on an older recording it saw 1 of 2.
 - Planted violations in up to 319 real conversations and found the approval check read "Absolutely
   not" as consent and the privacy check missed reformatted birth dates; fixed both.
@@ -27,5 +27,5 @@ are what an interviewer will ask about first.
 Do not claim: a detection rate for the behaviour-shift test, an external user, a calibrated judge, a validated live gate, or a false-failure rate
 under 5%.
 
-PENDING, so not usable yet: the 30-run canary false-failure rate (`--mode canary --runs 16`) and any live
-run in CI. The judge's kappa is 0.21 against AI drafts the owner approved: say both parts or neither.
+PENDING, so not usable yet: the 30-run canary false-failure rate (`--mode canary --runs 16`). The live lane has
+run in CI once, which proves the wiring and not the error rate. The judge's kappa is 0.21 against AI drafts the owner approved: say both parts or neither.

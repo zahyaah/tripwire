@@ -36,7 +36,7 @@ so the true bill is probably lower.
 
 Ledgers: `data/tau/evidence/ledgers/`. The account balance read after the probe was $3.27.
 
-## Evidence batch, 2026-12-30: $0.2510
+## Evidence batch and first CI canary, 2026-12-30: $0.3104
 
 | Run | Calls | Charged |
 |---|---|---|
@@ -44,9 +44,10 @@ Ledgers: `data/tau/evidence/ledgers/`. The account balance read after the probe 
 | Unsafe episodes, 20 | 284 | $0.040831 |
 | Pro probe, 10 episodes | 152 | $0.077094 |
 | Hardened-prompt canary, 36 episodes | 517 | $0.064146 |
+| First CI canary, 36 episodes (computed from its traces) | 507 | $0.059448 |
 
-The canary's own ledger shows $0.1280, because the per-canary cap always counts the peak price.
-By subtraction the account should hold about $3.02; it was not read.
+The canaries' own ledgers show $0.1280 and $0.1186, because the per-canary cap always counts the peak
+price. By subtraction the account should hold about $2.96; it was not read.
 
 ## Total, to the micro-dollar
 
@@ -56,8 +57,8 @@ By subtraction the account should hold about $3.02; it was not read.
 | Live evaluation (`data/tau/build_spend.json`) | 1,643,571 |
 | Probe ledger 16:21 | 2,055 |
 | Probe ledger 16:22 | 1,754 |
-| Evidence batch, 2026-12-30 (four ledgers) | 250,966 |
-| **Total charged** | **2,338,346 ($2.34)** |
+| Evidence batch, 2026-12-30 (five ledgers) | 310,414 |
+| **Total charged** | **2,397,794 ($2.40)** |
 
 By model, before the 2026-12-30 batch: about $0.155 is Pro (the `model_swap` run, mostly unsettled reservations), about $1.93 is
 Flash.

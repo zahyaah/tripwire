@@ -33,6 +33,12 @@ A second data set, recorded separately, with a smaller baseline.
 
 So the size of the stored baseline matters, and 4 of 4 above should not be read as a detection rate.
 
+## First CI run, 2026-12-30
+
+The first CI canary ran on a pull request that changes only the judge, so the agent was unchanged. The
+test still flagged it: p 0.015, most on airline/13. That is a false alarm at the 5% level, or a change
+on the provider's side since 2026-12-23. One run cannot tell which. The warning blocked nothing.
+
 ## Limits
 - One canary per change. No detection rate can be claimed from that.
 - The four changes ran before the clean runs, on the same day. A provider change between them would
