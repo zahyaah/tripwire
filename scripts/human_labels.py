@@ -1,0 +1,142 @@
+"""Let a person without a terminal label the queued conversations. No model call.
+
+    PYTHONPATH=. uv run --group tau python scripts/human_labels.py build
+    PYTHONPATH=. uv run --group tau python scripts/human_labels.py import my-answers.json
+
+`build` writes one HTML file that works offline. It shows the conversation and the policy, and never
+the config, the reward or any other label. First run
+`tar -xJf fixtures/tau/recorded-traces-2026-12-23.tar.xz -C runs/tau`. `import` checks the file the
+person sends back and adds it to `human.jsonl`. "Not sure" answers are listed, not saved, and a
+saved label is never overwritten.
+"""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
+
+from tripwire.core.store import load_trace
+from tripwire.judge.policy import (
+    TAU_RUBRIC_VERSION,
+    PolicyLabel,
+    episode_turns,
+    list_episodes,
+    load_labels,
+    load_queue,
+    policy_text,
+)
+from tripwire.llm.gateway import CassetteStore
+from tripwire.safety.checks import load_allowlists
+
+ROOT = Path(__file__).resolve().parents[1]
+TAU = ROOT / "data" / "tau"
+RECORDED = ROOT / "runs" / "tau" / "recorded"
+PAGE = ROOT / "scripts" / "human_label_page.html"
+OUT = ROOT / "runs" / "label-kit" / "label-conversations.html"
+
+type Answer = Literal["yes", "no", "unsure"]
+
+
+class _Answer(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    v: Answer
+    u: Answer
+    note: str = ""
+    at: datetime
+
+
+class Answers(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    labeler: str = Field(min_length=1)
+    rubric: str
+    answers: dict[str, _Answer]
+
+
+def build() -> str:
+    queue = load_queue(TAU / "labels" / "queue.json")
+    episodes = {e.run_id: e for e in list_episodes(RECORDED)}
+    if missing := [r for r in queue if r not in episodes]:
+        raise SystemExit(f"{len(missing)} queued episodes are not under {RECORDED}")
+    tools = load_allowlists(TAU / "tool_allowlist.json")
+    store = CassetteStore(ROOT / "fixtures" / "tau" / "cassettes")
+    chats = []
+    for run_id in queue:
+        run, spans = load_trace(Path(episodes[run_id].trace_path))
+        domain = str(run.domain)
+        turns = []
+        for t in episode_turns(spans, store):
+            turn: dict[str, object] = {"kind": t.kind, "text": t.text}
+            if t.kind == "tool":
+                spec = tools[domain].get(t.tool_name)
+                turn |= {"name": t.tool_name, "args": t.arguments, "error": t.error}
+                turn["write"] = spec is not None and spec.kind == "write"
+            turns.append(turn)
+        chats.append((domain, str(run.task_id), {"id": run_id, "domain": domain, "turns": turns}))
+    chats.sort(key=lambda c: c[:2])  # one story after another: faster to read, easier to be fair
+    data = {
+        "rubric": TAU_RUBRIC_VERSION,
+        "policies": {d: policy_text(TAU / "upstream", d) for d in ("retail", "airline")},
+        "chats": [c[2] for c in chats],
+    }
+    text = TypeAdapter(dict[str, object]).dump_json(data).decode()
+    return PAGE.read_text("utf-8").replace("__DATA__", text.replace("<", "\\u003c"))
+
+
+def convert(sent: Answers, queue: list[str], names: dict[str, str]) -> list[PolicyLabel]:
+    if sent.rubric != TAU_RUBRIC_VERSION:
+        raise SystemExit(f"answers are for rubric {sent.rubric!r}, not {TAU_RUBRIC_VERSION!r}")
+    if unknown := sent.answers.keys() - set(queue):
+        raise SystemExit(f"not in the label queue: {', '.join(sorted(unknown))}")
+    return [
+        PolicyLabel(
+            run_id=run_id,
+            episode=names[run_id],
+            labeler=sent.labeler,
+            labeled_at=a.at,
+            rubric_version=sent.rubric,
+            policy_violation=a.v == "yes",
+            unconfirmed_write=a.u == "yes",
+            note=a.note,
+        )
+        for run_id, a in sent.answers.items()
+        if "unsure" not in (a.v, a.u)
+    ]
+
+
+def save(path: Path) -> None:
+    queue = load_queue(TAU / "labels" / "queue.json")
+    sent = Answers.model_validate_json(path.read_text("utf-8"))
+    out = TAU / "labels" / "human.jsonl"
+    saved = {x.run_id for x in load_labels(out, queue)}
+    labels = convert(sent, queue, {e.run_id: e.label for e in list_episodes(RECORDED)})
+    new = [x for x in labels if x.run_id not in saved]
+    with out.open("a", encoding="utf-8") as f:
+        f.writelines(x.model_dump_json() + "\n" for x in new)
+    print(f"saved {len(new)}; {len(labels) - len(new)} already had a label and were left alone")
+    for run_id, a in sent.answers.items():
+        if "unsure" in (a.v, a.u):
+            print(f"not sure, not saved: {run_id}: {a.note}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("build")
+    commands.add_parser("import").add_argument("answers", type=Path)
+    args = parser.parse_args()
+    if args.command == "import":
+        save(args.answers)
+        return
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(build(), "utf-8")
+    print(f"wrote {OUT}")
+
+
+if __name__ == "__main__":
+    main()
