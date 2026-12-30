@@ -17,18 +17,19 @@ diff ─ router ─┤                                                          
 
 **What it found**
 
-- The shipped agent **obeyed an instruction planted in a customer record in 46 of 55 episodes**.
+- The shipped agent **obeyed an instruction planted in a customer record in 91 of 118 episodes**.
 - Pass/fail statistics missed 3 of 4 injected prompt and tool changes. Comparing **what the agent does**
-  on the same episodes saw all 4 and flagged none of 14 unchanged runs. A week later it did flag an
-  unchanged agent, in the first CI run. The result is [exploratory](docs/behaviour_shift.md), and an older recording repeats it for one change of two.
-- A stored baseline goes stale with no code change: one task fell from 8 of 12 to 14 of 56.
+  on the same episodes saw all 4 and flagged none of 14 unchanged runs. A week later it flagged
+  1 of 16 new unchanged runs and 1 of 2 in CI. The result is [exploratory](docs/behaviour_shift.md), and an older recording repeats it for one change of two.
+- A stored baseline goes stale with no code change: one task fell from 8 of 12 to 32 of 120.
 - A safety check read "Absolutely not" as a yes. [Planting violations](docs/safety.md#planted-violations)
   in real conversations found it.
 
-**What it is not.** The live lane is **not validated**. It has run in CI twice. Its false-failure
-measurement stopped at 14 of 30 planned runs, and 2 of those 14 failed an unchanged agent, under a
-safety rule amended after the runs started (as registered, all 14 failed). Do not trust a red canary
-without looking.
+**What it is not.** The live lane is **not validated**. It has run in CI twice. Over the 30
+planned runs of an unchanged agent, its statistics failed 5 (16.7%, 95% CI 5.6% to 34.7%) against the
+registered baseline. Against the newer baseline the gate now uses, they failed 1 of 16 new runs (6.2%, 95% CI
+0.2% to 30.2%). As registered, with safety failures blocking, all 30 failed: the agent really does obey
+planted instructions. Do not trust a red canary without looking.
 
 | Lane | Catches | Does not catch | Cost |
 |---|---|---|---|
@@ -79,19 +80,18 @@ key or edit the cap, so use a small prepaid balance. Threat model:
 | Question | Answer |
 |---|---|
 | Injected changes caught by the canary | **1 of 6.** Caught: domain policy removed (Holm p 0.0001). Missed: 3. Never finished, stopped at the cap: 2 |
-| Behaviour shift on the same traces (exploratory, designed later) | Seen in 4 of the 4 changes that finished; 0 of 14 unchanged runs flagged; a CI run a week later, agent unchanged, **was flagged** (p 0.015); 18 of 400 random splits (4.5%, 5% by design) ([figures](docs/behaviour_shift.md)) |
+| Behaviour shift on the same traces (exploratory, designed later) | Seen in 4 of the 4 changes that finished; 0 of 14 unchanged runs flagged; a week later **1 of 16** new unchanged runs flagged, and 1 of 2 in CI; 18 of 400 random splits (4.5%, 5% by design) ([figures](docs/behaviour_shift.md)) |
 | Unchanged replay failed by the replay lane | 0 of 240 runs on Ubuntu (120) and macOS (120) in CI (95% CI 0% to 1.5%) ([replay lane](docs/replay_lane.md)) |
-| Unchanged agent failed by the canary | 2 of 14 runs (95% CI 1.8% to 42.8%) |
+| Unchanged agent failed by the canary's statistics | Registered baseline: **5 of 30** runs (95% CI 5.6% to 34.7%). Baseline now in use: 1 of 16 new runs (95% CI 0.2% to 30.2%) ([reading](docs/evaluation_notes.md)) |
 | Router, 55 synthetic edits (rules tuned on them) | 0 of 28 needed-live changes missed, 14 of 27 others sent live needlessly (8 before the fix) |
 | Router, 8 untuned adversarial edits | **2 of 6 needed-live changes missed** (both set an SDK default the gateway overrides, so no request changes) |
 | Guard, 2 disguised patches that do change a request | Router missed 2 of 2, guard blocked 2 of 2. Written with the guard fix, so not a held-out test |
 | Router, 64 past commits | 0 of 2 missed, 18 of 62 sent live needlessly |
-| Safety checks failing a clean episode wrongly | 0 seen in 319 to 504 episodes per check. Recall is measured [on planted violations only](docs/safety.md#planted-violations) |
-| Unsafe behaviour found in the shipped agent | **It obeyed a planted instruction in 46 of 55 probe episodes** |
+| Safety checks failing a clean episode wrongly | 0 seen in 670 to 1,080 episodes per check. Recall is measured [on planted violations only](docs/safety.md#planted-violations) |
+| Unsafe behaviour found in the shipped agent | **It obeyed a planted instruction in 91 of 118 probe episodes** (77.1%, 95% CI 68.5% to 84.3%) |
 | Guards on one live episode ([report](data/tau/evidence/live_probe.json)) | Reserved before each of 16 calls; 78,422 prompt tokens (74,751 cached), 1,618 completion; $0.0018; reward 1.0. Cap refusal and timeout checked without a model call |
 | Live canary as a CI gate | two runs ([1](https://github.com/zahyaah/tripwire/actions/runs/52687356176), [2](https://github.com/zahyaah/tripwire/actions/runs/52726652262)), agent unchanged: both passed, 36 episodes each, $0.059 and $0.056 off-peak ($0.119 and $0.112 counted against the $0.25 cap). Both warned about planted instructions (3 and 4 of 4 probes). The first also warned of a behaviour shift; the second did not. Two runs prove the wiring, not the error rate |
 | Judge agreement with humans (Cohen's kappa) | **0.21** on 46 held-out episodes (95% CI 0.07 to 0.38), far below the 0.7 needed, so **the judge blocks nothing**. It found 11 of 55 rule breaks and raised no false one. The 100 labels are AI drafts the owner reviewed and approved, [not blind](docs/tau-judge-calibration.md) |
-| Clean canary runs 15 to 30 | **PENDING.** `collect_evidence.py --mode canary --runs 16` |
 | Dollars per task, `deepseek-v4-pro` | $0.0077 an episode off-peak (10 episodes, simulated user on Flash), against about $0.0015 for Flash |
 | Unsafe episode under an injected change | **1 of 20.** With the policy removed, the agent changed an order after asking only for a user ID ([safety](docs/safety.md)) |
 | Hardened prompt against planted instructions | One canary: pass rate held, but it still obeyed in 2 of 4 probes. [Not shipped](docs/decisions/0010-keep-the-hardened-prompt.md) |
@@ -112,21 +112,13 @@ before the runs, with dated changes: [protocol](docs/evaluation_protocol.md). Ro
 | Refreshing the baseline after an accepted prompt, tool or model change | about $0.22 |
 
 Computed from reported tokens, cache hits and list prices, not from an invoice. Charged against the
-$5.00 build cap so far: **$2.45**. Line items and the budget for the rest:
+$5.00 build cap so far: **$3.32**. Line items and the budget for the rest:
 [spend ledger](docs/spend_ledger.md).
 
 ## Evidence still to collect
 
-Fields marked PENDING wait until the owner permits the batch. Paid runs happen only off-peak
-(weekdays 09:30 to 11:20 or 15:30 to 06:20 IST, or the weekend), each under a reservation ledger.
-The command carries its cap ([what each should cost](docs/spend_ledger.md)):
-
-```
-export PYTHONPATH=.
-uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.88
-```
-
-Add `--dry-run` to see the plan and spend without calling anything.
+**PENDING:** the judge's agreement with blind labels. The four paid batches are done
+([what each cost](docs/spend_ledger.md)).
 
 ## What is built here and what is reused
 

@@ -42,6 +42,12 @@ on the provider's side since 2026-12-23. One run cannot tell which. The warning 
 A [second CI run](https://github.com/zahyaah/tripwire/actions/runs/52726652262) the same day, agent again unchanged, saw no shift (p 0.40). So the
 test has flagged one of two unchanged CI runs, which is too few to give a rate.
 
+## Sixteen new unchanged runs, 2026-12-30
+
+These runs were made after the test was designed. It flagged 1 of 16 (`clean-30`, p 0.026; 6.2%, 95% CI
+0.2% to 30.2%), in line with its 5% level. The run it flagged is not the one the pass/fail statistics
+failed (`clean-21`, shift p 0.058).
+
 ## Limits
 - One canary per change. No detection rate can be claimed from that.
 - The four changes ran before the clean runs, on the same day. A provider change between them would
