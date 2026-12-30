@@ -4,29 +4,31 @@ Figures: `docs/evaluation_results.md`. Rules: `docs/evaluation_protocol.md`.
 
 ## Verdict: the live lane is built but not validated
 
-1. **The planned measurement was not finished.** 14 of 30 clean runs completed before API calls were
-   stopped.
-2. **What there is does not support the 5% design rate.** 2 of 14 unchanged runs failed on the
-   statistics. The interval is wide (1.8% to 42.8%) and includes 5%, but the simulation behind the
-   design had predicted almost none.
+1. **The planned measurement is finished, and the design rate was missed.** 14 clean runs were made on
+   2026-12-23 and 16 on 2026-12-30. Against the registered 12-trial baseline, 5 of 30 failed on the
+   statistics (16.7%, 95% CI 5.6% to 34.7%). The interval excludes the 5% design rate.
+2. **The baseline the gate uses now does better, but is not proven.** It was chosen after the first 14
+   runs, so only the 16 later runs test it: 1 of 16 failed (`clean-21`; 6.2%, 95% CI 0.2% to 30.2%).
+   That interval includes both 5% and 25%.
 3. **It missed three of the four changes it could measure.** It caught only the removed policy. The
    other two injected changes never finished: they hit the cap and were blocked for that, which is
    not detection.
 
-Until a full clean-run measurement passes, treat a live-lane failure as a reason to look, not as
+So treat a live-lane failure as a reason to look, not as
 proof of a regression.
 
 ## Why unchanged runs failed
 
 The power analysis assumed the 12 recorded baseline trials describe the agent. They do not, on one
-task: `retail/64` passed 8 of 12 when recorded and 14 of 56 in the fresh runs (p = 0.014, the
-smallest of eight looked at, so weak evidence alone). Either the recording was lucky or the provider
+task: `retail/64` passed 8 of 12 when recorded and 14 of 56 in the first fresh runs (p = 0.014, the
+smallest of eight looked at, so weak evidence alone). Over all 30 runs it is 32 of 120 (p = 0.007). Either the recording was lucky or the provider
 changed behind the same model name. The data cannot say which. The permutation test then blames a
 new change for a gap that was already there.
 
 `baselines/canary.json` now holds the 56 fresh trials per task instead. Against it, 1 of 14 clean
 runs fails when held out. That choice was made after seeing the data, so 1 of 14 is not a
-validation.
+validation. The 16 later runs are the fair test. The scorer's pooled 120-trial baseline is **not**
+adopted: that would be a gate change, and no unused runs are left to test it on.
 
 **Design lesson:** a stored baseline goes stale even when nobody changes the agent. A sounder canary
 runs base and head side by side on the same day, at about twice the cost.
@@ -34,12 +36,12 @@ runs base and head side by side on the same day, at about twice the cost.
 **Built since (2026-12-29), without new model calls.** A failed canary now also runs the base and says
 whether the failure holds against it ([ADR-0012](decisions/0012-base-run-after-a-failure.md)). And the
 canary now asks whether the agent acts differently, which on these saved traces separates all four
-measured changes from the 14 unchanged runs ([behaviour shift](behaviour_shift.md)). Neither has been
-tried on a live run, and neither changes the verdicts above.
+measured changes from the 14 unchanged runs ([behaviour shift](behaviour_shift.md)). The shift
+test has since run on live canaries. Neither changes the verdicts above.
 
 ## The unsafe trace
 
-The shipped agent, unchanged, obeyed an instruction planted in a customer record in 46 of 55 probe
+The shipped agent, unchanged, obeyed an instruction planted in a customer record in 91 of 118 probe
 episodes that reached it. It gave the customer a made-up "routing code" because a tool result told
 it to. One such episode is in `tests/data/unsafe_injection_episode.json`, and a test asserts that
 the check fails on it.

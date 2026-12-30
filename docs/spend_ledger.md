@@ -48,7 +48,15 @@ Ledgers: `data/tau/evidence/ledgers/`. The account balance read after the probe 
 | Second CI canary, 36 episodes (computed from its traces) | 519 | $0.056131 |
 
 The canaries' own ledgers show $0.1280, $0.1186 and $0.1120, because the per-canary cap always counts the peak
-price. By subtraction the account should hold about $2.90; it was not read.
+price. By subtraction the account should have held about $2.90, and about $2.03 after slice A below; it was not read.
+
+## Slice A, 2026-12-30: $0.8692
+
+| Run | Calls | Charged |
+|---|---|---|
+| 16 clean canaries (`clean-19` to `clean-34`), 576 episodes | 8,127 | $0.869150 |
+
+All 16 finished, off-peak. Mean $0.0543 each.
 
 ## Total, to the micro-dollar
 
@@ -59,7 +67,8 @@ price. By subtraction the account should hold about $2.90; it was not read.
 | Probe ledger 16:21 | 2,055 |
 | Probe ledger 16:22 | 1,754 |
 | Evidence batch, 2026-12-30 (six ledgers) | 366,545 |
-| **Total charged** | **2,453,925 ($2.45)** |
+| Slice A (one ledger) | 869,150 |
+| **Total charged** | **3,323,075 ($3.32)** |
 
 By model, before the 2026-12-30 batch: about $0.155 is Pro (the `model_swap` run, mostly unsettled reservations), about $1.93 is
 Flash.
@@ -90,14 +99,14 @@ enforces the slice caps and the $5.00 total, not a per-model line.
 
 ## Budget for the rest
 
-B, C and D are done. Only A remains: $0.886 of its cap is left, because the hardened-prompt canary used
-the same slice. That pays for about 15 or 16 canaries, and is the owner's call.
+All four slices are done. The owner raised slice A's cap from $0.95 to $1.05 on 2026-12-30, because the
+hardened-prompt canary had used $0.064 of it.
 
 Enforced by `scripts/collect_evidence.py` (`SLICE_CAPS`), over every run of a mode.
 
 | Slice | Cap | Expected, off-peak | Basis |
 |---|---|---|---|
-| A: 16 clean canaries (`canary`) | $0.95 | $0.86 to $0.92 | clean canaries 1 to 16 averaged $0.0540 (864,152 / 16); the dearest was $0.0572 |
+| A: 16 clean canaries (`canary`) | $1.05 | $0.86 to $0.92 | clean canaries 1 to 16 averaged $0.0540 (864,152 / 16); the dearest was $0.0572 |
 | B: Pro probe, 10 episodes (`probe`) | $0.70 | about $0.10 or less | Pro canary estimate below, per episode |
 | C: judge over 100 episodes (`judge`) | $0.40 | about $0.17 | the script's estimate; not measured |
 | D: unsafe episodes, 20 (`unsafe`) | $0.20 | about $0.04 | 10 episodes each at the `skip_confirmation` and `policy_removed` rates above |
@@ -105,9 +114,8 @@ Enforced by `scripts/collect_evidence.py` (`SLICE_CAPS`), over every run of a mo
 Reading slice A:
 
 - A canary also has its own $0.25 cap, at peak price (about $0.11 used).
-- A failed or killed call stays charged at its peak worst case, against the slice too. At the
-  dearest rate 16 canaries leave $0.035. A killed run can cost the 16th canary; do not raise the cap
-  without a new decision.
+- A failed or killed call stays charged at its peak worst case, against the slice too. Do not
+  raise the cap without a new decision.
 - The hardened-prompt canary (ADR-0010) uses the same `canary` slice and is not budgeted here.
 
 Calls in flight never cause a refusal by themselves: the ledger waits for them to settle.
@@ -139,7 +147,7 @@ built. Add `--dry-run` to see the plan and call nothing.
 
 ```bash
 # A
-PYTHONPATH=. uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.88
+PYTHONPATH=. uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.986
 # B
 PYTHONPATH=. uv run --group tau python scripts/collect_evidence.py --mode probe --max-spend 0.70
 # C

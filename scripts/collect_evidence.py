@@ -58,7 +58,7 @@ RUNS = ROOT / "runs" / "tau" / "evidence"
 PROBE_EPISODES = 10
 CANARY_CAP = 250_000
 # Micro-dollars each mode may spend in total, over every run of it. A mode not listed cannot run.
-SLICE_CAPS = {"canary": 950_000, "probe": 700_000, "judge": 400_000, "unsafe": 200_000}
+SLICE_CAPS = {"canary": 1_050_000, "probe": 700_000, "judge": 400_000, "unsafe": 200_000}
 IST = timezone(timedelta(hours=5, minutes=30))
 # Rough micro-dollars per run, off-peak (docs/spend_ledger.md). Only used to print the plan.
 ESTIMATES = {
