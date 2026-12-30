@@ -89,6 +89,14 @@ behaviour, and nothing about what a model does under those prompts.
 - **Result:** kappa 0.21 on the held-out split, so the judge is not calibrated and blocks nothing
   ([report](tau-judge-calibration.md)). It said "rule broken" 11 times, each time in agreement, and
   missed 44. It found none of the 5 unconfirmed writes.
+- **How many are yes:** 55 of 100 for a rule break, 5 of 100 for an unconfirmed write.
+- **Where the judge and the labels part** (rule break, all 100 episodes): the final AI drafts differ from
+  the first AI drafts on 34 episodes, because a later AI pass read the rules strictly. All 34 became
+  "yes", and the judge agrees on 1 of them. On the 66 that did not change, agreement is 0.83 and kappa 0.55.
+  So the low kappa may come from the strict reading as much as from the judge. Only labels made without a
+  draft can tell the two apart. The owner changed none of the 100, so no figure exists for owner edits.
+- `tripwire judge` reads saved answers only. It has no spend cap, so it refuses to call an API, and the
+  gateway refuses a Gemini or DeepSeek call that has no cap. No Gemini judge has been run.
 - `python scripts/human_labels.py build` writes an offline page for a labeler without a terminal, and
   `import` adds the answers to `human.jsonl`. The page shows no other label.
 - `data/tau/labels/independent_agent_labels.jsonl`: a blind AI review ([summary](independent_review.md)).

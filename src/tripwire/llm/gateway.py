@@ -42,7 +42,8 @@ class GatewayError(Exception):
 
 
 # A call to one of these costs money, so it is never sent without a spend guard.
-PAID_HOSTS = ("api.deepseek.com",)
+# Gemini is listed because its key may bill, and code cannot see which kind of key it has.
+PAID_HOSTS = ("api.deepseek.com", "generativelanguage.googleapis.com")
 
 
 class SpendGuard(Protocol):
@@ -272,7 +273,7 @@ def _call_api(client: OpenAI, request: ModelRequest, spend: SpendGuard | None) -
     # The one place every paid call passes, so the off-peak rule holds for every command and script.
     # `offline` marks the route fingerprint's stub transport, which reaches no network.
     if paid and not getattr(spend, "offline", False) and blocked(_utc_now()):
-        raise PeakHours("DeepSeek calls are made off-peak only; nothing was sent")
+        raise PeakHours("paid calls are made off-peak only; nothing was sent")
     if spend is None:
         if paid:
             raise GatewayError(

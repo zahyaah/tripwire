@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from tripwire.bench.quota import CALL_TIMEOUT_S, DEFAULT_PROVIDERS, make_client
+from tripwire.bench.quota import CALL_TIMEOUT_S, DEFAULT_PROVIDERS, ProviderName, make_client
 from tripwire.core.redact import REDACTED, redact
 from tripwire.core.store import append_jsonl
 from tripwire.llm.gateway import GatewayError, ModelRequest, _call_api
@@ -33,10 +33,11 @@ def test_a_key_in_a_traced_value_never_reaches_disk(tmp_path: Path) -> None:
     assert _FAKE not in (tmp_path / "n.jsonl").read_text()
 
 
-def test_a_paid_call_without_a_spend_guard_is_never_sent() -> None:
+@pytest.mark.parametrize("provider", ["deepseek", "gemini"])
+def test_a_paid_call_without_a_spend_guard_is_never_sent(provider: ProviderName) -> None:
     sent: list[Any] = []
     client: Any = SimpleNamespace(
-        base_url="https://api.deepseek.com",
+        base_url=DEFAULT_PROVIDERS[provider].base_url,
         chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **k: sent.append(k))),
     )
     with pytest.raises(GatewayError, match="no spend reservation"):
