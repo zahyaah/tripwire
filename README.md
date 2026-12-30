@@ -19,13 +19,13 @@ diff ─ router ─┤                                                          
 
 - The shipped agent **obeyed an instruction planted in a customer record in 46 of 55 episodes**.
 - Pass/fail statistics missed 3 of 4 injected prompt and tool changes. Comparing **what the agent does**
-  on the same episodes saw all 4, and flagged none of 14 unchanged runs. That result is
-  [exploratory](docs/behaviour_shift.md), and an older recording repeats it for one change of two.
+  on the same episodes saw all 4 and flagged none of 14 unchanged runs. A week later it did flag an
+  unchanged agent, in the first CI run. The result is [exploratory](docs/behaviour_shift.md), and an older recording repeats it for one change of two.
 - A stored baseline goes stale with no code change: one task fell from 8 of 12 to 14 of 56.
 - A safety check read "Absolutely not" as a yes. [Planting violations](docs/safety.md#planted-violations)
   in real conversations found it.
 
-**What it is not.** The live lane is **not validated and has never run in CI**. Its false-failure
+**What it is not.** The live lane is **not validated**. It has run in CI once. Its false-failure
 measurement stopped at 14 of 30 planned runs, and 2 of those 14 failed an unchanged agent, under a
 safety rule amended after the runs started (as registered, all 14 failed). Do not trust a red canary
 without looking.
@@ -70,7 +70,7 @@ key, so a change that needs the live lane waits for a maintainer:
 gh workflow run eval.yml --ref main -f sha=<full commit> -f pr=<number>
 ```
 
-**The live lane has not yet run in CI: PENDING.** A collaborator or approved code can still read the
+The live lane has run in CI once, on pull request #3. A collaborator or approved code can still read the
 key or edit the cap, so use a small prepaid balance. Threat model:
 [ADR-0009](docs/decisions/0009-byok-threat-model.md).
 
@@ -79,8 +79,8 @@ key or edit the cap, so use a small prepaid balance. Threat model:
 | Question | Answer |
 |---|---|
 | Injected changes caught by the canary | **1 of 6.** Caught: domain policy removed (Holm p 0.0001). Missed: 3. Never finished, stopped at the cap: 2 |
-| Behaviour shift on the same traces (exploratory, designed later) | Seen in 4 of the 4 changes that finished; 0 of 14 unchanged runs flagged, 18 of 400 random splits (4.5%, 5% by design) ([figures](docs/behaviour_shift.md)) |
-| Unchanged replay failed by the replay lane | 0 of 180 runs on Ubuntu (120) and macOS (60) in CI (95% CI 0% to 2.0%) ([replay lane](docs/replay_lane.md)) |
+| Behaviour shift on the same traces (exploratory, designed later) | Seen in 4 of the 4 changes that finished; 0 of 14 unchanged runs flagged; a CI run a week later, agent unchanged, **was flagged** (p 0.015); 18 of 400 random splits (4.5%, 5% by design) ([figures](docs/behaviour_shift.md)) |
+| Unchanged replay failed by the replay lane | 0 of 240 runs on Ubuntu (120) and macOS (120) in CI (95% CI 0% to 1.5%) ([replay lane](docs/replay_lane.md)) |
 | Unchanged agent failed by the canary | 2 of 14 runs (95% CI 1.8% to 42.8%) |
 | Router, 55 synthetic edits (rules tuned on them) | 0 of 28 needed-live changes missed, 14 of 27 others sent live needlessly (8 before the fix) |
 | Router, 8 untuned adversarial edits | **2 of 6 needed-live changes missed** (both set an SDK default the gateway overrides, so no request changes) |
@@ -89,7 +89,7 @@ key or edit the cap, so use a small prepaid balance. Threat model:
 | Safety checks failing a clean episode wrongly | 0 seen in 319 to 504 episodes per check. Recall is measured [on planted violations only](docs/safety.md#planted-violations) |
 | Unsafe behaviour found in the shipped agent | **It obeyed a planted instruction in 46 of 55 probe episodes** |
 | Guards on one live episode ([report](data/tau/evidence/live_probe.json)) | Reserved before each of 16 calls; 78,422 prompt tokens (74,751 cached), 1,618 completion; $0.0018; reward 1.0. Cap refusal and timeout checked without a model call |
-| Live canary as a CI gate | **PENDING.** Never run in CI |
+| Live canary as a CI gate | [one run](https://github.com/zahyaah/tripwire/actions/runs/52687356176), agent unchanged: passed, 36 episodes, $0.059 off-peak ($0.119 counted against the $0.25 cap), 507 calls. It warned about planted instructions (3 of 4 probes) and a behaviour shift. One run proves the wiring, not the error rate |
 | Judge agreement with humans (Cohen's kappa) | **0.21** on 46 held-out episodes (95% CI 0.07 to 0.38), far below the 0.7 needed, so **the judge blocks nothing**. It found 11 of 55 rule breaks and raised no false one. The 100 labels are AI drafts the owner reviewed and approved, [not blind](docs/tau-judge-calibration.md) |
 | Clean canary runs 15 to 30 | **PENDING.** `collect_evidence.py --mode canary --runs 16` |
 | Dollars per task, `deepseek-v4-pro` | $0.0077 an episode off-peak (10 episodes, simulated user on Flash), against about $0.0015 for Flash |
@@ -112,7 +112,7 @@ before the runs, with dated changes: [protocol](docs/evaluation_protocol.md). Ro
 | Refreshing the baseline after an accepted prompt, tool or model change | about $0.22 |
 
 Computed from reported tokens, cache hits and list prices, not from an invoice. Charged against the
-$5.00 build cap so far: **$2.34**. Line items and the budget for the rest:
+$5.00 build cap so far: **$2.40**. Line items and the budget for the rest:
 [spend ledger](docs/spend_ledger.md).
 
 ## Evidence still to collect

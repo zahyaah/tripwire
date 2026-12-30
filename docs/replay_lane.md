@@ -106,13 +106,12 @@ Per-trial results, OS, architecture, Python version and a hash of the code are i
 | Environment | Trials | False failures | 95% CI |
 |---|---|---|---|
 | `ubuntu-latest`, x86_64, Python 3.12.16 (GitHub Actions) | 120 | 0 | 0% to 3.03% |
-| `macos-latest`, arm64, Python 3.12.10 (GitHub Actions) | 60 | 0 | 0% to 5.96% |
-| **Both, same code** | **180** | **0** | **0% to 2.03%** |
+| `macos-latest`, arm64, Python 3.12.10 (GitHub Actions) | 120 | 0 | 0% to 3.03% |
+| **Both, same code** | **240** | **0** | **0% to 1.53%** |
 
-Run [51397109718](https://github.com/zahyaah/tripwire/actions/runs/51397109718). One of the two
-macOS shards never got a hosted runner and was cancelled, so macOS has 60 trials, not 120. An
-earlier 120 local macOS trials also had no false failure; they ran different code and are not
-counted.
+Run [52683985031](https://github.com/zahyaah/tripwire/actions/runs/52683985031), on `22ca924`, all four
+shards. An earlier run on older code gave 0 of 180, and 120 local macOS trials also had no false
+failure. They ran different code and are not counted.
 
 What the interval means: if each trial on that machine failed independently with a fixed
 probability, that probability is below the upper bound. What it does not mean: these are repeats
