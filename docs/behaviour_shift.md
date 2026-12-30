@@ -39,6 +39,9 @@ The first CI canary ran on a pull request that changes only the judge, so the ag
 test still flagged it: p 0.015, most on airline/13. That is a false alarm at the 5% level, or a change
 on the provider's side since 2026-12-23. One run cannot tell which. The warning blocked nothing.
 
+A [second CI run](https://github.com/zahyaah/tripwire/actions/runs/52726652262) the same day, agent again unchanged, saw no shift (p 0.40). So the
+test has flagged one of two unchanged CI runs, which is too few to give a rate.
+
 ## Limits
 - One canary per change. No detection rate can be claimed from that.
 - The four changes ran before the clean runs, on the same day. A provider change between them would

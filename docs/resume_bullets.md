@@ -28,4 +28,4 @@ Do not claim: a detection rate for the behaviour-shift test, an external user, a
 under 5%.
 
 PENDING, so not usable yet: the 30-run canary false-failure rate (`--mode canary --runs 16`). The live lane has
-run in CI once, which proves the wiring and not the error rate. The judge's kappa is 0.21 against AI drafts the owner approved: say both parts or neither.
+run in CI twice, which proves the wiring and not the error rate. The judge's kappa is 0.21 against AI drafts the owner approved: say both parts or neither.
