@@ -1,6 +1,7 @@
 # Final labels for the 100 conversations
 
-These labels were written by an AI, not by a person. They are not used as human labels.
+These labels were drafted by an AI. On 2026-12-30 the owner (KZA) reviewed and approved them. They are
+stored in `data/tau/labels/human.jsonl` as approved drafts, not as blind human labels.
 Every conversation has a firm Yes or No. The strict reading of the rules was used.
 
 - Broke a rule: 55 (29 major, 26 minor)

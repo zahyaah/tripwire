@@ -1,4 +1,4 @@
-# Build spend, reconciled 2026-12-23
+# Build spend, reconciled 2026-12-30
 
 Total cap: $5.00. Figures are computed from the token counts in saved responses and DeepSeek list
 prices, not from an invoice. "Charged" is what counts against the cap.
@@ -36,6 +36,18 @@ so the true bill is probably lower.
 
 Ledgers: `data/tau/evidence/ledgers/`. The account balance read after the probe was $3.27.
 
+## Evidence batch, 2026-12-30: $0.2510
+
+| Run | Calls | Charged |
+|---|---|---|
+| Judge, 100 episodes | 100 | $0.068895 |
+| Unsafe episodes, 20 | 284 | $0.040831 |
+| Pro probe, 10 episodes | 152 | $0.077094 |
+| Hardened-prompt canary, 36 episodes | 517 | $0.064146 |
+
+The canary's own ledger shows $0.1280, because the per-canary cap always counts the peak price.
+By subtraction the account should hold about $3.02; it was not read.
+
 ## Total, to the micro-dollar
 
 | Entry | Micro-dollars |
@@ -44,12 +56,15 @@ Ledgers: `data/tau/evidence/ledgers/`. The account balance read after the probe 
 | Live evaluation (`data/tau/build_spend.json`) | 1,643,571 |
 | Probe ledger 16:21 | 2,055 |
 | Probe ledger 16:22 | 1,754 |
-| **Total charged** | **2,087,380 ($2.09)** |
+| Evidence batch, 2026-12-30 (four ledgers) | 250,966 |
+| **Total charged** | **2,338,346 ($2.34)** |
 
-By model: about $0.155 is Pro (the `model_swap` run, mostly unsettled reservations), about $1.93 is
+By model, before the 2026-12-30 batch: about $0.155 is Pro (the `model_swap` run, mostly unsettled reservations), about $1.93 is
 Flash.
 
 ## Why Flash passed its $1.50 line
+
+Written on 2026-12-23; the figures below are from that day.
 
 The first plan gave Flash $1.50. Flash is at about $1.93, so it is about $0.43 over.
 
@@ -72,6 +87,9 @@ enforces the slice caps and the $5.00 total, not a per-model line.
 | Total | $2.09 | $2.25 (limit $2.50) | $4.34 (cap $5.00) |
 
 ## Budget for the rest
+
+B, C and D are done. Only A remains: $0.886 of its cap is left, because the hardened-prompt canary used
+the same slice. That pays for about 15 or 16 canaries, and is the owner's call.
 
 Enforced by `scripts/collect_evidence.py` (`SLICE_CAPS`), over every run of a mode.
 
@@ -105,7 +123,8 @@ repriced at Pro peak rates and the user simulator left on Flash:
 
 **Proposal, not applied: $0.70 per PR when the agent model is Pro, $0.25 otherwise.** It covers the
 higher estimate plus one worst-case Pro call (up to about $0.08). Raising a cap on a maintainer's
-key is the owner's decision. **PENDING:** a measured Pro cost per episode, from slice B.
+key is the owner's decision. **Measured 2026-12-30:** $0.0077 a Pro episode
+off-peak, so 36 episodes cost about $0.28, or about $0.55 at the peak price the cap counts.
 
 ## Commands
 
@@ -118,7 +137,7 @@ built. Add `--dry-run` to see the plan and call nothing.
 
 ```bash
 # A
-PYTHONPATH=. uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.95
+PYTHONPATH=. uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.88
 # B
 PYTHONPATH=. uv run --group tau python scripts/collect_evidence.py --mode probe --max-spend 0.70
 # C

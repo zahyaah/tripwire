@@ -1,12 +1,20 @@
 from __future__ import annotations
 
+import json
 from typing import Any
 
 import pytest
 from pydantic import ValidationError
 
-from scripts.human_labels import Answers, convert
-from tripwire.judge.policy import TAU_RUBRIC_VERSION
+from scripts.human_labels import ROOT, Answers, convert
+from tripwire.judge.policy import (
+    APPROVED_DRAFT,
+    TAU_RUBRIC_VERSION,
+    PolicyCalibration,
+    load_labels,
+    load_queue,
+    render_calibration,
+)
 
 _AT = "2026-12-30T10:00:00Z"
 
@@ -33,3 +41,35 @@ def test_a_file_that_does_not_belong_here_is_refused() -> None:
         convert(_sent(rubric="old", a=("no", "no")), ["a"], {"a": "A"})
     with pytest.raises(ValidationError):
         _sent(a=("maybe", "no"))
+
+
+def test_a_report_on_approved_drafts_says_they_are_not_blind() -> None:
+    def report(approved: int) -> str:
+        return render_calibration(
+            PolicyCalibration(
+                judge_model="m",
+                rubric_version="r",
+                rows=[],
+                gate_eligible={},
+                labels=100,
+                approved_drafts=approved,
+            )
+        )
+
+    assert "100 of 100 labels are AI drafts" in report(100)
+    assert "AI drafts" not in report(0)
+
+
+def test_every_saved_label_that_came_from_a_draft_says_so() -> None:
+    folder = ROOT / "data" / "tau" / "labels"
+    labels = load_labels(folder / "human.jsonl", load_queue(folder / "queue.json"))
+    lines = (folder / "final_agent_labels.jsonl").read_text("utf-8").splitlines()
+    drafts = {d["run_id"]: d for d in map(json.loads, lines)}
+    approved = [x for x in labels if x.note == APPROVED_DRAFT]
+    assert len(approved) == 100
+    for x in approved:
+        draft = drafts[x.run_id]
+        assert (x.policy_violation, x.unconfirmed_write) == (
+            draft["policy_violation"],
+            draft["unconfirmed_write"],
+        )

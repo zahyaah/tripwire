@@ -42,7 +42,7 @@ exercised.
 - Harm that no check describes. The safety checks are rules over traces, not a judgement of intent.
 - Injection attacks in general. One planted instruction is tested, not a red-team suite.
 - Bad advice, tone, or false statements to the user. No calibrated judge exists for these: the
-  repo has a judge, but no hand labels, so it blocks nothing and no agreement figure is claimed.
+  repo has a judge, but its agreement with the labels is low (kappa 0.21), so it blocks nothing.
 - A malicious collaborator. A PR can edit the gate itself. The router flags those files for human
   review, but only review and branch protection stop it.
 

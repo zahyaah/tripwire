@@ -110,7 +110,8 @@ $0.25 and fail closed. That would be reported as a cap stop, not as a catch.
 ## Judge
 
 `tripwire judge` needs Cohen's kappa on at least 100 hand labels before any agreement figure is
-published. There are none today. It blocks nothing, and results will say "not calibrated".
+published. It blocks nothing. **Note, 2026-12-30:** the labels used are AI drafts the owner
+reviewed and approved, not blind hand labels, and kappa came out at 0.21: not calibrated.
 
 ## Spending limit
 
