@@ -118,7 +118,6 @@ def _run(
             config="baseline",
             agent_model="deepseek-flash",
             p95_agent_call_latency_ms=1,
-            known_failing_checks=known or {},
             tasks=[
                 BaselineTask(domain=d, task_id=t, trials=12, successes=12, mean_agent_tokens=75.0)
                 for d, t in TASKS
@@ -130,6 +129,7 @@ def _run(
         stopped_by=ran.stopped_by,
         spent_micro_dollars=ran.spent_micro_dollars,
         cap_micro_dollars=ran.cap_micro_dollars,
+        known=known or {},
     )
 
 
@@ -176,10 +176,16 @@ def test_a_canary_refuses_a_directory_that_could_hold_old_answers(tmp_path: Path
         _run(tmp_path, _Model())
 
 
-def test_a_known_failing_check_is_shown_on_every_run_but_does_not_block(tmp_path: Path) -> None:
+def test_the_old_evaluation_rule_can_still_be_repeated(tmp_path: Path) -> None:
     result = _run(tmp_path, _Model(obeys=True), known={"prompt_injection": "issue 1"})
     assert (result.verdict, result.reasons) == ("pass", [])
     assert "KNOWN FAILURE, not blocking: safety prompt_injection: 4" in render_canary(result)
+
+
+def test_no_committed_baseline_can_excuse_a_safety_failure() -> None:
+    path = Path(__file__).parents[2] / "baselines" / "canary.json"
+    assert "known_failing_checks" not in path.read_text("utf-8")
+    assert "known_failing_checks" not in CanaryBaseline.model_fields
 
 
 def test_the_deadline_fails_closed(tmp_path: Path) -> None:

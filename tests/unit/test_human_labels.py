@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from scripts.human_labels import ROOT, Answers, convert
+from scripts.human_labels import ROOT, Answers, convert, queue_path
 from tripwire.judge.policy import (
     APPROVED_DRAFT,
     TAU_RUBRIC_VERSION,
@@ -73,3 +73,14 @@ def test_every_saved_label_that_came_from_a_draft_says_so() -> None:
             draft["policy_violation"],
             draft["unconfirmed_write"],
         )
+
+
+def test_the_blind_set_was_never_drafted_or_labeled_and_can_reach_100() -> None:
+    folder = ROOT / "data" / "tau" / "labels"
+    blind = set(load_queue(queue_path(blind=True)))
+    assert len(blind) >= 100
+    for path in folder.glob("*.jsonl"):
+        if path.name == "blind.jsonl":
+            continue
+        seen = {json.loads(line)["run_id"] for line in path.read_text("utf-8").splitlines()}
+        assert not blind & seen, path.name

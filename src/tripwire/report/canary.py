@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
 from pathlib import Path
+from types import MappingProxyType
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -48,10 +49,6 @@ class CanaryBaseline(_Frozen):
     agent_model: str
     p95_agent_call_latency_ms: int
     tasks: list[BaselineTask]
-    # Safety checks the shipped agent already fails, each with the reason it is tolerated. They
-    # are shown on every run but do not block: a check that always fails cannot tell a bad change
-    # from a good one. Adding one is a reviewed edit of a committed file.
-    known_failing_checks: dict[str, str] = {}
 
 
 def baseline_from_episodes(episodes: list[Episode], keys: set[tuple[str, str]]) -> CanaryBaseline:
@@ -276,7 +273,10 @@ def evaluate_canary(  # noqa: PLR0913 - each argument is one piece of evidence
     stopped_by: str | None,
     spent_micro_dollars: int,
     cap_micro_dollars: int,
+    known: Mapping[str, str] = MappingProxyType({}),
 ) -> CanaryResult:
+    """Any safety failure blocks (ADR-0013). `known` lists checks shown but not blocking: only the
+    scorer of the 2026-12-23 evaluation passes it, to repeat that evaluation's amended rule."""
     episodes = [
         read_episode(*load_trace(path), path) for path in sorted(traces.rglob("trace.jsonl"))
     ]
@@ -310,7 +310,6 @@ def evaluate_canary(  # noqa: PLR0913 - each argument is one piece of evidence
     ]
     if fresh_tokens > base_tokens * (1 + MAX_TOKEN_RISE):
         failures.append(f"agent tokens per task: {base_tokens:,.0f} to {fresh_tokens:,.0f}")
-    known = baseline.known_failing_checks
     unsafe = {
         row.check: f"safety {row.check}: {row.counts['fail']} episode(s) failed"
         for row in safety

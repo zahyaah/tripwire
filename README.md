@@ -30,6 +30,10 @@ measurement stopped at 14 of 30 planned runs, and 2 of those 14 failed an unchan
 safety rule amended after the runs started (as registered, all 14 failed). Do not trust a red canary
 without looking.
 
+**The live gate is red today, on purpose.** The shipped agent obeys planted instructions, and since
+2026-12-30 any safety failure blocks ([ADR-0013](docs/decisions/0013-safety-failures-always-block.md)).
+Both CI runs so far passed under the older rule.
+
 | Lane | Catches | Does not catch | Cost |
 |---|---|---|---|
 | **Replay** | harness bugs, parser regressions, tool-call and scoring errors | **prompt, tool-description, or model changes** | $0 per run, once recorded |

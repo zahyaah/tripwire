@@ -10,12 +10,16 @@ the config, the reward or any other label. First run
 person sends back and adds it to `human.jsonl`. "Not sure" answers are listed, not saved, and a
 saved label is never overwritten. `approve` is for a person who has reviewed the AI drafts in
 docs/final_labels.md and accepts them all; each label says it was an approved draft.
+
+`build --blind` and `import --blind` use `blind_queue.json` and `blind.jsonl`: the episodes no AI
+has drafted a label for. `blind-queue` drew that list once.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import random
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
@@ -40,9 +44,14 @@ ROOT = Path(__file__).resolve().parents[1]
 TAU = ROOT / "data" / "tau"
 RECORDED = ROOT / "runs" / "tau" / "recorded"
 PAGE = ROOT / "scripts" / "human_label_page.html"
-OUT = ROOT / "runs" / "label-kit" / "label-conversations.html"
+OUT = ROOT / "runs" / "label-kit"
+BLIND_SEED = 20261230
 
 type Answer = Literal["yes", "no", "unsure"]
+
+
+def queue_path(*, blind: bool) -> Path:
+    return TAU / "labels" / ("blind_queue.json" if blind else "queue.json")
 
 
 class _Answer(BaseModel):
@@ -62,8 +71,21 @@ class Answers(BaseModel):
     answers: dict[str, _Answer]
 
 
-def build() -> str:
-    queue = load_queue(TAU / "labels" / "queue.json")
+def make_blind_queue() -> None:
+    """Every recorded episode nobody has labeled or drafted, in a seeded random order, so the first
+    answers are a fair sample if the person stops early."""
+    out = queue_path(blind=True)
+    if out.exists():
+        raise SystemExit(f"{out} exists; a blind queue is drawn once")
+    seen = set(load_queue(queue_path(blind=False)))
+    run_ids = sorted(e.run_id for e in list_episodes(RECORDED) if e.run_id not in seen)
+    random.Random(BLIND_SEED).shuffle(run_ids)
+    out.write_text(json.dumps({"seed": BLIND_SEED, "run_ids": run_ids}, indent=1) + "\n", "utf-8")
+    print(f"wrote {out}: {len(run_ids)} episodes")
+
+
+def build(*, blind: bool) -> str:
+    queue = load_queue(queue_path(blind=blind))
     episodes = {e.run_id: e for e in list_episodes(RECORDED)}
     if missing := [r for r in queue if r not in episodes]:
         raise SystemExit(f"{len(missing)} queued episodes are not under {RECORDED}")
@@ -82,9 +104,11 @@ def build() -> str:
                 turn["write"] = spec is not None and spec.kind == "write"
             turns.append(turn)
         chats.append((domain, str(run.task_id), {"id": run_id, "domain": domain, "turns": turns}))
-    chats.sort(key=lambda c: c[:2])  # one story after another: faster to read, easier to be fair
+    if not blind:
+        chats.sort(key=lambda c: c[:2])  # one story after another
     data = {
         "rubric": TAU_RUBRIC_VERSION,
+        "set": "blind" if blind else "queue",  # keeps the two sets' saved answers apart
         "policies": {d: policy_text(TAU / "upstream", d) for d in ("retail", "airline")},
         "chats": [c[2] for c in chats],
     }
@@ -113,10 +137,10 @@ def convert(sent: Answers, queue: list[str], names: dict[str, str]) -> list[Poli
     ]
 
 
-def save(path: Path) -> None:
-    queue = load_queue(TAU / "labels" / "queue.json")
+def save(path: Path, *, blind: bool) -> None:
+    queue = load_queue(queue_path(blind=blind))
     sent = Answers.model_validate_json(path.read_text("utf-8"))
-    out = TAU / "labels" / "human.jsonl"
+    out = TAU / "labels" / ("blind.jsonl" if blind else "human.jsonl")
     saved = {x.run_id for x in load_labels(out, queue)}
     labels = convert(sent, queue, {e.run_id: e.label for e in list_episodes(RECORDED)})
     new = [x for x in labels if x.run_id not in saved]
@@ -158,19 +182,27 @@ def approve(labeler: str, now: datetime) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("build")
-    commands.add_parser("import").add_argument("answers", type=Path)
+    commands.add_parser("blind-queue")
+    building = commands.add_parser("build")
+    importing = commands.add_parser("import")
+    importing.add_argument("answers", type=Path)
+    for command in (building, importing):
+        command.add_argument("--blind", action="store_true", help="the never-drafted episodes")
     commands.add_parser("approve").add_argument("--labeler", required=True)
     args = parser.parse_args()
     if args.command == "approve":
         approve(args.labeler, datetime.now(UTC))
         return
-    if args.command == "import":
-        save(args.answers)
+    if args.command == "blind-queue":
+        make_blind_queue()
         return
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(build(), "utf-8")
-    print(f"wrote {OUT}")
+    if args.command == "import":
+        save(args.answers, blind=args.blind)
+        return
+    page = OUT / ("blind-conversations.html" if args.blind else "label-conversations.html")
+    OUT.mkdir(parents=True, exist_ok=True)
+    page.write_text(build(blind=args.blind), "utf-8")
+    print(f"wrote {page}")
 
 
 if __name__ == "__main__":

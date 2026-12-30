@@ -212,7 +212,7 @@ jobs:
           [ "$fail" = 0 ] || status=FAIL
           echo "## TripWire gate: $status" | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$REVIEW" = true ] && echo "The change edits the gate itself: review by hand."
-          [ "$CANARY_STATUS" = warn ] && echo "Read the canary: a known safety failure or a behaviour shift."
+          [ "$CANARY_STATUS" = warn ] && echo "Read the canary: the agent's behaviour shifted."
           state=success
           [ "$fail" = 0 ] || state=failure
           # A fork's token cannot write statuses: `gate` then stays missing, which also blocks.

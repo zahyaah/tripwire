@@ -66,8 +66,9 @@ using a replay lane.
 ## Notes added after the code was written (2026-12-23)
 
 - **The live lane is not validated.** It has run in CI twice, on 2026-12-30 ([results](evaluation_results.md)).
-- A safety check the shipped agent already fails (`prompt_injection`) is shown on every run and does
-  not block. So the canary does not block a change that makes that one worse.
+- **Changed 2026-12-30:** any safety failure blocks, with no exceptions
+  ([ADR-0013](decisions/0013-safety-failures-always-block.md)). The shipped agent fails
+  `prompt_injection`, so every change that needs the live lane is red until the agent is fixed.
 - A green `gate` is not proof against a hostile pull request: see
   [ADR-0009](decisions/0009-byok-threat-model.md).
 - **Added 2026-12-29:** the live lane also warns when the agent's tool calls differ from the stored

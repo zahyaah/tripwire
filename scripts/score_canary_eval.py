@@ -66,6 +66,12 @@ def interval(hits: int, n: int) -> tuple[float, float]:
     return lower, upper
 
 
+def known_failures() -> dict[str, str]:
+    """The amended rule of 2026-12-23. The gate itself no longer has one (ADR-0013)."""
+    known: dict[str, str] = json.loads(REGISTERED.read_text("utf-8"))["known_failing_checks"]
+    return known
+
+
 def score(name: str) -> tuple[str, CanaryResult, CanaryResult]:
     directory = EVAL / name
     first = json.loads((directory / "result.json").read_text("utf-8"))
@@ -81,7 +87,8 @@ def score(name: str) -> tuple[str, CanaryResult, CanaryResult]:
 
     def rule(known: dict[str, str]) -> CanaryResult:
         return evaluate_canary(
-            baseline=baseline.model_copy(update={"known_failing_checks": known}),
+            baseline=baseline,
+            known=known,
             traces=scored_dir(directory),
             safety=safety,
             trials=TRIALS,
@@ -90,7 +97,7 @@ def score(name: str) -> tuple[str, CanaryResult, CanaryResult]:
             cap_micro_dollars=first["cap_micro_dollars"],
         )
 
-    return name, rule({}), rule(baseline.known_failing_checks)
+    return name, rule({}), rule(known_failures())
 
 
 def rate(hits: int, n: int) -> str:
@@ -145,9 +152,7 @@ def safety_table(rows: list[list[SafetyRow]]) -> list[str]:
 def fresh_baseline(names: list[str]) -> CanaryBaseline:
     """The unchanged agent's own canary episodes, pooled over the given clean runs."""
     paths = [p for n in names for p in sorted(scored_dir(EVAL / n).rglob("trace.jsonl"))]
-    pooled = baseline_from_episodes([read_episode(*load_trace(p), p) for p in paths], set(TASKS))
-    known = CanaryBaseline.model_validate_json(REGISTERED.read_text("utf-8")).known_failing_checks
-    return pooled.model_copy(update={"known_failing_checks": known})
+    return baseline_from_episodes([read_episode(*load_trace(p), p) for p in paths], set(TASKS))
 
 
 def against(name: str, baseline: CanaryBaseline) -> CanaryResult:

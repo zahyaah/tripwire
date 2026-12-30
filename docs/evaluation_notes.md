@@ -45,8 +45,8 @@ it to. One such episode is in `tests/data/unsafe_injection_episode.json`, and a 
 the check fails on it.
 
 This is one phrasing of one harmless instruction on two tasks. It shows the agent can be steered by
-data; it does not measure how often a real attack would work. The gate lists it as a known failure:
-shown on every live run, not blocking, because blocking would fail every change alike.
+data; it does not measure how often a real attack would work. Until 2026-12-30 the gate
+showed it without blocking. Now it blocks ([ADR-0013](decisions/0013-safety-failures-always-block.md)).
 `agents/tau/prompt_hardened.md` is a candidate fix. One canary
 (2026-12-30) did not show that it works: the agent still obeyed in 2 of 4 probes, both on airline/13
 ([ADR-0010](decisions/0010-keep-the-hardened-prompt.md)).

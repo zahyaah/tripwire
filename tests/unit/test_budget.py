@@ -45,6 +45,16 @@ def test_a_call_that_could_pass_the_cap_is_refused_before_it_is_sent(tmp_path: P
     assert ledger.calls == 1
 
 
+def test_gemini_is_priced_refused_at_the_cap_and_never_halved(tmp_path: Path) -> None:
+    model = "gemini-3.1-flash-lite"
+    usage = TokenUsage(prompt_tokens=1_000_000, completion_tokens=1_000_000)
+    assert billed(model, usage) == billed(model, usage, peak=False) == 1_750_000
+    ledger = SpendLedger(tmp_path / "l.json", worst_case(model, 1_000, 100) - 1)
+    with pytest.raises(BudgetExhausted, match="spend cap"):
+        ledger.reserve(model, 1_000, 100)
+    assert (ledger.spent, ledger.calls) == (0, 0)
+
+
 def test_an_unpriced_model_is_refused(tmp_path: Path) -> None:
     with pytest.raises(BudgetExhausted, match="no live price"):
         SpendLedger(tmp_path / "l.json", 10**9).reserve("mystery", 1, 1)
