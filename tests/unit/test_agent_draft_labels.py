@@ -76,7 +76,7 @@ def test_only_answered_rows_are_saved_and_never_overwritten(tmp_path: Path) -> N
     assert (label.run_id, label.policy_violation, label.note) == (
         "run_a",
         True,
-        "approved_agent_draft",
+        "reviewed_draft",
     )
     assert label.labeled_at <= datetime.now(UTC)
 

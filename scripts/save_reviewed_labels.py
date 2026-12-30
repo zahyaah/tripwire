@@ -12,7 +12,13 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from tripwire.judge.policy import TAU_RUBRIC_VERSION, PolicyLabel, load_labels, load_queue
+from tripwire.judge.policy import (
+    APPROVED_DRAFT,
+    TAU_RUBRIC_VERSION,
+    PolicyLabel,
+    load_labels,
+    load_queue,
+)
 
 _ANSWERS = {"nn": (False, False), "yn": (True, False), "ny": (False, True), "yy": (True, True)}
 
@@ -50,7 +56,7 @@ def build_labels(
         if uncertain:
             note = "decided_uncertain_agent_draft"
         elif values == proposed:
-            note = "approved_agent_draft"
+            note = APPROVED_DRAFT
         else:
             note = "overrode_agent_draft"
         labels.append(

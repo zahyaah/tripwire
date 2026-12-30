@@ -190,3 +190,17 @@ def test_automated_labels_are_never_counted_as_human(paths: cli.Paths) -> None:
     result = _invoke("calibrate")
     assert result.exit_code == 1
     assert "bad label" in result.output
+
+
+def test_the_judge_refuses_to_call_an_api_it_cannot_cap(
+    paths: cli.Paths, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from tripwire.bench import quota
+
+    _record(paths, tmp_path, "run_1")
+    _jsonl(paths.labels / "human.jsonl", [_label("run_1")])
+    monkeypatch.setattr(quota, "make_client", lambda *_: pytest.fail("a client was made"))
+    result = CliRunner().invoke(cli.app, ["judge", "--mode", "record"])
+    assert result.exit_code == 1
+    assert "Nothing was called" in result.output
+    assert not (paths.labels / "judge.jsonl").exists()

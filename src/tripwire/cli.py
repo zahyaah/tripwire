@@ -745,24 +745,18 @@ def label(
     typer.echo(f"saved ({split_of(episode.run_id)} split). {len(pending) - 1} left.")
 
 
-def _judge_mode(mode: str, model: str, paths: Paths) -> Mode:
-    from tripwire.bench.quota import (
-        DEFAULT_PROVIDERS,
-        MissingApiKeyError,
-        QuotaTracker,
-        make_client,
-    )
-    from tripwire.llm.gateway import Record, Replay
+def _judge_mode(mode: str, model: str) -> Mode:
+    from tripwire.llm.gateway import Replay
 
     match mode:
         case "replay":
             return Replay()
         case "record":
-            try:
-                client = make_client(DEFAULT_PROVIDERS["gemini"])
-            except MissingApiKeyError as exc:
-                _fail(str(exc))
-            return Record(client, QuotaTracker(paths.runs / "quota.json").hook("gemini", model))
+            _fail(
+                f"{model} has no spend cap on this command, so it may not call the API. Nothing "
+                "was called. The capped judge run is "
+                "`python -m scripts.collect_evidence --mode judge --max-spend 0.40`."
+            )
         case _:
             _fail("--mode must be record or replay")
 
@@ -770,11 +764,9 @@ def _judge_mode(mode: str, model: str, paths: Paths) -> Mode:
 @app.command()
 def judge(
     model: str = typer.Option(JUDGE_MODEL, "--model"),
-    mode: str = typer.Option("record", "--mode", help="record | replay"),
+    mode: str = typer.Option("replay", "--mode", help="replay. record is refused: no cap"),
 ) -> None:
-    """Score every labeled episode not yet scored by this judge model. Stops cleanly at the
-    free tier's daily quota; run again later to continue."""
-    from tripwire.bench.quota import DailyQuotaReached
+    """Score every labeled episode not yet scored by this judge model, from saved answers only."""
     from tripwire.bench.suite import free_price_table
     from tripwire.core.ids import new_run_id
     from tripwire.core.records import RunRecord
@@ -807,7 +799,7 @@ def judge(
     if not todo:
         typer.echo("every labeled episode is already scored by this judge")
         return
-    gateway_mode = _judge_mode(mode, model, paths)
+    gateway_mode = _judge_mode(mode, model)
     run_id = new_run_id()
     agent_cassettes = CassetteStore(paths.cassettes)
     scored = 0
@@ -841,9 +833,6 @@ def judge(
                     rendered_episode=render_episode(spans, agent_cassettes),
                     step_index=index,
                 )
-            except DailyQuotaReached as stop:
-                typer.secho(f"stopped: {stop}. Run again later to continue.", fg="yellow")
-                break
             except PolicyJudgeError as exc:
                 typer.secho(f"{episode.label}: {exc}", fg="red", err=True)
                 continue
