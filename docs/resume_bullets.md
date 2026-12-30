@@ -27,6 +27,5 @@ are what an interviewer will ask about first.
 Do not claim: a detection rate for the behaviour-shift test, an external user, a calibrated judge, a validated live gate, or a false-failure rate
 under 5%.
 
-PENDING, so not usable yet: judge kappa (`tripwire label`, then `collect_evidence.py --mode judge`),
-the 30-run canary false-failure rate (`--mode canary --runs 16`), and dollars per task for
-`deepseek-v4-pro` (`--mode probe`).
+PENDING, so not usable yet: the 30-run canary false-failure rate (`--mode canary --runs 16`) and any live
+run in CI. The judge's kappa is 0.21 against AI drafts the owner approved: say both parts or neither.

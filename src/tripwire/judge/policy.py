@@ -346,6 +346,10 @@ def judge_episode(  # noqa: PLR0913 - all keyword-only inputs to one call
 # --- Calibration ---------------------------------------------------------------------------------
 
 
+# The note on a label where a person accepted an AI draft.
+APPROVED_DRAFT = "approved_agent_draft"
+
+
 class DimensionAgreement(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -369,6 +373,7 @@ class PolicyCalibration(BaseModel):
     rows: list[DimensionAgreement]
     gate_eligible: dict[str, bool]
     labels: int = 0
+    approved_drafts: int = 0  # the person saw an AI answer first, so these are not blind
     disagreements: list[str] = []  # every episode and question where judge and human differ
 
 
@@ -428,6 +433,7 @@ def calibrate(
         rows=rows,
         gate_eligible=eligible,
         labels=len(paired),
+        approved_drafts=sum(lab.note == APPROVED_DRAFT for lab, _ in paired),
         disagreements=[
             f"{lab.episode} ({split_of(lab.run_id)}), {d}: human {_yes(getattr(lab, d))}, judge "
             f"{_yes(getattr(ver, d))}: {getattr(ver, f'{d}_rationale')}"
@@ -457,8 +463,20 @@ def render_calibration(report: PolicyCalibration) -> str:
         "",
         (
             f"Judge: `{report.judge_model}`. Rubric: `{report.rubric_version}`. Written by "
-            "`tripwire calibrate`. Agreement is against the owner's hand "
+            "`tripwire calibrate`. Agreement is against the owner's "
             "labels; only the holdout split decides gate eligibility."
+        ),
+        *(
+            [
+                "",
+                (
+                    f"**{report.approved_drafts} of {report.labels} labels are AI drafts the owner "
+                    "reviewed and approved, not blind labels.** They are weaker evidence than "
+                    "labels made without seeing a draft."
+                ),
+            ]
+            if report.approved_drafts
+            else []
         ),
         "",
         (

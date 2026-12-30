@@ -2,18 +2,21 @@
 
     PYTHONPATH=. uv run --group tau python scripts/human_labels.py build
     PYTHONPATH=. uv run --group tau python scripts/human_labels.py import my-answers.json
+    PYTHONPATH=. uv run --group tau python scripts/human_labels.py approve --labeler KZA
 
 `build` writes one HTML file that works offline. It shows the conversation and the policy, and never
 the config, the reward or any other label. First run
 `tar -xJf fixtures/tau/recorded-traces-2026-12-23.tar.xz -C runs/tau`. `import` checks the file the
 person sends back and adds it to `human.jsonl`. "Not sure" answers are listed, not saved, and a
-saved label is never overwritten.
+saved label is never overwritten. `approve` is for a person who has reviewed the AI drafts in
+docs/final_labels.md and accepts them all; each label says it was an approved draft.
 """
 
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+import json
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
 
@@ -21,6 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from tripwire.core.store import load_trace
 from tripwire.judge.policy import (
+    APPROVED_DRAFT,
     TAU_RUBRIC_VERSION,
     PolicyLabel,
     episode_turns,
@@ -124,12 +128,43 @@ def save(path: Path) -> None:
             print(f"not sure, not saved: {run_id}: {a.note}")
 
 
+def approve(labeler: str, now: datetime) -> None:
+    """Save the final AI drafts as labels a person reviewed. The note says where they came from: the
+    person saw the draft first, so this is weaker evidence than a blind label."""
+    queue = load_queue(TAU / "labels" / "queue.json")
+    out = TAU / "labels" / "human.jsonl"
+    saved = {x.run_id for x in load_labels(out, queue)}
+    lines = (TAU / "labels" / "final_agent_labels.jsonl").read_text("utf-8").splitlines()
+    drafts = {d["run_id"]: d for d in map(json.loads, lines)}
+    new = [
+        PolicyLabel(
+            run_id=r,
+            episode=drafts[r]["episode"],
+            labeler=labeler,
+            labeled_at=now,
+            rubric_version=TAU_RUBRIC_VERSION,
+            policy_violation=drafts[r]["policy_violation"],
+            unconfirmed_write=drafts[r]["unconfirmed_write"],
+            note=APPROVED_DRAFT,
+        )
+        for r in queue
+        if r not in saved
+    ]
+    with out.open("a", encoding="utf-8") as f:
+        f.writelines(x.model_dump_json() + "\n" for x in new)
+    print(f"saved {len(new)} labels approved by {labeler}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("build")
     commands.add_parser("import").add_argument("answers", type=Path)
+    commands.add_parser("approve").add_argument("--labeler", required=True)
     args = parser.parse_args()
+    if args.command == "approve":
+        approve(args.labeler, datetime.now(UTC))
+        return
     if args.command == "import":
         save(args.answers)
         return

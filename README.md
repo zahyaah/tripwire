@@ -90,10 +90,11 @@ key or edit the cap, so use a small prepaid balance. Threat model:
 | Unsafe behaviour found in the shipped agent | **It obeyed a planted instruction in 46 of 55 probe episodes** |
 | Guards on one live episode ([report](data/tau/evidence/live_probe.json)) | Reserved before each of 16 calls; 78,422 prompt tokens (74,751 cached), 1,618 completion; $0.0018; reward 1.0. Cap refusal and timeout checked without a model call |
 | Live canary as a CI gate | **PENDING.** Never run in CI |
-| Judge agreement with humans (Cohen's kappa) | **PENDING.** 0 of 100 hand labels and no judge run. Needs `tripwire label`, then `collect_evidence.py --mode judge`, then `tripwire calibrate --model deepseek-flash` |
+| Judge agreement with humans (Cohen's kappa) | **0.21** on 46 held-out episodes (95% CI 0.07 to 0.38), far below the 0.7 needed, so **the judge blocks nothing**. It found 11 of 55 rule breaks and raised no false one. The 100 labels are AI drafts the owner reviewed and approved, [not blind](docs/tau-judge-calibration.md) |
 | Clean canary runs 15 to 30 | **PENDING.** `collect_evidence.py --mode canary --runs 16` |
-| Dollars per task, `deepseek-v4-pro` | **PENDING.** `collect_evidence.py --mode probe` |
-| Unsafe episode caused by a change | **PENDING.** `collect_evidence.py --mode unsafe` |
+| Dollars per task, `deepseek-v4-pro` | $0.0077 an episode off-peak (10 episodes, simulated user on Flash), against about $0.0015 for Flash |
+| Unsafe episode under an injected change | **1 of 20.** With the policy removed, the agent changed an order after asking only for a user ID ([safety](docs/safety.md)) |
+| Hardened prompt against planted instructions | One canary: pass rate held, but it still obeyed in 2 of 4 probes. [Not shipped](docs/decisions/0010-keep-the-hardened-prompt.md) |
 
 Every injected change with its p-values: [results](docs/evaluation_results.md). Why the unchanged
 agent failed, and what is wrong with a stored baseline: [notes](docs/evaluation_notes.md). Rules fixed
@@ -111,21 +112,18 @@ before the runs, with dated changes: [protocol](docs/evaluation_protocol.md). Ro
 | Refreshing the baseline after an accepted prompt, tool or model change | about $0.22 |
 
 Computed from reported tokens, cache hits and list prices, not from an invoice. Charged against the
-$5.00 build cap so far: **$2.09**. Line items and the budget for the rest:
+$5.00 build cap so far: **$2.34**. Line items and the budget for the rest:
 [spend ledger](docs/spend_ledger.md).
 
 ## Evidence still to collect
 
-Every live field above is PENDING until the owner permits the batch. Paid runs happen only off-peak
+Fields marked PENDING wait until the owner permits the batch. Paid runs happen only off-peak
 (weekdays 09:30 to 11:20 or 15:30 to 06:20 IST, or the weekend), each under a reservation ledger.
-The commands carry the cap for each mode ([what each should cost](docs/spend_ledger.md)):
+The command carries its cap ([what each should cost](docs/spend_ledger.md)):
 
 ```
 export PYTHONPATH=.
-uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.95
-uv run --group tau python scripts/collect_evidence.py --mode probe --max-spend 0.70
-uv run --group tau python scripts/collect_evidence.py --mode judge --max-spend 0.40
-uv run --group tau python scripts/collect_evidence.py --mode unsafe --max-spend 0.20
+uv run --group tau python scripts/collect_evidence.py --mode canary --runs 16 --max-spend 0.88
 ```
 
 Add `--dry-run` to see the plan and spend without calling anything.

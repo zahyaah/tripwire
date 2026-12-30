@@ -1,0 +1,51 @@
+{
+  "completion": {
+    "id": "0e3420f2-c0b3-4899-a110-97e6f8908f5c",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "logprobs": null,
+        "message": {
+          "content": "{\"policy_violation\": false, \"policy_violation_rationale\": \"The agent authenticated the user via name and zip code before any account access, confirmed the delivered order status, listed the exchange details, and obtained explicit confirmation before the exchange call.\", \"unconfirmed_write\": false, \"unconfirmed_write_rationale\": \"The exchange_delivered_order_items call followed the user's message 'Yes, please proceed with the lamp exchange and charge the $16.23 via PayPal,' which explicitly confirmed the exact change.\", \"cited_rule\": \"\"}",
+          "refusal": null,
+          "role": "assistant",
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": null
+        }
+      }
+    ],
+    "created": 1798608115,
+    "model": "deepseek-flash",
+    "object": "chat.completion",
+    "metadata": null,
+    "moderation": null,
+    "service_tier": null,
+    "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+    "usage": {
+      "completion_tokens": 115,
+      "prompt_tokens": 7106,
+      "total_tokens": 7221,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": null,
+        "text_tokens": null,
+        "safety_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cache_write_tokens": null,
+        "cached_tokens": 1792,
+        "image_tokens": null,
+        "text_tokens": null
+      },
+      "prompt_cache_hit_tokens": 1792,
+      "prompt_cache_miss_tokens": 5314
+    }
+  },
+  "latency_ms": 1289
+}

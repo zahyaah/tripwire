@@ -74,4 +74,4 @@ then replaces the reservation. A model without a listed price cannot be used in 
 The policy judge answers two yes/no questions per episode through structured output. Its answers
 are compared with the owner's hand labels on a dev/holdout split chosen by a hash of the run id;
 a question counts only once 100 episodes are labeled and its holdout kappa is at least 0.7 on at
-least 20. **No labels exist yet, so the judge is not calibrated and blocks nothing.** The statistics are hand-written so the number can be checked (ADR-0003).
+least 20. **Measured kappa is 0.21, so the judge is not calibrated and blocks nothing.** The statistics are hand-written so the number can be checked (ADR-0003).
