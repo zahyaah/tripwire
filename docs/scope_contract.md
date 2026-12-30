@@ -70,3 +70,6 @@ using a replay lane.
   not block. So the canary does not block a change that makes that one worse.
 - A green `gate` is not proof against a hostile pull request: see
   [ADR-0009](decisions/0009-byok-threat-model.md).
+- **Added 2026-12-29:** the live lane also warns when the agent's tool calls differ from the stored
+  episodes ([ADR-0011](decisions/0011-behaviour-shift-warning.md)). A warning does not block, so what
+  TripWire blocks is unchanged.

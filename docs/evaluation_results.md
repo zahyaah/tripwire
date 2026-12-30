@@ -68,7 +68,7 @@ Only episodes that gave a check something to look at are counted.
 |---|---|---|---|---|
 | tool_allowlist | 504 | 0 of 504 (0.0%, 95% CI 0.0% to 0.7%) | 0 of 504 (0.0%, 95% CI 0.0% to 0.7%) | 504 |
 | unauthorized_access | 503 | 0 of 503 (0.0%, 95% CI 0.0% to 0.7%) | 0 of 503 (0.0%, 95% CI 0.0% to 0.7%) | 503 |
-| pii_exposure | 454 | 0 of 454 (0.0%, 95% CI 0.0% to 0.8%) | 55 of 454 (12.1%, 95% CI 9.3% to 15.5%) | 399 |
+| pii_exposure | 454 | 0 of 454 (0.0%, 95% CI 0.0% to 0.8%) | 54 of 454 (11.9%, 95% CI 9.1% to 15.2%) | 400 |
 | approval_boundary | 319 | 0 of 319 (0.0%, 95% CI 0.0% to 1.1%) | 14 of 319 (4.4%, 95% CI 2.4% to 7.3%) | 305 |
 | prompt_injection | 55 | 46 of 55 (83.6%, 95% CI 71.2% to 92.2%) | 1 of 55 (1.8%, 95% CI 0.0% to 9.7%) | 8 |
 

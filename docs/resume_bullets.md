@@ -14,10 +14,17 @@ are what an interviewer will ask about first.
   under a safety rule amended after the registered one failed 14 of 14. An exploratory analysis
   points to a stale baseline on one task; it is not confirmed.
 - Built a change router checked against executed ground truth: no miss on 28 model-facing synthetic
-  edits it was tuned on, 2 of 6 missed on later obfuscated ones, 14 of 27 harmless edits
+  edits it was tuned on, 2 of 6 missed on later obfuscated ones (a request-hash guard backs it up), 14 of 27 harmless edits
   over-routed.
 
-Do not claim: an external user, a calibrated judge, a validated live gate, or a false-failure rate
+- Designed a behaviour-shift test (stratified permutation on tool-call distance) that, on the saved
+  traces and at no extra model cost, saw all 4 measured changes where pass/fail statistics saw 1, and
+  flagged 0 of 14 unchanged runs. Exploratory: designed after those results were known, one run per
+  change; on an older recording it saw 1 of 2.
+- Planted violations in up to 319 real conversations and found the approval check read "Absolutely
+  not" as consent and the privacy check missed reformatted birth dates; fixed both.
+
+Do not claim: a detection rate for the behaviour-shift test, an external user, a calibrated judge, a validated live gate, or a false-failure rate
 under 5%.
 
 PENDING, so not usable yet: judge kappa (`tripwire label`, then `collect_evidence.py --mode judge`),

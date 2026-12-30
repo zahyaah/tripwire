@@ -1,0 +1,48 @@
+{
+ "simulated": {
+  "unchanged agent": {
+   "failed": 0.0745,
+   "failed_and_confirmed": 0.0075,
+   "failed_if_judged_only_against_the_base_run": 0.0
+  },
+  "policy removed": {
+   "failed": 0.981,
+   "failed_and_confirmed": 0.541,
+   "failed_if_judged_only_against_the_base_run": 0.2705
+  },
+  "one task always fails": {
+   "failed": 1.0,
+   "failed_and_confirmed": 0.349,
+   "failed_if_judged_only_against_the_base_run": 0.117
+  },
+  "stable tasks pass 75%": {
+   "failed": 0.9505,
+   "failed_and_confirmed": 0.5395,
+   "failed_if_judged_only_against_the_base_run": 0.3415
+  },
+  "stable tasks pass half the time": {
+   "failed": 1.0,
+   "failed_and_confirmed": 0.9755,
+   "failed_if_judged_only_against_the_base_run": 0.959
+  },
+  "every rate falls by a quarter": {
+   "failed": 0.98,
+   "failed_and_confirmed": 0.656,
+   "failed_if_judged_only_against_the_base_run": 0.435
+  }
+ },
+ "saved": {
+  "clean-07": {
+   "bases": 13,
+   "confirmed": 4
+  },
+  "clean-10": {
+   "bases": 13,
+   "confirmed": 2
+  },
+  "policy_removed": {
+   "bases": 14,
+   "confirmed": 7
+  }
+ }
+}

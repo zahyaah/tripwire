@@ -20,8 +20,8 @@ type TaskCounts = tuple[int, int, int, int]  # baseline successes, trials; fresh
 _DIGITS = 9  # sums that differ only by float error are one outcome
 
 
-def exact_permutation_p(counts: Sequence[TaskCounts], k: int) -> float:
-    """Two-sided p-value of the mean per-task change in pass^k, twice the smaller tail."""
+def _tails(counts: Sequence[TaskCounts], k: int) -> tuple[float, float]:
+    """The chance of a change in pass^k at least this low, and at least this high."""
     observed = 0.0
     null: dict[float, float] = {0.0: 1.0}
     for bs, bn, cs, cn in counts:
@@ -42,7 +42,17 @@ def exact_permutation_p(counts: Sequence[TaskCounts], k: int) -> float:
     slack = 10.0 ** (1 - _DIGITS) * max(1, len(counts))
     lower = sum(p for v, p in null.items() if v <= observed + slack)
     upper = sum(p for v, p in null.items() if v >= observed - slack)
-    return min(1.0, 2 * min(lower, upper))
+    return min(1.0, lower), min(1.0, upper)
+
+
+def exact_permutation_p(counts: Sequence[TaskCounts], k: int) -> float:
+    """Two-sided p-value of the mean per-task change in pass^k, twice the smaller tail."""
+    return min(1.0, 2 * min(_tails(counts, k)))
+
+
+def exact_drop_p(counts: Sequence[TaskCounts], k: int) -> float:
+    """One-sided p-value: small only when the fresh side is worse."""
+    return _tails(counts, k)[0]
 
 
 def holm(p_values: Mapping[str, float]) -> dict[str, float]:

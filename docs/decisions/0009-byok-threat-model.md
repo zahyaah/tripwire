@@ -23,6 +23,9 @@ fork pull request, a compromised dependency or GitHub Action, and a collaborator
 | Another step or action reads the key | The key is set on one step only. Actions in `eval.yml` are pinned to commit SHAs. Checkout keeps no token |
 | Runaway spend | A reservation is made before every paid call; the gateway refuses a paid call with no reservation. $0.25 per canary run, carried across runs of a pull request by a ledger in the Actions cache. 120 s per call, 15 minutes per canary, 30 model calls per episode |
 
+After a statistical failure the canary also runs the base commit's code with the key (ADR-0012). That
+code is already merged on `main`.
+
 ## Environment secrets are not enough alone
 The controls above decide **when** code gets the key, not what that code does with it. Two more
 things are required, and neither can be checked from the repository:
@@ -56,8 +59,8 @@ things are required, and neither can be checked from the repository:
   name can move between the approval and the checkout, and a wrong `pr` starts a fresh ledger.
   Pass the 40-character hash you read.
 - The per-PR ledger is best effort. The Actions cache drops it after 7 days without use or when
-  full. When no cache is found, a `ledger.json` committed in the pull request would be read instead,
-  and a negative figure in it raises the cap.
+  full. A `ledger.json` committed in the pull request is deleted before the cache is read, and a
+  ledger with a negative or missing figure stops the run.
 - The `checks`, `route` and `replay` jobs of a dispatch run execute the dispatched commit **before**
   the environment approval, in a run of `main`. They get no key, but they can write caches that
   later runs of `main` restore, including the uv cache and the spend ledger. So read the diff before

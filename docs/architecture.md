@@ -52,10 +52,13 @@ diff ──> router.py ──┬── replay ──> report/replay.py    every 
                                       cost/budget.py    the spend cap
                                       safety/checks.py  five checks on every trace
                                       report/canary.py  verdict; incomplete means blocked
+                                      metrics/shift.py  acts differently? warns, never blocks
+                                      base run, only after a failure: is the baseline stale?
 ```
 
 The router reads only the diff. `bench/fingerprint.py` checks it: a scripted episode per domain runs
-through the real loop and SDK with a stub network, and everything sent to the model is hashed. If a
+through the real loop and SDK with a stub network, and everything sent to the model is hashed. The
+whole package is imported first, so a patch hidden in any of its modules is in force. If a
 change was routed to replay only and that hash moved, the route job fails. The hash is compared with
 the base branch's copy, so a change cannot vouch for itself.
 

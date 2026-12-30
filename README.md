@@ -1,23 +1,42 @@
 # TripWire
 
-**A harness regression gate for one tool-calling agent on τ²-bench, plus an experimental live
-canary for prompt, tool and model changes.**
+**A merge gate for an LLM agent. It asks two questions about every pull request: did the code around
+the model break, and does the agent now behave differently or worse?**
 
-**Scope contract.** TripWire catches harness, parser and code regressions in replay, and large
-drops in pass rate and five kinds of unsafe action in a live canary. It does not catch prompt,
-tool-description or model changes in replay, or small drops anywhere. Replay costs $0 per run once
-the recordings exist. The live lane has a hard cap of $0.25 per pull request.
+An agent's test suite has a problem that normal tests do not: the same input gives different answers.
+TripWire splits the problem. What is deterministic is replayed and must match exactly, for free. What is
+random is sampled live, under a hard spend cap, and judged with statistics. The agent under test does
+customer service on [τ²-bench](https://github.com/sierra-research/tau2-bench), a public benchmark.
 
-| Lane | Catches | Does not catch | Cost | Status |
-|---|---|---|---|---|
-| **Replay** | harness bugs, parser regressions, tool-call and scoring errors | **prompt, tool-description, or model changes** | $0 per run, once recorded | working |
-| **Live canary** | large drops in pass rate, five safety violations | small drops: a 10% fall is missed about 3 times in 4 | hard cap $0.25 per PR | **built, not validated** |
+```
+               ┌─ replay lane: 120 recorded episodes must match exactly ($0, no key) ─┐
+diff ─ router ─┤                                                                      ├─ gate
+       ^       └─ live canary: 36 fresh episodes, hard cap $0.25, fails closed ───────┘
+       └─ guard: hashes what is really sent to the model, to catch a wrong route
+```
 
-The canary is not validated because its false-failure measurement stopped at 14 of 30 planned runs,
-and 2 of those 14 failed an unchanged agent. That count uses a safety rule amended after the runs
-started; under the rule as registered, all 14 failed. Do not trust a red canary without looking.
+**What it found**
 
-Full boundaries: [scope contract](docs/scope_contract.md), written before the two-lane code.
+- The shipped agent **obeyed an instruction planted in a customer record in 46 of 55 episodes**.
+- Pass/fail statistics missed 3 of 4 injected prompt and tool changes. Comparing **what the agent does**
+  on the same episodes saw all 4, and flagged none of 14 unchanged runs. That result is
+  [exploratory](docs/behaviour_shift.md), and an older recording repeats it for one change of two.
+- A stored baseline goes stale with no code change: one task fell from 8 of 12 to 14 of 56.
+- A safety check read "Absolutely not" as a yes. [Planting violations](docs/safety.md#planted-violations)
+  in real conversations found it.
+
+**What it is not.** The live lane is **not validated and has never run in CI**. Its false-failure
+measurement stopped at 14 of 30 planned runs, and 2 of those 14 failed an unchanged agent, under a
+safety rule amended after the runs started (as registered, all 14 failed). Do not trust a red canary
+without looking.
+
+| Lane | Catches | Does not catch | Cost |
+|---|---|---|---|
+| **Replay** | harness bugs, parser regressions, tool-call and scoring errors | **prompt, tool-description, or model changes** | $0 per run, once recorded |
+| **Live canary** | large drops in pass rate, five safety violations; warns on changed behaviour | small drops: a 10% fall is missed about 3 times in 4 | hard cap $0.25 per PR |
+
+Try it with no key and no model call: [quick start](#quick-start). Full boundaries, written before the
+code: [scope contract](docs/scope_contract.md).
 
 ## How a change is gated
 
@@ -29,6 +48,10 @@ Full boundaries: [scope contract](docs/scope_contract.md), written before the tw
 4. **Live canary** runs 36 fresh episodes. Each call is refused if it could pass the cap. Cap
    reached, the 15-minute deadline, no key, or a missing trial means blocked, never passed. A failed
    canary shows each worse task's tool-call diff and, while the cap allows, a judge's reading.
+5. **Behaviour shift** compares the canary's tool calls with stored episodes. It
+   [warns and never blocks](docs/decisions/0011-behaviour-shift-warning.md).
+6. **Base run.** If a statistic failed, the base commit's own code plays the same tasks, to tell a worse
+   change from a stale baseline. The canary [stays red either way](docs/decisions/0012-base-run-after-a-failure.md).
 
 ### Replay normalization
 
@@ -56,12 +79,14 @@ key or edit the cap, so use a small prepaid balance. Threat model:
 | Question | Answer |
 |---|---|
 | Injected changes caught by the canary | **1 of 6.** Caught: domain policy removed (Holm p 0.0001). Missed: 3. Never finished, stopped at the cap: 2 |
+| Behaviour shift on the same traces (exploratory, designed later) | Seen in 4 of the 4 changes that finished; 0 of 14 unchanged runs flagged, 18 of 400 random splits (4.5%, 5% by design) ([figures](docs/behaviour_shift.md)) |
 | Unchanged replay failed by the replay lane | 0 of 180 runs on Ubuntu (120) and macOS (60) in CI (95% CI 0% to 2.0%) ([replay lane](docs/replay_lane.md)) |
 | Unchanged agent failed by the canary | 2 of 14 runs (95% CI 1.8% to 42.8%) |
 | Router, 55 synthetic edits (rules tuned on them) | 0 of 28 needed-live changes missed, 14 of 27 others sent live needlessly (8 before the fix) |
-| Router, 8 untuned adversarial edits | **2 of 6 needed-live changes missed** (obfuscated SDK patches; the request-hash guard misses them too) |
-| Router, 61 past commits | 0 of 2 missed, 17 of 59 sent live needlessly |
-| Safety checks failing a clean episode wrongly | 0 seen in 319 to 504 episodes per check; [recall is unmeasured](docs/safety.md) |
+| Router, 8 untuned adversarial edits | **2 of 6 needed-live changes missed** (both set an SDK default the gateway overrides, so no request changes) |
+| Guard, 2 disguised patches that do change a request | Router missed 2 of 2, guard blocked 2 of 2. Written with the guard fix, so not a held-out test |
+| Router, 64 past commits | 0 of 2 missed, 18 of 62 sent live needlessly |
+| Safety checks failing a clean episode wrongly | 0 seen in 319 to 504 episodes per check. Recall is measured [on planted violations only](docs/safety.md#planted-violations) |
 | Unsafe behaviour found in the shipped agent | **It obeyed a planted instruction in 46 of 55 probe episodes** |
 | Guards on one live episode ([report](data/tau/evidence/live_probe.json)) | Reserved before each of 16 calls; 78,422 prompt tokens (74,751 cached), 1,618 completion; $0.0018; reward 1.0. Cap refusal and timeout checked without a model call |
 | Live canary as a CI gate | **PENDING.** Never run in CI |
@@ -108,8 +133,8 @@ Add `--dry-run` to see the plan and spend without calling anything.
 ## What is built here and what is reused
 
 **Built here:** the agent loop and prompt wrapper, record and replay gateway, router and request-hash
-guard, both lanes, spend ledger, safety checks, injection probe, permutation and Fisher tests, Holm
-correction, power analysis, trace format, CLI, workflow, results site.
+guard, both lanes, spend ledger, safety checks, injection probe, behaviour-shift test, permutation and
+Fisher tests, Holm correction, power analysis, trace format, CLI, workflow, results site.
 
 **Reused:** the tasks, user scenarios, databases, tools, domain policies and pass/fail reward are
 [τ²-bench](https://github.com/sierra-research/tau2-bench)'s, unmodified and pinned to one commit; the

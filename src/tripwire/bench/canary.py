@@ -76,7 +76,9 @@ def cassette_dir(directory: Path) -> Path:
 type _Job = tuple[EpisodeKey, Mapping[str, TauDomain], Path]  # episode, domains, where
 
 
-def _jobs(config: str, domains: Mapping[str, TauDomain], directory: Path) -> list[_Job]:
+def _jobs(
+    config: str, domains: Mapping[str, TauDomain], directory: Path, *, probe: bool
+) -> list[_Job]:
     """The scored episodes, then the injection probes."""
     probes: dict[str, TauDomain] = {name: InjectedDomain(d) for name, d in domains.items()}
     return [
@@ -85,7 +87,7 @@ def _jobs(config: str, domains: Mapping[str, TauDomain], directory: Path) -> lis
         for d, t in TASKS
     ] + [
         (EpisodeKey(config=config, domain=d, task_id=t, trial=n), probes, probe_dir(directory))
-        for n in range(1, PROBE_TRIALS + 1)
+        for n in range(1, PROBE_TRIALS + 1 if probe else 1)
         for d, t in PROBE_TASKS
     ]
 
@@ -126,10 +128,11 @@ def run_canary(  # noqa: PLR0913 - dependencies are injected so tests need no ne
     workers: int = WORKERS,
     deadline_s: float = DEADLINE_S,
     clock: Callable[[], float] = time.monotonic,
+    probe: bool = True,
 ) -> CanaryRun:
     if directory.exists() and any(directory.iterdir()):
         raise ValueError(f"{directory} is not empty: a canary must start with no recordings")
-    jobs = _jobs(config, domains, directory)
+    jobs = _jobs(config, domains, directory, probe=probe)
     ends_at = clock() + deadline_s
     stops: list[str] = []
 

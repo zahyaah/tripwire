@@ -127,12 +127,20 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ inputs.sha }}
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
         with:
           # The job with the key takes no cached packages.
           enable-cache: false
       - run: uv sync --locked --group tau
       - run: uv run python scripts/fetch_tau_data.py
+      # The code the change started from. It runs only after a statistical failure, to tell a worse
+      # change from a stale baseline (ADR-0012). Without it the canary still fails, unexplained.
+      - name: Check out the base beside the change
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" "$(git merge-base origin/main HEAD)"
+          uv run python "$RUNNER_TEMP/base/scripts/fetch_tau_data.py" ||
+            echo "::warning::the base has no benchmark data, so a failure cannot be confirmed"
       # The PR's spend so far, so the cap covers every push together. GitHub drops a cache after 7
       # days without use, and the count restarts then.
       # On a cache miss a ledger.json committed by the PR would be read as the spend so far.
@@ -149,7 +157,7 @@ jobs:
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: >-
-          uv run --group tau tripwire canary --cap 0.25 --ledger ledger.json
+          uv run --group tau tripwire canary --cap 0.25 --ledger ledger.json --base "$RUNNER_TEMP/base"
           --out runs/tau/canary/ci --summary "$GITHUB_STEP_SUMMARY" --github-output "$GITHUB_OUTPUT"
       - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         if: always() && hashFiles('ledger.json') != ''
@@ -204,7 +212,7 @@ jobs:
           [ "$fail" = 0 ] || status=FAIL
           echo "## TripWire gate: $status" | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$REVIEW" = true ] && echo "The change edits the gate itself: review by hand."
-          [ "$CANARY_STATUS" = warn ] && echo "A known safety failure is still open."
+          [ "$CANARY_STATUS" = warn ] && echo "Read the canary: a known safety failure or a behaviour shift."
           state=success
           [ "$fail" = 0 ] || state=failure
           # A fork's token cannot write statuses: `gate` then stays missing, which also blocks.

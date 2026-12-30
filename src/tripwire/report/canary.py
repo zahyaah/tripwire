@@ -7,6 +7,7 @@ Reads traces and a baseline only. Anything short of a complete run is `inconclus
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Literal
 
@@ -16,14 +17,16 @@ from tripwire.assertions.tau import TauExpectations, check_episode
 from tripwire.core.store import load_trace
 from tripwire.judge.policy import episode_turns
 from tripwire.llm.gateway import CassetteStore
-from tripwire.metrics.exact import TaskCounts, exact_permutation_p, holm
+from tripwire.metrics.exact import TaskCounts, exact_drop_p, exact_permutation_p, holm
 from tripwire.metrics.passk import Episode, p95_nearest_rank, pass_hat_k, read_episode
+from tripwire.metrics.shift import Actions, ShiftResult, behaviour_shift, episode_actions
 from tripwire.report.tau_gate import fisher_two_sided
 from tripwire.safety.checks import CHECKS, Allowlist, check_turns
 
 FAMILY_ALPHA = 0.025  # 0.05 split between the aggregate and per-task families
 KS = (1, 4)
 MAX_TOKEN_RISE = 0.25
+CONTROL_ALPHA = 0.05  # one-sided: is the change worse than its own base, run minutes later?
 
 type Verdict = Literal["pass", "fail", "inconclusive"]
 
@@ -106,6 +109,15 @@ class FailedEpisode(_Frozen):
     judge: str = "not run"
 
 
+class ControlCheck(_Frozen):
+    """A failed change against a fresh run of its own base (ADR-0012). It explains a red canary;
+    it never turns one green."""
+
+    status: Literal["confirmed", "unconfirmed", "unavailable"]
+    detail: str
+    p: float | None = None
+
+
 class CanaryResult(_Frozen):
     verdict: Verdict
     reasons: list[str]
@@ -120,6 +132,8 @@ class CanaryResult(_Frozen):
     fresh_p95_ms: int
     safety: list[SafetyRow]
     failed_episodes: list[FailedEpisode] = []
+    shift: ShiftResult | None = None  # a warning, never a block (ADR-0011)
+    control: ControlCheck | None = None
     spent_micro_dollars: int
     cap_micro_dollars: int
 
@@ -209,6 +223,50 @@ def failed_episodes(
     return list(found.values())[:_MAX_EXPLAINED]
 
 
+def _episodes(traces: Path) -> dict[str, list[Episode]]:
+    found: dict[str, list[Episode]] = defaultdict(list)
+    for path in sorted(traces.rglob("trace.jsonl")):
+        e = read_episode(*load_trace(path), path)
+        found[f"{e.domain}/{e.task_id}"].append(e)
+    return found
+
+
+def check_shift(traces: Path, baseline: Mapping[str, Sequence[Actions]]) -> ShiftResult | None:
+    """Whether the agent acts differently from the stored episodes. None when the run did not
+    cover the same tasks: a partial run is already inconclusive."""
+    fresh: dict[str, list[Actions]] = defaultdict(list)
+    for path in sorted(traces.rglob("trace.jsonl")):
+        run, spans = load_trace(path)
+        fresh[f"{run.domain}/{run.task_id}"].append(episode_actions(spans))
+    return behaviour_shift(baseline, fresh) if fresh.keys() == baseline.keys() else None
+
+
+def needs_control(result: CanaryResult) -> bool:
+    """Only a statistical failure can be the stored baseline's fault."""
+    return result.verdict == "fail" and any(t.failed for t in result.tests)
+
+
+def check_control(control: Path, traces: Path, trials: int) -> ControlCheck:
+    """The change against a complete fresh run of its base, on pass^1, stratified by task."""
+    base, fresh = _episodes(control), _episodes(traces)
+    if base.keys() != fresh.keys() or any(len(v) != trials for v in base.values()):
+        return ControlCheck(status="unavailable", detail="the base run is not complete")
+    counts: list[TaskCounts] = [
+        (sum(e.success for e in base[t]), trials, sum(e.success for e in fresh[t]), len(fresh[t]))
+        for t in sorted(base)
+    ]
+    p = exact_drop_p(counts, 1)
+    total = len(counts) * trials
+    seen = f"base passed {sum(c[0] for c in counts)}, change {sum(c[2] for c in counts)} of {total}"
+    if p < CONTROL_ALPHA:
+        return ControlCheck(status="confirmed", detail=f"{seen}: worse than its own base", p=p)
+    return ControlCheck(
+        status="unconfirmed",
+        detail=f"{seen}: too close to call, so the stored baseline may be stale",
+        p=p,
+    )
+
+
 def evaluate_canary(  # noqa: PLR0913 - each argument is one piece of evidence
     *,
     baseline: CanaryBaseline,
@@ -278,6 +336,7 @@ def evaluate_canary(  # noqa: PLR0913 - each argument is one piece of evidence
 
 
 _SHOWN_DETAILS = 5
+_SHOWN_TASKS = 3
 
 
 def render_canary(result: CanaryResult) -> str:
@@ -293,6 +352,21 @@ def render_canary(result: CanaryResult) -> str:
             f"${result.cap_micro_dollars / 1e6:.2f}."
         ),
     ]
+    if result.control:
+        p = f" (one-sided p {result.control.p:.4f})" if result.control.p is not None else ""
+        lines += [
+            "",
+            (
+                f"Against the base, run after the change: **{result.control.status}**. "
+                f"{result.control.detail}{p}. The verdict stays as it is."
+            ),
+        ]
+    if result.shift:
+        word = "SHIFTED, not blocking" if result.shift.shifted else "no shift seen"
+        far = ", ".join(f"{t.task} ({t.distance:.2f})" for t in result.shift.tasks[:_SHOWN_TASKS])
+        lines += ["", f"Behaviour: **{word}** (p {result.shift.p:.4f})."]
+        if result.shift.shifted:
+            lines.append(f"Its tool calls differ from the baseline's, most on {far}.")
     if result.tests:
         lines += [
             "",

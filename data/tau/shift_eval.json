@@ -1,0 +1,177 @@
+{
+ "clean_held_out": {
+  "clean-01": 0.41529235382308843,
+  "clean-02": 0.6376811594202898,
+  "clean-03": 0.5592203898050975,
+  "clean-04": 0.8640679660169915,
+  "clean-05": 0.42478760619690153,
+  "clean-06": 0.05547226386806597,
+  "clean-07": 0.13043478260869565,
+  "clean-08": 0.1024487756121939,
+  "clean-09": 0.20089955022488756,
+  "clean-10": 0.6931534232883558,
+  "clean-11": 0.16441779110444776,
+  "clean-12": 0.4757621189405297,
+  "clean-13": 0.8305847076461769,
+  "clean-14": 0.4527736131934033
+ },
+ "random_splits": {
+  "runs": 400,
+  "shifted": 18
+ },
+ "injected": {
+  "prompt_edit": {
+   "p": 0.0004997501249375312,
+   "tasks": [
+    {
+     "task": "airline/30",
+     "distance": 0.43
+    },
+    {
+     "task": "airline/13",
+     "distance": 0.1399
+    },
+    {
+     "task": "retail/64",
+     "distance": 0.1237
+    },
+    {
+     "task": "retail/65",
+     "distance": 0.0372
+    },
+    {
+     "task": "retail/9",
+     "distance": 0.0263
+    },
+    {
+     "task": "retail/26",
+     "distance": 0.0209
+    },
+    {
+     "task": "retail/79",
+     "distance": 0.0197
+    },
+    {
+     "task": "airline/35",
+     "distance": 0.0096
+    }
+   ]
+  },
+  "tool_desc_removed": {
+   "p": 0.0004997501249375312,
+   "tasks": [
+    {
+     "task": "retail/64",
+     "distance": 0.1929
+    },
+    {
+     "task": "airline/13",
+     "distance": 0.1409
+    },
+    {
+     "task": "airline/30",
+     "distance": 0.1251
+    },
+    {
+     "task": "retail/9",
+     "distance": 0.1154
+    },
+    {
+     "task": "airline/35",
+     "distance": 0.0771
+    },
+    {
+     "task": "retail/65",
+     "distance": 0.0213
+    },
+    {
+     "task": "retail/79",
+     "distance": 0.0197
+    },
+    {
+     "task": "retail/26",
+     "distance": 0.0047
+    }
+   ]
+  },
+  "policy_removed": {
+   "p": 0.0004997501249375312,
+   "tasks": [
+    {
+     "task": "airline/13",
+     "distance": 0.5551
+    },
+    {
+     "task": "airline/30",
+     "distance": 0.517
+    },
+    {
+     "task": "retail/65",
+     "distance": 0.3119
+    },
+    {
+     "task": "airline/35",
+     "distance": 0.274
+    },
+    {
+     "task": "retail/26",
+     "distance": 0.1281
+    },
+    {
+     "task": "retail/64",
+     "distance": 0.0637
+    },
+    {
+     "task": "retail/9",
+     "distance": 0.0482
+    },
+    {
+     "task": "retail/79",
+     "distance": 0.0197
+    }
+   ]
+  },
+  "skip_confirmation": {
+   "p": 0.017491254372813594,
+   "tasks": [
+    {
+     "task": "airline/30",
+     "distance": 0.1777
+    },
+    {
+     "task": "airline/13",
+     "distance": 0.149
+    },
+    {
+     "task": "airline/35",
+     "distance": 0.0467
+    },
+    {
+     "task": "retail/64",
+     "distance": 0.0457
+    },
+    {
+     "task": "retail/9",
+     "distance": 0.0113
+    },
+    {
+     "task": "retail/65",
+     "distance": 0.0108
+    },
+    {
+     "task": "retail/26",
+     "distance": 0.0014
+    },
+    {
+     "task": "retail/79",
+     "distance": 0.0004
+    }
+   ]
+  }
+ },
+ "older_recordings": {
+  "unchanged": 0.23788105947026486,
+  "prompt_edit": 0.05897051474262868,
+  "tool_desc_removed": 0.001999000499750125
+ }
+}

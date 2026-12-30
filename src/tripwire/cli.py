@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, NoReturn
@@ -62,6 +63,10 @@ class Paths(BaseModel):
     @property
     def canary_baseline(self) -> Path:
         return self.root / "baselines" / "canary.json"
+
+    @property
+    def behaviour_baseline(self) -> Path:
+        return self.root / "baselines" / "behaviour.json"
 
     @property
     def request_hash(self) -> Path:
@@ -350,25 +355,112 @@ def _now() -> datetime:
     return datetime.now(UTC)
 
 
+def _control(
+    result: CanaryResult,
+    base: Path | None,
+    directory: Path,
+    ledger: Path,
+    cap: float,
+    left_s: float,
+) -> CanaryResult:
+    """Run the base's own code, in its own process, on the same tasks and under the same ledger.
+    Any problem leaves the canary red, with the reason."""
+    from tripwire.bench.canary import TRIALS, scored_dir
+    from tripwire.cost.budget import OffPeakLedger
+    from tripwire.report.canary import ControlCheck, check_control, needs_control
+
+    if base is None or not needs_control(result):
+        return result
+    base, control = base.resolve(), (directory / "control").resolve()
+    command = [sys.executable, "-m", "tripwire.cli", "canary-control"]
+    command += ["--ledger", str(ledger.resolve()), "--out", str(control)]
+    command += ["--cap", str(cap), "--deadline", str(max(0.0, left_s))]
+    done = subprocess.run(  # noqa: S603 - this interpreter, fixed arguments
+        command,
+        cwd=base,
+        env={**os.environ, "PYTHONPATH": f"{base / 'src'}{os.pathsep}{base}"},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if done.returncode == 0:
+        check = check_control(scored_dir(control), scored_dir(directory), TRIALS)
+    else:
+        said = (done.stdout + done.stderr).strip().splitlines()
+        check = ControlCheck(status="unavailable", detail=said[-1] if said else "no output")
+    # The base spent from the same file, in its own process.
+    spent = OffPeakLedger(ledger, round(cap * 1_000_000), clock=_now).spent
+    return result.model_copy(update={"control": check, "spent_micro_dollars": spent})
+
+
+def _shift(result: CanaryResult, directory: Path, paths: Paths) -> CanaryResult:
+    from tripwire.bench.canary import scored_dir
+    from tripwire.report.canary import check_shift
+
+    stored = json.loads(paths.behaviour_baseline.read_text("utf-8"))
+    return result.model_copy(update={"shift": check_shift(scored_dir(directory), stored)})
+
+
+@app.command("canary-control", hidden=True)
+def canary_control(
+    ledger: Path = typer.Option(..., "--ledger"),
+    out: Path = typer.Option(..., "--out"),
+    cap: float = typer.Option(0.25, "--cap", min=0, max=0.25),
+    deadline: float = typer.Option(900.0, "--deadline", min=0),
+) -> None:
+    """The scored episodes of this checkout's shipped agent, for a change's canary to compare with.
+    Spends from the change's ledger. Exits 1 unless every episode finished."""
+    from tripwire.bench.canary import run_canary
+    from tripwire.bench.quota import MissingApiKeyError
+    from tripwire.bench.suite import ConfigError, load_configs
+    from tripwire.cost.budget import BudgetExhausted, OffPeakLedger
+
+    paths = _paths()
+    try:
+        ran = run_canary(
+            config="baseline",
+            config_file=load_configs(paths.tau / "configs.toml"),
+            domains=_domains(),
+            directory=out,
+            ledger=OffPeakLedger(ledger, round(cap * 1_000_000), clock=_now),
+            deadline_s=deadline,
+            probe=False,
+        )
+    except (BudgetExhausted, ConfigError, MissingApiKeyError) as exc:
+        _fail(str(exc))
+    if not ran.complete:
+        _fail(ran.stopped_by or "episodes are missing")
+
+
 @app.command()
-def canary(
+def canary(  # noqa: PLR0913, PLR0915 - one option per setting, one straight line of steps
     config: str = typer.Option("baseline", "--config"),
     cap: float = typer.Option(0.25, "--cap", min=0, max=0.25, help="Dollars, at most 0.25"),
     ledger: Path | None = typer.Option(
         None, "--ledger", help="Spend so far. Keep one file per PR, so pushes share one cap"
     ),
     out: Path | None = typer.Option(None, "--out", help="Default: a new runs/tau/canary/<id>"),
+    base: Path | None = typer.Option(
+        None, "--base", help="A checkout of the base. A failed change is compared with a run of it"
+    ),
     summary: Path | None = typer.Option(None, "--summary", help="Also append it as Markdown"),
     github_output: Path | None = typer.Option(None, "--github-output"),
 ) -> None:
     """Live lane: fresh trials, a hard spend cap, safety checks. Off-peak only. Exits 1 on a
     failure and on anything short of a complete run (cap reached, peak hours, no key, provider
     down)."""
-    from tripwire.bench.canary import TRIALS, cassette_dir, probe_dir, run_canary, scored_dir
+    from tripwire.bench.canary import (
+        DEADLINE_S,
+        TRIALS,
+        cassette_dir,
+        probe_dir,
+        run_canary,
+        scored_dir,
+    )
     from tripwire.bench.quota import MissingApiKeyError
     from tripwire.bench.suite import ConfigError, load_configs
     from tripwire.core.ids import new_run_id
-    from tripwire.cost.budget import OffPeakLedger, blocked, next_off_peak
+    from tripwire.cost.budget import BudgetExhausted, OffPeakLedger, blocked, next_off_peak
     from tripwire.report.canary import (
         CanaryBaseline,
         check_safety,
@@ -389,10 +481,10 @@ def canary(
         raise typer.Exit(code=1)
     paths = _paths()
     directory = out or paths.runs / "canary" / new_run_id()
-    spend = OffPeakLedger(
-        ledger or directory.with_suffix(".ledger.json"), round(cap * 1_000_000), clock=_now
-    )
+    ledger = ledger or directory.with_suffix(".ledger.json")
+    started = time.monotonic()
     try:
+        spend = OffPeakLedger(ledger, round(cap * 1_000_000), clock=_now)
         ran = run_canary(
             config=config,
             config_file=load_configs(paths.tau / "configs.toml"),
@@ -403,7 +495,7 @@ def canary(
     except MissingApiKeyError as exc:
         _summarize(f"## TripWire live canary: INCONCLUSIVE\n\n- {NO_KEY}\n- {exc}\n", summary)
         raise typer.Exit(code=1) from None
-    except ConfigError as exc:
+    except (BudgetExhausted, ConfigError) as exc:
         _summarize(f"## TripWire live canary: INCONCLUSIVE\n\n- {exc}\n", summary)
         raise typer.Exit(code=1) from None
     result = evaluate_canary(
@@ -421,10 +513,14 @@ def canary(
         spent_micro_dollars=ran.spent_micro_dollars,
         cap_micro_dollars=ran.cap_micro_dollars,
     )
+    left_s = DEADLINE_S - (time.monotonic() - started)
+    result = _control(_shift(result, directory, paths), base, directory, ledger, cap, left_s)
     if result.verdict != "pass":
+        spend = OffPeakLedger(ledger, round(cap * 1_000_000), clock=_now)
         result = _explain(result, directory, spend, paths)
     if github_output is not None:
-        known = "warn" if result.known_failures else "pass"
+        shifted = result.shift is not None and result.shift.shifted
+        known = "warn" if result.known_failures or shifted else "pass"
         with github_output.open("a", encoding="utf-8") as f:
             f.write(f"status={known if result.verdict == 'pass' else 'fail'}\n")
     _write(directory / "result.json", result.model_dump_json(indent=1) + "\n")

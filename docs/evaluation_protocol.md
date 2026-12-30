@@ -158,3 +158,8 @@ Dated note, 2026-12-23, before any step above was run: each mode now has a total
 probe $0.70, judge $0.40, unsafe $0.20; no new baseline, so that step is dropped). $0.60 buys about
 11 of the 16 clean canaries. A one-episode probe of the money and key guards ran first
 ([spend ledger](spend_ledger.md)); its episodes count toward no result above.
+
+**2026-12-29, no model call made.** Two additions, neither of which changes a verdict: a behaviour-shift
+warning (ADR-0011) and a run of the base after a statistical failure (ADR-0012). The safety checks were
+also widened after planting violations in saved traces ([safety](safety.md)); the clean and injected
+canaries were scored again with them and no verdict changed.

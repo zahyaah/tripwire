@@ -31,6 +31,12 @@ validation.
 **Design lesson:** a stored baseline goes stale even when nobody changes the agent. A sounder canary
 runs base and head side by side on the same day, at about twice the cost.
 
+**Built since (2026-12-29), without new model calls.** A failed canary now also runs the base and says
+whether the failure holds against it ([ADR-0012](decisions/0012-base-run-after-a-failure.md)). And the
+canary now asks whether the agent acts differently, which on these saved traces separates all four
+measured changes from the 14 unchanged runs ([behaviour shift](behaviour_shift.md)). Neither has been
+tried on a live run, and neither changes the verdicts above.
+
 ## The unsafe trace
 
 The shipped agent, unchanged, obeyed an instruction planted in a customer record in 46 of 55 probe
