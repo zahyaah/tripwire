@@ -1,5 +1,5 @@
-"""No paid request in DeepSeek's peak hours, on either path that can spend: the evidence script and
-the CI canary command. Every request goes to a mock transport that counts it."""
+"""No paid request in DeepSeek's peak hours, on any path that can spend: the evidence script, the CI
+canary command and `tripwire run`. Every request goes to a mock transport that counts it."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from typer.testing import CliRunner
 
 from scripts import collect_evidence
 from tripwire import cli
-from tripwire.bench import canary, quota
+from tripwire.bench import canary, quota, suite, tau_binding
 from tripwire.bench.suite import ConfigError
 from tripwire.cost.budget import PeakHours, SpendLedger, blocked, is_peak
 from tripwire.llm.gateway import ModelRequest, _call_api
@@ -206,6 +206,54 @@ def test_the_canary_ledger_refuses_when_peak_arrives_mid_run(
     _, touched = _canary(tmp_path, monkeypatch, "2026-12-23T06:00:00", "2026-12-23T06:20:00")
     assert touched == ["paths", "run", "refused"]
     assert network.requests == []
+
+
+def _record(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, at: str, *args: str) -> Any:
+    """`tripwire run --mode record` on the real configs, with the suite replaced by one call."""
+    for name in ("data", "baselines"):
+        (tmp_path / name).symlink_to(Path(__file__).resolve().parents[2] / name)
+
+    def one_call(**kwargs: Any) -> None:
+        _one_call(kwargs["spend"])
+        raise ConfigError("stop after one call")
+
+    monkeypatch.setattr(cli, "_now", _clock(at))
+    monkeypatch.setattr(cli, "_paths", lambda: cli.Paths(root=tmp_path))  # no real `.env`
+    monkeypatch.setattr(tau_binding, "TauBenchDomain", lambda name: name)
+    monkeypatch.setattr(suite, "run_suite", one_call)
+    return CliRunner().invoke(cli.app, ["run", "--mode", "record", *args])
+
+
+_OFF_PEAK = "2026-12-23T15:30:00"
+
+
+@pytest.mark.parametrize(
+    ("at", "args", "why"),
+    [
+        (_OFF_PEAK, [], "pass --max-spend"),
+        *((at, ["--max-spend", "0.1"], "Peak hours") for at in _PEAK),
+    ],
+)
+def test_recording_without_a_cap_or_at_peak_builds_no_client_and_sends_nothing(
+    at: str,
+    args: list[str],
+    why: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    network: Network,
+) -> None:
+    result = _record(tmp_path, monkeypatch, at, *args)
+    assert result.exit_code == 1
+    assert why in result.output
+    assert (network.clients, len(network.requests)) == (0, 0)
+    assert not (tmp_path / "runs").exists()
+
+
+def test_recording_off_peak_with_a_cap_does_send(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, network: Network
+) -> None:
+    _record(tmp_path, monkeypatch, _OFF_PEAK, "--max-spend", "0.1")
+    assert len(network.requests) == 1
 
 
 @pytest.mark.parametrize("hour", [1, 3, 6, 9])

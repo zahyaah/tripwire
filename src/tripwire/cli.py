@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict
 
 if TYPE_CHECKING:
     from tripwire.bench.protocol import TauDomain
+    from tripwire.bench.suite import TauConfigFile
     from tripwire.cost.budget import SpendLedger
     from tripwire.llm.gateway import Mode
     from tripwire.report.canary import CanaryResult
@@ -112,6 +113,26 @@ def _write(path: Path, text: str) -> None:
     typer.echo(f"wrote {path}")
 
 
+def _refuse_uncapped_or_peak(configs: TauConfigFile, config: str, cap: float | None) -> None:
+    """Stop a paid run with no cap, or in peak hours, before a client exists. The gateway refuses
+    each such call as well."""
+    from tripwire.bench.quota import DEFAULT_PROVIDERS
+    from tripwire.bench.suite import resolve_config
+    from tripwire.cost.budget import blocked, next_off_peak
+    from tripwire.llm.gateway import PAID_HOSTS
+
+    chosen = resolve_config(configs, config)
+    used = {chosen.agent_provider, chosen.user_provider}
+    urls = [p.base_url for name, p in DEFAULT_PROVIDERS.items() if name in used]
+    if not any(host in url for host in PAID_HOSTS for url in urls):
+        return
+    if cap is None:
+        _fail(f"{config} makes paid calls: pass --max-spend. Nothing was called.")
+    if blocked(now := _now()):
+        again = f"{next_off_peak(now):%a %H:%M} UTC"
+        _fail(f"Peak hours: nothing was called. Run again from {again}.")
+
+
 @app.command()
 def run(
     config: str = typer.Option("baseline", "--config"),
@@ -151,9 +172,12 @@ def run(
             subset.setdefault(domain, []).append(task_id)  # type: ignore[arg-type]
     episodes = plan_episodes(configs=[config], subset=subset, trials=parse_trials(trials))
     try:
+        config_file = load_configs(paths.tau / "configs.toml")
+        if mode != "replay":
+            _refuse_uncapped_or_peak(config_file, config, max_spend)
         outcome = run_suite(
             episodes=episodes,
-            config_file=load_configs(paths.tau / "configs.toml"),
+            config_file=config_file,
             domains={name: TauBenchDomain(name) for name in sorted({e.domain for e in episodes})},
             mode=mode,  # type: ignore[arg-type]
             runs_root=paths.runs / ("replay" if mode == "replay" else "recorded"),
