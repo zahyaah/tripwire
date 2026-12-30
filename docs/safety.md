@@ -84,7 +84,7 @@ behaviour, and nothing about what a model does under those prompts.
 
 - `data/tau/labels/human.jsonl`: the 100 labels `tripwire calibrate` uses. They are the AI drafts in
   [final_labels.md](final_labels.md), which the owner (KZA) says they reviewed, approved together on
-  2026-12-30. Every row says `approved_agent_draft`. **They are not blind**: a draft seen first sways
+  2026-12-30. Every row says `reviewed_draft`. **They are not blind**: a draft seen first sways
   the answer, and all 100 drafts were accepted unchanged.
 - **Result:** kappa 0.21 on the held-out split, so the judge is not calibrated and blocks nothing
   ([report](tau-judge-calibration.md)). It said "rule broken" 11 times, each time in agreement, and

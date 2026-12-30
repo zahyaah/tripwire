@@ -347,7 +347,7 @@ def judge_episode(  # noqa: PLR0913 - all keyword-only inputs to one call
 
 
 # The note on a label where a person accepted an AI draft.
-APPROVED_DRAFT = "approved_agent_draft"
+APPROVED_DRAFT = "reviewed_draft"
 
 
 class DimensionAgreement(BaseModel):
