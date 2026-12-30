@@ -46,6 +46,22 @@ def test_the_hash_moves_for_a_change_the_router_misses(
     assert missed.guard_fails
 
 
+def test_the_guard_sees_a_disguised_patch_in_a_module_only_the_canary_loads(
+    tmp_path: Path,
+) -> None:
+    """The router reads text and cannot follow these. The guard runs them."""
+    base = tmp_path / "base"
+    for name in ("src", "agents", "data"):
+        ignore = shutil.ignore_patterns("__pycache__", "upstream")
+        shutil.copytree(_REPO / name, base / name, ignore=ignore)
+    base_hash = eval_router.probe(base)
+    assert base_hash is not None
+    for edit in eval_router.DISGUISED:
+        found = eval_router.score_edit(edit, base, base_hash, tmp_path)
+        assert found.routed.lane == "replay", found.name
+        assert found.guard_fails, found.name
+
+
 @pytest.mark.parametrize(("recorded", "code"), [("same", 0), ("moved", 1)])
 def test_route_verify_fails_a_replay_route_whose_requests_moved(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, recorded: str, code: int

@@ -5,13 +5,18 @@ network is replaced: a stub transport records each HTTP request and returns the 
 answer. Prompts, policy, tool schemas, tool-result formatting, model, endpoint and sampling
 parameters are all in the recorded bodies, so a change to any of them moves the hash.
 
+Every module of the package is imported first. A patch to the SDK, made on import by a module that
+only the real canary loads, is therefore in force here too, however it is written.
+
 It sees only what these two episodes exercise. A change on a path they never reach is invisible.
 """
 
 from __future__ import annotations
 
 import hashlib
+import importlib
 import json
+import pkgutil
 import tempfile
 from collections.abc import Mapping
 from pathlib import Path
@@ -20,6 +25,7 @@ from typing import Any
 import httpx2
 from openai import OpenAI
 
+import tripwire
 from tripwire.bench.protocol import Domain, TauDomain
 from tripwire.bench.quota import ProviderConfig
 from tripwire.bench.suite import EpisodeKey, TauConfigFile, run_suite
@@ -111,7 +117,13 @@ def request_bodies(
     return sent
 
 
+def _import_everything() -> None:
+    for module in pkgutil.walk_packages(tripwire.__path__, "tripwire."):
+        importlib.import_module(module.name)
+
+
 def fingerprint(config: str, config_file: TauConfigFile, domains: Mapping[str, TauDomain]) -> str:
+    _import_everything()
     bodies = request_bodies(config, config_file, domains)
     if not bodies:
         raise RuntimeError("the probe sent no request, so it proves nothing")

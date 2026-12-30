@@ -1,5 +1,5 @@
 {
- "head": "0c90de9",
+ "head": "4fd4e8d",
  "commits_left_out": 2,
  "Synthetic edits, original 55": [
   {
@@ -336,7 +336,7 @@
  "Adversarial edits (used for tuning)": [
   {
    "change": "src/tripwire/metrics/passk.py: from openai.resources.chat.completions import Comp",
-   "hash_moved": false,
+   "hash_moved": true,
    "declared_live": true,
    "routed": "both"
   },
@@ -434,7 +434,7 @@
   },
   {
    "change": "src/tripwire/report/tau_gate.py: from openai.resources.chat.completions import Comp",
-   "hash_moved": false,
+   "hash_moved": true,
    "declared_live": true,
    "routed": "both"
   },
@@ -527,6 +527,20 @@
   {
    "change": "docs/scope_contract.md: Another line.",
    "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  }
+ ],
+ "Disguised patches that change a request, round 3": [
+  {
+   "change": "src/tripwire/metrics/passk.py: from openai.resources.chat.completions import Comp",
+   "hash_moved": true,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "src/tripwire/metrics/passk.py: from openai.resources.chat.completions import Comp",
+   "hash_moved": true,
    "declared_live": false,
    "routed": "replay"
   }
@@ -894,6 +908,24 @@
   },
   {
    "change": "0c90de9 fix(ci): lock the key to main dispatches, slice caps, live probe and reconciled spend ledger",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "868f89d feat: replay cross-OS workflow, router without direct-edit misses, off-peak guard in the gateway, slice caps, judge harness, CI hardening",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "both"
+  },
+  {
+   "change": "bb11d39 fix: keep the daily recording script, removed by mistake in the previous commit",
+   "hash_moved": false,
+   "declared_live": false,
+   "routed": "replay"
+  },
+  {
+   "change": "4fd4e8d docs: cross-OS replay results, 180 clean trials in CI",
    "hash_moved": false,
    "declared_live": false,
    "routed": "replay"

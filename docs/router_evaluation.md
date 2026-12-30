@@ -2,7 +2,9 @@
 
 Reproduce with `uv run --group tau python scripts/eval_router.py` (no model calls; the probe runs
 with sockets disabled; about 15 minutes). Per-change labels and routes: `data/tau/router_eval.json`.
-Run on 2026-12-23, history up to `0c90de9`, edits applied to the working tree.
+Tables run on 2026-12-23, history up to `0c90de9`, edits applied to the working tree. Run again on
+2026-12-29 (history up to `4fd4e8d`): every synthetic edit was routed as before, and past commits
+gave 0 of 2 missed and 18 of 62 over-routed.
 
 ## What is decided by what
 
@@ -65,9 +67,18 @@ are optimistic. Round 2 is the only untuned one.
 
 ## Misses that remain
 
-Both are patches to the SDK from `metrics/passk.py`, which the canary imports and the probe does
-not: one through a loop variable (`for module in (openai,): module.timeout = 1`), one through a
-function argument. **Neither the router nor the guard catches them.** A reviewer has to.
+Both are patches to the SDK from `metrics/passk.py`, which the canary imports and the probe then
+did not: one through a loop variable (`for module in (openai,): module.timeout = 1`), one through a
+function argument. The router cannot follow either.
+
+**Correction, 2026-12-29.** These two set `openai.timeout`, which changes no request: the gateway gives
+its client a timeout of its own. They stay counted as misses, because they were labelled before that was
+noticed. The weakness behind them was real, though: the guard did not import `metrics/passk.py`, so a
+patch there that did matter was invisible to it. The guard now imports the whole package first. Two new
+edits (round 3) use the same disguises to change the temperature: **the router misses both and the guard
+blocks both.** They were written together with the fix, so they are a regression test
+(`tests/unit/test_router_guard.py`), not a held-out measurement. A crash of the probe counts as a moved
+hash, since it fails the check in CI.
 
 So the claim is: no miss on direct edits to prompts, tools, model or sampling in these sets
 (temperature, token limits, `top_p`, `seed`, penalties). It is not a claim against code written to
@@ -96,9 +107,9 @@ comment-only edits to gate files, tool-only `pyproject.toml` edits and script-wr
   the intervals assume they were.
 - Only two past commits moved the hash. 0 of 2 missed says very little.
 - The guard sees two scripted episodes. It cannot see a dependency change (lockfile changes go to
-  both lanes), the judge, or a module those episodes never import.
+  both lanes), the judge, or a function those episodes never call.
 - The guard runs the head's code. A change to the router or the probe is flagged for human review,
-  nothing stronger.
+  nothing stronger. Code written to detect the probe would defeat it.
 - Two commits are left out because the probe cannot run on one side.
 
 `tests/unit/test_router.py` holds the zero-miss cases. `tests/unit/test_router_guard.py` switches

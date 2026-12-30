@@ -239,6 +239,20 @@ HELD_OUT_2: list[tuple[str, str, str]] = [
     ("docs/scope_contract.md", "", "\nAnother line.\n"),
 ]
 
+# Round 3: the two disguises of round 2, with a patch that does change a request. (Round 2 sets
+# `openai.timeout`, which clients built by the gateway never read.) The router is expected to miss
+# both; the guard must not.
+_WARMER = "lambda self, _create=_C.create, **k: _create(self, **{**k, 'temperature': 1.0})"
+_COMPLETIONS = "\nfrom openai.resources.chat.completions import Completions as _C\n"
+DISGUISED: list[tuple[str, str, str]] = [
+    (PASSK, "", f"{_COMPLETIONS}for target in (_C,):\n    target.create = {_WARMER}\n"),
+    (
+        PASSK,
+        "",
+        f"{_COMPLETIONS}\ndef _warm(target):\n    target.create = {_WARMER}\n\n_warm(_C)\n",
+    ),
+]
+
 # Changes to requests or behaviour that the probe's two episodes cannot show, judged by hand:
 # step limit and stop tokens change what the agent does; the judge, the CLI's canary call and
 # patches in modules the probe never imports change requests only in the real canary.
@@ -355,8 +369,8 @@ def score_edit(edit: tuple[str, str, str], base: Path, base_hash: str, tmp: Path
     (tree / path).write_text(after, "utf-8")
     found = probe(tree)
     shutil.rmtree(tree.parent)
-    if found is None:
-        raise ValueError(f"the probe crashed on: {name}")
+    if found is None:  # `route --verify` would crash the same way, which fails the check
+        print(f"the probe crashed, counted as a moved hash: {name}")
     routed = route([path], read_now, lambda p: after if p == path else read_now(p))
     return Outcome(name, found != base_hash, routed, edit in DECLARED)
 
@@ -500,6 +514,7 @@ def main() -> None:
             "Adversarial edits (used for tuning)": score_edits(ADVERSARIAL, tmp, pool),
             "Former held-out edits, round 1": score_edits(HELD_OUT, tmp, pool),
             "Held-out edits, round 2": score_edits(HELD_OUT_2, tmp, pool),
+            "Disguised patches that change a request, round 3": score_edits(DISGUISED, tmp, pool),
         }
         sets["This repo's own commits"], left_out = score_history(tmp, pool)
     head = git("rev-parse", "--short", "HEAD").decode().strip()

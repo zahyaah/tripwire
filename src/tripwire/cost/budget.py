@@ -18,7 +18,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from tripwire.core.records import TokenUsage
 
@@ -28,6 +28,13 @@ _PROMPT_OVERHEAD_TOKENS = 1_000  # chat-template tokens the request body does no
 
 class BudgetExhausted(Exception):  # noqa: N818 - a stop signal, not an error
     """The next call could pass the cap. The run is incomplete and must not be scored."""
+
+
+class _LedgerFile(BaseModel):
+    """What a ledger file must hold. A negative figure would raise the cap."""
+
+    spent_micro_dollars: int = Field(ge=0)
+    calls: int = Field(ge=0)
 
 
 class LiveRate(BaseModel):
@@ -114,8 +121,13 @@ class SpendLedger:
         self.calls = 0
         self._changed = threading.Condition()
         if path.exists():
-            raw = json.loads(path.read_text(encoding="utf-8"))
-            self._settled, self.calls = int(raw["spent_micro_dollars"]), int(raw["calls"])
+            try:
+                saved = _LedgerFile.model_validate_json(path.read_text(encoding="utf-8"))
+            except ValidationError as exc:
+                raise BudgetExhausted(
+                    f"{path} is not a valid spend ledger, so the spend so far is unknown"
+                ) from exc
+            self._settled, self.calls = saved.spent_micro_dollars, saved.calls
 
     @property
     def spent(self) -> int:

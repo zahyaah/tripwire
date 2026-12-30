@@ -127,3 +127,14 @@ def test_build_spend_adds_prior_entries_and_every_ledger(tmp_path: Path) -> None
     (tmp_path / "ledgers").mkdir()
     (tmp_path / "ledgers" / "a.json").write_text('{"spent_micro_dollars": 30}')
     assert build_time_spent(prior, tmp_path / "ledgers") == 42
+
+
+@pytest.mark.parametrize(
+    "text",
+    ['{"spent_micro_dollars": -1000000, "calls": 1}', '{"calls": 1}', "not json"],
+)
+def test_a_ledger_that_cannot_be_trusted_stops_the_run(tmp_path: Path, text: str) -> None:
+    path = tmp_path / "ledger.json"
+    path.write_text(text, encoding="utf-8")
+    with pytest.raises(BudgetExhausted, match="not a valid spend ledger"):
+        SpendLedger(path, 250_000)

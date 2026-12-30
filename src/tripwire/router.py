@@ -69,9 +69,11 @@ _GATE_LIVE = (
     "src/tripwire/bench/injection.py",
     "src/tripwire/report/canary.py",
     "src/tripwire/metrics/exact.py",
+    "src/tripwire/metrics/shift.py",
     "data/tau/subsets.json",
     "data/tau/tool_allowlist.json",
     "baselines/canary.json",
+    "baselines/behaviour.json",
 )
 # The rest of the gate: a person has to look, but fresh model calls would show nothing.
 _GATE_REPLAY = (
@@ -97,6 +99,9 @@ _REPLAY = (
     "data/tau/canary_eval.json",
     "data/tau/canary_baseline_registered.json",
     "data/tau/replay_stability.json",
+    "data/tau/shift_eval.json",
+    "data/tau/control_eval.json",
+    "data/tau/safety_mutation_eval.json",
     "data/tau/router_eval.json",
     "agents/*README.md",
     "README.md",
